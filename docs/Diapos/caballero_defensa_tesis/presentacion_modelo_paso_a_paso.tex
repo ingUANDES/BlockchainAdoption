@@ -1,0 +1,376 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{MainRed}{RGB}{189,39,38}
+\definecolor{AlertRed}{RGB}{204,0,0}
+\definecolor{SafeGreen}{RGB}{0,100,0}
+\usecolortheme[named=MainRed]{structure}
+
+\title[El modelo paso a paso]{El modelo paso a paso}
+\subtitle{Un escenario calculado a mano, y qué cambia entre la vía A y la vía B}
+\author[Eduardo Caballero]{Eduardo Caballero \\ \small{Profesor guía Sebastián Cea}}
+\institute{Universidad de Los Andes}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================================
+\begin{frame}{Los supuestos del modelo y los valores acordados}
+\small
+\begin{center}
+\begin{tabular}{llp{5.6cm}}
+\toprule
+Supuesto & Valor & Origen \\
+\midrule
+$r_w$, tasa mayorista CORFO a IFNB & 4,23\,\% & DIPRES, producto crédito \\
+$r_s$, tasa del IFNB a la MiPyME & 18,7\,\% & CORFO 2020, ponderado por monto de cuatro IFNB \\
+$r_m$, tasa de mercado del banco & por tramo & ELE-7, mediana ponderada \\
+$m_{\text{banco}}$, margen del banco & 3,2\,\% y 4,3\,\% & Banco Central, colocación menos captación \\
+$v$, valoración de política de CORFO & 0 & Acordado en la reunión anterior \\
+$\tau$, beneficio de transparencia & 0 & Acordado: la red bancaria no es transparente \\
+$\gamma_i$, aversión al riesgo & 1 para todos & Versión homogénea del modelo \\
+$\lambda_A$, fricción de acceso & 0,2427 & ELE-7: rechazo y autocensura \\
+$\Sigma$, matriz de riesgo & dos formas & Estipulada: se defiende el signo, no el valor \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% ============================================================
+\begin{frame}{El escenario que vamos a calcular, en la vía A}
+\small
+Se fija un caso concreto y se calcula entero. Los pasos 1 a 9 son todos \textcolor{MainRed}{\textbf{vía A}}, es decir $\Sigma$ con la covarianza de CORFO con la MiPyME en $-0{,}20$ y sin restricción de balance. La vía B se calcula al final, sobre este mismo escenario.
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Parámetro & Valor & \\
+\midrule
+Tramo de empresa & Micro & $r_m = 12{,}6825\,\%$ \\
+$r_w$ & 4,23\,\% & \\
+$r_s$ & 18,7\,\% & \\
+$m_{\text{banco}}$ & 3,2\,\% & captación a más de tres años \\
+$\lambda_A$ & 0,2427 & \\
+$v$, $\tau$ & 0 & \\
+$\gamma_i$ & 1 & \\
+Variante & vía A & $\Sigma$ con CORFO--MiPyME en $-0{,}20$, sin balance \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Las dos ecuaciones del modelo}
+\begin{align}
+Q_i &= \Psi_i^{\top}\,\bigl(\Psi_i\,(2\gamma_i\Sigma + 2\lambda_A\Pi_A^i)\,\Psi_i^{\top}\bigr)^{-1}\Psi_i \label{eq:uno} \\[0.4cm]
+w_i &= Q_i\,(M^{\text{eff}} - P)\,e_i \label{eq:dos}
+\end{align}
+\vspace{0.1cm}
+
+\small La ecuación~\eqref{eq:uno} construye la matriz de respuesta del agente $i$ a partir del riesgo y de sus restricciones. La ecuación~\eqref{eq:dos} la aplica a lo que $i$ espera ganar, neto de precios, y entrega sus posiciones.
+\vspace{0.25cm}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Pasos & Ecuación que se usa \\
+\midrule
+2 a 6: $\Sigma$, $\Psi_i$, $\Pi_A^i$ y los cuatro $Q_i$ & ecuación~\eqref{eq:uno} \\
+1, 7, 8 y 9: $M$, posiciones y precios & ecuación~\eqref{eq:dos} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Qué significa cada variable}
+\small
+\textbf{En la primera ecuación.}
+\begin{itemize}\small
+  \item $Q_i$: cuánto mueve el agente $i$ cada una de sus posiciones por cada punto de retorno, dado el riesgo
+  \item $\Psi_i$: con quién puede contratar $i$. Cada fila es una dirección permitida
+  \item $\Sigma$: matriz de riesgo, común a los cuatro agentes
+  \item $\gamma_i$: aversión al riesgo de $i$, igual a 1 en esta versión
+  \item $\lambda_A$ y $\Pi_A^i$: la fricción de acceso y las coordenadas de la red Alternativa de $i$
+\end{itemize}
+\vspace{0.2cm}
+
+\textbf{En la segunda ecuación.}
+\begin{itemize}\small
+  \item $w_i$: las posiciones que $i$ quiere tomar con cada uno de los cuatro agentes
+  \item $M^{\text{eff}}$: creencias de retorno. Con $\tau = 0$ son iguales a $M$
+  \item $P$: matriz de precios, antisimétrica, que se determina en el punto estable
+  \item $e_i$: selecciona la columna $i$, es decir las creencias y los precios que enfrenta $i$
+\end{itemize}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 1. La matriz de creencias $M$}
+\textcolor{MainRed}{\footnotesize\textbf{Entrada de la ecuación~\eqref{eq:dos}: $M$ es lo que cada agente espera ganar. Es la misma en las dos vías}}\par\vspace{0.15cm}
+\small
+Cada entrada es la ganancia neta que el agente de la fila anticipa en esa arista. El orden es CORFO, IFNB, MiPyME, Banco.
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.45\textwidth}
+\[ M = \begin{pmatrix}0,0000 & 0,0423 & 0,0000 & 0,0000 \\ -0,0423 & 0,0000 & 0,1870 & 0,0000 \\ 0,0000 & -0,0602 & 0,0000 & 0,0000 \\ 0,0000 & 0,0000 & 0,0320 & 0,0000\end{pmatrix} \]
+\end{column}
+\begin{column}{0.52\textwidth}
+\footnotesize
+$M_{\text{CORFO},\text{IFNB}} = r_w + v = 0{,}0423$ \\[0.12cm]
+$M_{\text{IFNB},\text{CORFO}} = -r_w = -0{,}0423$ \\[0.12cm]
+$M_{\text{IFNB},\text{MiPyME}} = r_s = 0{,}1870$ \\[0.12cm]
+$M_{\text{MiPyME},\text{IFNB}} = s + \delta = -0{,}0602$ \\[0.12cm]
+$M_{\text{Banco},\text{MiPyME}} = m_{\text{banco}} = 0{,}0320$ \\[0.12cm]
+$M_{\text{MiPyME},\text{Banco}} = \delta = 0$
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+
+\footnotesize Las creencias del agente $i$ son la columna $i$ de $M$. Con $\tau = 0$ se tiene $M^{\text{eff}} = M$.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 2. La matriz de riesgo $\Sigma$}
+\textcolor{MainRed}{\footnotesize\textbf{Entrada de la ecuación~\eqref{eq:uno}: $\Sigma$. Se usa la vía A}}\par\vspace{0.15cm}
+\small
+Las dos formas en uso, y la variante de la vía A. \textcolor{MainRed}{\textbf{El cálculo de los pasos 5 a 9 usa la de la vía A, que es la del centro.}}
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.33\textwidth}
+\centering Equicorrelada \\[0.15cm]
+$\footnotesize \begin{pmatrix}1,00 & 0,30 & 0,30 & 0,30 \\ 0,30 & 1,00 & 0,30 & 0,30 \\ 0,30 & 0,30 & 1,00 & 0,30 \\ 0,30 & 0,30 & 0,30 & 1,00\end{pmatrix}$
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering \textcolor{MainRed}{\textbf{Vía A, la que se usa}} \\[0.15cm]
+$\footnotesize \begin{pmatrix}1,00 & 0,30 & -0,20 & 0,30 \\ 0,30 & 1,00 & 0,30 & 0,30 \\ -0,20 & 0,30 & 1,00 & 0,30 \\ 0,30 & 0,30 & 0,30 & 1,00\end{pmatrix}$
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering Por ciclo \\[0.15cm]
+$\footnotesize \begin{pmatrix}1,00 & -0,20 & -0,20 & -0,20 \\ -0,20 & 1,00 & 0,35 & 0,75 \\ -0,20 & 0,35 & 1,00 & 0,35 \\ -0,20 & 0,75 & 0,35 & 1,00\end{pmatrix}$
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+
+\footnotesize La vía A es la equicorrelada con una sola casilla cambiada, la de CORFO con la MiPyME, de $+0{,}30$ a $-0{,}20$. Las otras cinco correlaciones no se tocan.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 3. Quién puede contratar con quién: $\Psi_i$}
+\textcolor{MainRed}{\footnotesize\textbf{Entrada de la ecuación~\eqref{eq:uno}: $\Psi_i$, sin restricción de balance (vía A)}}\par\vspace{0.15cm}
+\small
+Hay tres pares prohibidos: CORFO con la MiPyME, que es el mandato de segundo piso, y CORFO con el Banco e IFNB con el Banco, que quedan fuera por falta de datos. Cada $\Psi_i$ deja solo las coordenadas que el agente $i$ puede usar.
+\vspace{0.25cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\footnotesize
+$\Psi_{\text{CORFO}} = \begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix}$ \\[0.3cm]
+$\Psi_{\text{IFNB}} = \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}$
+\end{column}
+\begin{column}{0.5\textwidth}
+\footnotesize
+$\Psi_{\text{MiPyME}} = \begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}$ \\[0.3cm]
+$\Psi_{\text{Banco}} = \begin{pmatrix}0&0&1&0\\0&0&0&1\end{pmatrix}$
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 4. La fricción: $\Pi_A^i$ y la matriz que se invierte}
+\textcolor{MainRed}{\footnotesize\textbf{Entrada de la ecuación~\eqref{eq:uno}: $\Pi_A^i$ y $\lambda_A$}}\par\vspace{0.15cm}
+\small
+La red Alternativa es el par MiPyME con Banco, de modo que $\Pi_A^i$ solo es no nula para esos dos agentes.
+\vspace{0.2cm}
+
+$\Pi_A^{\text{MiPyME}} = \operatorname{diag}(0,0,0,1)$, \quad $\Pi_A^{\text{Banco}} = \operatorname{diag}(0,0,1,0)$, \quad $\Pi_A^{\text{CORFO}} = \Pi_A^{\text{IFNB}} = 0$
+\vspace{0.3cm}
+
+Con $\gamma_i = 1$, la matriz que entra en la inversa es $2\Sigma + 2\lambda_A\Pi_A^i$. Para el IFNB la fricción no aparece, de modo que es $2\Sigma$. Para la MiPyME suma $2\lambda_A = 0{,}4854$ en la casilla del Banco.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 5. $Q_{\text{IFNB}}$ en la vía A, primera parte}
+\textcolor{MainRed}{\footnotesize\textbf{Ecuación~\eqref{eq:uno} aplicada al IFNB, vía A}}\par\vspace{0.15cm}
+\small
+Se recorta la matriz a las coordenadas permitidas. Para el IFNB la fricción no entra, de modo que la matriz recortada es $\Psi\,(2\Sigma)\,\Psi^{\top}$.
+\vspace{0.3cm}
+
+\[ \Psi_{\text{IFNB}}\,(2\Sigma)\,\Psi_{\text{IFNB}}^{\top} = \begin{pmatrix}2,00 & 0,60 & -0,40 \\ 0,60 & 2,00 & 0,60 \\ -0,40 & 0,60 & 2,00\end{pmatrix} \]
+\vspace{0.1cm}
+
+El $2$ de la diagonal es $2 \times 1$, el $0{,}60$ es $2 \times 0{,}30$ y el $-0{,}40$ es $2 \times (-0{,}20)$, que es la casilla de CORFO con la MiPyME.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 5. $Q_{\text{IFNB}}$ en la vía A, segunda parte}
+\textcolor{MainRed}{\footnotesize\textbf{Ecuación~\eqref{eq:uno} aplicada al IFNB, vía A}}\par\vspace{0.15cm}
+\small
+Se invierte ese bloque y se devuelve al tamaño original con $\Psi^{\top}(\cdot)\Psi$, lo que deja en cero la fila y la columna del Banco.
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.46\textwidth}
+\centering Inversa del bloque \\[0.15cm]
+$\scriptsize \begin{pmatrix}0,6116 & -0,2419 & 0,1949 \\ -0,2419 & 0,6452 & -0,2419 \\ 0,1949 & -0,2419 & 0,6116\end{pmatrix}$
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering $Q_{\text{IFNB}}$ \\[0.15cm]
+$\scriptsize \begin{pmatrix}0,6116 & -0,2419 & 0,1949 & 0,0000 \\ -0,2419 & 0,6452 & -0,2419 & 0,0000 \\ 0,1949 & -0,2419 & 0,6116 & 0,0000 \\ 0,0000 & 0,0000 & 0,0000 & 0,0000\end{pmatrix}$
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 6. Los otros tres $Q_i$ en la vía A}
+\textcolor{MainRed}{\footnotesize\textbf{Ecuación~\eqref{eq:uno} aplicada a CORFO, MiPyME y Banco, vía A}}\par\vspace{0.15cm}
+\small
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering CORFO \\[0.1cm]
+$\scriptsize \begin{pmatrix}0,5495 & -0,1648 & 0,0000 & 0,0000 \\ -0,1648 & 0,5495 & 0,0000 & 0,0000 \\ 0,0000 & 0,0000 & 0,0000 & 0,0000 \\ 0,0000 & 0,0000 & 0,0000 & 0,0000\end{pmatrix}$ \\[0.35cm]
+\centering MiPyME \\[0.1cm]
+$\scriptsize \begin{pmatrix}0,0000 & 0,0000 & 0,0000 & 0,0000 \\ 0,0000 & 0,5736 & -0,1407 & -0,1045 \\ 0,0000 & -0,1407 & 0,5736 & -0,1045 \\ 0,0000 & -0,1045 & -0,1045 & 0,4528\end{pmatrix}$
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering Banco \\[0.1cm]
+$\scriptsize \begin{pmatrix}0,0000 & 0,0000 & 0,0000 & 0,0000 \\ 0,0000 & 0,0000 & 0,0000 & 0,0000 \\ 0,0000 & 0,0000 & 0,4338 & -0,1301 \\ 0,0000 & 0,0000 & -0,1301 & 0,5390\end{pmatrix}$ \\[0.35cm]
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 7. Las posiciones con $P = 0$, y por qué no son la solución}
+\textcolor{MainRed}{\footnotesize\textbf{Ecuación~\eqref{eq:dos} con $P = 0$, vía A}}\par\vspace{0.15cm}
+\small
+Aplicando $w_i = Q_i\,M\,e_i$ a cada agente y poniendo los cuatro vectores en columnas:
+\[ \begin{pmatrix}0,0070 & 0,0141 & 0,0000 & 0,0000 \\ -0,0232 & 0,0043 & 0,1039 & 0,0000 \\ 0,0000 & -0,0286 & -0,0297 & 0,0000 \\ 0,0000 & 0,0000 & -0,0051 & 0,0000\end{pmatrix} \]
+
+Cada columna es el $w_i$ de un agente. En el par CORFO con IFNB, CORFO quiere $-0{,}0232$ y el IFNB quiere $+0{,}0141$: no coinciden, de modo que $P = 0$ no es un punto estable.
+\vspace{0.2cm}
+
+\footnotesize El precio existe justamente para cerrar esa diferencia en cada par.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 8. La condición de acuerdo y el sistema de precios}
+\textcolor{MainRed}{\footnotesize\textbf{Se busca el $P$ que se usa en la ecuación~\eqref{eq:dos}, vía A}}\par\vspace{0.15cm}
+\small
+En el punto estable, los dos lados de cada par permitido piden la misma posición:
+\[ e_j^{\top}w_i = e_i^{\top}w_j \quad \text{para } (i,j) \in \{(\text{CORFO},\text{IFNB}),\ (\text{IFNB},\text{MiPyME}),\ (\text{MiPyME},\text{Banco})\} \]
+
+Como $w_i$ es lineal en $P$ y solo hay tres pares permitidos, son tres ecuaciones con tres incógnitas, a saber $P_{\text{CORFO},\text{IFNB}}$, $P_{\text{IFNB},\text{MiPyME}}$ y $P_{\text{MiPyME},\text{Banco}}$:
+\vspace{0.1cm}
+
+\[ \begin{pmatrix}1,1610 & -0,1949 & 0,0000 \\ -0,1949 & 1,1851 & 0,1045 \\ 0,0000 & 0,1045 & 0,8866\end{pmatrix}\begin{pmatrix}P_{\text{CI}} \\ P_{\text{IM}} \\ P_{\text{MB}}\end{pmatrix} = \begin{pmatrix}0,0374 \\ 0,1325 \\ 0,0051\end{pmatrix} \]
+\end{frame}
+
+% ============================================================
+\begin{frame}{Paso 9. Los precios y las posiciones finales de la vía A}
+\textcolor{MainRed}{\footnotesize\textbf{Ecuación~\eqref{eq:dos} con el $P$ encontrado en el paso 8, vía A}}\par\vspace{0.15cm}
+\small
+Resolviendo el sistema:
+\[ P_{\text{CI}} = 0,052540, \qquad P_{\text{IM}} = 0,121174, \qquad P_{\text{MB}} = -0,008585 \]
+
+Y sustituyendo en $w_i = Q_i\,(M - P)\,e_i$, las tres posiciones del escenario:
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Par & Posición & Lectura \\
+\midrule
+CORFO con IFNB & $0,005626$ & \textcolor{SafeGreen}{positiva}: CORFO fondea al IFNB \\
+IFNB con MiPyME & $0,035309$ & el tramo del programa \\
+MiPyME con Banco & $0,003724$ & el canal bancario \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+
+\footnotesize Ambos lados de cada par coinciden hasta el error numérico, que es lo que define el punto estable.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Hasta aquí, la vía A}
+\small
+Los pasos 1 a 9 resolvieron el escenario completo en la \textcolor{MainRed}{\textbf{vía A}}, es decir con $\Sigma$ en la variante de covarianza de CORFO con la MiPyME en $-0{,}20$ y sin restricción de balance.
+\vspace{0.4cm}
+
+Lo que sigue toma el \textbf{mismo escenario} y lo resuelve en la \textcolor{MainRed}{\textbf{vía B}}, donde se vuelve a la matriz equicorrelada y se impone la restricción de balance.
+\vspace{0.4cm}
+
+\footnotesize Las dos ecuaciones, la matriz $M$, los pares permitidos y todos los parámetros del escenario quedan idénticos. Lo único que cambia entre una vía y otra es $\Sigma$ en un caso y $\Psi_{\text{IFNB}}$ en el otro.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Qué cambia en la vía B}
+\textcolor{MainRed}{\footnotesize\textbf{Cambia una entrada de la ecuación~\eqref{eq:uno}: $\Psi_{\text{IFNB}}$}}\par\vspace{0.15cm}
+\small
+La vía B no toca $\Sigma$ ni las ecuaciones. Cambia una sola matriz, $\Psi_{\text{IFNB}}$, para imponer que el IFNB coloque lo que se fondea, es decir $w_{\text{IFNB}}[\text{CORFO}] = w_{\text{IFNB}}[\text{MiPyME}]$.
+\vspace{0.25cm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\centering Sin balance \\[0.1cm]
+$\Psi_{\text{IFNB}} = \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}$ \\[0.25cm]
+\footnotesize tres coordenadas libres
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering Con balance \\[0.1cm]
+$\Psi_{\text{IFNB}} = \begin{pmatrix}1&0&1&0\\0&1&0&0\end{pmatrix}$ \\[0.25cm]
+\footnotesize dos coordenadas libres
+\end{column}
+\end{columns}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{El mismo escenario en las tres variantes}
+\small
+Mismos parámetros: Micro, $r_w = 4{,}23\,\%$, $r_s = 18{,}7\,\%$, $\delta = 0$, $m_{\text{banco}} = 3{,}2\,\%$, $\lambda_A = 0{,}2427$, $v = \tau = 0$.
+\vspace{0.25cm}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Vía A, covarianza $-0{,}20$ & Vía B, equicorrelada & Vía B, por ciclo \\
+\midrule
+CORFO con IFNB & 0,005626 & 0,015332 & 0,018193 \\
+IFNB con MiPyME & 0,035309 & 0,015332 & 0,018193 \\
+MiPyME con Banco & 0,003724 & 0,005544 & 0,002046 \\
+\midrule
+$P_{\text{CI}}$ & 0,052540 & 0,070204 & 0,077230 \\
+$P_{\text{IM}}$ & 0,121174 & 0,156767 & 0,152504 \\
+$P_{\text{MB}}$ & -0,008585 & -0,012780 & -0,004584 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.25cm}
+
+\footnotesize En las tres el contrato CORFO con IFNB sale positivo. Con balance las dos posiciones del IFNB coinciden, que es la restricción impuesta.
+\end{frame}
+
+% ============================================================
+\begin{frame}{Lo que muestra la comparación}
+\small
+\begin{itemize}
+  \item Las dos ecuaciones y el sistema de precios son los mismos en las tres variantes. Lo único que cambia es $\Sigma$ en la vía A y $\Psi_{\text{IFNB}}$ en la vía B
+  \item En la vía A el contrato CORFO con IFNB vale 0,005626 y es 0,16 veces el tramo del programa; con balance ambos coinciden por construcción
+  \item Con balance el tramo IFNB con MiPyME cae de 0,035309 a 0,015332 con la matriz equicorrelada, es decir a menos de la mitad
+  \item La vía B obtiene el contrato positivo sin suponer nada sobre la covarianza de CORFO con la MiPyME, y a cambio agrega una restricción que no está en Jalan ni en Venegas
+\end{itemize}
+\end{frame}
+
+\end{document}

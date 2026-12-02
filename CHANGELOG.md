@@ -8,6 +8,10 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Añadido
+- [`docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex`](docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex):
+  presentación de defensa del modelo ante el profesor guía. Resuelve a mano un
+  escenario completo del caso chileno en la vía A y lo compara con la vía B
+  sobre el mismo escenario.
 - [`code/caballero/caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py):
   productor versionado de `fig:escenarios-admisibles` y `fig:contrafactual-curvas`,
   cuyas coordenadas estaban escritas a mano dentro del `.tex`. Con
