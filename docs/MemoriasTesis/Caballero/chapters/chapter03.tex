@@ -181,14 +181,14 @@ Grande     & Más de 100.000                   & Gran empresa \\
 El caso se modela como un sistema de \textbf{tres agentes} que participan en dos redes, siguiendo la extensión dual de \citeA{venegas_dual_network_2024} presentada en la Sección~\ref{c24}. Los agentes son CORFO (1), el intermediario financiero no bancario (2) y la MiPyME (3). La Figura~\ref{fig:redes} resume la estructura.
 
 \begin{itemize}
-    \item \textbf{Red Tradicional (T).} El programa tal como opera hoy: CORFO $\to$ IFNB $\to$ MiPyME, con la arista directa CORFO--MiPyME prohibida por el mandato de segundo piso, lo que se codifica como $\Psi_1^T e_3 = 0$.
-    \item \textbf{Red Alternativa (A).} Los mismos tres agentes, con los tres pares permitidos, \emph{incluida} la arista CORFO--MiPyME. Representa una infraestructura de crédito verificable en la que el préstamo directo sería posible.
+    \item \textbf{Red Tradicional (T).} Es el programa tal como opera hoy, en que CORFO fondea al IFNB y el IFNB coloca el crédito en la MiPyME, mientras que la arista directa entre CORFO y la MiPyME está prohibida por el mandato de segundo piso, lo que se codifica como $\Psi_1^T e_3 = 0$.
+    \item \textbf{Red Alternativa (A).} Son los mismos tres agentes, ahora con los tres pares permitidos, \emph{incluida} la arista entre CORFO y la MiPyME. Representa una infraestructura de crédito verificable en la que el préstamo directo sería posible.
 \end{itemize}
 
 \paragraph{Por qué esta partición y no otra.}
-El criterio no es de conveniencia sino de fidelidad al mecanismo que el modelo describe. Como establece la Sección~\ref{c24:resultado}, en la extensión dual el bienestar se recupera porque \textbf{la red Alternativa vuelve a conectar exactamente al par que la restricción separa}. Una partición en que la red Alternativa conectara a otro par distinto no reproduciría ese mecanismo, por mucho que respetara la forma de las ecuaciones.
+El criterio no es de conveniencia sino de fidelidad al mecanismo que el modelo describe. Como establece la Sección~\ref{c24:resultado}, en la extensión dual el bienestar se recupera porque \textbf{la red Alternativa vuelve a conectar exactamente al par que la restricción separa}. Por lo tanto, una partición en que la red Alternativa conectara a otro par distinto no reproduciría ese mecanismo, por mucho que respetara la forma de las ecuaciones.
 
-Bajo esa exigencia, la correspondencia con el escenario de \citeA{venegas_dual_network_2024} es uno a uno, según recoge la Tabla~\ref{tab:mapeo-venegas}. No se trata de una analogía ni de una aproximación: es su misma estructura con agentes chilenos.
+Bajo esa exigencia, la correspondencia con el escenario de \citeA{venegas_dual_network_2024} es uno a uno, según recoge la Tabla~\ref{tab:mapeo-venegas}. No se trata de una analogía ni de una aproximación, ya que es su misma estructura con agentes chilenos.
 
 \begin{table}[H]
 \centering
@@ -202,19 +202,19 @@ Escenario de Venegas & Crédito Corfo Mipyme \\
 Banco Nacional (firma 1) & CORFO \\
 Banco Local (firma 2) & Intermediario financiero no bancario \\
 Empresa Local (firma 3) & MiPyME \\
-Contrato 1--3 prohibido & Mandato de segundo piso \\
-Red Alternativa que habilita 1--3 & Infraestructura de crédito verificable \\
+Contrato prohibido entre las firmas 1 y 3 & Mandato de segundo piso \\
+Red Alternativa que habilita ese contrato & Infraestructura de crédito verificable \\
 \hline
 \end{tabular}
 \end{table}
 
 \paragraph{Qué representa la red Alternativa, y qué no.}
-Corresponde ser explícito en este punto, porque condiciona cómo leer todo el Capítulo~\ref{c4}. La red Alternativa \textbf{no describe un mercado observado}. Describe un escenario en el que el préstamo directo de CORFO a la MiPyME sería posible, y el argumento que lo sostiene es que el mandato de segundo piso existe porque CORFO no está en condiciones de evaluar, monitorear ni cobrar a decenas de miles de empresas pequeñas, de modo que una infraestructura en que el historial de pago y las obligaciones de la MiPyME fueran verificables removería la razón que justifica el mandato.
+Corresponde ser explícito en este punto, ya que condiciona cómo leer todo el Capítulo~\ref{c4}. La red Alternativa \textbf{no describe un mercado observado}, sino un escenario en el que el préstamo directo de CORFO a la MiPyME sería posible. El argumento que lo sostiene es que el mandato de segundo piso existe porque CORFO no está en condiciones de evaluar, monitorear ni cobrar a decenas de miles de empresas pequeñas. Por lo tanto, una infraestructura en que el historial de pago y las obligaciones de la MiPyME fueran verificables removería la razón que justifica el mandato.
 
-Ese carácter de escenario no es una debilidad respecto de la fuente, sino la misma condición en que \citeA{venegas_dual_network_2024} plantea su red Alternativa, que tampoco corresponde a una infraestructura en operación. La diferencia está en los datos: mientras él trabaja con valores ilustrativos, según documenta la Sección~\ref{c24:ilustrativo}, este trabajo calibra la red Tradicional con tasas medidas de fuente oficial.
+Ese carácter de escenario no es una debilidad respecto de la fuente, sino la misma condición en que \citeA{venegas_dual_network_2024} plantea su red Alternativa, que tampoco corresponde a una infraestructura en operación. La diferencia está en los datos, ya que él trabaja con valores ilustrativos, según documenta la Sección~\ref{c24:ilustrativo}, mientras que este trabajo calibra la red Tradicional con tasas medidas de fuente oficial.
 
 \paragraph{Una especificación alternativa que se descartó.}
-Una formulación anterior de este trabajo modelaba la red Alternativa como el \emph{crédito bancario de mercado}, agregando un cuarto agente, el banco, conectado solo a la MiPyME. Se descarta, y la razón es la que establece el párrafo anterior: en esa configuración la red Alternativa no reconecta a CORFO con la MiPyME, sino que une a la MiPyME con un prestamista distinto. El par que el mandato separa sigue separado en ambas redes, de modo que el mecanismo de recuperación de \citeA{venegas_dual_network_2024} no tiene por dónde operar. El Capítulo~\ref{c4} documenta las consecuencias cuantitativas de esa especificación, que se conservan como resultado sobre los límites del modelo y no como calibración del programa.
+Una formulación anterior de este trabajo modelaba la red Alternativa como el \emph{crédito bancario de mercado}, agregando un cuarto agente, el banco, conectado solo a la MiPyME. Esa formulación se descarta por la razón que establece el párrafo anterior, ya que en ella la red Alternativa no reconecta a CORFO con la MiPyME, sino que une a la MiPyME con un prestamista distinto. El par que el mandato separa sigue entonces separado en ambas redes, de modo que el mecanismo de recuperación de \citeA{venegas_dual_network_2024} no tiene por dónde operar. No obstante, el Capítulo~\ref{c4} documenta las consecuencias cuantitativas de esa especificación, que se conservan como resultado sobre los límites del modelo y no como calibración del programa.
 
 \begin{figure}[htbp]
 \centering
@@ -245,7 +245,7 @@ Una formulación anterior de este trabajo modelaba la red Alternativa como el \e
     \draw[habilitada] (c2.south) .. controls (2.4,-1.5) and (4.8,-1.5) .. (m2.south);
   \end{scope}
 \end{tikzpicture}
-\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes. La arista punteada roja y la gruesa azul son \emph{el mismo par}, CORFO--MiPyME: lo que el mandato de segundo piso prohíbe en la red Tradicional es exactamente lo que la red Alternativa habilita. De esa migración proviene la recuperación de bienestar que el modelo predice. Las aristas grises son los dos contratos que el programa ya ejecuta y que están presentes en ambas redes.}
+\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes. La arista punteada roja y la gruesa azul son \emph{el mismo par}, el de CORFO con la MiPyME, ya que lo que el mandato de segundo piso prohíbe en la red Tradicional es exactamente lo que la red Alternativa habilita. De esa migración proviene la recuperación de bienestar que el modelo predice, mientras que las aristas grises son los dos contratos que el programa ya ejecuta y que están presentes en ambas redes.}
 \label{fig:redes}
 \end{figure}
 
@@ -358,7 +358,7 @@ Conviene cerrar con un rasgo de la distribución que condiciona cómo leer estas
 
 $\lambda_A$ es, en el modelo dual de la Ecuación~\eqref{eq:utilidad-dual}, el parámetro que determina cuán costoso o restringido resulta para la MiPyME acceder a la red Alternativa en comparación con la red Tradicional, y por lo tanto gobierna cómo la MiPyME reparte su portafolio entre ambos canales. Un $\lambda_A$ alto implica que, aun si el modelo predijera una tasa competitiva en la red Alternativa, la MiPyME en la práctica no podría aprovecharla con facilidad. Dos anclas independientes entre sí lo sustentan. La primera es la brecha de tasa de la Sección~\ref{c3:tasa-mercado}, que muestra cuánto más cara resulta la tasa de mercado para los tramos menores. La segunda es la tasa de rechazo condicional a la solicitud de crédito reportada en el informe oficial de resultados de la ELE-7 \cite{ele7_informe_2024}, que llega a 15\% para MiPyMEs frente a 3\% para empresas grandes, es decir cinco veces mayor. Esa cifra está en la página 11 del informe, y su contraparte para empresas grandes en la Figura~10 de la página 12; conviene no confundirla con la tasa de rechazo sobre el total de empresas, que el mismo informe sitúa en 2\% y que responde otra pregunta. Ambas brechas sustentan por lo tanto el supuesto de que $\lambda_A$ es sustancialmente mayor que la fricción de acceso a la red Tradicional para el agente MiPyME.
 
-Esa evidencia ancla el parámetro de forma cualitativa, aunque no le asigna valor. Puesto que $\lambda_A$ no está identificado, este trabajo no adopta un valor puntual sino un \textbf{rango acotado por dos fuentes oficiales}, tomado del boletín de tecnologías de la información de la ELE-5 \cite{ele5_tic_2019}, que reporta por tamaño de empresa. El extremo inferior, 0,128, es la fracción de microempresas sin acceso a internet; el superior, 0,403, la fracción que no realiza trámites en bancos u otras instituciones financieras por esa vía. Dentro de ese rango se usa 0,243 como valor central ilustrativo, que es el que recorren las tablas de este capítulo. Dos cautelas corresponden aquí. La primera es de versión, ya que el boletín citado corresponde a la ELE-5 mientras que las tasas provienen de la ELE-7. La segunda es de fondo y no se resuelve con mejores datos: traducir una proporción a una penalización cuadrática no es una operación única, de manera que el factor de escala que esa traducción requiere queda fijado en uno por convención. Por esa razón los resultados se reportan sobre el rango completo y no sobre el valor central.
+Esa evidencia ancla el parámetro de forma cualitativa, aunque no le asigna valor. Puesto que $\lambda_A$ no está identificado, este trabajo no adopta un valor puntual sino un \textbf{rango acotado por dos fuentes oficiales}, tomado del boletín de tecnologías de la información de la ELE-5 \cite{ele5_tic_2019}, que reporta por tamaño de empresa. El extremo inferior, 0,128, es la fracción de microempresas sin acceso a internet; el superior, 0,403, la fracción que no realiza trámites en bancos u otras instituciones financieras por esa vía. Dentro de ese rango se usa 0,243 como valor central ilustrativo, que es el que recorren las tablas de este capítulo. Dos cautelas corresponden aquí. La primera es de versión, ya que el boletín citado corresponde a la ELE-5 mientras que las tasas provienen de la ELE-7. La segunda es de fondo y no se resuelve con mejores datos, ya que traducir una proporción a una penalización cuadrática no es una operación única, de manera que el factor de escala que esa traducción requiere queda fijado en uno por convención. Por esa razón los resultados se reportan sobre el rango completo y no sobre el valor central.
 
 \subsection{Los supuestos que hubo que agregar y sus límites}
 \label{c3:supuestos-modulo}
