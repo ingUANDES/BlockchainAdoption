@@ -312,12 +312,14 @@ Restando el descuento a esa mediana se obtiene un rango de 2,68\% a 5,68\% anual
 
 El estatus del rango de 3\% a 6\% sigue siendo el de un supuesto de trabajo, dado que descansa en un sustituto declarado del benchmark y en un redondeo, si bien ahora cuenta con una derivación explícita en lugar de presentarse como un resumen amplio de dos referencias. Su extremo inferior queda además por debajo de la tasa mayorista.
 
-De esa amplitud se sigue una consecuencia que el supuesto debe hacer explícita. El margen del intermediario es la diferencia entre la tasa subsidiada y la mayorista, de manera que con los intervalos anteriores recorre desde $-1{,}73$ hasta $+1{,}77$ puntos porcentuales, y solo el 50,7\% del área del rectángulo que forman ambos intervalos deja un margen positivo, proporción que sobre la rejilla del barrido corresponde a 384 de las 768 combinaciones. En la mitad restante el modelo predice que el intermediario no coloca y que el programa no opera, situación que no describe al programa aquí representado. Por esa razón la corrida de la Sección~\ref{c4:prediccion-reparto} descarta de forma explícita las combinaciones de margen negativo, descarte que forma parte del supuesto mientras no exista una fuente que reporte directamente la tasa cobrada a la MiPyME.
+De esa amplitud se sigue una consecuencia que el supuesto debe hacer explícita. El margen del intermediario es la diferencia entre la tasa subsidiada y la mayorista, de manera que con los intervalos anteriores recorre desde $-1{,}73$ hasta $+1{,}77$ puntos porcentuales, y solo el 50,7\% del área del rectángulo que forman ambos intervalos deja un margen positivo, proporción que sobre la rejilla del barrido corresponde a 192 de las 384 combinaciones. En la mitad restante el modelo predice que el intermediario no coloca y que el programa no opera, situación que no describe al programa aquí representado. Por esa razón la corrida de la Sección~\ref{c4:prediccion-contrafactual} descarta de forma explícita las combinaciones de margen negativo, descarte que forma parte del supuesto mientras no exista una fuente que reporte directamente la tasa cobrada a la MiPyME.
 
-\subsection[Supuesto para la red Alternativa. Tasa de mercado M34]{Supuesto para la red Alternativa. Tasa de mercado $M_{34}$}
+\subsection[Supuesto para la tasa de mercado rm]{Supuesto para la tasa de mercado $r_m$}
 \label{c3:tasa-mercado}
 
-$M_{34}$ representa, en la notación del modelo, la creencia de retorno esperado entre la MiPyME y un banco tradicional si negociaran un contrato de crédito en la red Alternativa. No se dispone de una fuente que mida directamente esta creencia bilateral, por lo que se la aproxima mediante la tasa de interés de mercado efectivamente pagada por empresas de tamaño comparable, bajo el supuesto de que dicha tasa refleja razonablemente el costo/retorno que ambas partes anticiparían en una negociación real. Para la tasa de mercado que enfrentaría la MiPyME en el canal bancario tradicional (sin fondeo CORFO), se utiliza la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada directamente de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable B066 segmentada por TAMANO, con anualización explícita de los casos reportados en base mensual). Se reporta la mediana en preferencia a la media, dado que esta última se ve distorsionada por un pequeño número de casos atípicos en el segmento de empresas grandes. La Figura~\ref{fig:ele7-distribucion} documenta esa elección a partir de la distribución completa de las tasas y no solo de sus resúmenes.
+La tasa de mercado $r_m$ es lo que la MiPyME pagaría por financiarse fuera del programa, de manera que no entra al modelo como una arista sino como la \textbf{opción externa} contra la cual se mide todo lo que el programa le ofrece. Su papel es doble. Por un lado fija el subsidio $s = r_m - r_s$, que es cuánto gana la MiPyME al tomar el crédito del intermediario en lugar de financiarse en el mercado. Por otro lado fija, a través del cierre que la Sección~\ref{c3:cierre} establece, cuánto ganaría la MiPyME si CORFO le prestara directo en la red Alternativa. En ambos casos lo que el dato debe entregar es el mismo número, a saber el costo del financiamiento que la MiPyME enfrenta sin el programa.
+
+Ninguna fuente mide esa opción externa a nivel de la relación bilateral, por lo tanto se la aproxima mediante la tasa de interés efectivamente pagada por empresas de tamaño comparable, bajo el supuesto de que dicha tasa refleja razonablemente el costo que la MiPyME anticiparía fuera del programa. Para ello se utiliza la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada directamente de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable B066 segmentada por TAMANO, con anualización explícita de los casos reportados en base mensual). Se reporta la mediana en preferencia a la media, dado que esta última se ve distorsionada por un pequeño número de casos atípicos en el segmento de empresas grandes. La Figura~\ref{fig:ele7-distribucion} documenta esa elección a partir de la distribución completa de las tasas y no solo de sus resúmenes.
 
 \begin{figure}[htbp]
 \centering
@@ -349,9 +351,26 @@ Micro       & 12,68\% & 152 \\
 \end{tabular}
 \end{table}
 
-Se adopta, por lo tanto, el rango 12,68\%--14,03\% (segmentos Micro y Pequeña~1) como supuesto de $M_{34}$ para la MiPyME en la red Alternativa. La Tabla~\ref{tab:ele7-tasas} muestra una tendencia general de mayor tasa a menor tamaño, ya que Grande registra 10,43\% frente al 14,03\% de Pequeña~1. Sin embargo, esa relación no es estrictamente monotónica, puesto que Micro, que es el tramo de menor tamaño, registra 12,68\% y queda 1,35 puntos por debajo de Pequeña~1, de modo que el orden se rompe justamente en el extremo inferior. A ello se agrega que Micro y Pequeña~2 coinciden de forma exacta en 12,68\%, coincidencia que no es casual y que el cierre de esta sección explica. Por lo tanto el intervalo debe reportarse sin forzar una lectura estrictamente monotónica.
+Se adopta, por lo tanto, el rango 12,68\%--14,03\% (segmentos Micro y Pequeña~1) como supuesto de $r_m$ para la MiPyME. La Tabla~\ref{tab:ele7-tasas} muestra una tendencia general de mayor tasa a menor tamaño, ya que Grande registra 10,43\% frente al 14,03\% de Pequeña~1. Sin embargo, esa relación no es estrictamente monotónica, puesto que Micro, que es el tramo de menor tamaño, registra 12,68\% y queda 1,35 puntos por debajo de Pequeña~1, de modo que el orden se rompe justamente en el extremo inferior. A ello se agrega que Micro y Pequeña~2 coinciden de forma exacta en 12,68\%, coincidencia que no es casual y que el último párrafo de esta sección explica. Por lo tanto el intervalo debe reportarse sin forzar una lectura estrictamente monotónica.
 
-Conviene cerrar con un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $M_{34}$ no es una medición fina sino una elección entre puntos de masa contiguos.
+Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
+
+\subsection{Supuesto para el contrato directo entre CORFO y la MiPyME}
+\label{c3:cierre}
+
+La red Alternativa habilita el contrato directo entre CORFO y la MiPyME, por lo tanto el modelo exige creencias de retorno para ese par. Ninguna fuente las entrega, y no por una omisión de los organismos sino porque es precisamente el contrato que el mandato de segundo piso impide, de modo que nunca se observa. Ese vacío no se puede dejar abierto, ya que un par con excedente conjunto nulo no contrata y la red Alternativa quedaría sin la única arista que la distingue de la Tradicional. Por esa razón el supuesto se declara aquí en lugar de quedar implícito en el código.
+
+El cierre adoptado es que \textbf{CORFO presta directo a su propia tasa de fondeo}, de manera que
+\begin{equation}
+\label{eq:cierre}
+M_{\text{CORFO},\text{MiPyME}} = r_w + v, \qquad
+M_{\text{MiPyME},\text{CORFO}} = (r_m - r_w) + \delta .
+\end{equation}
+La lectura es literal, puesto que CORFO cobra lo mismo que cobra hoy al intermediario y la MiPyME captura además el margen de intermediación que hoy queda en el canal. Las dos cantidades que acompañan a las tasas son las mismas de la Tabla~\ref{tab:rejilla-supuestos}, a saber la valoración de política $v$ de CORFO y el beneficio extra $\delta$ de la MiPyME.
+
+Corresponde declarar el costo de ese cierre, que es alto y conviene no disimularlo. La Ecuación~\eqref{eq:cierre} \textbf{supone que CORFO puede originar crédito minorista al mismo costo que mayorista}, es decir sin costo de evaluación, de monitoreo ni de cobranza sobre decenas de miles de empresas. No obstante, ese costo es justamente una de las razones que sostienen el mandato de segundo piso, de modo que el ejercicio remueve la restricción y a la vez supone nulo el motivo que la justifica. Por lo tanto la recuperación de bienestar que el Capítulo~\ref{c4} reporta debe leerse como una \emph{cota superior} y no como una estimación del beneficio neto de levantar el mandato.
+
+Un cierre alternativo, en que CORFO presta directo a la tasa subsidiada $r_s$, queda implementado para que la comparación sea reproducible. Mueve la fracción recuperada entre 67,0 y 67,1 por ciento y deja la descomposición por par idéntica, ya que esta última es un cociente donde el nivel se cancela. Entonces la elección entre ambos cierres no decide el resultado, mientras que el supuesto de costo de originación nulo sí lo hace.
 
 \subsection[Supuesto para la fricción de acceso lambda A]{Supuesto para la fricción de acceso $\lambda_A$}
 \label{c3:supuesto-lambda}
@@ -365,7 +384,7 @@ Esa evidencia ancla el parámetro de forma cualitativa, aunque no le asigna valo
 
 Correr el modelo exige fijar primitivos que ninguna fuente entrega. Conviene separarlos de los que sí tienen respaldo, porque de esa separación depende cuánto puede afirmarse.
 
-La Tabla~\ref{tab:rejilla-supuestos} reúne los nueve supuestos que la corrida recorre, con los valores que toma cada uno, su procedencia y la vía por la que entra al modelo. Los intervalos de las tres tasas son los que las Secciones~\ref{c3:supuesto-w23} y~\ref{c3:tasa-mercado} establecen, y el coeficiente de aversión al riesgo no aparece porque el alcance del Capítulo~\ref{c1} lo fija en uno para todos los agentes.
+La Tabla~\ref{tab:rejilla-supuestos} reúne los ocho supuestos que la corrida recorre, con los valores que toma cada uno, su procedencia y la vía por la que entra al modelo. Los intervalos de las tres tasas son los que las Secciones~\ref{c3:supuesto-w23} y~\ref{c3:tasa-mercado} establecen, y el coeficiente de aversión al riesgo no aparece porque el alcance del Capítulo~\ref{c1} lo fija en uno para todos los agentes. El cierre de la Ecuación~\eqref{eq:cierre} tampoco aparece, ya que no se recorre sino que se fija, y la Sección~\ref{c3:cierre} declara por separado tanto su elección como su costo.
 
 \begin{table}[htbp]
 \centering
@@ -377,10 +396,9 @@ La Tabla~\ref{tab:rejilla-supuestos} reúne los nueve supuestos que la corrida r
 Supuesto & Valores & Procedencia & Entrada al modelo \\
 \hline
 Tasa mayorista $r_w$ & 4,23\% y 4,73\% & medido & Ingreso de CORFO y costo de fondeo del intermediario en la arista mayorista \\
-Tasa de mercado $r_m$ & 12,68\% y 14,03\% & medido & Fija el subsidio $s = r_m - r_s$ de la columna de la MiPyME \\
+Tasa de mercado $r_m$ & 12,68\% y 14,03\% & medido & Opción externa de la MiPyME, de la que salen el subsidio $s = r_m - r_s$ y el cierre de la Ecuación~\eqref{eq:cierre} \\
 Tasa subsidiada $r_s$ & 3\% y 6\% & declarado & Ingreso del intermediario al colocar a la MiPyME \\
 Beneficio extra de la MiPyME & $0$ y $s$ & estipulado & Nivel de la columna de creencias de la MiPyME \\
-Margen del banco & 0,5\% y 4\% & estipulado & Creencia del banco sobre la arista de mercado \\
 Valoración de política de CORFO & $0$ y 5\% & estipulado & Se suma al ingreso de CORFO en la arista mayorista \\
 Fricción de acceso $\lambda_A$ & $0$, $0{,}243$ y $2$ & estipulado & Penaliza la posición en la red Alternativa \\
 Beneficio de transparencia $\tau$ & $0$ y $0{,}05$ & estipulado & Se suma a las coordenadas de la red Alternativa \\
@@ -389,13 +407,13 @@ Matriz $\Sigma$ & equicorrelada y de ciclo & estipulado & Riesgo percibido de ca
 \end{tabular}
 \end{table}
 
-Siete de esos supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con dos versiones, de modo que la rejilla tiene $2^{7}\times 3\times 2 = 768$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-reparto}. Conviene no confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
+Seis de esos supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con dos versiones, de modo que la rejilla tiene $2^{6}\times 3\times 2 = 384$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-contrafactual}. Conviene no confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
 
-Los cuatro supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. El beneficio extra de la MiPyME recorre desde cero hasta el subsidio completo, ya que el cero significa que la MiPyME marginal es indiferente ante el crédito bancario, lo que anula el valor del canal de mercado y constituye el borde inferior del rango admisible y no un valor central, puesto que las MiPyMEs efectivamente se endeudan con bancos a tasa de mercado. La cota superior equivale a suponer que el canal de mercado, por sí solo, vale tanto como el subsidio entero. El margen del banco sobre su costo de fondo no lo observa ninguna fuente pública, de manera que se recorre desde medio punto porcentual, que es un margen apenas positivo, hasta cuatro puntos, que es un margen holgado para crédito comercial. La fricción de acceso recorre el caso sin fricción, el valor propuesto en la Sección~\ref{c3:supuesto-lambda} y un valor alto que representa un canal prácticamente cerrado. El beneficio de transparencia recorre el cero, que es el supuesto conservador de no atribuir ninguna ventaja a la red Alternativa, y cinco puntos de tasa.
+Los supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. Tres de ellos se tratan en este párrafo, mientras que la valoración de política de CORFO y la matriz de covarianzas reciben cada una un párrafo propio por tener un problema de fondo que los demás no tienen. El beneficio extra de la MiPyME recorre desde cero hasta el subsidio completo, ya que el cero significa que la MiPyME marginal es indiferente ante el financiamiento fuera del programa, lo que anula el valor de su opción externa y constituye el borde inferior del rango admisible y no un valor central, puesto que las MiPyMEs efectivamente se endeudan a tasa de mercado. La cota superior equivale a suponer que esa opción externa, por sí sola, vale tanto como el subsidio entero. La fricción de acceso recorre el caso sin fricción, el valor propuesto en la Sección~\ref{c3:supuesto-lambda} y un valor alto que representa un canal prácticamente cerrado. El beneficio de transparencia recorre el cero, que es el supuesto conservador de no atribuir ninguna ventaja a la red Alternativa, y cinco puntos de tasa.
 
 La valoración de política de CORFO merece un tratamiento aparte, porque de ella depende cómo leer el tamaño de la arista mayorista. Con solo los supuestos de este capítulo, el ingreso de CORFO y el costo del intermediario en esa arista son exactamente opuestos, de modo que su excedente conjunto es cero y no existe ganancia de intercambio que la sostenga. El contrato no se anula por ello, sin embargo, ya que lo que persiste es una posición de cobertura cuyo signo lo fija la matriz de covarianzas y no la economía del programa, razón por la cual puede resultar negativo. Un tamaño negativo en esa arista debe leerse entonces como ese residuo de cobertura y no como una predicción sobre el programa. La causa de fondo es que el modelo no impone una restricción de balance que ate lo que el intermediario coloca a lo que se fondea, de manera que nada lo obliga a tomar el fondeo mayorista. Agregar a CORFO una valoración de política por unidad colocada, que es lo que distingue a una agencia de fomento de un prestamista comercial, cierra ese hueco sin alterar el modelo, mientras que imponer la restricción de balance sería la vía estructural y queda anotada como tal.
 
-La matriz de covarianzas se reporta en dos versiones, puesto que no es estimable con la información disponible y elegir una sola escondería cuánto depende el resultado de esa elección. La primera es equicorrelada y asigna la misma correlación a todos los pares, de manera que no privilegia ninguna estructura y sirve de referencia. La segunda ordena las correlaciones por exposición al ciclo en tres bloques, con correlación alta entre el intermediario y el banco por ser ambos oferta de crédito privada, moderada entre la MiPyME y los oferentes de crédito por pertenecer al sector real, y negativa entre CORFO y los agentes privados, dado que un programa público de fomento se expande cuando el crédito privado se contrae.
+La matriz de covarianzas se reporta en dos versiones, puesto que no es estimable con la información disponible y elegir una sola escondería cuánto depende el resultado de esa elección. La primera es equicorrelada y asigna $0{,}3$ a los tres pares por igual, de manera que no privilegia ninguna estructura y sirve de referencia. La segunda ordena las correlaciones por exposición al ciclo, con correlación positiva moderada de $0{,}35$ entre el intermediario y la MiPyME, ya que ambos pertenecen al sector privado y se contraen juntos, y negativa de $-0{,}2$ entre CORFO y cada uno de los dos agentes privados, dado que un programa público de fomento se expande cuando el crédito privado se contrae.
 
 \section{Diagnóstico de factibilidad empírica}
 \label{c3:diagnostico}
@@ -405,11 +423,11 @@ La matriz de covarianzas se reporta en dos versiones, puesto que no es estimable
 
 El panel levantado no alcanza para estimar $\Sigma$, y conviene exponer desde el inicio el fundamento correcto de esa insuficiencia, que es la escasez de diferencias utilizables junto con el déficit de rango, y no el incumplimiento de una cota muestral.
 
-El estimador de la Proposición~1 opera sobre las diferencias $\Delta W(t) = W(t+1)-W(t)$, de modo que una sola celda faltante elimina el período completo. Según el levantamiento de la Sección~\ref{c3:panel-w12}, los años en que se dispone simultáneamente de $W_{12}$ y $W_{23}$ son 2019, 2020 y 2024, a los que se agrega 2016 únicamente con la cifra de colocaciones del programa antecesor. De esos tres años solo el par 2019--2020 es consecutivo y aporta, por lo tanto, una única diferencia utilizable en la red Tradicional, frente a los seis parámetros libres que tiene $\Sigma$ restringida a sus tres agentes. Tomando las dos redes en conjunto, que es el sistema de cuatro agentes sobre el que está definida $\Sigma$, no hay ninguna diferencia utilizable, puesto que ningún año dispone de todas sus aristas.
+El estimador de la Proposición~1 opera sobre las diferencias $\Delta W(t) = W(t+1)-W(t)$, de modo que una sola celda faltante elimina el período completo. Según el levantamiento de la Sección~\ref{c3:panel-w12}, los años en que se dispone simultáneamente de $W_{12}$ y $W_{23}$ son 2019, 2020 y 2024, a los que se agrega 2016 únicamente con la cifra de colocaciones del programa antecesor. De esos tres años solo el par 2019--2020 es consecutivo y aporta, por lo tanto, una única diferencia utilizable, frente a los seis parámetros libres que tiene $\Sigma$ sobre los tres agentes del caso. Tomando las dos redes en conjunto no hay ninguna diferencia utilizable, ya que la arista que distingue a la red Alternativa es la que une a CORFO con la MiPyME, que el mandato prohíbe y que por esa razón no se observa en ningún año.
 
 A esa escasez se agrega un límite que ningún volumen de datos levanta, dado que la red del programa es bipartita y por esa vía una parte de $\Sigma$ no queda determinada, según se cuantifica en la Sección~\ref{c3:identificabilidad}.
 
-El Teorema 5, recogido en la Ecuación~\eqref{eq:teorema5}, sirve aquí como referencia de orden de magnitud y no como criterio, salvedad que corresponde declarar. Con $n=4$ agentes su cota pide $m \geq \lceil 4\ln 4\rceil = 6$ observaciones independientes, cifra que el panel tampoco alcanza. Sin embargo, esa cota no decide la suficiencia del panel por dos razones, puesto que su $m$ cuenta muestras de retornos con que cada agente estima su propia covarianza y no períodos de la red observada, y puesto que el teorema supone que no hay aristas prohibidas, condición que la red del programa no cumple.
+El Teorema 5, recogido en la Ecuación~\eqref{eq:teorema5}, sirve aquí como referencia de orden de magnitud y no como criterio, salvedad que corresponde declarar. Con $n=3$ agentes su cota pide $m \geq \lceil 3\ln 3\rceil = 4$ observaciones independientes, cifra que el panel tampoco alcanza con su única diferencia utilizable. Sin embargo, esa cota no decide la suficiencia del panel por dos razones, puesto que su $m$ cuenta muestras de retornos con que cada agente estima su propia covarianza y no períodos de la red observada, y puesto que el teorema supone que no hay aristas prohibidas, condición que la red del programa no cumple.
 
 \subsection[Identificabilidad de Sigma en la red del programa]{Identificabilidad de $\Sigma$ en la red del programa}
 \label{c3:identificabilidad}
@@ -428,54 +446,40 @@ R_{23} &= b\,(\Sigma_{22}+\Sigma_{33}) + a\,\Sigma_{13}.
 Solo intervienen cuatro de las seis entradas de $\Sigma$. Las covarianzas $\Sigma_{12}$ y $\Sigma_{23}$ no figuran en ninguna ecuación y las varianzas aparecen únicamente a través de sumas. En cambio, $\Sigma_{13}$ aparece de forma aislada, por lo que queda determinada aunque el contrato directo 1--3 esté prohibido. En consecuencia, el rango es 3 de 6 grados de libertad. La normalización de la traza no basta para cerrar la brecha, porque faltan tres direcciones y no una.
 
 \paragraph{Estructura bipartita de la red de registros de CORFO.}
-La red que entregan los registros de CORFO, formada por CORFO, los $k$ intermediarios y la MiPyME, es bipartita. Un lado lo integran CORFO y la MiPyME, y el otro lado los intermediarios, de modo que toda arista une agentes de lados distintos y ninguna une agentes del mismo lado. Como consecuencia, el residuo de cada arista involucra solo covarianzas entre agentes del mismo lado, y las covarianzas entre lados, que son las de las propias aristas, no intervienen en ninguna ecuación. Este resultado se limita a esa red y no al sistema completo de las dos redes, donde el Banco participa solo en la red Alternativa.
+La red que entregan los registros de CORFO, formada por CORFO, los $k$ intermediarios y la MiPyME, es bipartita. Un lado lo integran CORFO y la MiPyME, y el otro lado los intermediarios, de modo que toda arista une agentes de lados distintos y ninguna une agentes del mismo lado. Como consecuencia, el residuo de cada arista involucra solo covarianzas entre agentes del mismo lado, y las covarianzas entre lados, que son las de las propias aristas, no intervienen en ninguna ecuación. Este resultado se limita a la red Tradicional y no se traslada al sistema completo de las dos redes, puesto que la red Alternativa agrega la arista entre CORFO y la MiPyME, que une a dos agentes del mismo lado y rompe por lo tanto la bipartición.
 
-La Tabla~\ref{tab:rango-bipartita} muestra que el déficit de rango crece como $2k+1$ con el número de intermediarios. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}. La limitación es, por lo tanto, estructural y no muestral.
+La Tabla~\ref{tab:rango-bipartita} muestra que, en la red Tradicional, el déficit de rango crece como $2k+1$ con el número de intermediarios. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}, de manera que el rango satura en dos periodos y no vuelve a crecer. La limitación es, por lo tanto, estructural y no muestral.
 
 \begin{table}[htbp]
 \centering
-\caption[Rango de identificación en la red bipartita de CORFO]{Rango de la información del estimador de la Proposición~1 en la red CORFO, $k$ intermediarios y MiPyME, con la arista CORFO--MiPyME prohibida. Elaboración propia.}
+\caption[Rango de identificación en las dos redes]{Rango de la información del estimador de la Proposición~1 en la red formada por CORFO, $k$ intermediarios y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa la habilita y esa es su única diferencia. Elaboración propia a partir del módulo versionado junto con este trabajo (\texttt{caballero\_identificabilidad.py}).}
 \label{tab:rango-bipartita}
 \small
-\begin{tabular}{cccccc}
+\begin{tabular}{ccccccc}
 \hline
-$k$ & Agentes $n$ & Grados de libertad & Rango & Déficit & Identificable \\
+ & & & \multicolumn{2}{c}{Red Tradicional} & \multicolumn{2}{c}{Red Alternativa} \\
+\cline{4-5}\cline{6-7}
+$k$ & Agentes $n$ & Grados de libertad & Rango & Déficit & Rango & Déficit \\
 \hline
-1 & 3 & 6  & 3  & 3  & No \\
-2 & 4 & 10 & 5  & 5  & No \\
-3 & 5 & 15 & 8  & 7  & No \\
-4 & 6 & 21 & 12 & 9  & No \\
-5 & 7 & 28 & 17 & 11 & No \\
-6 & 8 & 36 & 23 & 13 & No \\
+1 & 3 & 6  & 3  & 3  & 6  & 0 \\
+2 & 4 & 10 & 5  & 5  & 10 & 0 \\
+3 & 5 & 15 & 8  & 7  & 15 & 0 \\
+4 & 6 & 21 & 12 & 9  & 21 & 0 \\
+5 & 7 & 28 & 17 & 11 & 28 & 0 \\
+6 & 8 & 36 & 23 & 13 & 36 & 0 \\
 \hline
 \end{tabular}
 \end{table}
 
 \paragraph{Entradas recuperables.}
-En las topologías con uno y con tres intermediarios, las únicas entradas determinadas son las covarianzas entre agentes que no contratan entre sí, esto es, $\Sigma_{13}$ entre CORFO y la MiPyME y las covarianzas entre pares de intermediarios. No quedan determinadas, de manera individual, las varianzas propias ni las covarianzas a lo largo de las aristas observadas. El detalle por tipo de entrada se presenta en la Sección~\ref{anexo:entradas} del Anexo.
+En la red Tradicional, para las topologías con uno y con tres intermediarios, las únicas entradas determinadas son las covarianzas entre agentes que no contratan entre sí, esto es, $\Sigma_{13}$ entre CORFO y la MiPyME y las covarianzas entre pares de intermediarios. No quedan determinadas, de manera individual, las varianzas propias ni las covarianzas a lo largo de las aristas observadas. El detalle por tipo de entrada se presenta en la Sección~\ref{anexo:entradas} del Anexo.
 
-\paragraph{Extensión de diseño que completa la identificación.}
-El modelo dual tiene tres aristas estructurales, CORFO--Intermediario e Intermediario--MiPyME en la red Tradicional y Banco--MiPyME en la red Alternativa. Las aristas Intermediario--Banco y CORFO--Banco no pertenecen al modelo vigente y se evaluaron como una extensión de diseño. La Tabla~\ref{tab:rango-extension} resume el resultado con tres intermediarios. Solo la arista Intermediario--Banco rompe la bipartición, puesto que une dos agentes que quedan del mismo lado. La arista CORFO--Banco cruza de lado y no la rompe, pero el rango completo se alcanza únicamente cuando ambas están presentes.
+\paragraph{La arista prohibida es la que completa la identificación.}
+Las dos últimas columnas de la Tabla~\ref{tab:rango-bipartita} entregan el resultado que esta sección considera principal. La red Alternativa se diferencia de la Tradicional en una sola arista, la que une a CORFO con la MiPyME, y basta esa arista para que el rango alcance los $n(n+1)/2$ grados de libertad y el déficit caiga a cero, cualquiera sea el número de intermediarios. La razón es la bipartición descrita más arriba, ya que ese par es el único que une dos agentes del mismo lado, por lo tanto es el único cuyo residuo aporta ecuaciones sobre las covarianzas que ninguna arista observada toca.
 
-\begin{table}[htbp]
-\centering
-\caption[Rango de identificación con aristas bancarias adicionales]{Rango de la información del estimador de la Proposición~1 con tres intermediarios al incorporar el Banco y las aristas Intermediario--Banco y CORFO--Banco. Elaboración propia.}
-\label{tab:rango-extension}
-\small
-\begin{tabular}{lcccc}
-\hline
-Red evaluada & Grados de libertad & Rango & Déficit & Identificable \\
-\hline
-Registros de CORFO (sin Banco)             & 15 & 8  & 7 & No \\
-Con Banco--MiPyME                          & 21 & 12 & 9 & No \\
-Con Banco--MiPyME y CORFO--Banco           & 21 & 12 & 9 & No \\
-Con Banco--MiPyME e Intermediario--Banco  & 21 & 18 & 3 & No \\
-Con ambas aristas bancarias                & 21 & 21 & 0 & Sí \\
-\hline
-\end{tabular}
-\end{table}
+El resultado se lee junto al mecanismo de la Sección~\ref{c3:estructura} y refuerza la elección de partición que allí se hizo. \textbf{La misma arista que transporta la recuperación de bienestar es la que vuelve estimable la matriz de covarianzas.} No se trata de dos propiedades que coincidan por casualidad, ya que ambas provienen de que el mandato de segundo piso separa justamente al par que cierra la estructura, de modo que prohibirlo cuesta bienestar y cuesta identificación a la vez.
 
-En términos prácticos, las aristas Intermediario--Banco y CORFO--Banco corresponden al fondeo bancario de los propios intermediarios y a las líneas que CORFO coloca a través de bancos comerciales, respectivamente. Incorporarlas supone una decisión de diseño sobre el modelo y requiere series que hoy no están disponibles, por lo que se reportan aquí como condición de identificación y no como dato faltante del modelo vigente.
+No obstante, corresponde ser preciso sobre el alcance de este resultado, puesto que es fácil leerlo como más favorable de lo que es. Lo que establece es un condicional, a saber que \emph{si} la arista entre CORFO y la MiPyME se observara, la matriz quedaría identificada con tres periodos, según verifica el mismo módulo. Sin embargo esa arista no se observa, y no por falta de registros sino porque el mandato la prohíbe, razón por la cual la red Alternativa es un escenario y no un mercado medido. Entonces el obstáculo estructural y el obstáculo muestral tienen una sola causa común, mientras que levantar el primero exige levantar la restricción misma y no reunir mejores datos sobre el programa tal como opera hoy.
 
 \subsection{Relación con el algoritmo de negociaciones y el Teorema 4}
 \label{c3:algoritmo1-aplicado}
@@ -525,10 +529,11 @@ ejecutaron con supuestos declarados en lugar de primitivos calibrados desde las
 series, ya que varias entradas de $(M,\Gamma,\Sigma)$ no provienen de ninguna
 fuente. La cuarta se ejecutó tal como está enunciada, recorriendo tanto el
 beneficio de transparencia como la fricción de acceso. La tercera, en cambio, no
-pudo ejecutarse, dado que la arista entre el banco y la MiPyME no tiene ninguna
-observación y los registros de CORFO cubren únicamente el canal del programa, de
-modo que no existe evidencia observada contra la cual contrastar el reparto
-predicho. Como esa misma tarea es la que declara responder las preguntas de
+pudo ejecutarse, dado que la arista directa entre CORFO y la MiPyME no tiene
+ninguna observación, y no la tiene porque el mandato de segundo piso la
+prohíbe, mientras que los registros de CORFO cubren únicamente el canal del
+programa. Por lo tanto no existe evidencia observada contra la cual contrastar
+el reparto predicho. Como esa misma tarea es la que declara responder las preguntas de
 investigación, el alcance con que quedan respondidas se trata en la
 Sección~\ref{c4:alcance}, que las mapea una por una contra lo que la información
 disponible permite afirmar. Lo que sí se ejecutó se reporta en la
@@ -543,7 +548,7 @@ por ambos parámetros y sus amplitudes.
 
 \begin{enumerate}
     \item Ambigüedad entre flujo y saldo, primero de los obstáculos de comparabilidad de la Sección~\ref{c3:obstaculos}, que impide tratar la cifra de colocaciones como $W_{23}(t)$ en el sentido estricto del modelo.
-    \item Asimetría de agregación entre redes. $W_{12}$ proviene de un programa e institución identificables, mientras que los supuestos de la red Alternativa provienen de promedios de mercado a nivel nacional (ELE-7), no de una relación bilateral banco--MiPyME específica.
+    \item Asimetría de agregación entre redes. $W_{12}$ proviene de un programa e institución identificables, mientras que los supuestos de la red Alternativa provienen de promedios de mercado a nivel nacional (ELE-7) y no de una relación bilateral específica, que además no podría observarse puesto que el mandato prohíbe el contrato.
     \item Identificabilidad estructural de $\Sigma$, que la bipartición de la red del programa limita cualquiera sea el volumen de datos, según se cuantifica en la Sección~\ref{c3:identificabilidad}.
     \item Cobertura incompleta del panel CORFO. Existen años cuyos datos desagregados de este programa no están publicados. Esto significa que los años disponibles no son una muestra representativa del período completo, lo que introduce un sesgo de selección no cuantificado.
 \end{enumerate}

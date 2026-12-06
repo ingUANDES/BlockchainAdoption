@@ -8,6 +8,15 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex): el capítulo
+  pasa de la especificación de cuatro agentes con banco de mercado a la de tres
+  agentes en que la red Alternativa reconecta el par CORFO--MiPyME. Se reescriben la
+  tasa de mercado (deja de ser `M_34` y pasa a ser la opción externa `r_m`), la
+  rejilla de supuestos (ocho en vez de nueve, 384 combinaciones en vez de 768), la
+  descripción de la matriz de covarianzas por ciclo y el diagnóstico de factibilidad
+  (`n = 3` en la cota del Teorema 5).
+- [`Caballero.tex`](docs/MemoriasTesis/Caballero/Caballero.tex): resumen reescrito bajo
+  el nuevo encuadre, con el costo del mandato como resultado principal. Una plana.
 - [`chapter02.tex`](docs/MemoriasTesis/Caballero/chapters/chapter02.tex): reordenada
   la Sección 2.4 para exponer primero el modelo de Jalan completo y después la
   extensión dual de Venegas, en vez de intercalarlos. Ambos se presentan ahora como
@@ -28,6 +37,17 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- [`code/caballero/caballero_identificabilidad.py`](code/caballero/caballero_identificabilidad.py):
+  productor versionado de `tab:rango-bipartita`, cuyas cifras estaban calculadas
+  fuera del repositorio. Reproduce la tabla publicada y añade el resultado nuevo,
+  a saber que la arista CORFO--MiPyME que el mandato prohíbe es la que lleva el
+  rango al total para cualquier número de intermediarios.
+- Sección «Supuesto para el contrato directo entre CORFO y la MiPyME» en
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex). Declara el
+  cierre `CIERRE = "mayorista"` de
+  [`caballero_contrafactual_mandato.py`](code/caballero/caballero_contrafactual_mandato.py),
+  que hasta aquí sólo vivía en el encabezado del módulo, junto con su costo, a
+  saber que supone nulo el costo de originación minorista de CORFO.
 - [`docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex`](docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex):
   presentación de defensa del modelo ante el profesor guía. Resuelve a mano un
   escenario completo del caso chileno en la vía A y lo compara con la vía B
