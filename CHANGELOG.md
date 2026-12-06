@@ -8,6 +8,16 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex): se invierte la
+  jerarquía de resultados. La corrida de tres agentes pasa a ser el resultado principal,
+  con el costo del mandato y la fracción recuperada, mientras que la de cuatro agentes con
+  banco de mercado queda en una sección nueva sobre los límites del modelo, junto con el
+  argumento de topología y el contraste ELE-7. Se actualiza `tab:comparacion-ocde-corfo` a
+  tres agentes y se reescribe la sección de alcance, que organizaba el trabajo restante en
+  torno a una entrega de CORFO que no llegó.
+- [`chapter01.tex`](docs/MemoriasTesis/Caballero/chapters/chapter01.tex): la introducción
+  define la red Alternativa como los mismos tres agentes con la arista directa habilitada,
+  en lugar del crédito bancario de mercado.
 - [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex): el capítulo
   pasa de la especificación de cuatro agentes con banco de mercado a la de tres
   agentes en que la red Alternativa reconecta el par CORFO--MiPyME. Se reescriben la
@@ -41,6 +51,12 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- `umbral_de_signo` y `sigma_maxima_definida_positiva` en
+  [`caballero_contrafactual_mandato.py`](code/caballero/caballero_contrafactual_mandato.py),
+  que respaldan la tabla `tab:umbral-sigma` del Capítulo 4. Declaran el valor de
+  Sigma(CORFO,MiPyME) sobre el cual la recuperación cambia de signo, que va de 0,503 a
+  0,883 según la variante y la fricción, y el tope de definición positiva de la variante
+  por ciclo, que es 0,848 y no el 0,90 del rango declarado.
 - Sección «Cómo se diferencia esta metodología de sus dos referencias» al final de
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex), con la tabla
   `tab:comparacion-metodo`. Contrasta régimen de datos, topología y procedencia de los

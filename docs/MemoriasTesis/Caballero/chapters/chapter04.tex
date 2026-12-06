@@ -5,7 +5,9 @@
 
 Este capítulo desarrolla el análisis empírico con la información que el trabajo ha logrado reunir hasta ahora. Dado que la validación que se persigue consiste en trasladar a un caso real un método que ya fue aplicado a datos reales por sus propios autores, el análisis comienza por reconstruir con precisión ese ejercicio de referencia, que es la aplicación de \citeA{jalan_incentive-aware_2024} a la red de comercio internacional de la Organización para la Cooperación y el Desarrollo Económicos (OCDE). Enseguida se examina con el mismo detalle el ejercicio numérico de \citeA{venegas_dual_network_2024}, que es el antecedente inmediato de esta memoria y del que proviene el modelo dual, puesto que la distancia que separa a este trabajo de dicha tesis es de otra naturaleza que la anterior. Sobre esa base se documenta después el levantamiento de datos realizado para el programa Crédito Corfo Mipyme y se contrastan los casos entre sí, de modo que la distancia que los separa quede medida y no simplemente afirmada.
 
-El capítulo cierra estableciendo hasta dónde alcanza a llegar el análisis con lo ya levantado y qué agregaría cada pieza de información adicional. Ese cierre cumple un propósito práctico, ya que permite seguir avanzando sobre la información pública mientras se gestiona el acceso a los registros internos del programa, en lugar de detener el trabajo a la espera de esa entrega. Los resultados que aquí se presentan son, por lo tanto, los que la información disponible sostiene en este momento, y el capítulo identifica con precisión cuál de ellos se extiende y en qué dirección cuando esa información llegue.
+Vienen enseguida los resultados propios, y conviene anticipar cómo se ordenan. Primero está lo que el modelo predice sobre la estructura que la Sección~\ref{c3:estructura} define, es decir cuánto cuesta el mandato de segundo piso y cuánto de ese costo recupera una red Alternativa que habilite el préstamo directo. Después viene una especificación que este trabajo descartó, en que la red Alternativa era el crédito bancario de mercado, cuyas cifras se conservan porque delimitan sobre qué topologías opera el mecanismo del modelo y porque admiten un contraste con evidencia observada que la primera no admite.
+
+El capítulo cierra estableciendo hasta dónde alcanza el análisis con la información disponible y qué agregaría cada pieza adicional. Los resultados que aquí se presentan son los que las fuentes públicas sostienen, junto con los supuestos que el Capítulo~\ref{c3} declara, puesto que la solicitud de los registros internos del programa no obtuvo respuesta dentro del plazo de la memoria.
 
 \section{El ejercicio empírico de referencia. El caso de la OCDE}
 \label{c4:ocde}
@@ -538,16 +540,16 @@ La comparación con el trabajo que se continúa quedó resuelta en la Sección~\
         \toprule
         Dimensión & Caso OCDE & Crédito Corfo Mipyme \\
         \midrule
-        Agentes $n$ & 46, en una sola red & 4, repartidos en dos redes \\
-        Pares posibles & 1.035 & 6 \\
-        Aristas admisibles & 1.035, solo se prohíbe el lazo propio & 3 estructurales, más 2 en la extensión de diseño \\
+        Agentes $n$ & 46, en una sola red & 3, los mismos en ambas redes \\
+        Pares posibles & 1.035 & 3 \\
+        Aristas admisibles & 1.035, solo se prohíbe el lazo propio & 2 en la red Tradicional y 3 en la Alternativa \\
         Períodos & 50 trimestres entre 2010 y 2022 & 9 años entre 2016 y 2024 \\
-        Diferencias utilizables & 49 & 0 en las dos redes en conjunto y 1 en la red Tradicional sola \\
-        Celdas observadas & 50.715 de 50.715 & 9 de 45 en la grilla extendida \\
+        Diferencias utilizables & 49 & 1 en la red Tradicional y 0 en ambas redes en conjunto \\
+        Celdas observadas & 50.715 de 50.715 & 6 de 27 \\
         Entradas no nulas & 98,50 \% & no evaluable \\
-        Parámetros de $\Sigma$ & 1.081 & 10 \\
-        Observaciones por parámetro & 46,9 & 0,9 \\
-        Rango de la información & completo & 3 de 6 en la red Tradicional, con un déficit que crece al agregar intermediarios \\
+        Parámetros de $\Sigma$ & 1.081 & 6 \\
+        Ecuaciones por parámetro & 46,9 & 0,3 \\
+        Rango de la información & completo & 3 de 6 en la red Tradicional y 6 de 6 en la Alternativa \\
         Identificación de $\Sigma$ & sí & parcial, solo la covarianza entre CORFO y la MiPyME \\
         Peso de la arista & suma de los flujos en ambos sentidos & desembolso en un solo sentido \\
         Medición & flujo comercial en una sola base & mezcla de flujo y saldo en cuatro bases distintas \\
@@ -558,11 +560,11 @@ La comparación con el trabajo que se continúa quedó resuelta en la Sección~\
 
 De esa comparación se desprenden tres diferencias, y conviene distinguirlas porque no son todas igualmente reparables.
 
-\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. La solicitud de información cursada a CORFO, que pide registros mensuales entre enero de 2016 y diciembre de 2024, llevaría el panel de nueve observaciones anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa.
+\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. Con registros mensuales entre enero de 2016 y diciembre de 2024, que son los que CORFO levanta internamente según la Sección~\ref{c3:ausencia-w23}, el panel pasaría de nueve observaciones anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa. Esos registros se solicitaron y la solicitud no obtuvo respuesta, por lo tanto esta diferencia es reparable en principio aunque no lo fue en la práctica.
 
 \paragraph{Diferencia de topología.} Es la decisiva y no se repara con más datos del mismo tipo. La red que entregan los registros de CORFO está formada por CORFO, por los intermediarios y por las MiPyMEs, y es bipartita, puesto que CORFO y las MiPyMEs quedan de un lado y los intermediarios del otro, sin ninguna arista dentro de cada lado, mientras que la red de la OCDE es prácticamente completa. En una red bipartita el residuo del estimador solo toca entradas de $\Sigma$ dentro de cada lado, de modo que ninguna cantidad de meses ni de intermediarios adicionales informa sobre el resto.
 
-Esa misma lectura explica por qué la extensión de diseño descrita en la Sección~\ref{c4:levantamiento-panel} sí repara la identificación, y conviene distinguir el papel de cada una de sus dos aristas. El fondeo bancario de los intermediarios une a dos agentes que están del mismo lado, de manera que es la única de las dos que rompe la bipartición. Las líneas que CORFO coloca a través de bancos comerciales, en cambio, cruzan de un lado al otro y por lo tanto no la rompen, aunque el cálculo de rango muestra que de todos modos hacen falta, puesto que solo con ambas aristas presentes a la vez el rango pasa de 18 a 21 sobre 21. El carácter bipartito de la red del programa es un aporte propio del presente trabajo y no una consecuencia enunciada en la fuente, dado que los resultados de identificación de dicho artículo se formulan para redes sin aristas prohibidas.
+Esa misma lectura explica cuál sería la vía de reparación, y es la que la Sección~\ref{c3:identificabilidad} cuantifica. Basta una arista que una a dos agentes del mismo lado para que la bipartición se rompa, y en esta topología hay exactamente una, a saber la que une a CORFO con la MiPyME. Agregarla lleva el rango de 3 a 6 sobre 6, y lo hace cualquiera sea el número de intermediarios. Es decir que la arista que repararía la identificación es la misma que el mandato de segundo piso prohíbe, de modo que el obstáculo de topología y el obstáculo institucional son el mismo obstáculo visto dos veces. El carácter bipartito de la red del programa es un aporte propio del presente trabajo y no una consecuencia enunciada en la fuente, dado que los resultados de identificación de dicho artículo se formulan para redes sin aristas prohibidas.
 
 \paragraph{Diferencia de homogeneidad de la medición.} El Supuesto~1 exige que la volatilidad de las creencias sea la misma en todas las aristas. En la red de la OCDE todas las aristas son comercio entre pares del mismo tipo, mientras que en el programa el tramo que va de CORFO hacia los intermediarios es administrado, porque las tasas las fija un comité y la asignación se hace por licitación, y por lo tanto no es un proceso de creencias de mercado. Este es el supuesto más frágil del traslado y debe declararse como tal.
 
@@ -573,103 +575,14 @@ Esa misma lectura explica por qué la extensión de diseño descrita en la Secci
 
 Las secciones anteriores establecen qué exige el método y cuánto de eso cubre la información pública disponible. Resta ejecutar el modelo con esa información y reportar qué predice. Conviene advertir desde el principio que lo que sigue no es la calibración que pide el tercer objetivo específico, puesto que varios primitivos no provienen de ninguna fuente y quedan fijados por supuesto. Es una predicción bajo supuestos declarados, y esa condición acompaña a cada cifra que esta sección reporta.
 
-\subsection{Por qué el caso no instancia el mecanismo de la fuente}
-\label{c4:prediccion-topologia}
-
-El primer resultado del ejercicio apareció antes de correrlo y obligó a reformular cómo se corre. La capa de acoplamiento descrita en la Sección~\ref{c4:venegas-dual} no opera sobre la topología del caso, y conviene exponer las tres razones por separado, dado que son de naturaleza distinta.
-
-La primera es de dimensión. Esa capa supone que la red Alternativa no tiene restricción alguna, de modo que habilita los seis pares posibles entre los cuatro agentes, mientras que la red Alternativa del caso tiene un solo par, a saber el que une al banco con la MiPyME. Aplicarla sin ajuste asignaría contrato a cinco pares que no existen.
-
-La segunda es de incentivos. El supuesto de portafolio fijo establece que lo que un agente no ejecuta en una red lo ejecuta en la otra. Sin embargo, las dos contrapartes de la MiPyME son distintas entre redes, puesto que negocia con el intermediario en la red Tradicional y con el banco en la Alternativa, de manera que ambas posiciones quedan determinadas sin que medie optimización alguna. En esa configuración ni la fricción de acceso ni el beneficio de transparencia pueden mover el reparto, y el reparto deja de ser una decisión.
-
-La tercera es la decisiva y afecta al resultado central del trabajo que se continúa. La red Alternativa del caso no vuelve a conectar al par que la restricción separa. En dicha tesis el contrato prohibido entre los agentes uno y tres migra íntegro a la red Alternativa, con una posición de 1,033 que este trabajo reproduce en 1,033 según la Tabla~\ref{tab:reproduccion-escenarios}, y de esa migración proviene toda la recuperación de bienestar. En el programa, en cambio, el banco es una contraparte distinta y no una vía alternativa hacia CORFO, de modo que el contrato entre CORFO y la MiPyME permanece ausente en ambas redes. El mecanismo de recuperación no se traslada al caso, y ninguna cantidad de datos lo restituiría, puesto que lo que lo impide es la estructura de la red y no la escasez de observaciones.
-
-Esa diferencia obliga a acoplar ambas redes por otra vía. Si el reparto no puede provenir de una restricción de portafolio, proviene del riesgo, y el canal concreto es el término cruzado que aparece en el riesgo de la MiPyME al mantener posiciones simultáneas con sus dos contrapartes, es decir la covarianza entre el intermediario y el banco. Es una formulación que sigue acoplando ambas redes, aunque por un mecanismo distinto del de la fuente, y conviene declararla como tal y no presentarla como la misma capa.
-
-El cambio de mecanismo tiene una consecuencia medible y desfavorable. Recorrer la covarianza entre CORFO y la MiPyME mueve la cuota de la red Alternativa en 6,3 puntos porcentuales, mientras que recorrer la que vincula al intermediario con el banco la mueve en 23,2 puntos. La comparación usa un criterio de descarte que conviene declarar, puesto que de los siete puntos de cada barrido se retienen los siete del primero y solo cinco del segundo, por quedar los dos restantes con una posición negativa que no admite lectura como uso del canal. Sin ese descarte la segunda amplitud sube a 29,0 puntos, de manera que la cifra reportada es la conservadora. En cualquiera de las dos versiones la conclusión es la misma, y es que la única entrada de la matriz de covarianzas que la estructura bipartita permite identificar, según la Tabla~\ref{tab:comparacion-ocde-corfo}, no es la que gobierna el resultado.
-
-Antes de leer las cifras que siguen conviene tener presente la Sección~\ref{c3:supuestos-modulo}, que separa los primitivos con fuente de los que quedan fijados por supuesto y defiende cada uno de estos últimos.
-
-\subsection{El reparto de actividad predicho}
-\label{c4:prediccion-reparto}
-
-El barrido recorre 768 combinaciones de los intervalos declarados. De ellas resultan admisibles 312, bajo el doble criterio de que el margen del intermediario sea positivo, sin el cual el programa no opera, y de que la posición en la red Alternativa no sea negativa, sin lo cual la cuota no admite lectura como uso del canal.
-
-La cuota de la red Alternativa tiene mediana de 21,5 por ciento con la matriz equicorrelada y de 17,3 por ciento con la de ciclo, con rangos intercuartiles de 15,4 a 38,2 y de 10,4 a 34,1 puntos respectivamente, y un rango completo que va de 0,1 a 53,4 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que el modelo predice una participación minoritaria de la red Alternativa, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
-
-\input{fig_escenarios_admisibles}
-
-El parámetro que más mueve esa predicción es el beneficio de transparencia, y conviene declarar que los dos barridos no tienen la misma amplitud, puesto que ese parámetro recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 54,8 puntos porcentuales con la matriz equicorrelada y 81,9 con la de ciclo, mientras que el segundo la mueve 16,8 y 0,05 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre el beneficio de transparencia domina el resultado. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al subsidio completo, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
-
-Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 21,5 por ciento.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption[Escenario cuya cuota iguala la mediana]{Tamaño de contrato y
-    precio de equilibrio en el escenario admisible cuya cuota de la red
-    Alternativa coincide con la mediana bajo la matriz equicorrelada. El precio
-    es antisimétrico, de manera que una entrada por arista basta, y el signo
-    sigue la convención de la entrada correspondiente de la matriz.}
-    \label{tab:escenario-mediano}
-    \begin{tabular}{lrr}
-        \toprule
-        Arista & Tamaño de contrato & Precio \\
-        \midrule
-        CORFO--IFNB & $-$0,0060 & 0,0314 \\
-        IFNB--MiPyME & 0,0521 & $-$0,0414 \\
-        MiPyME--Banco & 0,0159 & 0,0243 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Dos precisiones acompañan a esta tabla. La primera es que el escenario toma valores extremos en varios de sus intervalos, lo que no es una peculiaridad suya sino una propiedad de la grilla, puesto que el barrido recorre los extremos de cada intervalo declarado y por lo tanto ninguno de los 768 escenarios es central. La segunda es que el tamaño negativo en la arista mayorista es el residuo de cobertura que la Sección~\ref{c3:supuestos-modulo} documenta y no una predicción sobre el programa.
-
-Sobre las 312 combinaciones admisibles, el contrato entre el intermediario y la MiPyME recorre de 0,0252 a 0,0640, el de la MiPyME con el banco de 0,0001 a 0,0544 y el del tramo mayorista de $-$0,0070 a 0,0173. Los precios recorren de 0,0295 a 0,0806 en la arista mayorista, de $-$0,0811 a $-$0,0018 en la del programa y de $-$0,0138 a 0,0778 en la de mercado.
-
-Queda una limitación del ejercicio que conviene dejar anotada. Con los supuestos declarados, el ingreso de CORFO y el costo del intermediario en el tramo mayorista son exactamente opuestos, de modo que el excedente conjunto de esa arista es nulo y nada en el modelo obliga al intermediario a tomar ese fondeo. La causa es que el modelo heredado no incorpora una restricción de balance que ate lo que el intermediario coloca con aquello de lo que se fondea. De las 312 combinaciones admisibles, 84 conservan alguna posición negativa en ese tramo, lo que confirma que no se trata de un caso de borde sino de una propiedad de la especificación.
-
-\subsection{El reparto observado en la Séptima Encuesta Longitudinal de Empresas}
-\label{c4:prediccion-ele7}
-
-La predicción anterior admite un contraste parcial, que no proviene de los registros de CORFO sino de la Séptima Encuesta Longitudinal de Empresas. Sus microdatos permiten establecer qué fuentes de financiamiento declara cada empresa, de modo que entregan la contraparte observada del reparto entre canales. El cálculo cubre 4.796 MiPyMEs que representan 395.852 empresas una vez aplicado el factor de expansión transversal, y la Tabla~\ref{tab:ele7-canales} lo resume por tramo de tamaño.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption[Uso de canales de financiamiento por las MiPyMEs]{Uso declarado de
-    canales de financiamiento por las MiPyMEs, en porcentaje de empresas
-    ponderado por el factor de expansión transversal de la Séptima Encuesta
-    Longitudinal de Empresas.}
-    \label{tab:ele7-canales}
-    \begin{tabular}{lrrrrr}
-        \toprule
-        Tramo & Usa banco & Canal del programa & Usa ambos & Solo banco & Ninguno \\
-        \midrule
-        Micro & 75,0 & 5,0 & 4,2 & 70,8 & 24,2 \\
-        Pequeña 1 & 85,8 & 5,2 & 5,0 & 80,8 & 14,1 \\
-        Pequeña 2 & 89,3 & 7,1 & 7,0 & 82,3 & 10,5 \\
-        Mediana & 93,5 & 10,5 & 10,4 & 83,1 & 6,4 \\
-        \midrule
-        MiPyME total & 82,6 & 6,0 & 5,6 & 77,0 & 17,0 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-De esa tabla se desprenden tres lecturas. La primera es que el canal de mercado es la norma y el del programa la excepción, puesto que el 82,6 por ciento de las MiPyMEs usa banco mientras que solo el 6,0 por ciento usa un canal del tipo que el programa provee. Eso invierte el sentido que los nombres sugieren, dado que la red denominada Alternativa es la que concentra la actividad observada.
-
-La segunda es que ambos canales coexisten casi siempre que el del programa está presente. De las empresas que usan un canal del tipo del programa, el 93,0 por ciento mantiene además un banco, y solo un 0,4 por ciento del total prescinde del banco. Entre las empresas con alguna deuda formal, el 99,5 por ciento usa banco. Por lo tanto la situación empírica no es la de una empresa que elige entre dos canales, sino la de una que mantiene el bancario y agrega el del programa, y esa coexistencia crece con el tamaño, desde el 4,2 por ciento en la microempresa hasta el 10,4 por ciento en la mediana.
-
-La tercera es una advertencia sobre la última columna. El 17,0 por ciento corresponde a las empresas que no usan ninguno de los tres canales de deuda formal considerados, a saber el bancario, el de instituciones no bancarias y el estatal, y no debe confundirse con la declaración de no usar fuente de financiamiento alguna, que alcanza al 7,34 por ciento. Son dos cantidades distintas y la primera incluye a empresas que se financian por vías que el modelo no representa.
-
-Este contraste tiene un límite que conviene declarar con precisión. La encuesta mide incidencia de uso de cada canal por empresa, mientras que la cuota que el modelo predice es una participación de volumen. Son unidades distintas y reconciliarlas exige el monto por fuente, que no se verificó si está disponible en los microdatos completos. Por lo tanto el contraste sostiene la dirección del reparto, es decir que la red Alternativa es mayoritaria en incidencia mientras el modelo la predice minoritaria en volumen, pero no permite todavía una comparación de magnitudes. Queda pendiente además verificar contra el cuestionario si la fuente estatal corresponde a crédito o incluye subsidios, puesto que de ello depende si esa columna pertenece al canal del programa.
+El modelo se corre sobre la estructura que la Sección~\ref{c3:estructura} define, es decir tres agentes repartidos en dos redes, donde la red Alternativa habilita el contrato directo entre CORFO y la MiPyME que el mandato de segundo piso prohíbe. Esa estructura es la que reproduce el mecanismo de \citeA{venegas_dual_network_2024}, por lo tanto admite la capa de acoplamiento tal como la fuente la formula. La pregunta que responde es cuánto bienestar deja sobre la mesa la prohibición y cuánto de eso recuperaría una infraestructura que permitiera el préstamo directo.
 
 \subsection{El costo del mandato de segundo piso}
 \label{c4:prediccion-contrafactual}
 
-La Sección~\ref{c4:prediccion-topologia} establece que el caso no instancia el mecanismo de la fuente, porque la red Alternativa no restituye el contrato prohibido. Cabe entonces preguntar cuánto bienestar deja sobre la mesa esa prohibición, lo que exige construir de forma explícita la situación que el mandato de segundo piso impide. Esa situación es una rama contrafactual y no una descripción del programa, condición que acompaña a toda cifra de esta subsección.
+Responder esa pregunta exige construir de forma explícita la situación que el mandato impide, lo que define un escenario y no una descripción del programa tal como opera. Esa condición acompaña a toda cifra de esta subsección, junto con la que establece la Sección~\ref{c3:cierre}, a saber que el cierre adoptado supone nulo el costo de originación minorista de CORFO.
 
-La rama se construye sobre tres agentes, a saber CORFO, el intermediario y la MiPyME, sin banco de mercado. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa no tiene restricción, de modo que en ella CORFO sí puede prestar directo. A diferencia del caso principal, esta topología sí admite la capa de acoplamiento, precisamente porque la red Alternativa vuelve a conectar al par que la restricción separa. El barrido recorre 384 combinaciones, de las que 192 resultan admisibles bajo el mismo doble criterio de la Sección~\ref{c4:prediccion-reparto}.
+La corrida usa tres agentes, es decir CORFO, el intermediario y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa no tiene restricción, de modo que en ella CORFO sí puede prestar directo. El barrido recorre 384 combinaciones, de las que 192 resultan admisibles bajo un doble criterio, a saber que el margen del intermediario sea positivo, sin el cual el programa no opera, y que la posición en la red Alternativa no sea negativa, sin lo cual la cuota no admite lectura como uso del canal.
 
 \paragraph{El costo del mandato.} Es la brecha entre el bienestar alcanzable sin restricción y el que logra la red Tradicional con la arista prohibida. No interviene la capa dual ni ningún parámetro no observable, lo que la convierte en la cifra más robusta del ejercicio. Su mediana sobre las combinaciones admisibles es de 49,9 por ciento del bienestar sin restricción con la matriz equicorrelada y de 54,6 por ciento con la de ciclo, con rangos estrechos que van de 44,8 a 59,7 y de 51,4 a 60,4 puntos. Es decir que, bajo estos supuestos, el mandato deja sobre la mesa del orden de la mitad del bienestar alcanzable, y esa mitad debe leerse como cota superior y no como valor, puesto que el cierre adoptado supone que CORFO puede originar crédito minorista al mismo costo que el mayorista, es decir sin costo de evaluación ni de cobranza, que es parte de aquello que el propio mandato justifica.
 
@@ -716,7 +629,132 @@ Las dos columnas se comportan de forma distinta y esa diferencia es el hallazgo.
 
 En el tramo positivo, que es el relevante si se acepta que las perspectivas de ambos agentes se mueven en el mismo sentido, las dos magnitudes apuntan en direcciones opuestas. Cuanto más cuesta el mandato, menos lo recupera la red Alternativa. La razón es que la misma covarianza que vuelve valioso el contrato directo encarece sostenerlo bajo la fricción de acceso, de modo que el canal alternativo sirve justamente menos en los casos en que la prohibición es más onerosa. Con la matriz por ciclo el efecto es más pronunciado y la fracción llega a ser fuertemente negativa en el extremo, lo que debe leerse con la precisión sobre participación forzada señalada más arriba.
 
-Este resultado es el que conviene retener de toda la sección, por dos motivos. El primero es que descansa sobre la única entrada de la matriz que los datos permitirían identificar, de modo que es el único enunciado del trabajo susceptible de contrastarse con la entrega de CORFO sin agregar supuestos de covarianza. El segundo es que matiza la lectura de política del mecanismo de la fuente, puesto que sugiere que un canal alternativo con fricciones de acceso no compensa la prohibición precisamente allí donde la prohibición más cuesta.
+Puesto que la fracción cambia de signo dentro del rango recorrido, corresponde enunciar el resultado con su umbral explícito y no como afirmación incondicional. La Tabla~\ref{tab:umbral-sigma} reúne el valor de $\Sigma_{\text{CORFO,MiPyME}}$ en que ese cambio ocurre, para los tres niveles de fricción que la Sección~\ref{c3:supuesto-lambda} declara.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Umbral de covarianza en que la recuperación cambia de signo]{Valor
+    de $\Sigma_{\text{CORFO,MiPyME}}$ sobre el cual la fracción recuperada se
+    vuelve negativa, según la variante de covarianza y el nivel de fricción de
+    acceso, con beneficio de transparencia nulo. Elaboración propia a partir de
+    \texttt{caballero\_contrafactual\_mandato.umbral\_de\_signo}.}
+    \label{tab:umbral-sigma}
+    \begin{tabular}{lccc}
+        \toprule
+        & $\lambda_A = 0{,}128$ & $\lambda_A = 0{,}243$ & $\lambda_A = 0{,}403$ \\
+        \midrule
+        Equicorrelada & 0,883 & 0,790 & 0,667 \\
+        Por ciclo     & 0,720 & 0,626 & 0,503 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Dos lecturas se siguen de esos umbrales. La primera es que las dos variantes que este trabajo usa quedan holgadamente dentro de la región positiva, dado que la equicorrelada asigna $0{,}30$ a ese par y la de ciclo asigna $-0{,}20$, de modo que la conclusión del párrafo anterior se sostiene sobre los supuestos efectivamente adoptados. La segunda es que el extremo superior del rango admisible no queda dentro de esa región bajo ninguna de las dos variantes, por lo tanto la recuperación de dos tercios no puede enunciarse para todo el rango sino para covarianzas por debajo del umbral que la tabla entrega.
+
+Conviene agregar una precisión sobre ese rango, ya que no es íntegramente admisible. La matriz por ciclo deja de ser definida positiva sobre $\Sigma_{\text{CORFO,MiPyME}} = 0{,}848$, mientras que las demás entradas permanecen fijas, de manera que el tramo entre ese valor y el extremo declarado de $0{,}90$ no corresponde a una matriz de covarianzas válida y queda fuera del barrido.
+
+Este resultado es el que conviene retener de toda la sección, por dos motivos. El primero es que descansa sobre la única entrada de la matriz que la estructura de la red permite identificar, según establece la Sección~\ref{c3:identificabilidad}, de modo que es el único enunciado del trabajo que podría contrastarse con datos sin agregar supuestos de covarianza. El segundo es que matiza la lectura de política del mecanismo de la fuente, puesto que sugiere que un canal alternativo con fricciones de acceso no compensa la prohibición precisamente allí donde la prohibición más cuesta.
+
+\section{Una especificación alternativa y los límites del modelo}
+\label{c4:especificacion-descartada}
+
+Una formulación anterior de este trabajo modelaba la red Alternativa como el crédito bancario de mercado, agregando un cuarto agente, el banco, conectado solo a la MiPyME. La Sección~\ref{c3:estructura} explica por qué se descartó, a saber que en ella la red Alternativa no reconecta a CORFO con la MiPyME sino que une a la MiPyME con un prestamista distinto, de modo que el par que el mandato separa sigue separado en ambas redes.
+
+Esta sección documenta lo que esa especificación produjo, y lo hace por dos razones. La primera es que el diagnóstico de por qué no funciona es en sí mismo un resultado sobre el alcance del modelo de \citeA{venegas_dual_network_2024}, ya que delimita qué topologías instancian su mecanismo y cuáles solo reproducen la forma de sus ecuaciones. La segunda es que la especificación descartada sí admite un contraste con evidencia observada, cosa que el escenario de la sección anterior no admite, puesto que el crédito bancario a las MiPyMEs se observa mientras que el préstamo directo de CORFO no. Por lo tanto lo que sigue no es una calibración del programa sino un resultado sobre los límites del modelo, y ninguna de sus cifras debe leerse como predicción sobre el caso.
+
+\subsection{Por qué esa especificación no instancia el mecanismo de la fuente}
+\label{c4:prediccion-topologia}
+
+El diagnóstico apareció antes de correr el modelo y es lo que obligó a reformular la partición. La capa de acoplamiento descrita en la Sección~\ref{c4:venegas-dual} no opera sobre esa topología, y conviene exponer las tres razones por separado, dado que son de naturaleza distinta.
+
+La primera es de dimensión. Esa capa supone que la red Alternativa no tiene restricción alguna, de modo que habilita los seis pares posibles entre los cuatro agentes, mientras que la red Alternativa de esa especificación tiene un solo par, a saber el que une al banco con la MiPyME. Aplicarla sin ajuste asignaría contrato a cinco pares que no existen.
+
+La segunda es de incentivos. El supuesto de portafolio fijo establece que lo que un agente no ejecuta en una red lo ejecuta en la otra. Sin embargo, las dos contrapartes de la MiPyME son distintas entre redes, puesto que negocia con el intermediario en la red Tradicional y con el banco en la Alternativa, de manera que ambas posiciones quedan determinadas sin que medie optimización alguna. En esa configuración ni la fricción de acceso ni el beneficio de transparencia pueden mover el reparto, y el reparto deja de ser una decisión.
+
+La tercera es la decisiva y es la que motivó el cambio de partición. La red Alternativa de esa especificación no vuelve a conectar al par que la restricción separa. En dicha tesis el contrato prohibido entre los agentes uno y tres migra íntegro a la red Alternativa, con una posición de 1,033 que este trabajo reproduce en 1,033 según la Tabla~\ref{tab:reproduccion-escenarios}, y de esa migración proviene toda la recuperación de bienestar. Con el banco como cuarto agente, en cambio, este es una contraparte distinta y no una vía alternativa hacia CORFO, de modo que el contrato entre CORFO y la MiPyME permanece ausente en ambas redes. El mecanismo de recuperación no se traslada a esa topología, y ninguna cantidad de datos lo restituiría, puesto que lo que lo impide es la forma de la red y no la escasez de observaciones. Esa constatación es la que condujo a la partición de tres agentes que la Sección~\ref{c4:prediccion-contrafactual} usa.
+
+Mantener esa especificación obligaba a acoplar ambas redes por otra vía. Si el reparto no puede provenir de una restricción de portafolio, proviene del riesgo, y el canal concreto es el término cruzado que aparece en el riesgo de la MiPyME al mantener posiciones simultáneas con sus dos contrapartes, es decir la covarianza entre el intermediario y el banco. Es una formulación que sigue acoplando ambas redes, aunque por un mecanismo distinto del de la fuente, de modo que corresponde declararla como tal y no presentarla como la misma capa.
+
+El cambio de mecanismo tiene una consecuencia medible y desfavorable. Recorrer la covarianza entre CORFO y la MiPyME mueve la cuota de la red Alternativa en 6,3 puntos porcentuales, mientras que recorrer la que vincula al intermediario con el banco la mueve en 23,2 puntos. La comparación usa un criterio de descarte que conviene declarar, puesto que de los siete puntos de cada barrido se retienen los siete del primero y solo cinco del segundo, por quedar los dos restantes con una posición negativa que no admite lectura como uso del canal. Sin ese descarte la segunda amplitud sube a 29,0 puntos, de manera que la cifra reportada es la conservadora. En cualquiera de las dos versiones la conclusión es la misma, y es que la única entrada de la matriz de covarianzas que la estructura bipartita permite identificar, según la Tabla~\ref{tab:comparacion-ocde-corfo}, no es la que gobierna el resultado.
+
+Antes de leer las cifras que siguen conviene tener presente la Sección~\ref{c3:supuestos-modulo}, que separa los primitivos con fuente de los que quedan fijados por supuesto y defiende cada uno de estos últimos.
+
+\subsection{El reparto de actividad que predice esa especificación}
+\label{c4:prediccion-reparto}
+
+Bajo esa especificación el barrido recorre 768 combinaciones de los intervalos declarados, puesto que la creencia de retorno del banco agrega una dimensión que la partición de tres agentes no tiene. De ellas resultan admisibles 312, bajo el mismo doble criterio de la Sección~\ref{c4:prediccion-contrafactual}.
+
+La cuota de la red Alternativa tiene mediana de 21,5 por ciento con la matriz equicorrelada y de 17,3 por ciento con la de ciclo, con rangos intercuartiles de 15,4 a 38,2 y de 10,4 a 34,1 puntos respectivamente, y un rango completo que va de 0,1 a 53,4 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
+
+\input{fig_escenarios_admisibles}
+
+El parámetro que más mueve esa predicción es el beneficio de transparencia, y conviene declarar que los dos barridos no tienen la misma amplitud, puesto que ese parámetro recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 54,8 puntos porcentuales con la matriz equicorrelada y 81,9 con la de ciclo, mientras que el segundo la mueve 16,8 y 0,05 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre el beneficio de transparencia domina el resultado. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al subsidio completo, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
+
+Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 21,5 por ciento.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Escenario cuya cuota iguala la mediana]{Tamaño de contrato y
+    precio de equilibrio en el escenario admisible cuya cuota de la red
+    Alternativa coincide con la mediana bajo la matriz equicorrelada. El precio
+    es antisimétrico, de manera que una entrada por arista basta, y el signo
+    sigue la convención de la entrada correspondiente de la matriz.}
+    \label{tab:escenario-mediano}
+    \begin{tabular}{lrr}
+        \toprule
+        Arista & Tamaño de contrato & Precio \\
+        \midrule
+        CORFO--IFNB & $-$0,0060 & 0,0314 \\
+        IFNB--MiPyME & 0,0521 & $-$0,0414 \\
+        MiPyME--Banco & 0,0159 & 0,0243 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Dos precisiones acompañan a esta tabla. La primera es que el escenario toma valores extremos en varios de sus intervalos, lo que no es una peculiaridad suya sino una propiedad de la grilla, puesto que el barrido recorre los extremos de cada intervalo declarado y por lo tanto ninguno de los 768 escenarios es central. La segunda es que el tamaño negativo en la arista mayorista es el residuo de cobertura que la Sección~\ref{c3:supuestos-modulo} documenta y no una predicción sobre el programa.
+
+Sobre las 312 combinaciones admisibles, el contrato entre el intermediario y la MiPyME recorre de 0,0252 a 0,0640, el de la MiPyME con el banco de 0,0001 a 0,0544 y el del tramo mayorista de $-$0,0070 a 0,0173. Los precios recorren de 0,0295 a 0,0806 en la arista mayorista, de $-$0,0811 a $-$0,0018 en la del programa y de $-$0,0138 a 0,0778 en la de mercado.
+
+Queda una limitación del ejercicio que conviene dejar anotada. Con los supuestos declarados, el ingreso de CORFO y el costo del intermediario en el tramo mayorista son exactamente opuestos, de modo que el excedente conjunto de esa arista es nulo y nada en el modelo obliga al intermediario a tomar ese fondeo. La causa es que el modelo heredado no incorpora una restricción de balance que ate lo que el intermediario coloca con aquello de lo que se fondea. De las 312 combinaciones admisibles, 84 conservan alguna posición negativa en ese tramo, lo que confirma que no se trata de un caso de borde sino de una propiedad de la especificación.
+
+\subsection{El reparto observado en la Séptima Encuesta Longitudinal de Empresas}
+\label{c4:prediccion-ele7}
+
+Esa predicción admite un contraste con evidencia observada, que es lo que distingue a esta especificación del escenario de la Sección~\ref{c4:prediccion-contrafactual}, puesto que el crédito bancario a las MiPyMEs sí se observa. El contraste no proviene de los registros de CORFO sino de la Séptima Encuesta Longitudinal de Empresas. Sus microdatos permiten establecer qué fuentes de financiamiento declara cada empresa, de modo que entregan la contraparte observada del reparto entre canales. El cálculo cubre 4.796 MiPyMEs que representan 395.852 empresas una vez aplicado el factor de expansión transversal, y la Tabla~\ref{tab:ele7-canales} lo resume por tramo de tamaño.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Uso de canales de financiamiento por las MiPyMEs]{Uso declarado de
+    canales de financiamiento por las MiPyMEs, en porcentaje de empresas
+    ponderado por el factor de expansión transversal de la Séptima Encuesta
+    Longitudinal de Empresas.}
+    \label{tab:ele7-canales}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        Tramo & Usa banco & Canal del programa & Usa ambos & Solo banco & Ninguno \\
+        \midrule
+        Micro & 75,0 & 5,0 & 4,2 & 70,8 & 24,2 \\
+        Pequeña 1 & 85,8 & 5,2 & 5,0 & 80,8 & 14,1 \\
+        Pequeña 2 & 89,3 & 7,1 & 7,0 & 82,3 & 10,5 \\
+        Mediana & 93,5 & 10,5 & 10,4 & 83,1 & 6,4 \\
+        \midrule
+        MiPyME total & 82,6 & 6,0 & 5,6 & 77,0 & 17,0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+De esa tabla se desprenden tres lecturas. La primera es que el canal de mercado es la norma y el del programa la excepción, puesto que el 82,6 por ciento de las MiPyMEs usa banco mientras que solo el 6,0 por ciento usa un canal del tipo que el programa provee. Eso invierte el sentido que los nombres sugieren, dado que la red denominada Alternativa es la que concentra la actividad observada.
+
+La segunda es que ambos canales coexisten casi siempre que el del programa está presente. De las empresas que usan un canal del tipo del programa, el 93,0 por ciento mantiene además un banco, y solo un 0,4 por ciento del total prescinde del banco. Entre las empresas con alguna deuda formal, el 99,5 por ciento usa banco. Por lo tanto la situación empírica no es la de una empresa que elige entre dos canales, sino la de una que mantiene el bancario y agrega el del programa, y esa coexistencia crece con el tamaño, desde el 4,2 por ciento en la microempresa hasta el 10,4 por ciento en la mediana.
+
+La tercera es una advertencia sobre la última columna. El 17,0 por ciento corresponde a las empresas que no usan ninguno de los tres canales de deuda formal considerados, a saber el bancario, el de instituciones no bancarias y el estatal, y no debe confundirse con la declaración de no usar fuente de financiamiento alguna, que alcanza al 7,34 por ciento. Son dos cantidades distintas y la primera incluye a empresas que se financian por vías que el modelo no representa.
+
+Este contraste tiene un límite que conviene declarar con precisión. La encuesta mide incidencia de uso de cada canal por empresa, mientras que la cuota que el modelo predice es una participación de volumen. Son unidades distintas y reconciliarlas exige el monto por fuente, que no se verificó si está disponible en los microdatos completos. Por lo tanto el contraste sostiene la dirección del reparto, es decir que la red Alternativa es mayoritaria en incidencia mientras el modelo la predice minoritaria en volumen, pero no permite todavía una comparación de magnitudes. Queda pendiente además verificar contra el cuestionario si la fuente estatal corresponde a crédito o incluye subsidios, puesto que de ello depende si esa columna pertenece al canal del programa.
+
+Conviene cerrar la sección enunciando qué deja establecido, ya que sus cifras se prestan a ser leídas como predicciones sobre el programa y no lo son. Deja establecidas dos cosas. La primera es que la forma de la red decide si el mecanismo de \citeA{venegas_dual_network_2024} opera, con independencia de que las ecuaciones puedan escribirse igual, lo que delimita el alcance de ese modelo y no solo el de esta aplicación. La segunda es que, cuando el modelo se fuerza sobre una topología que no instancia su mecanismo, su predicción se aleja de lo observado en la dirección más desfavorable posible, dado que predice minoritario al canal que la encuesta muestra como mayoritario. Por lo tanto el descarte de esta especificación no se apoya solo en un argumento estructural sino también en la evidencia disponible.
 
 \section{Alcance del análisis con la información disponible}
 \label{c4:alcance}
@@ -725,11 +763,11 @@ Antes de ordenar el trabajo restante conviene dejar constancia de con qué herra
 
 Hecha esa precisión, el contraste anterior permite ordenar el trabajo restante en tres niveles, según de quién dependa cada uno.
 
-\paragraph{Resultados que ya son concluyentes.} No dependen de ninguna entrega pendiente y corresponden al diagnóstico de identificabilidad, es decir la bipartición de la red del programa y el déficit de rango que de ella se sigue, la caracterización de qué entradas de $\Sigma$ serían recuperables y cuáles no, la auditoría del estimador publicado junto con la corrección propuesta, y el diagnóstico de la especificación dual con la implementación de la capa de acoplamiento que lo sustenta.
+\paragraph{Resultados que no dependen de ninguna entrega.} Corresponden al diagnóstico de identificabilidad, es decir la bipartición de la red del programa, el déficit de rango que de ella se sigue y el hecho de que la arista prohibida sea la que lo cierra, junto con la caracterización de qué entradas de $\Sigma$ serían recuperables. Se suman la auditoría del estimador publicado con la corrección propuesta, el diagnóstico de la especificación dual con la implementación de la capa de acoplamiento que lo sustenta, y el costo del mandato de la Sección~\ref{c4:prediccion-contrafactual}, que se obtiene bajo supuestos declarados y sin ninguna entrega externa.
 
-\paragraph{Resultados que se desbloquean con la entrega de CORFO.} Con registros mensuales e intermediarios distinguidos uno a uno, el panel pasa a 107 diferencias y la red a $1+k+1$ nodos, lo que permite estimar las covarianzas entre pares de intermediarios y la covarianza entre CORFO y la MiPyME, que son precisamente las entradas que el cálculo de rango señala como recuperables en una red bipartita.
+\paragraph{Resultados que dependían de una entrega que no llegó.} Con registros mensuales e intermediarios distinguidos uno a uno, el panel pasaría a 107 diferencias y la red a $1+k+1$ nodos, lo que permitiría estimar las covarianzas entre pares de intermediarios y la covarianza entre CORFO y la MiPyME, que son precisamente las entradas que el cálculo de rango señala como recuperables en una red bipartita. Esa última es además la que gobierna el resultado principal, según la Tabla~\ref{tab:contrafactual-sigma}, de modo que su estimación convertiría en medido lo que hoy se recorre como rango. La solicitud correspondiente no obtuvo respuesta dentro del plazo de la memoria, según consta en la Sección~\ref{c3:ausencia-w23}, por lo tanto este nivel queda enunciado como trabajo futuro y no como espera.
 
-\paragraph{Resultados que requieren fuentes externas a CORFO.} La identificación completa de $\Sigma$ exige dos aristas que deben levantarse simultáneamente, que son el fondeo bancario de los propios intermediarios, única de las dos que rompe la bipartición, y las líneas que CORFO coloca a través de bancos comerciales. La primera no pertenece al ámbito de CORFO y debe buscarse en la información de la CMF o en los estados financieros de los intermediarios.
+\paragraph{Resultados que ninguna fuente puede entregar.} La identificación completa de $\Sigma$ sobre la topología de este trabajo exige observar la arista que une a CORFO con la MiPyME, según la Sección~\ref{c3:identificabilidad}. Ese contrato no se observa en ninguna fuente y no por una omisión de registro, sino porque el mandato de segundo piso lo prohíbe, de manera que este nivel no se desbloquea con datos sino solo con un cambio en la regla que define el caso.
 
 Ese ordenamiento por origen de la información admite una lectura complementaria,
 que es la que importa para juzgar si el trabajo puede cerrarse, y consiste en
@@ -738,20 +776,26 @@ preguntar qué pregunta de investigación responde cada nivel.
 \paragraph{Primera pregunta, la recuperación de bienestar.} Exige una precisión
 previa antes que datos. El mecanismo por el cual dicha tesis obtiene la
 recuperación consiste en que la red Alternativa restituye el contrato que la
-restricción prohíbe, y ese mecanismo no está presente en el caso, dado que la red
+restricción prohíbe, y ese mecanismo solo opera donde la partición respeta esa
+condición. No está presente en la especificación descartada, dado que allí la red
 Alternativa incorpora al banco como contraparte distinta mientras el contrato
 entre CORFO y la MiPyME permanece ausente en ambas redes. Por lo tanto la
 pregunta no se responde trasladando la cifra de la fuente, sino estableciendo qué
 predice el modelo en una topología donde ese canal de recuperación no existe, lo
 que admite respuesta bajo los supuestos declarados en la
 Sección~\ref{c3:supuestos} y no requiere esperar la entrega de CORFO. Es lo que
-ejecuta la Sección~\ref{c4:prediccion}, cuya rama contrafactual cuantifica además
-cuánto bienestar deja sobre la mesa la prohibición.
+ejecuta la Sección~\ref{c4:especificacion-descartada}, mientras que la
+Sección~\ref{c4:prediccion-contrafactual} responde la pregunta sobre la
+topología que sí instancia el mecanismo y cuantifica cuánto bienestar deja
+sobre la mesa la prohibición.
 
 \paragraph{Segunda pregunta, el reparto de actividad entre redes.} La predicción
-está al alcance, aunque depende de una covarianza que el estimador no determina,
-a saber la que vincula a las dos contrapartes de la MiPyME, de modo que esa parte
-queda como supuesto declarado y no como cantidad estimada.
+está al alcance bajo las dos especificaciones, aunque en ambas depende de una
+covarianza que el estimador no determina, de modo que esa parte queda como
+supuesto declarado y no como cantidad estimada. Sobre la topología de tres
+agentes esa covarianza es la que une a CORFO con la MiPyME, cuyo efecto la
+Sección~\ref{c4:prediccion-contrafactual} recorre como rango con su umbral de
+cambio de signo declarado.
 La contraparte observada no puede provenir de los registros de CORFO, que cubren
 solo el canal del programa, aunque la Sección~\ref{c4:prediccion-ele7} establece
 que la Séptima Encuesta Longitudinal de Empresas sí permite un contraste parcial,
@@ -769,4 +813,4 @@ estructura bipartita no determina. Por lo tanto esta pregunta admite respuesta
 bajo supuestos declarados, pero no una respuesta identificada a partir de los
 datos, y así corresponde reportarla.
 
-Mientras esas entregas no se concreten, el análisis que este capítulo habilita es de naturaleza comparativa y estructural, en el sentido de que establece qué exige el método, cuánto de eso cubre la información pública chilena y qué faltaría exactamente para cerrar la brecha, lo que constituye el punto de partida del análisis cuantitativo que podrá ejecutarse una vez que esa información esté disponible.
+El análisis que este capítulo entrega es, por lo tanto, de dos naturalezas. Una parte es cuantitativa bajo supuestos declarados, y corresponde al costo del mandato junto con la fracción que la red Alternativa recupera. La otra es estructural, y establece qué exige el método, cuánto de eso cubre la información pública chilena y qué faltaría para cerrar la brecha. Conviene retener que esa brecha no se cierra solo con más datos, dado que la arista que la cerraría es la que el propio caso prohíbe.

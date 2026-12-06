@@ -269,3 +269,49 @@ def friccion_de_equilibrio(Sigma, M, lo=0.01, hi=5.0):
     return float(brentq(
         lambda L: fraccion_recuperada(Sigma, M, L, 0.0)["fraccion"],
         lo, hi, xtol=1e-9))
+
+
+def sigma_maxima_definida_positiva(nombre, hi=0.95, tol=1e-10):
+    """Mayor $\\Sigma_{\\text{CORFO,MiPyME}}$ con que la variante sigue siendo
+    definida positiva.
+
+    El rango declarado en ``RANGO_SIGMA_CM`` llega a 0,90, pero no todas las
+    variantes lo admiten entero, puesto que subir esa entrada puede sacar a la
+    matriz del cono definido positivo mientras las demás permanecen fijas.
+    Conviene medirlo y no suponerlo, ya que el informe recorre ese rango.
+    """
+    from scipy.optimize import brentq
+    f = lambda x: float(
+        np.linalg.eigvalsh(sigmas3(sigma_corfo_mipyme=x)[nombre]).min()) - tol
+    lo = RANGO_SIGMA_CM[0]
+    if f(hi) > 0:
+        return float(hi)
+    return float(brentq(f, lo, hi, xtol=1e-9))
+
+
+def umbral_de_signo(nombre, M, lambda_A, n_nodos=200):
+    """Valor de $\\Sigma_{\\text{CORFO,MiPyME}}$ en que la fracción recuperada
+    cambia de signo.
+
+    Por sobre ese umbral sostener la red Alternativa cuesta más que el propio
+    mandato. El informe cita estos valores al tercer decimal, por lo tanto tienen
+    que salir de un archivo y no de un barrido suelto.
+
+    La búsqueda se hace dentro del tramo en que la variante es definida
+    positiva, ya que más arriba la matriz deja de admitir inversión y la
+    pregunta pierde sentido. Se localiza el cruce con un barrido grueso antes de
+    refinarlo, dado que la fracción no es monótona en esta variable y arrancar
+    de los extremos puede saltarse la raíz. Entrega ``None`` cuando no hay cruce
+    en el tramo admisible.
+    """
+    from scipy.optimize import brentq
+    hi = sigma_maxima_definida_positiva(nombre) - 1e-4
+    lo = RANGO_SIGMA_CM[0]
+    f = lambda x: fraccion_recuperada(
+        sigmas3(sigma_corfo_mipyme=x)[nombre], M, lambda_A, 0.0)["fraccion"]
+    xs = np.linspace(lo, hi, n_nodos)
+    ys = [f(x) for x in xs]
+    for i in range(len(xs) - 1):
+        if np.sign(ys[i]) != np.sign(ys[i + 1]):
+            return float(brentq(f, xs[i], xs[i + 1], xtol=1e-9))
+    return None
