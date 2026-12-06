@@ -25,6 +25,10 @@ repositorio.
   declara el carácter ilustrativo de la calibración de la extensión dual.
 
 ### Corregido
+- La Sección «Ausencia de datos para $W_{23}$» de
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) cierra la gestión
+  de acceso a los registros internos de CORFO, que no obtuvo respuesta dentro del plazo de
+  la memoria. El vacío pasa a ser una condición del trabajo y no una espera pendiente.
 - `lambda_A` deja de derivarse de la razón de autocensura 111/1.018, que no se
   encuentra ni en el informe oficial de la ELE-7 ni en el microdato. Se ancla en
   el rango de adopción digital de la ELE-5 y se conserva 0,243 como valor central
@@ -37,6 +41,11 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- Sección «Cómo se diferencia esta metodología de sus dos referencias» al final de
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex), con la tabla
+  `tab:comparacion-metodo`. Contrasta régimen de datos, topología y procedencia de los
+  supuestos contra el caso de la OCDE de Jalan y el ejercicio ilustrativo de Venegas, y
+  remite al Capítulo 4 para el detalle numérico.
 - Antecedente histórico del mandato de segundo piso en la Sección «Contexto
   institucional» de
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex). El mandato

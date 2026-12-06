@@ -267,7 +267,9 @@ Esta serie se extrajo de las ``Cuentas Públicas Participativas'' anuales de COR
 \subsection[Ausencia de datos para W23 (Intermediario a MiPyME)]{Ausencia de datos para $W_{23}$ (Intermediario $\to$ MiPyME)}
 \label{c3:ausencia-w23}
 
-No existe, hasta donde se ha buscado, una fuente pública que reporte esta arista de forma desagregada y comparable entre años. No obstante, el reglamento operativo del programa Crédito Corfo Mipyme (Texto Refundido, punto 19, ``Justificación de la utilización de los préstamos otorgados a los IFNB'') \cite{corfo_reglamento_credito_mipyme} revela que CORFO sí recibe internamente, mes a mes y por operación individual, tanto la tasa de interés como el saldo de capital vigente de cada crédito. Dicha información resolvería directamente este vacío, aunque no es pública y solo sería accesible a través de un contacto institucional. Actualmente se encuentran en curso conversaciones con dicho contacto para evaluar su disponibilidad.
+No existe, hasta donde se ha buscado, una fuente pública que reporte esta arista de forma desagregada y comparable entre años. No obstante, el reglamento operativo del programa Crédito Corfo Mipyme (Texto Refundido, punto 19, ``Justificación de la utilización de los préstamos otorgados a los IFNB'') \cite{corfo_reglamento_credito_mipyme} revela que CORFO sí recibe internamente, mes a mes y por operación individual, tanto la tasa de interés como el saldo de capital vigente de cada crédito. Dicha información resolvería directamente este vacío, aunque no es pública y solo sería accesible a través de un contacto institucional.
+
+Durante el desarrollo de este trabajo se gestionó ese acceso y la gestión no prosperó, puesto que la solicitud no obtuvo respuesta dentro del plazo de la memoria. Por lo tanto el vacío de $W_{23}$ queda como una condición del trabajo y no como una espera pendiente, y todo lo que los capítulos siguientes afirman descansa en fuentes públicas junto con los supuestos que la Sección~\ref{c3:supuestos} declara. Esa constatación tiene además un valor propio, ya que el dato existe y está levantado mes a mes por la institución que administra el programa, de modo que lo que impide la calibración directa no es la inexistencia del registro sino su régimen de publicidad.
 
 \subsection{Datos para la red Alternativa}
 \label{c3:datos-alternativa}
@@ -553,6 +555,38 @@ Séptima Encuesta Longitudinal de Empresas en la
 Sección~\ref{c4:prediccion-ele7}, y la sensibilidad de la cuarta tarea en la
 Sección~\ref{c4:prediccion-reparto}, donde se declaran los intervalos recorridos
 por ambos parámetros y sus amplitudes.
+
+\section{Cómo se diferencia esta metodología de sus dos referencias}
+\label{c3:comparacion-metodo}
+
+El método descrito hasta aquí desciende de dos ejercicios previos y conviene declarar en qué se aparta de cada uno, ya que esas diferencias explican por qué el Capítulo~\ref{c4} puede afirmar unas cosas y no otras. El primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE, presentada en la Sección~\ref{c24:ocde}. El segundo es el ejercicio numérico con que \citeA{venegas_dual_network_2024} ilustra su extensión dual, cuyo carácter documenta la Sección~\ref{c24:ilustrativo}. La Tabla~\ref{tab:comparacion-metodo} reúne el contraste, mientras que el Capítulo~\ref{c4} lo desarrolla cifra por cifra en las Secciones~\ref{c4:venegas-contraste} y~\ref{c4:comparacion}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[Comparación metodológica con las dos referencias]{Contraste metodológico entre la aplicación empírica de \citeA{jalan_incentive-aware_2024}, el ejercicio numérico de \citeA{venegas_dual_network_2024} y el método de este trabajo. Elaboración propia.}
+\label{tab:comparacion-metodo}
+\begin{tabular}{p{3.0cm}p{3.4cm}p{3.0cm}p{3.7cm}}
+\hline
+Dimensión & Jalan sobre la OCDE & Venegas & Este trabajo \\
+\hline
+Redes y agentes & una red, 46 agentes & dos redes, 3 agentes & dos redes, 3 agentes \\
+Origen de los primitivos & $\Sigma$ estimada desde la red observada & todos estipulados & tres tasas de fuente oficial y el resto declarado \\
+Aristas prohibidas & ninguna, salvo el lazo propio & una, entre las firmas 1 y 3 & una, el mandato de segundo piso \\
+Diferencias utilizables & 49 & no aplica & 1 en la red Tradicional y 0 en ambas redes \\
+Identificación de $\Sigma$ & completa & no se plantea & 3 de 6 grados de libertad \\
+Criterio de validación & ajuste sobre la red observada & consistencia interna & contraste con el canal efectivamente observado \\
+\hline
+\end{tabular}
+\end{table}
+
+Tres diferencias merecen comentario porque no son de grado sino de naturaleza.
+
+La primera es de \textbf{régimen de datos}. El ejercicio de la OCDE dispone de cerca de cuarenta y siete observaciones por cada parámetro de $\Sigma$, mientras que aquí la razón es inferior a uno. Esa distancia no se cierra reuniendo más documentos, puesto que el panel está limitado por lo que CORFO publica y no por el esfuerzo de levantamiento, según constata la Sección~\ref{c3:ausencia-w23}.
+
+La segunda es de \textbf{topología}, y es la más consecuente. La red de comercio no tiene aristas prohibidas, de modo que el estimador recupera $\Sigma$ por completo. La red del programa sí las tiene y además es bipartita, por lo tanto su límite de identificación es estructural y permanece aunque el panel crezca, según cuantifica la Sección~\ref{c3:identificabilidad}. Venegas no enfrenta este problema, no porque su topología lo evite sino porque su ejercicio no estima nada.
+
+La tercera es de \textbf{procedencia de los supuestos}. Venegas fija sus primitivos por completo, mientras que este trabajo ancla tres tasas en fuentes oficiales y declara el resto como supuesto con su rango. No obstante, conviene no exagerar esa ventaja, ya que las entradas más determinantes del resultado siguen siendo estipuladas, a saber la matriz de covarianzas, la fricción de acceso y el cierre del par directo. Entonces la diferencia con la referencia es de grado en este punto y no de naturaleza, mientras que en las dos anteriores sí lo es.
 
 \section{Limitaciones}
 \label{c3:limitaciones}
