@@ -461,32 +461,34 @@ def utilidades(W, P, Sigma, M, Gamma, lambda_A, tau):
 
 
 # -------------------------------------------------- fricción de la red A
-#: El capítulo 3 ancla lambda_A de forma cualitativa, con una tasa de rechazo
-#: de 15 por ciento para MiPyMEs frente a 3 por ciento para empresas grandes y
-#: 111 de 1.018 empresas en autocensura, pero no le asigna valor. La propuesta
-#: de este módulo es anclarlo en la probabilidad de NO obtener el crédito en el
-#: canal bancario, que combina rechazo y autocensura, y escalarlo por el
-#: término de riesgo para que sea adimensional respecto de las tasas. Es una
-#: propuesta de cierre, no una medición, y por eso el barrido la acompaña.
+#: lambda_A NO está identificado. La derivación anterior lo anclaba en una
+#: combinación de la tasa de rechazo con una razón de autocensura de 111 sobre
+#: 1.018 empresas; esa segunda cifra se retiró el 06-dic-2026 porque no se
+#: encuentra ni en el informe oficial de resultados de la ELE-7 ni en el
+#: microdato ``ele7-full.csv``, donde el 819 no aparece como conteo en ninguna
+#: de las 703 columnas y el 1.018 coincide únicamente con el número de empresas
+#: de tamaño Mediana. Ver la tarea T-15 del registro de pendientes.
+#:
+#: En su lugar el rango se acota con el boletín TIC de la ELE-5, que reporta
+#: adopción digital por tamaño de empresa: 12,8 por ciento de microempresas sin
+#: acceso a internet como extremo inferior, y 40,3 por ciento que no realiza
+#: trámites en instituciones financieras por esa vía como extremo superior.
+#: Dentro de ese rango se conserva 0,243 como valor central ilustrativo, que es
+#: el que recorren las corridas y las tablas publicadas del trabajo.
+#:
+#: La fragilidad de fondo no cambia: traducir una proporción a una penalización
+#: cuadrática exige un factor de escala que queda fijado en uno por convención,
+#: y por eso los resultados se reportan sobre el rango y no sobre el valor
+#: central.
 TASA_RECHAZO_MIPYME = 0.15
 TASA_RECHAZO_GRANDE = 0.03
-AUTOCENSURA = 111 / 1018
 
+#: Extremos del rango, del boletín TIC de la ELE-5 (Ministerio de Economía, 2019).
+LAMBDA_A_RANGO = (0.128, 0.403)
 
-def lambda_A_propuesto(escala=1.0):
-    """Fricción de acceso propuesta, como probabilidad de no acceder al canal.
-
-    Combina rechazo condicional y autocensura como eventos sobre poblaciones
-    disjuntas, según precisa el capítulo 3, de modo que la probabilidad de no
-    acceder es la suma ponderada y no el producto. El factor ``escala`` queda
-    expuesto porque la traducción de una probabilidad a una penalización
-    cuadrática no es única y es justamente lo que el barrido debe cubrir.
-    """
-    p_no_accede = TASA_RECHAZO_MIPYME + AUTOCENSURA * (1 - TASA_RECHAZO_MIPYME)
-    return float(escala * p_no_accede)
-
-
-LAMBDA_A_PROPUESTO = lambda_A_propuesto()
+#: Valor central ilustrativo, dentro del rango. Se conserva el de las corridas
+#: anteriores para no invalidar las tablas ya publicadas; no es una medición.
+LAMBDA_A_PROPUESTO = 0.243
 
 
 # ------------------------------------------------- diagnóstico de la topología

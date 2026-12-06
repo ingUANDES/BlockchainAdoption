@@ -7,6 +7,18 @@ repositorio.
 
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
+### Corregido
+- `lambda_A` deja de derivarse de la razón de autocensura 111/1.018, que no se
+  encuentra ni en el informe oficial de la ELE-7 ni en el microdato. Se ancla en
+  el rango de adopción digital de la ELE-5 y se conserva 0,243 como valor central
+  ilustrativo. Afecta a
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex),
+  [`caballero_caso_chileno.py`](code/caballero/caballero_caso_chileno.py) y
+  [`caballero_verificacion_tasas.py`](code/caballero/caballero_verificacion_tasas.py).
+- Ubicada la tasa de rechazo del 15 % en el informe oficial de la ELE-7 y añadida
+  su URL, junto con la entrada del boletín TIC de la ELE-5, en
+  [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
+
 ### Añadido
 - [`docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex`](docs/Diapos/caballero_defensa_tesis/presentacion_modelo_paso_a_paso.tex):
   presentación de defensa del modelo ante el profesor guía. Resuelve a mano un

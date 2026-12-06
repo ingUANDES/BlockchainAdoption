@@ -73,10 +73,14 @@ R_S_DECLARADO = (0.03, 0.06)       # subsidiada, supuesto de trabajo
 R_M_DECLARADO = (0.14, 0.154)      # mercado, de la encuesta
 DESCUENTO_PP = (7.0, 10.0)         # puntos porcentuales, DIPRES
 
-#: Fricción de acceso que propone el módulo del caso.
+#: Fricción de acceso. La razón de autocensura 111/1.018 se retiró el
+#: 06-dic-2026: no está en el informe oficial de resultados de la ELE-7 ni en
+#: el microdato, donde 1.018 coincide sólo con el número de empresas Medianas.
+#: Ver T-15 en el registro de pendientes y el encabezado de
+#: ``caballero_caso_chileno``. El rango viene ahora del boletín TIC de la ELE-5.
 RECHAZO_MIPYME = 0.15
-AUTOCENSURA_NUM, AUTOCENSURA_DEN = 111, 1018
-LAMBDA_A_DECLARADO = 0.2427
+LAMBDA_A_RANGO = (0.128, 0.403)
+LAMBDA_A_DECLARADO = 0.243
 
 
 def mediana_ponderada(valores, pesos, conv="corte"):
@@ -180,11 +184,17 @@ def benchmark_implicito():
 
 
 def friccion():
-    """Recalcula la fricción de acceso como probabilidad de no acceder."""
-    a = AUTOCENSURA_NUM / AUTOCENSURA_DEN
-    return dict(rechazo=RECHAZO_MIPYME, autocensura=a,
-                disjuntas=RECHAZO_MIPYME + a * (1 - RECHAZO_MIPYME),
-                suma_simple=RECHAZO_MIPYME + a)
+    """El rango de lambda_A y dónde cae el valor central dentro de él.
+
+    Ya no recalcula una probabilidad combinada. La componente de autocensura
+    que esa combinación usaba se retiró, de modo que lo verificable es que el
+    valor central declarado esté dentro del rango acotado por la ELE-5.
+    """
+    lo, hi = LAMBDA_A_RANGO
+    return dict(rechazo=RECHAZO_MIPYME, rango=LAMBDA_A_RANGO,
+                central=LAMBDA_A_DECLARADO,
+                dentro_del_rango=lo <= LAMBDA_A_DECLARADO <= hi,
+                posicion_relativa=(LAMBDA_A_DECLARADO - lo) / (hi - lo))
 
 
 def margen_y_admisibilidad(n_muestra=20_000_000, semilla=0):
@@ -251,9 +261,12 @@ def main(ruta):
     print("\n" + "=" * 78)
     print("4. FRICCIÓN DE ACCESO")
     print("=" * 78)
-    print(f"  rechazo {f['rechazo']:.4f} + autocensura {f['autocensura']:.6f} sobre el resto")
-    print(f"  disjuntas   {f['disjuntas']:.6f}   (declarado {LAMBDA_A_DECLARADO})")
-    print(f"  suma simple {f['suma_simple']:.6f}")
+    print(f"  rechazo condicional MiPyME (ELE-7, p.11) {f['rechazo']:.4f}")
+    print(f"  rango de lambda_A (ELE-5, boletin TIC)   {f['rango'][0]:.3f} a {f['rango'][1]:.3f}")
+    print(f"  valor central declarado                  {f['central']:.4f}"
+          f"  dentro del rango: {f['dentro_del_rango']}"
+          f"  (a {100*f['posicion_relativa']:.0f} % del recorrido)")
+    print("  la componente de autocensura se retiro: no esta en el informe ni en el microdato")
 
     m = margen_y_admisibilidad()
     print("\n" + "=" * 78)
