@@ -7,6 +7,14 @@ repositorio.
 
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
+### Cambiado
+- [`chapter02.tex`](docs/MemoriasTesis/Caballero/chapters/chapter02.tex): reordenada
+  la Sección 2.4 para exponer primero el modelo de Jalan completo y después la
+  extensión dual de Venegas, en vez de intercalarlos. Ambos se presentan ahora como
+  problemas de maximización con sus restricciones, escritos para un lector que los
+  ve por primera vez. Se agregan el caso de estudio de la OCDE y una sección que
+  declara el carácter ilustrativo de la calibración de la extensión dual.
+
 ### Corregido
 - `lambda_A` deja de derivarse de la razón de autocensura 111/1.018, que no se
   encuentra ni en el informe oficial de la ELE-7 ni en el microdato. Se ancla en
