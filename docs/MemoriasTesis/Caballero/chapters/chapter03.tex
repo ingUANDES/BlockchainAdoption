@@ -8,11 +8,12 @@ modelo de redes duales presentado en el Capítulo~\ref{c2} y sigue el orden en
 que el trabajo se llevó a cabo. Se expone primero el enfoque general. A
 continuación se relata el estudio del marco de referencia, que delimitó el
 aporte propio, y la verificación de la implementación numérica sobre la que se
-apoya el ejercicio. Sigue la selección del caso real y la formulación de sus dos
-redes, el levantamiento de las fuentes de datos, la declaración de los supuestos
-para las variables que ninguna fuente observa y el diagnóstico de factibilidad
-empírica. El capítulo cierra con el procedimiento de calibración y con las
-limitaciones detectadas.
+apoya el ejercicio. Sigue la selección del caso real, el origen de la restricción que lo define y la
+formulación de sus dos redes, el levantamiento de las fuentes de datos, la
+declaración de los supuestos para las variables que ninguna fuente observa y el
+diagnóstico de factibilidad empírica, dentro del cual se establece qué parte de
+la matriz de covarianzas admite estimación y qué parte no. El capítulo cierra con
+el procedimiento de calibración y con las limitaciones detectadas.
 
 \section{Enfoque de la validación empírica}
 \label{c3:enfoque}
@@ -111,7 +112,7 @@ Alternativa debía implementarse como parte de este trabajo. Esa implementación
 ya se realizó y se apoya en una batería propia de 62 pruebas automatizadas, todas
 las cuales se superan, repartidas en 25 de la capa de acoplamiento, 21 del núcleo
 numérico corregido en los puntos que esta misma auditoría marcó como bloqueantes
-para calibrar con datos externos y 16 de la rama contrafactual declarada en la
+para calibrar con datos externos y 16 de la estructura de dos redes que declara la
 Sección~\ref{c3:estructura}. La Sección~\ref{c4:venegas-dual} reporta lo que se obtuvo con ella.
 Las utilidades totales de los escenarios duales se reproducen al cuarto decimal,
 mientras que las cifras de reparto no se reproducen con los parámetros que la
