@@ -178,21 +178,74 @@ Grande     & Más de 100.000                   & Gran empresa \\
 \subsection{Estructura de las dos redes}
 \label{c3:estructura}
 
-El caso se modela como un sistema de cuatro agentes distribuidos en dos redes, siguiendo la extensión dual de \citeA{venegas_dual_network_2024} presentada en la Sección~\ref{c24}. La Figura~\ref{fig:redes} resume esta estructura.
+El caso se modela como un sistema de \textbf{tres agentes} que participan en dos redes, siguiendo la extensión dual de \citeA{venegas_dual_network_2024} presentada en la Sección~\ref{c24}. Los agentes son CORFO (1), el intermediario financiero no bancario (2) y la MiPyME (3). La Figura~\ref{fig:redes} resume la estructura.
 
 \begin{itemize}
-    \item Red Tradicional (T). CORFO (1) $\to$ Intermediario/IFNB (2) $\to$ MiPyME (3), con la arista CORFO--MiPyME prohibida, lo que se codifica como $\Psi_1 e_3 = 0$. Corresponde al canal del programa Crédito Corfo Mipyme.
-    \item Red Alternativa (A). Banco tradicional (4) $\to$ MiPyME (3), un único par sin restricciones de acceso, que representa la obtención de crédito comercial en el sistema bancario de mercado, fuera del programa.
+    \item \textbf{Red Tradicional (T).} El programa tal como opera hoy: CORFO $\to$ IFNB $\to$ MiPyME, con la arista directa CORFO--MiPyME prohibida por el mandato de segundo piso, lo que se codifica como $\Psi_1^T e_3 = 0$.
+    \item \textbf{Red Alternativa (A).} Los mismos tres agentes, con los tres pares permitidos, \emph{incluida} la arista CORFO--MiPyME. Representa una infraestructura de crédito verificable en la que el préstamo directo sería posible.
 \end{itemize}
 
-La elección de esta partición responde a dos criterios. Primero, la red Tradicional reproduce la restricción regulatoria que motiva el modelo dual, ya que el acceso al financiamiento subsidiado está mediado obligatoriamente por un intermediario autorizado. Segundo, la MiPyME resulta ser el único agente presente en ambas redes, mientras que CORFO y el IFNB participan solo en T y el banco tradicional solo en A. En consecuencia, la MiPyME es el único agente cuyo portafolio debe repartirse entre canales mediante la partición dual de la Ecuación~\eqref{eq:particion}, y por lo tanto el único que requiere resolver el sistema acoplado.
+\paragraph{Por qué esta partición y no otra.}
+El criterio no es de conveniencia sino de fidelidad al mecanismo que el modelo describe. Como establece la Sección~\ref{c24:resultado}, en la extensión dual el bienestar se recupera porque \textbf{la red Alternativa vuelve a conectar exactamente al par que la restricción separa}. Una partición en que la red Alternativa conectara a otro par distinto no reproduciría ese mecanismo, por mucho que respetara la forma de las ecuaciones.
 
-Junto a esa partición, el Capítulo~\ref{c4} examina una rama contrafactual que corresponde declarar aquí, puesto que es una construcción metodológica y no una descripción del programa. Dicha rama conserva solo tres agentes, a saber CORFO, el intermediario y la MiPyME, de modo que prescinde del banco de mercado. En ella la arista entre CORFO y la MiPyME sigue prohibida en la red Tradicional, mientras que la red Alternativa la habilita, de manera que CORFO puede prestar de forma directa. Su propósito es medir cuánto bienestar deja sobre la mesa el mandato de segundo piso, y por lo tanto no representa ninguna configuración observable del programa. Las cifras que entrega se reportan en la Sección~\ref{c4:prediccion-contrafactual}.
+Bajo esa exigencia, la correspondencia con el escenario de \citeA{venegas_dual_network_2024} es uno a uno, según recoge la Tabla~\ref{tab:mapeo-venegas}. No se trata de una analogía ni de una aproximación: es su misma estructura con agentes chilenos.
+
+\begin{table}[H]
+\centering
+\caption[Correspondencia con el escenario de Venegas]{Correspondencia entre los agentes del escenario de \citeA{venegas_dual_network_2024} y los del programa Crédito Corfo Mipyme. La restricción regulatoria recae sobre el mismo par en ambos casos.}
+\label{tab:mapeo-venegas}
+\small
+\begin{tabular}{ll}
+\hline
+Escenario de Venegas & Crédito Corfo Mipyme \\
+\hline
+Banco Nacional (firma 1) & CORFO \\
+Banco Local (firma 2) & Intermediario financiero no bancario \\
+Empresa Local (firma 3) & MiPyME \\
+Contrato 1--3 prohibido & Mandato de segundo piso \\
+Red Alternativa que habilita 1--3 & Infraestructura de crédito verificable \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Qué representa la red Alternativa, y qué no.}
+Corresponde ser explícito en este punto, porque condiciona cómo leer todo el Capítulo~\ref{c4}. La red Alternativa \textbf{no describe un mercado observado}. Describe un escenario en el que el préstamo directo de CORFO a la MiPyME sería posible, y el argumento que lo sostiene es que el mandato de segundo piso existe porque CORFO no está en condiciones de evaluar, monitorear ni cobrar a decenas de miles de empresas pequeñas, de modo que una infraestructura en que el historial de pago y las obligaciones de la MiPyME fueran verificables removería la razón que justifica el mandato.
+
+Ese carácter de escenario no es una debilidad respecto de la fuente, sino la misma condición en que \citeA{venegas_dual_network_2024} plantea su red Alternativa, que tampoco corresponde a una infraestructura en operación. La diferencia está en los datos: mientras él trabaja con valores ilustrativos, según documenta la Sección~\ref{c24:ilustrativo}, este trabajo calibra la red Tradicional con tasas medidas de fuente oficial.
+
+\paragraph{Una especificación alternativa que se descartó.}
+Una formulación anterior de este trabajo modelaba la red Alternativa como el \emph{crédito bancario de mercado}, agregando un cuarto agente, el banco, conectado solo a la MiPyME. Se descarta, y la razón es la que establece el párrafo anterior: en esa configuración la red Alternativa no reconecta a CORFO con la MiPyME, sino que une a la MiPyME con un prestamista distinto. El par que el mandato separa sigue separado en ambas redes, de modo que el mecanismo de recuperación de \citeA{venegas_dual_network_2024} no tiene por dónde operar. El Capítulo~\ref{c4} documenta las consecuencias cuantitativas de esa especificación, que se conservan como resultado sobre los límites del modelo y no como calibración del programa.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{diagrama_redes.png}
-\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes del caso de aplicación. La red Tradicional (azul) canaliza financiamiento de CORFO hacia la MiPyME a través de un intermediario financiero no bancario, con la arista directa CORFO--MiPyME prohibida. La red Alternativa (naranja) representa el acceso a crédito bancario de mercado. La MiPyME es el único agente presente en ambas redes.}
+\begin{tikzpicture}
+  \tikzset{
+    agente/.style={draw=black!80, line width=0.9pt, rounded corners=3pt,
+                   minimum width=2.4cm, minimum height=0.8cm, font=\small, fill=white},
+    programa/.style={draw=black!45, line width=1.1pt},
+    prohibida/.style={draw=red!65!black, line width=1pt, dash pattern=on 4pt off 3pt},
+    habilitada/.style={draw=blue!55!black, line width=1.9pt},
+  }
+  % red Tradicional
+  \node[font=\small\bfseries, anchor=west] at (-1.9,1.25) {Red Tradicional};
+  \node[agente] (c1) at (0,0)   {CORFO};
+  \node[agente] (i1) at (3.6,0) {IFNB};
+  \node[agente] (m1) at (7.2,0) {MiPyME};
+  \draw[programa]  (c1) -- (i1);
+  \draw[programa]  (i1) -- (m1);
+  \draw[prohibida] (c1.south) .. controls (2.4,-1.5) and (4.8,-1.5) .. (m1.south);
+  % red Alternativa
+  \begin{scope}[yshift=-3.6cm]
+    \node[font=\small\bfseries, anchor=west] at (-1.9,1.25) {Red Alternativa};
+    \node[agente] (c2) at (0,0)   {CORFO};
+    \node[agente] (i2) at (3.6,0) {IFNB};
+    \node[agente] (m2) at (7.2,0) {MiPyME};
+    \draw[programa]   (c2) -- (i2);
+    \draw[programa]   (i2) -- (m2);
+    \draw[habilitada] (c2.south) .. controls (2.4,-1.5) and (4.8,-1.5) .. (m2.south);
+  \end{scope}
+\end{tikzpicture}
+\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes. La arista punteada roja y la gruesa azul son \emph{el mismo par}, CORFO--MiPyME: lo que el mandato de segundo piso prohíbe en la red Tradicional es exactamente lo que la red Alternativa habilita. De esa migración proviene la recuperación de bienestar que el modelo predice. Las aristas grises son los dos contratos que el programa ya ejecuta y que están presentes en ambas redes.}
 \label{fig:redes}
 \end{figure}
 
