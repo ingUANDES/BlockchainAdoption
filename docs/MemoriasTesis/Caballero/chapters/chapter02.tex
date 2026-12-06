@@ -148,7 +148,7 @@ crecientes a la adopción. Cuando una tecnología exhibe retroalimentaciones
 positivas, pequeños accidentes históricos o ventajas tempranas pueden llevar a
 la dominancia permanente de una tecnología, incluso si otra es objetivamente
 superior. Aplicado al modelo dual, esto implica que la asignación inicial
-$w_i^*$, heredada del equilibrio de red única sin restricciones, condiciona el
+$\bar{w}_i$, heredada del equilibrio de red única sin restricciones, condiciona el
 punto de partida desde el cual se evalúa la adopción de la red Alternativa. La
 multiplicidad de equilibrios del modelo dual (cuando $Z_F^{\text{dual}}$ no
 tiene rango completo) puede interpretarse precisamente como una manifestación de
@@ -221,7 +221,7 @@ Mientras que entidades más pequeñas o menos reguladas adoptan más directament
 En ambos casos, la adopción se concentra en casos de uso específicos como pagos transfronterizos, financiamiento de comercio o liquidación de valores, en lugar de un reemplazo total de la infraestructura existente. 
 Este patrón de adopción parcial y heterogénea entre instituciones es consistente con la predicción del modelo dual de que la
 asignación óptima $w_i^{A*}$ es, en general, estrictamente interior
-($0 < w_i^{A*} < w_i^*$) y no una migración completa hacia la red Alternativa.
+($0 < w_i^{A*} < \bar{w}_i$) y no una migración completa hacia la red Alternativa.
 
 \section{Un modelo de redes duales}
 \label{c24}
@@ -242,9 +242,11 @@ Cada agente $i$ queda caracterizado por cuatro primitivos.
 \begin{itemize}
 \item $\mu_i \in \mathbb{R}^n$, sus \textbf{creencias de retorno}. La entrada $j$ es lo que el agente $i$ espera ganar por unidad de contrato con el agente $j$. Reunidas por columnas forman la matriz $M$.
 \item $\Sigma_i \in \mathbb{R}^{n\times n}$, el \textbf{riesgo percibido}. Recoge cuánto varían esos retornos y, en sus entradas fuera de la diagonal, cómo se mueven unos con otros. Es lo que impide tratar cada contrato por separado.
-\item $\gamma_i > 0$, su \textbf{aversión al riesgo}, que pondera cuánto pesa ese riesgo frente a la ganancia esperada.
-\item $\Psi_i$, la \textbf{restricción regulatoria}, una matriz con una fila por cada contraparte permitida de $i$ y un uno en la columna de esa contraparte. Sin restricciones se toma $\Psi_i = I_n$.
+\item $\gamma_i > 0$, su \textbf{aversión al riesgo}, que pondera cuánto pesa ese riesgo frente a la ganancia esperada. Reunidos en la diagonal de una matriz forman $\Gamma$, con $\Gamma_{ii} = \gamma_i$ y ceros fuera de la diagonal.
+\item $\Psi_i$, la \textbf{restricción regulatoria}. Llamando $J_i$ al conjunto de contrapartes con las que $i$ tiene permitido contratar, $\Psi_i$ es una matriz de $|J_i| \times n$ con una fila por cada una de ellas y un uno en su columna. Sin restricciones, $J_i$ son todos los agentes y $\Psi_i = I_n$, la matriz identidad.
 \end{itemize}
+
+Las tres matrices que reúnen los primitivos de toda la red son, entonces, $M$ con las creencias por columnas, $\Gamma$ con las aversiones al riesgo en la diagonal, y $\Sigma$ cuando la covarianza es común a todos los agentes. La terna $(M,\Gamma,\Sigma)$ aparece más adelante como el objeto que la calibración intenta recuperar desde los datos.
 
 La distinción que $\Psi_i$ introduce es central para este trabajo y conviene enunciarla aparte. Una \textbf{fricción} encarece una arista, y un precio suficientemente favorable puede vencerla; una \textbf{restricción regulatoria} elimina la arista, y ningún precio la vence. \citeA{jalan_incentive-aware_2024} la codifican en $\Psi_i$ y no en el costo, de modo que lo prohibido queda fuera del conjunto factible por construcción y no por ser caro.
 
@@ -254,10 +256,10 @@ Dados los precios vigentes, el agente $i$ elige el vector de posiciones $w_i$, q
 \label{eq:utilidad}
 \begin{aligned}
 \max_{w_i} \quad & g_i(W, P) = \underbrace{w_i^\top (\mu_i - P e_i)}_{\text{ganancia neta de precios}} \;-\; \underbrace{\gamma_i\, w_i^\top \Sigma_i\, w_i}_{\text{castigo por riesgo}} \\[0.15cm]
-\text{sujeto a} \quad & w_i = \Psi_i^\top x, \quad x \in \mathbb{R}^{|J_i|} .
+\text{sujeto a} \quad & w_i = \Psi_i^\top x, \quad x \in \mathbb{R}^{|J_i|},
 \end{aligned}
 \end{equation}
-El vector canónico $e_i$ selecciona la columna $i$, de modo que $Pe_i$ reúne los precios que afectan al agente $i$. La restricción se impone escribiendo la cartera como $w_i = \Psi_i^\top x$ con $x$ libre, lo que garantiza por construcción que el agente solo tome posiciones permitidas, dejando en cero las demás coordenadas.
+donde $e_i$ es el vector canónico, es decir el que tiene un uno en la posición $i$ y ceros en el resto, de modo que $Pe_i$ selecciona la columna $i$ de la matriz de precios y reúne los que afectan al agente $i$. La restricción se impone escribiendo la cartera como $w_i = \Psi_i^\top x$, donde $x$ recoge las $|J_i|$ posiciones que el agente sí puede elegir y $\Psi_i^\top$ las devuelve a su lugar dentro del vector de largo $n$. Así el agente solo toma posiciones permitidas por construcción, y las demás coordenadas quedan en cero sin necesidad de imponerlo aparte.
 
 \paragraph{La solución.}
 Sustituyendo la restricción, derivando en $x$ e igualando a cero, el óptimo admite la forma cerrada
@@ -293,7 +295,12 @@ Las dos matrices que intervienen en la Ecuación~\eqref{eq:teorema1} se definen 
 \label{eq:matrizA}
     A_{ij} = e_i^\top Q_j M e_j ,
 \end{equation}
-La Ecuación~\eqref{eq:matrizA} admite una lectura económica directa, ya que $A_{ij}$ es el tamaño de contrato que el agente $j$ querría mantener con el agente $i$ si no hubiese pagos, lo que se obtiene de evaluar la Ecuación~\eqref{eq:optimo} en $P=0$. En consecuencia, la entrada $(A-A^\top)_{ij}$ mide el desacuerdo entre las dos partes de la arista $(i,j)$ sobre el tamaño del contrato que cada una preferiría, y es ese desacuerdo el que el precio $P_{ij}$ debe reconciliar. Por su parte, $Z_F$ recoge la sensibilidad de ese desacuerdo ante cambios en los precios y se construye a partir de las matrices $B^{(i,j)} = e_i e_j^\top Q_i$ y $C^{(i,j)} = (B^{(i,j)} - B^{(j,i)}) - (B^{(i,j)} - B^{(j,i)})^\top$, tomando como filas de $Z_F$ los vectores $\mathrm{uvec}(C^{(i,j)})_F$ para cada par $(i,j) \in F$.
+La Ecuación~\eqref{eq:matrizA} admite una lectura económica directa, ya que $A_{ij}$ es el tamaño de contrato que el agente $j$ querría mantener con el agente $i$ si no hubiese pagos, lo que se obtiene de evaluar la Ecuación~\eqref{eq:optimo} en $P=0$. En consecuencia, la entrada $(A-A^\top)_{ij}$ mide el desacuerdo entre las dos partes de la arista $(i,j)$ sobre el tamaño del contrato que cada una preferiría, y es ese desacuerdo el que el precio $P_{ij}$ debe reconciliar. La matriz $Z_F$, por su parte, recoge cuánto cierra ese desacuerdo cada precio de la red. Se construye en dos pasos. Primero se define $B^{(i,j)} = e_i e_j^\top Q_i$, que aísla cómo responde la posición del agente $i$ hacia $j$ ante un cambio de precios. Después se combinan las de ambos lados del par en
+\begin{equation}
+\label{eq:matrizC}
+    C^{(i,j)} = \bigl(B^{(i,j)} - B^{(j,i)}\bigr) - \bigl(B^{(i,j)} - B^{(j,i)}\bigr)^\top ,
+\end{equation}
+y el vector $\mathrm{uvec}(C^{(i,j)})_F$ pasa a ser la fila de $Z_F$ correspondiente al par $(i,j)$. El sistema de la Ecuación~\eqref{eq:teorema1} tiene así una fila por cada arista permitida, y cada fila dice que el desacuerdo de esa arista debe quedar cerrado por el conjunto de precios de la red.
 
 El Teorema 1 muestra que existe un punto estable si y solo si $\mathrm{uvec}(A-A^\top)_F$ pertenece al espacio columna de $Z_F$. Cuando $Z_F$ tiene rango completo esa condición se satisface y la solución del sistema es única, lo que entrega un único punto estable. La Ecuación~\eqref{eq:teorema1} es, por lo tanto, el mecanismo que, dado un conjunto de creencias $(M,\Gamma,\Sigma)$, entrega el tamaño de contrato predicho por el modelo para cada par de agentes, y es el resultado que articula la calibración empírica desarrollada en el Capítulo~\ref{c3}.
 
@@ -326,7 +333,7 @@ El factor $\eta$ controla cuánto se avanza hacia el precio negociado en cada ro
 \label{eq:eta}
     \eta < \eta^* = \frac{2}{\lambda_{\max}} ,
 \end{equation}
-donde $\lambda_{\max}$ es el autovalor máximo de la matriz $(L^\dagger K)|_R$ construida a partir de las mismas matrices $Q_i$. Por debajo de ese umbral la convergencia es exponencial en el número de rondas, mientras que por encima el error de precio se amplifica en cada iteración y la negociación diverge.
+donde $\lambda_{\max}$ es el mayor autovalor de la matriz que describe cómo se propaga un error de precio de una ronda a la siguiente. Esa matriz se construye a partir de las mismas $Q_i$ de la Ecuación~\eqref{eq:optimo} y su forma explícita está en el Teorema 4 de \citeA{jalan_incentive-aware_2024}; lo que importa aquí es su interpretación. Si $\lambda_{\max}$ es grande, un desajuste de precios en un par se transmite amplificado al resto de la red, y por eso el paso $\eta$ debe ser más pequeño. Por debajo del umbral la convergencia es exponencial en el número de rondas; por encima, el error se amplifica en cada iteración y la negociación diverge.
 
 \subsection[La red de referencia de tres agentes]{La red de referencia de tres agentes (Ejemplo 5)}
 \label{c24:ejemplo5}
@@ -434,13 +441,15 @@ Sobre los primitivos de la Sección~\ref{c24:jalan}, la extensión agrega cuatro
 \item $\Psi_i^T$ y $\Psi_i^A$, las contrapartes permitidas en la red \textbf{Tradicional} y en la \textbf{Alternativa}. Que difieran es lo que habilita el arbitraje regulatorio, es decir llegar por una red a contrapartes que la otra prohíbe.
 \item $\tau \geq 0$, el \textbf{beneficio de transparencia} de la red Alternativa, que se suma de forma uniforme a los retornos obtenidos en ella.
 \item $\lambda_A \geq 0$, el \textbf{costo friccional} de usarla, cuadrático en la posición. \citeA{venegas_dual_network_2024} justifica esa forma cuadrática con el argumento de que volúmenes mayores generan costos más que proporcionales.
-\item $w_i^*$, la \textbf{exposición total} del agente, que es un dato y no una decisión.
+\item $\bar{w}_i \in \mathbb{R}^n$, la \textbf{exposición total} del agente, que es un dato y no una decisión. Su entrada $j$ es el tamaño total de la relación entre $i$ y $j$, sumando lo que se ejecuta en una red y en la otra.
 \end{itemize}
+
+Conviene advertir un punto de notación, porque es fuente habitual de confusión. En la Ecuación~\eqref{eq:optimo} el asterisco de $w_i^*$ marca una \emph{solución óptima}, es decir el resultado de resolver el problema. La exposición total de la extensión dual es otra cosa: un dato que se entrega antes de resolver. Por eso este trabajo la escribe $\bar{w}_i$, con barra y sin asterisco, reservando el asterisco para los óptimos.
 
 Ese último primitivo es el que cambia la naturaleza del problema. Cada agente reparte su exposición total entre ambas redes según la restricción de portafolio
 \begin{equation}
 \label{eq:particion}
-    w_i^* = w_i^T + w_i^A ,
+    \bar{w}_i = w_i^T + w_i^A ,
 \end{equation}
 de modo que lo único que el agente elige es $w_i^T$, y $w_i^A$ queda determinado por diferencia. En Jalan se decide \emph{cuánto} contratar; en la extensión dual el total ya viene dado y se decide \emph{por cuál red} se ejecuta.
 
@@ -452,20 +461,23 @@ La utilidad es la suma de una utilidad por red, cada una con su propio castigo p
 \max_{w_i^T} \quad & g_i^T(w_i^T,P) + g_i^A(w_i^A,P) \\[0.15cm]
 \text{con} \quad & g_i^T(w_i^T,P) = (w_i^T)^\top(\mu_i - Pe_i) - \gamma_i (w_i^T)^\top\Sigma_i w_i^T , \\[0.1cm]
 & g_i^A(w_i^A,P) = (w_i^A)^\top(\mu_i + \tau\mathbf{1} - Pe_i) - \gamma_i (w_i^A)^\top\Sigma_i w_i^A - \lambda_A\lVert w_i^A\rVert^2 , \\[0.15cm]
-\text{sujeto a} \quad & w_i^A = w_i^* - w_i^T, \\[0.05cm]
+\text{sujeto a} \quad & w_i^A = \bar{w}_i - w_i^T, \\[0.05cm]
 & w_i^T \text{ respeta } \Psi_i^T \quad\text{y}\quad w_i^A \text{ respeta } \Psi_i^A .
 \end{aligned}
 \end{equation}
+donde $\mathbf{1}$ es el vector de unos, de modo que $\tau\mathbf{1}$ suma el mismo beneficio de transparencia a todas las coordenadas de la red Alternativa, y $P^T$ y $P^A$ son las matrices de precios de cada red.
 
 \paragraph{La solución.}
-Sustituyendo la partición y expandiendo los términos cuadráticos, la utilidad queda en la forma cuadrática estándar $g_i(w) = C_i + w^\top a_i - w^\top H_i w$, con
+Sustituyendo la partición y expandiendo los términos cuadráticos, toda la utilidad queda en función de la única variable que se elige, $w = w_i^T$, en la forma cuadrática estándar $g_i(w) = C_i + w^\top a_i - w^\top H_i w$, con
 \begin{equation}
 \label{eq:dual-Ha}
     H_i = 2\gamma_i\Sigma_i + \lambda_A I ,
     \qquad
-    a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i w_i^* + 2\lambda_A w_i^* .
+    a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i \bar{w}_i + 2\lambda_A \bar{w}_i .
 \end{equation}
-La matriz $H_i$ admite lectura directa: el factor $2\gamma_i\Sigma_i$ aparece porque el riesgo se cobra dos veces, una en cada red, y $\lambda_A I$ porque la fricción recae sobre todas las coordenadas de la red Alternativa. El vector $a_i$ es el empuje neto hacia una red o la otra, y $H_i$ la resistencia a moverse. La condición de primer orden entrega entonces $w_i^{T*}$ en función de ambos, y $H_i$ es definida positiva siempre que $\gamma_i>0$, $\Sigma_i \succ 0$ y $\lambda_A \geq 0$, de modo que la solución es un máximo global único.
+El término $C_i$ reúne todo lo que no depende de $w$, es decir lo que el agente obtendría ejecutando la exposición entera en la red Alternativa; no influye en dónde está el máximo y por eso no vuelve a aparecer. La matriz identidad $I$ cumple aquí el papel de convertir el escalar $\lambda_A$ en una matriz que pueda sumarse a $2\gamma_i\Sigma_i$, sumando esa fricción a la diagonal.
+
+Las dos piezas que sí importan admiten lectura directa. En $H_i$, el factor $2\gamma_i\Sigma_i$ aparece porque el riesgo se cobra dos veces, una en cada red, y $\lambda_A I$ porque la fricción recae sobre todas las coordenadas de la red Alternativa. El vector $a_i$ es el empuje neto hacia una red o la otra, y $H_i$ la resistencia a moverse. La condición de primer orden entrega entonces $w_i^{T*}$ en función de ambos, y $H_i$ es definida positiva siempre que $\gamma_i>0$, $\Sigma_i \succ 0$ y $\lambda_A \geq 0$, de modo que la solución es un máximo global único.
 
 \paragraph{Consistencia con el modelo base.}
 La extensión recupera el modelo de \citeA{jalan_incentive-aware_2024} en tres casos límite: cuando $\lambda_A \to 0$ y $\tau = 0$, de modo que $H_i \to 2\gamma_i\Sigma_i$; cuando $\Psi^A$ desactiva todos los contratos, dejando una sola red activa; y cuando $\Psi^T = \Psi^A$, caso en que desaparece el arbitraje regulatorio y queda competencia puramente tecnológica entre infraestructuras.
