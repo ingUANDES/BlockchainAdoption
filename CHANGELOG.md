@@ -37,6 +37,17 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- Antecedente histórico del mandato de segundo piso en la Sección «Contexto
+  institucional» de
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex). El mandato
+  es una decisión institucional y no una prohibición legal, puesto que el artículo 20
+  del DFL 211 de 1960 faculta a CORFO para prestar sin exigir intermediación. CORFO
+  operó de primer piso hasta 1990 y cerró esa etapa con una pérdida del orden de tres
+  cuartos de la cartera, de modo que el escenario del Capítulo 4 tiene precedente. De
+  ahí se separan los dos motivos del mandato, a saber información y riesgo, y se
+  registra que la red Alternativa sólo remueve el primero. Fuentes nuevas en
+  [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib),
+  `foxley_segundo_piso_1998` y `chile_dfl211_1960`.
 - [`code/caballero/caballero_identificabilidad.py`](code/caballero/caballero_identificabilidad.py):
   productor versionado de `tab:rango-bipartita`, cuyas cifras estaban calculadas
   fuera del repositorio. Reproduce la tabla publicada y añade el resultado nuevo,
