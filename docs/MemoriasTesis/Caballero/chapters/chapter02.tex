@@ -327,7 +327,7 @@ $P(0) \leftarrow$ cualquier matriz antisimétrica \\
 \end{algorithm}
 
 Tres rasgos del Algoritmo~\ref{alg:negociaciones} importan para este trabajo. Primero, las actualizaciones son simultáneas, puesto que todos los pares calculan su precio $P'_{ij}$ usando la misma matriz $P(t)$ de la ronda anterior y no los precios recién revisados por sus vecinos. Segundo, cada par negocia bajo el supuesto de que el resto de la red permanece congelado, supuesto que deja de cumplirse apenas todos los pares se mueven a la vez, y es ese desajuste residual el que obliga a iterar hasta que desaparece en el punto fijo. Tercero, la información de la red completa alcanza a cada par con un retardo de exactamente una ronda, lo que explica que el procedimiento converja al mismo punto estable que resuelve el sistema centralizado del Teorema 1 sin que ningún agente necesite conocer las creencias de terceros.
-x1
+
 El factor $\eta$ controla cuánto se avanza hacia el precio negociado en cada ronda y no altera el punto al que se converge, sino la velocidad con que se llega a él y, por sobre cierto umbral, la posibilidad misma de converger. El Teorema 4 establece que la convergencia está garantizada para
 \begin{equation}
 \label{eq:eta}
