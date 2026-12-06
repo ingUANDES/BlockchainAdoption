@@ -61,6 +61,11 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- [`chapter05.tex`](docs/MemoriasTesis/Caballero/chapters/chapter05.tex): capítulo de
+  conclusiones y recomendaciones, que estaba vacío. Responde una por una las tres
+  preguntas de investigación, separa lo que el trabajo establece sobre el modelo de lo
+  que establece sobre el caso, y cierra con recomendaciones para quien continúe el
+  desarrollo, para cerrar la brecha de datos y para la discusión de política.
 - Secciones de comparación de resultados en
   [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex), que no existían.
   Contra Jalan, el contraste es sobre qué puede afirmarse de Sigma, dado que aquel estima
