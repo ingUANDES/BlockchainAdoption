@@ -7,13 +7,26 @@ Este capítulo describe el desarrollo metodológico de la validación empírica 
 modelo de redes duales presentado en el Capítulo~\ref{c2} y sigue el orden en
 que el trabajo se llevó a cabo. Se expone primero el enfoque general. A
 continuación se relata el estudio del marco de referencia, que delimitó el
-aporte propio, y la verificación de la implementación numérica sobre la que se
-apoya el ejercicio. Sigue la selección del caso real, el origen de la restricción que lo define y la
-formulación de sus dos redes, el levantamiento de las fuentes de datos, la
-declaración de los supuestos para las variables que ninguna fuente observa y el
-diagnóstico de factibilidad empírica, dentro del cual se establece qué parte de
-la matriz de covarianzas admite estimación y qué parte no. El capítulo cierra con
-el procedimiento de calibración y con las limitaciones detectadas.
+aporte propio, y se reconstruye el método de los dos ejercicios de los que este
+trabajo desciende, a saber la aplicación empírica sobre la red de comercio de la
+OCDE y el ejercicio numérico de la extensión dual. Sigue la verificación de la
+implementación sobre la que se apoya el ejercicio, que incluye la reproducción
+de los escenarios publicados. Vienen después la selección del caso real, el
+origen de la restricción que lo define y la formulación de sus dos redes, el
+levantamiento de las fuentes de datos, la declaración de los supuestos para las
+variables que ninguna fuente observa y el diagnóstico de factibilidad empírica,
+dentro del cual se establece qué parte de la matriz de covarianzas admite
+estimación y qué parte no. El capítulo cierra con el procedimiento de
+calibración, con la comparación entre esta metodología y la de sus dos
+referencias y con las limitaciones detectadas.
+
+Conviene anticipar el reparto entre este capítulo y el siguiente, ya que
+condiciona dónde buscar cada cosa. Aquí está todo el cómo, es decir de dónde
+salen los datos, qué supone el modelo donde no los hay y con qué herramientas se
+calcula. En el Capítulo~\ref{c4} están los resultados, su interpretación y su
+comparación con los que obtuvieron las dos referencias. Por esa razón las
+subsecciones de hallazgos de ambos ejercicios no aparecen en este capítulo sino
+en aquel, donde se contrastan con los propios.
 
 \section{Enfoque de la validación empírica}
 \label{c3:enfoque}
@@ -69,6 +82,113 @@ empírica de los primitivos. Las dos restantes, la incorporación de dinámica y
 de riesgo sistémico, quedan como trabajo futuro según la
 Sección~\ref{c1:alcances}.
 
+\section{El ejercicio empírico de referencia. El caso de la OCDE}
+\label{c3:ocde}
+
+\subsection{Qué pregunta responde el ejercicio}
+\label{c3:ocde-pregunta}
+
+La aplicación empírica del modelo invierte la relación habitual entre datos y teoría. Los datos no entran para alimentar un modelo que luego produce una red, sino que la red observada es el dato de entrada y lo que se infiere son las creencias de riesgo de los agentes, resumidas en la matriz de covarianzas $\Sigma$. Esa inversión es la razón de ser del ejercicio, ya que $\Sigma$ no es observable en ninguna fuente, mientras que la red de contratos sí lo es cuando existe un registro de transacciones bilaterales.
+
+El alcance de lo que puede inferirse está acotado de antemano. Según el resultado de no identificabilidad recogido en la Sección~\ref{c24:identificacion}, una red $W$ dada no permite separar la terna de creencias $(M,\Gamma,\Sigma)$, porque para cualquier par admisible de $\Gamma$ y $\Sigma$ existe un $M$ que reproduce exactamente la misma red, y esa ambigüedad persiste aunque se observen muchas redes generadas con los mismos $\Sigma$ y $\Gamma$. Por lo tanto el ejercicio no pretende recuperar las creencias completas, sino únicamente $\Sigma$ normalizada, bajo los supuestos de homogeneidad que se detallan más adelante.
+
+Esto explica por qué el conjunto de datos escogido es una red de comercio internacional y no, por ejemplo, una cartera de créditos. El método exige una magnitud bilateral que pueda leerse como el tamaño de un contrato entre dos partes, medida repetidamente en el tiempo sobre el mismo conjunto de agentes y disponible para prácticamente todos los pares posibles. El comercio bilateral cumple las tres condiciones de manera natural.
+
+\subsection{Los datos, su origen y su volumen}
+\label{c3:ocde-datos}
+
+Los datos provienen de las estadísticas de comercio internacional que publica la OCDE en su portal estadístico, y cubren el comercio bilateral entre 46 economías grandes, entre las que se incluyen las quince mayores del mundo por producto interno bruto. La medición es trimestral y abarca desde el primer trimestre de 2010 hasta el segundo trimestre de 2022, lo que equivale a 50 trimestres.
+
+La construcción del peso de cada arista merece atención porque es una decisión metodológica y no un detalle de formato. El peso del par $\{i,j\}$ se define como la suma de los flujos de $i$ hacia $j$ y de $j$ hacia $i$, de modo que la matriz $W$ resulta simétrica y hay una sola cifra por par, tal como exige el punto estable del modelo, en el que ambas partes acuerdan la misma cantidad. Dado que no existe registro de comercio de un país consigo mismo, la red no tiene lazos propios, y esa ausencia no se trata como dato faltante sino como arista prohibida, mediante la extensión de la Proposición~1 al caso de aristas prohibidas.
+
+El volumen resultante se puede precisar. Con 46 agentes hay 1.035 pares posibles, y con 50 trimestres se obtienen 49 matrices de diferencias $\Delta W(t)$, de manera que el estimador dispone de 50.715 observaciones de par por período frente a los 1.081 parámetros libres de $\Sigma$, es decir cerca de 47 observaciones por parámetro. Junto con el artículo, sus autores publican un material suplementario que contiene las matrices de diferencias y el código del ejercicio, y cuya revisión en el marco de este trabajo confirma las propiedades estructurales que el modelo supone, ya que las 49 matrices son exactamente simétricas y de diagonal nula, el 98,50~\% de las entradas fuera de la diagonal es distinto de cero, 959 de los 1.035 pares son no nulos en los 49 períodos y un solo par permanece en cero durante todo el horizonte. La red es, en la práctica, completa.
+
+La forma en que se obtuvieron esos datos importa tanto como su volumen, puesto que es el punto en que el caso de referencia y el caso chileno se separan desde el principio. En el caso de la OCDE la obtención se redujo a una única descarga desde un repositorio estadístico internacional que ya publica la información organizada como panel, con periodicidad uniforme, cobertura homogénea y una sola unidad de medida. No hubo que decidir qué cifra corresponde a cada celda ni reconciliar definiciones entre fuentes distintas, tarea que, como se verá en la Sección~\ref{c3:datos}, concentra buena parte del esfuerzo en el caso chileno.
+
+\subsection{El procedimiento aplicado a esos datos}
+\label{c3:ocde-procedimiento}
+
+El procedimiento, tal como está implementado en el material suplementario del artículo, se compone de cinco pasos encadenados.
+
+\begin{enumerate}
+    \item Construcción de la secuencia de redes $W(t)$ y de sus diferencias
+    $\Delta W(t)$ entre trimestres consecutivos.
+    \item Proyección de cada diferencia con las matrices $\Psi_i$ de la
+    topología, operación que anula las entradas correspondientes a aristas
+    prohibidas y que en este caso solo afecta a la diagonal.
+    \item Resolución del programa semidefinido de la Proposición~1, recogido en
+    la Ecuación~\eqref{eq:prop1}, sobre las 49 diferencias, usando el solver SCS
+    con cincuenta mil iteraciones, lo que según los propios autores toma del
+    orden de treinta minutos.
+    \item Regularización de la solución sumando $5\times 10^{-4}$ a la diagonal,
+    paso necesario porque el uso posterior de $\hat\Sigma$ requiere invertir una
+    matriz que el programa semidefinido tiende a devolver casi singular.
+    \item Uso de $\hat\Sigma$ en dos análisis, que son el estudio de su espectro
+    y el problema de detección de la fuente de un shock, este último resuelto a
+    partir de la inversa de $\Sigma\otimes I + I\otimes\Sigma$ y evaluado con 500
+    réplicas para cada tamaño de muestra.
+\end{enumerate}
+
+Es importante notar qué uso no se le da a $\hat\Sigma$ en el artículo. En ninguno de los dos análisis se la emplea como estimación puntual de la matriz de covarianzas verdadera, sino como insumo para una propiedad espectral y para una tasa de acierto relativa. Esa distinción, que en el artículo pasa inadvertida porque sus dos usos no la requieren, resulta decisiva para el presente trabajo, ya que calibrar el modelo con datos reales sí exige una estimación puntual de $\Sigma$ y no solo su espectro.
+
+Por esa razón el estimador fue sometido a una auditoría numérica propia, cuyo desarrollo completo se presenta en el Anexo~\ref{anexo:auditoria} y cuyo resultado se resume aquí. Al evaluar el programa semidefinido sobre paneles simulados bajo el propio Supuesto~1 del artículo, es decir generados por el mismo proceso que el método supone, el error relativo de la matriz estimada deja de descender alrededor de $0{,}39$ por mucho que se aumente el número de períodos observados, de modo que el estimador no converge a la matriz verdadera.
+
+El diagnóstico que distingue un sesgo del criterio de una falla del solucionador numérico es directo. Evaluando la propia función objetivo del programa semidefinido en la matriz estimada y en la matriz verdadera, la primera alcanza un valor menor que la segunda. Dicho de otro modo, el solucionador hace bien su trabajo, puesto que encuentra una matriz que minimiza el criterio mejor de lo que lo hace la respuesta correcta. Lo que ocurre es que ese criterio no tiene su mínimo en la matriz verdadera.
+
+El origen del problema está en la derivación del Apéndice A.11 del artículo. El criterio se obtiene maximizando la densidad posterior de la trayectoria de creencias $M(1),\dots,M(T)$ condicional en las redes observadas y en $\Sigma$, donde el término que vincula las redes con las creencias entra como función indicadora de la condición de punto estable. Al despejar $M$ en función de $W$ y sustituir, se obtiene un objetivo expresado en $\Sigma$, pero ese cambio de variable tiene un jacobiano que depende de la propia $\Sigma$ y que la derivación no incorpora. Omitirlo convierte al criterio en algo distinto de una verosimilitud en $\Sigma$, y su efecto es encoger la matriz estimada. Al reponer el término jacobiano, el error relativo desciende de forma sostenida hasta $0{,}12$ en el mismo experimento.
+
+Conviene precisar el alcance de este hallazgo, ya que no invalida ningún resultado del artículo. Los dos análisis que sus autores construyen sobre $\hat\Sigma$ dependen de su espectro y de una tasa de acierto relativa, y ninguno de los dos requiere que la matriz estimada sea insesgada. La corrección importa para este trabajo y no para aquel, precisamente por el uso distinto que cada uno le da a la misma matriz.
+
+
+\section{El ejercicio numérico del trabajo que se continúa}
+\label{c3:venegas-ejercicio}
+
+Entre el ejercicio de referencia y el levantamiento propio se sitúa la tesis de \citeA{venegas_dual_network_2024}, que es el antecedente inmediato de esta memoria y de la que proviene el modelo dual que aquí se aplica. Conviene examinarla con el mismo detalle, puesto que la distancia que separa a este trabajo de dicha tesis no es de la misma naturaleza que la que lo separa del artículo base. Frente al caso de la OCDE la diferencia está en el tipo de datos, ya que allá hay un panel completo y acá uno incompleto, mientras que frente al trabajo que se continúa la diferencia es anterior, puesto que en él no intervienen datos de ningún tipo.
+
+\subsection{Qué pregunta responde el ejercicio numérico}
+\label{c3:venegas-pregunta}
+
+La pregunta de dicha tesis es contrafactual y no descriptiva. Lo que se quiere establecer es cuánto bienestar destruye una restricción regulatoria de acceso y cuál de dos remedios lo restituye, es decir, si basta con introducir competencia dentro de la red restringida o si hace falta habilitar una red Alternativa que no cargue con dicha restricción.
+
+De esa formulación se sigue que el modelo se usa en la dirección opuesta a la del ejercicio de la OCDE. En aquel caso la red observada es el dato de entrada y las creencias de riesgo son la incógnita, mientras que aquí las creencias son el dato de entrada y la red es el resultado que se calcula. Ambos ejercicios descansan en el mismo punto estable del Teorema~1, recogido en la Ecuación~\eqref{eq:teorema1}, solo que lo recorren en sentidos contrarios. Por lo tanto el ejercicio de referencia inmediato no responde si el modelo describe una red real, sino qué predice el modelo cuando se lo alimenta con una configuración de creencias escogida de antemano.
+
+Esa distinción importa porque el presente trabajo necesita las dos direcciones encadenadas. Primero requiere la dirección inversa, para obtener $\Sigma$ desde la red efectivamente observada mediante la Proposición~1, y solo después la dirección directa, para calcular con esa $\Sigma$ el punto estable y las magnitudes de bienestar que el procedimiento de la Sección~\ref{c3:calibracion} contrasta con la evidencia del caso.
+
+\subsection{El origen de los números}
+\label{c3:venegas-datos}
+
+En dicha tesis no hay fuente de datos que describir, ya que los primitivos del modelo se fijan por estipulación. Para la configuración de tres agentes, la matriz de covarianzas y la de retornos esperados se heredan íntegras del Ejemplo~5 del artículo base, reproducidas en la Ecuación~\eqref{eq:ejemplo5-parametros}, y la aversión al riesgo se fija en la unidad para todos los agentes.
+
+Para la configuración de cuatro agentes, que incorpora un competidor del intermediario dentro de la misma red, ambas matrices se amplían agregando una fila y una columna casi idénticas a las del intermediario original, con una correlación de $0,99$ entre los dos. Esa cifra no proviene de ninguna medición, sino que es una decisión de diseño del experimento cuyo propósito es que los demás agentes perciban a ambos intermediarios como sustitutos cercanos, de manera que el escenario aísle el efecto de la competencia y nada más. Los dos parámetros propios del modelo dual, es decir la fricción de acceso a la red Alternativa y el beneficio de transparencia de la Ecuación~\eqref{eq:utilidad-dual}, también son exógenos y se recorren sobre el intervalo que va de cero a $0,5$, con el valor $0,15$ de fricción y transparencia nula como configuración de referencia.
+
+Dos consecuencias se siguen de ese origen. La primera es que los agentes son etiquetas genéricas, a saber, un banco nacional, un banco local, una empresa local y un entrante tecnológico, sin contraparte institucional identificable. La segunda es que el tamaño de contrato que el modelo devuelve carece de unidad monetaria, de modo que todos los resultados se enuncian como porcentajes y brechas relativas y ninguno como un nivel.
+
+Conviene dejar explícita la diferencia de origen, porque es la que separa a este ejercicio de los otros dos que el capítulo examina. El caso de la OCDE parte de una descarga desde un repositorio estadístico y el caso chileno de una reconstrucción documento a documento, es decir, ambos tienen una etapa de recolección que puede describirse y auditarse. El ejercicio de dicha tesis no tiene esa etapa, ya que sus parámetros no se obtuvieron de fuente alguna sino que fueron fijados por el propio autor para sostener el experimento numérico. Por lo tanto, no se trata de que sus datos sean de mala calidad o de cobertura incompleta, sino de que no son datos en el sentido de una magnitud medida sobre agentes reales.
+
+\subsection{El procedimiento aplicado}
+\label{c3:venegas-procedimiento}
+
+El procedimiento de dicha tesis se compone de cinco pasos.
+
+\begin{enumerate}
+    \item Fijación de los primitivos y de las matrices de acceso $\Psi_i$ que
+    definen cada escenario, en particular la prohibición del contrato directo
+    entre el primer y el tercer agente.
+    \item Ejecución de la negociación bilateral del Algoritmo~1, descrito en la
+    Sección~\ref{c24:algoritmo1}, hasta la convergencia del tamaño de contrato y
+    del vector de precios.
+    \item Evaluación de métricas sobre el punto estable alcanzado, que son el
+    volumen bilateral, las posiciones totales, la utilidad de cada agente, la
+    utilidad total del sistema y el reparto de rentas entre las partes.
+    \item Comparación de seis escenarios entre sí, que combinan tres o cuatro
+    agentes, presencia o ausencia de la restricción y red única o dual.
+    \item Barridos de sensibilidad sobre la fricción de acceso y sobre el
+    beneficio de transparencia.
+\end{enumerate}
+
+Interesa registrar qué clase de validación admite ese procedimiento, porque es el punto donde esta memoria interviene. En ningún momento se contrasta la red predicha con una red observada, dado que no hay ninguna red observada en el ejercicio. El control de calidad es de consistencia interna, ya que la configuración simétrica, en la que ambas redes operan con transparencia nula, fricción nula y sin restricciones, reproduce exactamente el resultado de red única, lo que verifica que la capa dual no introduce distorsiones por sí misma. Ese control es necesario pero no suficiente para sostener que el modelo describe un sistema financiero real, y es justamente el contraste externo faltante el que da sentido al objetivo de esta memoria. La reproducibilidad de la implementación que sustenta dichos pasos se examinó en la Sección~\ref{c3:auditoria}, cuyo resultado fue que el motor de red única es confiable y que la capa que acopla ambas redes carece de implementación publicada. Esa ausencia obligó a implementarla en el marco de este trabajo, y lo que se obtuvo al hacerlo se expone en la Sección~\ref{c3:venegas-dual}.
+
+
 \section{Verificación de la implementación de referencia}
 \label{c3:auditoria}
 
@@ -113,7 +233,7 @@ ya se realizó y se apoya en una batería propia de 62 pruebas automatizadas, to
 las cuales se superan, repartidas en 25 de la capa de acoplamiento, 21 del núcleo
 numérico corregido en los puntos que esta misma auditoría marcó como bloqueantes
 para calibrar con datos externos y 16 de la estructura de dos redes que declara la
-Sección~\ref{c3:estructura}. La Sección~\ref{c4:venegas-dual} reporta lo que se obtuvo con ella.
+Sección~\ref{c3:estructura}. La Sección~\ref{c3:venegas-dual} reporta lo que se obtuvo con ella.
 Las utilidades totales de los escenarios duales se reproducen al cuarto decimal,
 mientras que las cifras de reparto no se reproducen con los parámetros que la
 fuente declara, es decir la adopción de la red Alternativa, el volumen de cada
@@ -126,7 +246,200 @@ supuesto de precio único con la presencia de una arista prohibida.
 
 Conviene precisar que nada de esto refuta dicha tesis, cuyas cifras son correctas
 dentro de su propia contabilidad, según se explica en la
-Sección~\ref{c4:venegas-dual-tension}.
+Sección~\ref{c3:venegas-dual-tension}.
+
+\subsection{La reproducción de los escenarios de red única}
+\label{c3:venegas-reproduccion}
+
+Antes de contrastar estos resultados con datos corresponde verificar que la
+implementación los reproduce, puesto que de otro modo una discrepancia posterior
+entre el modelo y la evidencia no podría atribuirse al modelo en vez de a un
+error de código. La Tabla~\ref{tab:reproduccion-escenarios} compara las cifras publicadas
+con las que entrega la implementación auditada en la Sección~\ref{c3:auditoria},
+para los cuatro escenarios de referencia que el objetivo específico~2 del
+Capítulo~\ref{c1} pide reproducir. Las cuatro utilidades totales coinciden en sus
+cuatro decimales y la mayor diferencia de toda la tabla es de $0,0005$, magnitud
+atribuible al redondeo con que la fuente reporta sus cifras. El contrato directo
+entre el primer y el tercer agente se reproduce además como exactamente nulo en
+los dos escenarios con restricción y del orden de $1,03$ en los dos escenarios
+sin ella, lo que confirma que las matrices de acceso operan como corresponde.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Reproducción de los cuatro escenarios de referencia]{Cifras
+    publicadas por \citeA{venegas_dual_network_2024} y cifras obtenidas al
+    ejecutar la implementación auditada, para los cuatro escenarios de
+    referencia. Las magnitudes son adimensionales. Elaboración propia.}
+    \label{tab:reproduccion-escenarios}
+    \begin{tabular}{p{4.6cm}cccc}
+        \toprule
+         & \multicolumn{2}{c}{Utilidad total} & \multicolumn{2}{c}{Volumen bilateral} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        Escenario & publicada & reproducida & publicado & reproducido \\
+        \midrule
+        Tradicional con restricción, tres agentes & 0,7061 & 0,7061 & 0,822 & 0,8221 \\
+        Tradicional sin restricción, tres agentes & 1,4338 & 1,4338 & 1,976 & 1,9764 \\
+        Competencia con restricción, cuatro agentes & 1,0341 & 1,0341 & 1,351 & 1,3508 \\
+        Sin restricción, cuatro agentes & 1,7413 & 1,7413 & 2,372 & 2,3721 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La reproducción dejó ver además un detalle de implementación que la fuente no
+menciona. La configuración de cuatro agentes necesita del orden de ochocientas
+rondas de negociación bilateral para converger, mientras que con tres agentes
+bastan unas pocas decenas, y la razón es que la correlación de $0,99$ entre los
+dos intermediarios deja la matriz de covarianzas casi singular, con un valor
+propio menor de $0,01$. Con menos rondas las cifras se aproximan a las
+publicadas sin coincidir en el cuarto decimal, de modo que quien quiera repetir
+el ejercicio debe fijar un criterio de convergencia y no un número de rondas
+heredado del caso de tres agentes.
+
+
+\subsection{La reproducción de los escenarios duales}
+\label{c3:venegas-dual}
+
+Los escenarios duales merecen un tratamiento aparte, porque son los que sostienen
+el resultado central de dicha tesis y a la vez los únicos que su código publicado
+no permite reproducir. Para examinarlos hubo que implementar la capa que acopla
+ambas redes, tarea que la Sección~\ref{c3:auditoria} ya había identificado como
+propia de este trabajo. Conviene precisar que esa capa resultó más simple de lo
+que su nombre sugiere, puesto que CORFO y el intermediario participan solo en la
+red Tradicional y el banco solo en la Alternativa, de modo que el único agente
+que debe repartir su portafolio es la MiPyME, y su problema se resuelve como una
+corrida del mismo punto estable ya auditado, sin necesidad de un algoritmo de
+negociación nuevo.
+
+La Tabla~\ref{tab:reproduccion-dual} contrasta las cifras duales publicadas con
+las que entrega esa implementación, bajo los mismos valores de transparencia nula
+y fricción nula que la fuente declara para estos escenarios.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Reproducción de los escenarios duales]{Cifras duales publicadas por
+    \citeA{venegas_dual_network_2024} y cifras obtenidas con la implementación de
+    la capa de acoplamiento desarrollada en este trabajo, bajo transparencia y
+    fricción nulas. La adopción es la fracción del volumen bilateral que se canaliza
+    por la red Alternativa. Elaboración propia.}
+    \label{tab:reproduccion-dual}
+    \begin{tabular}{p{4.6cm}cccc}
+        \toprule
+         & \multicolumn{2}{c}{Utilidad total} & \multicolumn{2}{c}{Adopción de la red A} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        Escenario & publicada & reproducida & publicada & reproducida \\
+        \midrule
+        Dual simétrico, tres agentes & 1,434 & 1,4339 & 50,0~\% & 50,0~\% \\
+        Dual con restricción, tres agentes & 1,434 & 1,4339 & 72,4~\% & 81,6~\% \\
+        Dual con restricción, cuatro agentes & 1,741 & 1,7417 & 47,9~\% & 75,0~\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+El patrón que muestra esa tabla es el hallazgo de esta sección y conviene
+enunciarlo con cuidado. Las tres utilidades totales se reproducen al cuarto
+decimal, mientras que la adopción se reproduce únicamente en el escenario
+simétrico y falla en los dos escenarios con restricción. Esa división no es
+casual, ya que en el escenario simétrico ambas redes son indistinguibles y el
+reparto por mitades está forzado por la simetría, sin que intervenga nada
+propio del modelo dual. Los dos escenarios donde la adopción sí tiene contenido,
+que son aquellos en que la restricción hace que las redes dejen de ser
+equivalentes, son exactamente los que no se reproducen. Lo mismo ocurre con las
+demás magnitudes que miden el reparto, dado que el volumen de la red Tradicional
+se publica como $0,568$ y se reproduce como $0,411$, el de la red Alternativa se
+publica como $1,486$ y se reproduce como $1,826$, y el diferencial de precio
+promedio se publica como $0,059$ y se reproduce como $0,082$.
+
+\subsubsection{Por qué las utilidades se reproducen y el reparto no}
+\label{c3:venegas-dual-causa}
+
+La explicación de esa asimetría está en la propia construcción del modelo dual y
+puede enunciarse sin recurrir al álgebra, cuyo desarrollo queda en el
+Anexo~\ref{anexo:dual}.
+
+El modelo dual supone que el portafolio total de cada agente está dado de
+antemano, y lo toma del óptimo de red única sin restricciones. Lo que el agente
+decide no es cuánto contratar, sino cómo repartir entre ambas redes lo que ya
+tiene decidido contratar. Ahora bien, cuando el bienestar se evalúa sobre la
+exposición combinada del agente, es decir sobre la suma de lo que lleva a cada
+red, el resultado depende solo de ese portafolio total y no del reparto. Como el
+portafolio total es el mismo en todos los escenarios, la utilidad total también
+lo es, y por eso vale $1,434$ con tres agentes tanto en el caso simétrico como en
+el restringido, y $1,741$ con cuatro agentes. Esas cifras se reproducen porque no
+contienen información sobre la capa dual.
+
+De ahí se sigue una consecuencia que conviene declarar con precisión. La
+igualdad entre el bienestar del escenario dual restringido y el de la red única
+sin restricción, que dicha tesis presenta como recuperación completa del
+bienestar perdido, no es una predicción que el modelo genere sino una
+consecuencia aritmética de haber fijado el portafolio total en el valor que toma
+cuando no hay restricción. Dicho de otro modo, el resultado está contenido en el
+supuesto de partida. Esto no es una refutación del trabajo que se continúa,
+puesto que sus cifras son correctas dentro de su propia contabilidad y el
+ejercicio es internamente coherente si se acepta ese supuesto. Lo que establece
+el diagnóstico es algo más preciso, a saber que la recuperación completa es una
+propiedad del supuesto y no una predicción contrastable, de modo que determinar
+si el mecanismo opera en un sistema real exige justamente el contraste con datos
+que esta memoria se propone.
+
+\subsubsection{Una tensión en la contabilidad del riesgo}
+\label{c3:venegas-dual-tension}
+
+La reproducción dejó al descubierto, además, una tensión en la especificación del
+modelo dual que explica por qué el reparto no se reproduce. El problema está en
+cómo se contabiliza el riesgo cuando un agente divide su exposición entre dos
+redes, ya que la tesis necesita hacerlo de dos maneras distintas a la vez.
+
+Por una parte necesita evaluar el riesgo por separado en cada red, porque solo
+así el agente tiene un reparto óptimo interior del que pueda salir una cifra de
+adopción. Si en cambio el riesgo se evalúa sobre la exposición combinada, el
+término de riesgo queda fijo, dado que depende solo del portafolio total, y con
+fricción nula el problema del agente pasa a ser lineal en la fracción que lleva a
+cada red, de manera que el agente queda indiferente entre todos los repartos
+posibles y el reparto por mitades deja de poder derivarse.
+
+Por otra parte necesita evaluar el riesgo sobre la exposición combinada, porque
+es la única contabilidad bajo la cual el bienestar total iguala el valor de
+referencia de red única. Evaluándolo por separado el bienestar del escenario
+simétrico sube a $2,1507$ en vez de $1,4339$, y deja de ser invariante a la
+restricción, ya que cae a $1,7869$ cuando esta se activa.
+
+El origen de esa diferencia es intuitivo. Al partir una misma exposición en dos
+mitades y cobrarle riesgo a cada una por separado, se omite que ambas mitades
+están expuestas al mismo riesgo subyacente, de modo que parte del riesgo
+desaparece de la cuenta. La magnitud de esa omisión es máxima justamente cuando
+el reparto es por mitades, que es el reparto que el propio modelo elige, y vale
+$0,7169$ en el escenario simétrico. El Anexo~\ref{anexo:dual} entrega la
+expresión cerrada de esa brecha y muestra que su máximo está en el reparto
+parejo.
+
+La consecuencia práctica es que ninguna de las dos contabilidades produce por sí
+sola los dos resultados que la tesis reporta de manera conjunta, es decir el
+reparto entre redes y la igualdad del bienestar con la referencia de red única.
+
+\subsubsection{Una objeción al supuesto de precio único}
+\label{c3:venegas-dual-precio}
+
+Un tercer punto surgió al revisar la definición de asignación factible del modelo
+dual, que exige un mismo precio para una arista en ambas redes. Con la
+restricción inactiva ese supuesto no causa problemas. Con la restricción activa,
+en cambio, la implementación entrega para una misma arista dos cantidades
+distintas según desde qué extremo se la mire, con una discrepancia de $2,3$ por
+$10^{-1}$ frente a una tolerancia de convergencia de $7,7$ por $10^{-4}$, lo que
+no es un contrato sino dos. Dado que el punto estable del modelo exige que ambas
+partes acuerden la misma cantidad, el supuesto de precio único resulta
+incompatible con la presencia de una arista prohibida. Permitir que el precio
+difiera entre redes restaura la simetría y reduce la discrepancia a $2,5$ por
+$10^{-4}$, es decir al nivel de la tolerancia numérica.
+
+Conviene cerrar precisando el alcance de estos tres puntos. Ninguno altera las
+cifras de bienestar que dicha tesis publica, que se reproducen como muestra la
+Tabla~\ref{tab:reproduccion-dual}. Lo que afectan es qué puede concluirse de
+ellas, y en particular establecen que las cifras de reparto entre redes no son
+reproducibles con los parámetros declarados, de modo que este trabajo no puede
+apoyarse en ellas como referencia al calibrar el caso chileno.
+
 
 \section{Caso de aplicación. El programa Crédito Corfo Mipyme}
 \label{c3:caso}
@@ -259,6 +572,44 @@ Una formulación anterior de este trabajo modelaba la red Alternativa como el \e
 \section{Datos disponibles y método de obtención}
 \label{c3:datos}
 
+\subsection{Estrategia de búsqueda y fuentes recorridas}
+\label{c3:levantamiento-fuentes}
+
+La diferencia de partida con el caso de referencia es que no existe ningún repositorio que publique la red del programa como panel. El panel debió construirse documento a documento, y esa reconstrucción es en sí misma parte del resultado de este trabajo, porque delimita lo que la información pública permite afirmar. Se recorrieron cuatro familias de fuentes.
+
+\begin{enumerate}
+    \item Cuentas Públicas de CORFO entre 2014 y 2024, revisadas de forma
+    íntegra. De ahí se obtuvo el desembolso de CORFO hacia los intermediarios en
+    2019, 2020 y 2024, y la colocación de los intermediarios hacia las MiPyMEs en
+    2016, 2019, 2020, 2021, 2023 y 2024. La cifra de 2017 corresponde a
+    aprobación de líneas por parte del Comité Ejecutivo de Créditos y no a
+    desembolso efectivo, el documento principal de 2018 es un escaneo sin capa de
+    texto, y la Cuenta Pública de 2022 no reporta ninguna cifra monetaria del
+    programa.
+    \item Fichas de Monitoreo y Seguimiento de la Oferta Pública de DIPRES entre
+    2019 y 2024, junto con el Informe de Detalle de Programas Sociales de cierre
+    de 2021. Esta familia entrega la serie más completa del tramo entre CORFO y
+    los intermediarios, cubriendo desde 2017 hasta 2024 y además desagregada por
+    componente, es decir crédito, leasing y factoring.
+    \item Portal estadístico de la Comisión para el Mercado Financiero. La
+    revisión confirmó que la CMF no distingue el segmento MiPyME en sus series de
+    tasas, ya que la única segmentación disponible es por tramo de monto en
+    unidades de fomento, plazo y reajustabilidad. La serie más cercana a lo
+    requerido es la estructura de colocaciones comerciales por evaluación de
+    riesgo individual y grupal, disponible por banco desde febrero de 2019, que
+    sin embargo es saldo de cartera y no flujo de desembolso.
+    \item Portal de datos abiertos del Estado. La búsqueda programática con trece
+    términos distintos no arrojó ningún conjunto de datos del programa, dado que
+    la organización CORFO publica allí solo seis conjuntos, todos de 2012 y 2013 y
+    referidos a instrumentos distintos.
+\end{enumerate}
+
+De este levantamiento se sigue una consecuencia metodológica que conviene desarrollar, porque condiciona todo el análisis posterior. En un panel descargado de un repositorio estadístico, como el del caso de referencia, todas las celdas comparten origen, definición y unidad, de manera que el valor numérico basta por sí solo. En un panel reconstruido documento a documento eso deja de cumplirse por tres motivos simultáneos.
+
+El primero es que celdas contiguas pueden provenir de fuentes distintas, ya que una puede haberse obtenido de una Cuenta Pública y la siguiente de una ficha de DIPRES. El segundo es que celdas contiguas pueden medir conceptos distintos bajo la misma etiqueta, como ocurre con la cifra de 2017, que corresponde a aprobación de líneas y no a desembolso efectivo. El tercero es que una celda vacía resulta ambigua por sí misma, puesto que puede significar que el programa no operó ese año, que operó pero el documento no lo reportó, o que el documento existe pero no es legible, como sucede con el escaneo sin capa de texto de 2018.
+
+Por esas tres razones el estado de cada celda pasa a ser parte del dato y no un comentario sobre él. Cada observación del panel se registra junto con su fuente, la página en que aparece y una marca que distingue lo observado de lo faltante y de lo supuesto. Ese registro cumple dos funciones. Por una parte, impide que el análisis posterior trate como medición lo que en realidad es un supuesto, que es el riesgo concreto de trabajar con fuentes heterogéneas. Por otra, permite rastrear cualquier cifra del análisis hasta el documento y la página de los que proviene, lo que hace verificable el levantamiento sin necesidad de repetirlo.
+
 \subsection[Panel W12 (CORFO a Intermediario/IFNB)]{Panel $W_{12}$ (CORFO $\to$ Intermediario/IFNB)}
 \label{c3:panel-w12}
 
@@ -283,10 +634,36 @@ Ninguna de estas dos fuentes se distribuye junto con el código que acompaña a 
 
 El Anexo~\ref{anexo:fuentes} resume las fuentes consultadas y el insumo que aporta cada una.
 
+\subsection{El panel obtenido}
+\label{c3:levantamiento-panel}
+
+El panel resultante se muestra en la Figura~\ref{fig:panel-comparado}. Antes de leerlo conviene fijar sobre qué conjunto de aristas se mide la cobertura, porque no es único. La estructura de la Sección~\ref{c3:estructura} tiene tres pares posibles entre sus tres agentes. Dos de ellos están activos en ambas redes, a saber CORFO con el intermediario y el intermediario con la MiPyME, mientras que el tercero, el que une a CORFO con la MiPyME, solo existe en la red Alternativa, dado que el mandato de segundo piso lo prohíbe en la Tradicional.
+
+Sobre la grilla de nueve años y tres aristas hay seis celdas observadas de veintisiete. La arista que une a CORFO con la MiPyME está vacía por completo, y no por una omisión de registro sino porque el contrato está prohibido, de manera que esa fila no describe un dato faltante sino una ausencia estructural. Las dos aristas de la red Tradicional coinciden en 2019, 2020 y 2024, de los cuales solo 2019 y 2020 son años consecutivos.
+
+Conviene señalar que la Figura~\ref{fig:panel-comparado} se construyó sobre la especificación de cuatro agentes que la Sección~\ref{c3:estructura} documenta como descartada, de modo que su panel derecho muestra cinco aristas en lugar de tres. Las cifras del párrafo anterior corresponden a la especificación vigente, mientras que la figura se conserva porque su panel izquierdo, que compara período a período la cobertura con la del caso de la OCDE, no depende de esa diferencia.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_panel_ocde_vs_corfo.png}
+    \caption[Cobertura comparada de ambos paneles]{Cobertura del panel en ambos
+    casos. El panel izquierdo compara, período a período, la fracción de pares
+    con dato disponible. El panel derecho detalla la grilla del caso chileno, con
+    las celdas observadas en miles de millones de pesos y las celdas faltantes en
+    blanco. Las dos últimas filas de esa grilla corresponden a la extensión de
+    diseño y no a aristas de la especificación vigente del modelo dual.}
+    \label{fig:panel-comparado}
+\end{figure}
+
+El dato decisivo para el método no es sin embargo el número de celdas, sino el número de diferencias utilizables, ya que el estimador de la Proposición~1 opera sobre $W(t+1)-W(t)$ y una sola celda faltante elimina el período completo. Bajo ese criterio el recuento depende de qué red se considere. Tomando las dos redes en conjunto, que es el sistema sobre el que está definida $\Sigma$, no hay ninguna diferencia utilizable, ni en la especificación de tres aristas ni en la extensión de cinco, porque ningún año tiene completas todas sus aristas. Restringiendo la mirada a la red Tradicional por separado, que involucra únicamente a CORFO, al intermediario y a la MiPyME, hay exactamente una diferencia utilizable, que es la que va de 2019 a 2020, frente a los seis parámetros libres de la $\Sigma$ de tres agentes. Esa única diferencia tampoco alcanzaría aunque se dispusiera de muchas más, ya que el rango de la información en esa cadena es de 3 sobre 6, según se deriva en la Sección~\ref{c3:identificabilidad}.
+
+Los cuatro problemas de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
+
+
 \subsection{Obstáculos de comparabilidad detectados}
 \label{c3:obstaculos}
 
-El levantamiento descrito en la Sección~\ref{c4:levantamiento} dejó al descubierto cuatro problemas que afectan la comparabilidad de las cifras entre sí.
+El levantamiento descrito más arriba dejó al descubierto cuatro problemas que afectan la comparabilidad de las cifras entre sí.
 
 \begin{enumerate}
     \item Ambigüedad entre flujo y saldo. Las Cuentas Públicas reportan
@@ -559,7 +936,7 @@ por ambos parámetros y sus amplitudes.
 \section{Cómo se diferencia esta metodología de sus dos referencias}
 \label{c3:comparacion-metodo}
 
-El método descrito hasta aquí desciende de dos ejercicios previos y conviene declarar en qué se aparta de cada uno, ya que esas diferencias explican por qué el Capítulo~\ref{c4} puede afirmar unas cosas y no otras. El primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE, presentada en la Sección~\ref{c24:ocde}. El segundo es el ejercicio numérico con que \citeA{venegas_dual_network_2024} ilustra su extensión dual, cuyo carácter documenta la Sección~\ref{c24:ilustrativo}. La Tabla~\ref{tab:comparacion-metodo} reúne el contraste, mientras que el Capítulo~\ref{c4} lo desarrolla cifra por cifra en las Secciones~\ref{c4:venegas-contraste} y~\ref{c4:comparacion}.
+El método descrito hasta aquí desciende de dos ejercicios previos y conviene declarar en qué se aparta de cada uno, ya que esas diferencias explican por qué el Capítulo~\ref{c4} puede afirmar unas cosas y no otras. El primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE, cuyo método recoge la Sección~\ref{c3:ocde}. El segundo es el ejercicio numérico con que \citeA{venegas_dual_network_2024} ilustra su extensión dual, cuyo método recoge la Sección~\ref{c3:venegas-ejercicio} y cuyo carácter ilustrativo documenta la Sección~\ref{c24:ilustrativo}. La Tabla~\ref{tab:comparacion-metodo} reúne el contraste en sus términos generales, mientras que las dos subsecciones que siguen lo desarrollan dimensión por dimensión, la primera sobre los primitivos del modelo y la segunda sobre el panel de datos.
 
 \begin{table}[htbp]
 \centering
@@ -587,6 +964,148 @@ La primera es de \textbf{régimen de datos}. El ejercicio de la OCDE dispone de 
 La segunda es de \textbf{topología}, y es la más consecuente. La red de comercio no tiene aristas prohibidas, de modo que el estimador recupera $\Sigma$ por completo. La red del programa sí las tiene y además es bipartita, por lo tanto su límite de identificación es estructural y permanece aunque el panel crezca, según cuantifica la Sección~\ref{c3:identificabilidad}. Venegas no enfrenta este problema, no porque su topología lo evite sino porque su ejercicio no estima nada.
 
 La tercera es de \textbf{procedencia de los supuestos}. Venegas fija sus primitivos por completo, mientras que este trabajo ancla tres tasas en fuentes oficiales y declara el resto como supuesto con su rango. No obstante, conviene no exagerar esa ventaja, ya que las entradas más determinantes del resultado siguen siendo estipuladas, a saber la matriz de covarianzas, la fricción de acceso y el cierre del par directo. Entonces la diferencia con la referencia es de grado en este punto y no de naturaleza, mientras que en las dos anteriores sí lo es.
+
+\subsection{Qué cambia al reemplazar los parámetros por datos}
+\label{c3:venegas-contraste}
+
+La Tabla~\ref{tab:comparacion-venegas} contrasta, primitivo por primitivo, el
+tratamiento que recibe cada uno en dicha tesis y el que recibirá en este
+trabajo.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Comparación entre la tesis de referencia inmediata y este
+    trabajo]{Tratamiento de cada primitivo y de cada decisión de diseño en
+    \citeA{venegas_dual_network_2024} y en el presente trabajo.}
+    \label{tab:comparacion-venegas}
+    \begin{tabular}{p{3.2cm}p{4.4cm}p{5.6cm}}
+        \toprule
+        Primitivo o decisión & Tesis de referencia inmediata & Este trabajo \\
+        \midrule
+        Dirección de uso del modelo & directa, de creencias hacia red & inversa y luego directa, de red hacia creencias y de vuelta \\
+        Covarianza $\Sigma$ & matriz del Ejemplo~5, estipulada & inferida de los incrementos de la red con la Ecuación~\eqref{eq:prop1}, identificada solo en $\Sigma_{13}$ \\
+        Retornos esperados $M$ & matriz estipulada & anclada en tasas observadas, según las Secciones~\ref{c3:supuesto-w23} y \ref{c3:tasa-mercado} \\
+        Aversión al riesgo $\gamma_i$ & igual a uno en todo agente & igual a uno en todo agente \\
+        Fricción de acceso $\lambda_A$ & exógena, barrida entre cero y $0,5$ & anclada en la brecha de acceso de la Sección~\ref{c3:supuesto-lambda} \\
+        Transparencia $\tau$ & exógena, barrida entre cero y $0,5$ & no observable, se reporta por sensibilidad \\
+        Cuarto agente & entrante sintético, sustituto cercano del intermediario por construcción & banco comercial identificable, en la otra red y con fuente propia \\
+        Restricción de acceso & estipulada sobre el par uno y tres & institucional, derivada de la operación de segundo piso \\
+        Unidad del tamaño de contrato & adimensional & pesos chilenos \\
+        Criterio de validación & consistencia interna del marco dual & contraste con la red efectivamente observada \\
+        Datos requeridos & ninguno & panel por operación, según la Sección~\ref{c3:datos} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Esa tabla deja abierta una pregunta que conviene responder antes de pasar al levantamiento, a saber, cuál de los primitivos estipulados carga efectivamente con el resultado titular. Si fueran todos igualmente determinantes, reemplazarlos por datos exigiría identificar la matriz completa, cosa que el diagnóstico del Capítulo~\ref{c3} ya descartó. Un ejercicio propio sobre el escenario base permite acotarlo.
+
+El primer resultado de ese ejercicio es que la escala de $\Sigma$ no interviene. Al multiplicar la matriz por un factor positivo cualquiera, el tamaño de contrato del punto estable se divide exactamente por ese mismo factor, lo que concuerda con la propiedad de escalamiento que \citeA{jalan_incentive-aware_2024} establecen para este modelo, según la cual un aumento proporcional de la covarianza percibida contrae la red en la misma proporción. Las utilidades se comportan de igual modo, de manera que la pérdida de bienestar permanece en $50,75$~\% y la ganancia de volumen en $140,4$~\% para factores de $0,5$, de $2$ y de $10$. Los porcentajes que dicha tesis reporta son, por lo tanto, invariantes a la escala de las creencias de riesgo.
+
+El segundo resultado es que la forma sí interviene, y de manera concentrada. La Tabla~\ref{tab:sensibilidad-sigma13} muestra qué ocurre al variar únicamente la covarianza entre los dos agentes que la restricción separa, manteniendo el resto de la matriz fija y verificando en cada caso que siga siendo definida positiva. La pérdida de bienestar cae de $50,8$~\% a $20,0$~\% cuando esa covarianza baja de $0,75$ a $0,45$, y queda en $2,4$~\% cuando se anula. Dicho de otro modo, el costo que la restricción impone descansa casi por completo en una sola entrada de $\Sigma$, puesto que la restricción solo destruye bienestar en la medida en que impide un contrato que habría sido valioso para cubrir riesgo. Conviene no confundir este resultado con el de la Sección~\ref{c3:venegas-dual}, ya que aquél se refiere a cómo se recupera el bienestar mediante la red Alternativa, mientras que éste se refiere a cuánto bienestar destruye la restricción en primer lugar. Ambos apuntan en la misma dirección, puesto que uno muestra que la magnitud del daño depende de una sola covarianza y el otro que la magnitud de la reparación depende de un supuesto.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Sensibilidad del costo de la restricción]{Pérdida de bienestar que
+    provoca la restricción en el escenario base de tres agentes, al variar solo
+    la covarianza entre los dos agentes separados por ella. La última columna
+    recoge la adopción de la red Alternativa en la configuración dual, bajo
+    transparencia y fricción nulas. Elaboración propia con la implementación
+    auditada en la Sección~\ref{c3:auditoria} y con la capa de acoplamiento de
+    la Sección~\ref{c3:venegas-dual}. Las seis matrices son definidas positivas.}
+    \label{tab:sensibilidad-sigma13}
+    \begin{tabular}{ccccc}
+        \toprule
+        $\Sigma_{13}$ & Utilidad con & Utilidad sin & Pérdida & Adopción de \\
+         & restricción & restricción & de bienestar & la red A \\
+        \midrule
+        0,75 & 0,7061 & 1,4338 & 50,8~\% & 81,6~\% \\
+        0,60 & 0,7541 & 1,1025 & 31,6~\% & 68,5~\% \\
+        0,45 & 0,8111 & 1,0142 & 20,0~\% & 62,1~\% \\
+        0,30 & 0,8792 & 1,0008 & 12,2~\% & 57,8~\% \\
+        0,15 & 0,9611 & 1,0278 & 6,5~\% & 54,5~\% \\
+        0,00 & 1,0613 & 1,0879 & 2,4~\% & 52,1~\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+El mismo barrido, repetido en la configuración dual de dicha tesis, agrega dos
+cosas. La primera es que el bienestar del escenario dual
+coincide con la columna sin restricción en las seis filas, con una diferencia
+máxima de $1,2$ por $10^{-4}$ que es ruido de convergencia. Esa coincidencia es
+la identidad de la Sección~\ref{c3:venegas-dual} hecha visible a lo largo de todo
+el rango, puesto que la recuperación que el modelo dual exhibe no es otra cosa
+que el costo de la restricción leído al revés. La segunda, y es la que aporta
+información nueva, es que la adopción de la red Alternativa también se gobierna
+por esa misma entrada, ya que cae de $81,6$~\% a $52,1$~\% cuando la covarianza
+se anula, es decir que con creencias no correlacionadas entre los agentes
+separados por la restricción el reparto se acerca al que impondría la pura
+simetría y la red Alternativa deja de tener un papel propio.
+
+Conviene ser cuidadoso con el alcance de este resultado, puesto que todo lo
+anterior se calcula sobre la configuración de dicha tesis y no sobre la del caso
+chileno. En aquella configuración la red Alternativa vuelve a conectar al mismo
+par que la restricción separa, de modo que todo el valor recuperado pasa por esa
+arista y es natural que la covarianza de ese par gobierne el resultado. La red
+Alternativa del caso chileno no hace eso, ya que incorpora una contraparte
+distinta en lugar de restituir el contrato prohibido, dado que CORFO no
+participa en ella y el contrato directo con la MiPyME sigue ausente en ambas
+redes. Por lo tanto el hallazgo recién expuesto describe el mecanismo de la
+fuente y no debe trasladarse sin más al caso de aplicación, punto que se retoma
+al calibrar el caso.
+
+Conviene entonces cruzar este hallazgo con el diagnóstico de identificabilidad, y el resultado es de doble filo. En la configuración de dicha tesis la entrada que gobierna el resultado es la covarianza entre los dos agentes que no contratan entre sí, que es además la única que una red bipartita determina, según se argumenta en la Sección~\ref{c24:identificacion} y se cuantifica en la Sección~\ref{c3:identificabilidad}, ya que interviene en el residuo del estimador a través de las aristas vecinas aunque el contrato directo sea idénticamente nulo. Si el caso chileno heredara ese mecanismo, el déficit de rango no impediría pronunciarse sobre el resultado central, puesto que lo que queda sin identificar son las varianzas propias y las covarianzas a lo largo de las aristas observadas. Como se verá al calibrar el caso, sin embargo, ese traslado no se produce, y la entrada que allí gobierna el reparto resulta ser la covarianza entre las dos contrapartes de la MiPyME, que es una de las que la bipartición no determina.
+
+La contrapartida es una limitación sobre los niveles que conviene declarar aquí. Como la normalización de la Ecuación~\eqref{eq:prop1} fija la traza de $\Sigma$ en uno, la escala de la matriz estimada no queda determinada por los datos, y por la invariancia recién verificada el nivel del tamaño de contrato predicho hereda esa indeterminación. En consecuencia, el contraste entre el modelo calibrado y la red observada es concluyente sobre proporciones, es decir sobre brechas de bienestar y sobre el reparto de actividad entre ambas redes, pero no sobre el monto en pesos de un contrato individual, a menos que se fije la escala con una referencia externa al estimador.
+
+
+\subsection{Comparación del panel con el ejercicio empírico de referencia}
+\label{c3:comparacion-panel}
+
+La subsección anterior resuelve la comparación con el trabajo que se continúa, donde las dimensiones pertinentes son los primitivos del modelo, ya que allí no hay datos que comparar. Resta la comparación con el caso de la OCDE, cuyas dimensiones pertinentes son las del panel. La Tabla~\ref{tab:comparacion-ocde-corfo} resume ese contraste en los términos que el método vuelve relevantes.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Comparación entre el caso OCDE y el caso chileno]{Comparación entre
+    el ejercicio empírico de \citeA{jalan_incentive-aware_2024} y el panel
+    levantado para el programa Crédito Corfo Mipyme.}
+    \label{tab:comparacion-ocde-corfo}
+    \begin{tabular}{p{3.2cm}p{4.6cm}p{5.4cm}}
+        \toprule
+        Dimensión & Caso OCDE & Crédito Corfo Mipyme \\
+        \midrule
+        Agentes $n$ & 46, en una sola red & 3, los mismos en ambas redes \\
+        Pares posibles & 1.035 & 3 \\
+        Aristas admisibles & 1.035, solo se prohíbe el lazo propio & 2 en la red Tradicional y 3 en la Alternativa \\
+        Períodos & 50 trimestres entre 2010 y 2022 & 9 años entre 2016 y 2024 \\
+        Diferencias utilizables & 49 & 1 en la red Tradicional y 0 en ambas redes en conjunto \\
+        Celdas observadas & 50.715 de 50.715 & 6 de 27 \\
+        Entradas no nulas & 98,50 \% & no evaluable \\
+        Parámetros de $\Sigma$ & 1.081 & 6 \\
+        Ecuaciones por parámetro & 46,9 & 0,3 \\
+        Rango de la información & completo & 3 de 6 en la red Tradicional y 6 de 6 en la Alternativa \\
+        Identificación de $\Sigma$ & sí & parcial, solo la covarianza entre CORFO y la MiPyME \\
+        Peso de la arista & suma de los flujos en ambos sentidos & desembolso en un solo sentido \\
+        Medición & flujo comercial en una sola base & mezcla de flujo y saldo en cuatro bases distintas \\
+        Obtención & descarga única desde un repositorio estadístico & reconstrucción documento a documento \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+De esa comparación se desprenden tres diferencias, y conviene distinguirlas porque no son todas igualmente reparables.
+
+\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. Con registros mensuales entre enero de 2016 y diciembre de 2024, que son los que CORFO levanta internamente según la Sección~\ref{c3:ausencia-w23}, el panel pasaría de nueve observaciones anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa. Esos registros se solicitaron y la solicitud no obtuvo respuesta, por lo tanto esta diferencia es reparable en principio aunque no lo fue en la práctica.
+
+\paragraph{Diferencia de topología.} Es la decisiva y no se repara con más datos del mismo tipo. La red que entregan los registros de CORFO está formada por CORFO, por los intermediarios y por las MiPyMEs, y es bipartita, puesto que CORFO y las MiPyMEs quedan de un lado y los intermediarios del otro, sin ninguna arista dentro de cada lado, mientras que la red de la OCDE es prácticamente completa. En una red bipartita el residuo del estimador solo toca entradas de $\Sigma$ dentro de cada lado, de modo que ninguna cantidad de meses ni de intermediarios adicionales informa sobre el resto.
+
+Esa misma lectura explica cuál sería la vía de reparación, y es la que la Sección~\ref{c3:identificabilidad} cuantifica. Basta una arista que una a dos agentes del mismo lado para que la bipartición se rompa, y en esta topología hay exactamente una, a saber la que une a CORFO con la MiPyME. Agregarla lleva el rango de 3 a 6 sobre 6, y lo hace cualquiera sea el número de intermediarios. Es decir que la arista que repararía la identificación es la misma que el mandato de segundo piso prohíbe, de modo que el obstáculo de topología y el obstáculo institucional son el mismo obstáculo visto dos veces. El carácter bipartito de la red del programa es un aporte propio del presente trabajo y no una consecuencia enunciada en la fuente, dado que los resultados de identificación de dicho artículo se formulan para redes sin aristas prohibidas.
+
+\paragraph{Diferencia de homogeneidad de la medición.} El Supuesto~1 exige que la volatilidad de las creencias sea la misma en todas las aristas. En la red de la OCDE todas las aristas son comercio entre pares del mismo tipo, mientras que en el programa el tramo que va de CORFO hacia los intermediarios es administrado, porque las tasas las fija un comité y la asignación se hace por licitación, y por lo tanto no es un proceso de creencias de mercado. Este es el supuesto más frágil del traslado y debe declararse como tal.
+
+\paragraph{Diferencia en la ruta de estimación.} El Teorema~5 y la Proposición~1 son rutas alternativas entre sí, según la Sección~\ref{c24:identificacion}, y el traslado usa la segunda. La cantidad $m$ del Teorema~5 cuenta muestras de retornos con que cada agente estima su propia covarianza, mientras que el largo del panel $W(t)$ es el insumo de la Proposición~1, que estima una $\Sigma$ común a partir de los incrementos de la red observada. El caso de la OCDE dispone de ambas, en tanto que el del programa solo admite la segunda y con una única diferencia utilizable, según la Sección~\ref{c3:teorema5-aplicado}.
+
 
 \section{Limitaciones}
 \label{c3:limitaciones}

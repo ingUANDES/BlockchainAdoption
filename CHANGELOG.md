@@ -8,6 +8,16 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- Reparto entre los capítulos 3 y 4 según la distinción entre metodología y análisis.
+  Al Capítulo 3 pasan el método de los dos ejercicios de referencia, la verificación de la
+  implementación con la reproducción de los escenarios publicados, el levantamiento de
+  datos del caso chileno y las dos tablas de comparación metodológica. El Capítulo 4 queda
+  con los resultados propios primero, después las dos comparaciones de resultados, la
+  especificación descartada y el alcance. Afecta a
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y
+  [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex). Dieciséis
+  etiquetas `c4:` pasan a `c3:` y se actualizan sus referencias en los capítulos 2, 3 y 4
+  y en el anexo A.
 - [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex): se invierte la
   jerarquía de resultados. La corrida de tres agentes pasa a ser el resultado principal,
   con el costo del mandato y la fracción recuperada, mientras que la de cuatro agentes con
@@ -51,6 +61,13 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- Secciones de comparación de resultados en
+  [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex), que no existían.
+  Contra Jalan, el contraste es sobre qué puede afirmarse de Sigma, dado que aquel estima
+  y este no. Contra Venegas, el contraste es de magnitudes en `tab:comparacion-resultados`,
+  a saber 50,8 % de costo de la restricción frente a 49,9 % y 54,6 %, y recuperación
+  completa frente a dos tercios. Se excluyen las cifras de reparto de la fuente porque este
+  trabajo ya documenta que no se reproducen.
 - `umbral_de_signo` y `sigma_maxima_definida_positiva` en
   [`caballero_contrafactual_mandato.py`](code/caballero/caballero_contrafactual_mandato.py),
   que respaldan la tabla `tab:umbral-sigma` del Capítulo 4. Declaran el valor de
