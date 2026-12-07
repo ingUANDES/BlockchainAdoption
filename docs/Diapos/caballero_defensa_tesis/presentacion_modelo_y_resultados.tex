@@ -1,0 +1,464 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{MainRed}{RGB}{189,39,38}
+\definecolor{AlertRed}{RGB}{204,0,0}
+\definecolor{SafeGreen}{RGB}{0,100,0}
+\usecolortheme[named=MainRed]{structure}
+
+% --- estilos de las figuras de red
+\definecolor{AzulArista}{RGB}{31,95,168}
+\definecolor{GrisArista}{RGB}{141,150,158}
+\tikzset{
+  agente/.style={draw=black!80, line width=1pt, rounded corners=4pt,
+                 minimum width=2.1cm, minimum height=0.8cm,
+                 font=\small, fill=white, inner sep=2pt},
+  programa/.style={draw=GrisArista, line width=1.3pt},
+  prohibida/.style={draw=MainRed, line width=1.1pt, dash pattern=on 5pt off 3pt},
+  habilitada/.style={draw=AzulArista, line width=2.2pt},
+}
+\newcommand{\muestra}[1]{\tikz[baseline=-0.55ex]{\draw[#1] (0,0)--(0.75,0);}}
+
+\title[El modelo dual aplicado a CORFO]{El modelo dual de redes financieras aplicado al programa Crédito Corfo Mipyme}
+\subtitle{De Jalan a Venegas, y de Venegas al caso chileno}
+\author[Eduardo Caballero]{Eduardo Caballero \\ \small{Profesor guía Sebastián Cea}}
+\institute{Universidad de Los Andes}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================================
+\begin{frame}{La pregunta}
+
+Venegas muestra que una \textbf{segunda infraestructura} recupera el bienestar que una
+restricción regulatoria destruye. Lo muestra con parámetros ilustrativos.
+
+\vspace{0.6cm}
+\begin{center}
+\large
+¿Se sostiene ese resultado en un programa real, con datos medidos?
+\end{center}
+
+\vspace{0.6cm}
+El programa Crédito Corfo Mipyme tiene exactamente la estructura que el modelo necesita:
+una restricción regulatoria permanente, el \textbf{mandato de segundo piso}, que prohíbe
+a CORFO prestar directamente a la MiPyME.
+
+\vspace{0.4cm}
+\small
+Este trabajo calibra el modelo con cuatro tasas medidas de fuente oficial y responde
+cuánto bienestar deja sobre la mesa ese mandato, y cuánto recuperaría una infraestructura
+que permitiera el contrato directo.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Jalan: el problema de cada agente}
+
+Cada agente elige con quién contratar y cuánto, maximizando media--varianza:
+
+\begin{equation*}
+\max_{w_i} \quad w_i^\top(\mu_i - Pe_i) \;-\; \gamma_i\, w_i^\top \Sigma_i w_i
+\qquad \text{sujeto a } \Psi_i
+\end{equation*}
+
+\begin{itemize}
+\item $\mu_i$: lo que el agente espera ganar con cada contraparte
+\item $\Sigma_i$: el riesgo percibido y su correlación entre contrapartes
+\item $\gamma_i$: aversión al riesgo
+\item $\Psi_i$: \textbf{con quién puede contratar}
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{block}{La distinción que importa para este trabajo}
+Una \textbf{fricción} encarece una arista, y un precio suficientemente alto la vence.
+Una \textbf{restricción regulatoria} elimina la arista, y ningún precio la vence.
+Jalan la pone en $\Psi_i$, no en el costo.
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Jalan: la solución, y qué es $Q_i$}
+
+Imponiendo la restricción con $w_i = \Psi_i^\top x$ y despejando:
+
+\begin{equation*}
+w_i = Q_i\,(\mu_i - Pe_i),
+\qquad
+Q_i = \Psi_i^\top\bigl(2\gamma_i\,\Psi_i \Sigma_i \Psi_i^\top\bigr)^{-1}\Psi_i
+\end{equation*}
+
+\vspace{0.2cm}
+$Q_i$ es el \textbf{inverso del costo de riesgo} del agente, restringido a sus contrapartes
+permitidas. Convierte ganancias esperadas en tamaños de contrato:
+\[
+\text{posición} \;=\; \frac{\text{ganancia esperada}}{\text{costo de riesgo}}
+\]
+
+\begin{block}{Dos firmas, el ejemplo mínimo}
+Sin precio, la firma 1 quiere $1/4$ y la firma 2 quiere $3/2$. No coinciden, y el contrato
+no se forma. Con un precio de $5/3$ que la 2 le paga a la 1, \textbf{ambas quieren $2/3$}.
+$Q_i$ no cambió: lo que se movió fue el precio.
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Venegas: qué agrega al modelo}
+
+Dos redes sobre los mismos agentes, y una \textbf{restricción de portafolio}:
+\[
+w_i^* \;=\; w_i^T + w_i^A
+\]
+
+\begin{itemize}
+\item $w_i^*$, la exposición total, es un \textbf{dato}: lo único que se decide es el reparto
+\item $w_i^T$ es la única variable que el agente elige; $w_i^A$ queda por diferencia
+\item $\tau$: beneficio de transparencia de la red Alternativa
+\item $\lambda_A$: fricción de usarla, cuadrática en la posición
+\end{itemize}
+
+\vspace{0.3cm}
+Sustituyendo la partición, la utilidad queda en forma cuadrática estándar
+$g_i(w) = C_i + w^\top a_i - w^\top H_i w$, con
+
+\begin{equation*}
+H_i = 2\gamma_i\Sigma_i + \lambda_A I,
+\qquad
+a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i w_i^* + 2\lambda_A w_i^*
+\end{equation*}
+
+\small
+$H_i$ es la \emph{resistencia} (riesgo cobrado en las dos redes, más la fricción);
+$a_i$ es el \emph{empuje} hacia una red o la otra.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Venegas: la solución, y en qué se diferencia de Jalan}
+
+\begin{equation*}
+w_i^{T*} = Q_i^{\text{dual}}\,a_i
+\end{equation*}
+
+\begin{block}{La diferencia conceptual}
+En Jalan, $Q_i$ decide \textbf{el tamaño de cada contrato}.
+En Venegas, $Q_i^{\text{dual}}$ decide \textbf{el reparto entre redes} de una exposición
+total que ya viene dada.
+\end{block}
+
+\vspace{0.3cm}
+Los casos límite devuelven a Jalan:
+
+\begin{itemize}
+\item $\lambda_A \to 0$: desaparece la fricción y $H_i \to 2\gamma_i\Sigma_i$
+\item $\Psi^T = \Psi^A$: desaparece el arbitraje regulatorio
+\item $\tau = \lambda_A = 0$ y $\Psi^T = \Psi^A$: el modelo reparte 50\,\% a cada red
+\end{itemize}
+
+\vspace{0.2cm}
+\small
+Son el mismo modelo evaluado bajo supuestos de topología distintos.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Existencia, unicidad y cómo se llega al equilibrio}
+
+El mismo teorema sirve para los dos modelos: Venegas reemplaza $Q_i$ por $Q_i^{\text{dual}}$
+y el resto de la estructura no cambia.
+
+\begin{equation*}
+Z_F\,\mathrm{uvec}(P)_F \;=\; \mathrm{uvec}(A - A^\top)_F
+\end{equation*}
+
+\begin{itemize}
+\item $A - A^\top$ es el \textbf{desacuerdo} de cada par: lo que uno quiere menos lo que quiere el otro
+\item $Z_F$ dice \textbf{cuánto cierra ese desacuerdo} cada precio
+\item Existe un punto estable si los precios alcanzan para cerrarlos todos; es \textbf{único} si $Z_F$ tiene rango completo
+\end{itemize}
+
+\vspace{0.2cm}
+En la práctica se llega por \textbf{negociación bilateral}: se parte de cualquier $P$
+antisimétrica, cada agente calcula su óptimo, y el precio de cada par se corrige en la
+dirección que acerca ambos deseos, hasta que dejan de moverse.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Dos hallazgos de la auditoría del modelo}
+
+Al contrastar la tesis de Venegas contra el paper original de Jalan aparecieron dos
+diferencias. Ninguna afecta las cifras de este trabajo.
+
+\vspace{0.3cm}
+\textbf{1. El signo de la matriz $C$ del Teorema 1.}
+Jalan (arXiv:2212.06808v3, p.~33) la escribe con un \textbf{menos};
+la tesis la escribe con un \textbf{más}.
+Verificado sobre el Ejemplo 5: con el menos, $Z_F$ reproduce los precios del punto estable;
+con el más, no. Con el más $C$ queda simétrica, y su traza contra una $P$ antisimétrica es
+idénticamente cero.
+
+\vspace{0.3cm}
+\textbf{2. La forma cerrada de $Q^{\text{dual}}$ con restricción.}
+No resuelve el problema restringido: falla en 5 de 5 ensayos aleatorios, y no es siquiera
+múltiplo del óptimo. Sin restricción, entrega exactamente el doble.
+
+\begin{block}{Por qué no afecta este trabajo}
+La implementación \textbf{no programa esa fórmula}: reduce el problema dual a una corrida
+del motor de Jalan, que construye $Q = \Psi^\top(2\gamma\,\Psi\Sigma\Psi^\top)^{-1}\Psi$,
+idéntico a la forma corregida.
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{El programa es el escenario de Venegas}
+
+Venegas nombra a sus tres agentes National Bank, Local Bank y Local Firm, y prohíbe el
+contrato directo entre el primero y el tercero. El mapeo con el programa es uno a uno:
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Venegas & Crédito Corfo Mipyme \\
+\midrule
+National Bank (firma 1) & CORFO \\
+Local Bank (firma 2) & Intermediario financiero no bancario \\
+Local Firm (firma 3) & MiPyME \\
+$W_{13} = 0$ prohibido & mandato de segundo piso \\
+Red Alternativa sin restricción & infraestructura de crédito verificable \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+\begin{center}
+\large
+No es una aproximación: es \textbf{su misma estructura, con datos chilenos}.
+\end{center}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Las dos redes}
+
+\begin{center}
+{\small\textbf{Red Tradicional: el programa, como opera hoy}}\\[0.12cm]
+\begin{tikzpicture}
+  \node[agente] (c) at (0,0)   {CORFO};
+  \node[agente] (i) at (3.5,0) {IFNB};
+  \node[agente] (m) at (7.0,0) {MiPyME};
+  \draw[programa]  (c) -- (i);
+  \draw[programa]  (i) -- (m);
+  \draw[prohibida] (c.south) .. controls (2.3,-1.55) and (4.7,-1.55) .. (m.south);
+\end{tikzpicture}
+
+\vspace{0.30cm}
+{\small\textbf{Red Alternativa: una infraestructura de crédito verificable}}\\[0.12cm]
+\begin{tikzpicture}
+  \node[agente] (c) at (0,0)   {CORFO};
+  \node[agente] (i) at (3.5,0) {IFNB};
+  \node[agente] (m) at (7.0,0) {MiPyME};
+  \draw[programa]   (c) -- (i);
+  \draw[programa]   (i) -- (m);
+  \draw[habilitada] (c.south) .. controls (2.3,-1.55) and (4.7,-1.55) .. (m.south);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.10cm}
+\begin{center}
+\footnotesize
+\muestra{prohibida}~Prohibida por el mandato \quad
+\muestra{habilitada}~La misma arista, habilitada \quad
+\muestra{programa}~Contratos del programa
+
+\vspace{0.12cm}
+La roja y la azul son \textbf{el mismo par}: de su migración sale toda la recuperación.
+\end{center}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{La calibración}
+
+\small
+\begin{center}
+\begin{tabular}{llp{6.2cm}}
+\toprule
+Parámetro & Valor & Fuente \\
+\midrule
+$r_w$, mayorista CORFO a IFNB & 4,23\,\% & DIPRES, Informe de Detalle, cierre 2021 \\
+$r_s$, del IFNB a la MiPyME & 18,7\,\% & CORFO, Informe Público 2020, ponderado por monto \\
+$r_m$, tasa de mercado & 12,68 y 14,03\,\% & ELE-7, mediana ponderada por tramo \\
+$\lambda_A$, fricción de la red A & 0,13 a 0,40 & ELE-5, rango de adopción digital \\
+\midrule
+$\delta$, excedente de la MiPyME & 0 & Criterio de la empresa marginal \\
+$v$, valoración de política & 0 & Acordado en reunión \\
+$\tau$, transparencia & 0 & Caso conservador; no afecta el titular \\
+$\gamma_i$, aversión al riesgo & 1 & Versión homogénea \\
+$\Sigma$, matriz de riesgo & dos variantes & \textbf{Estipulada}: se defiende el signo y el orden \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\footnotesize
+Cuatro tasas medidas contra fuente primaria. Los dos parámetros no medidos, $\lambda_A$ y
+$\Sigma$, se reportan como rango y no como valor.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Resultado 1: cuánto cuesta el mandato}
+
+La brecha entre el bienestar sin restricción y con ella. \textbf{No usa la capa dual ni
+ningún parámetro no observable}, y por eso es lo más firme del ejercicio.
+
+\vspace{0.4cm}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Estructura de riesgo & Costo del mandato \\
+\midrule
+$\Sigma(\text{CORFO},\text{MiPyME}) = -0,20$ & 37,1\,\% \\
+Equicorrelada & 44,8\,\% \\
+Por ciclo & 51,4\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+\begin{center}
+\large
+El mandato de segundo piso deja sobre la mesa
+\textbf{entre un tercio y la mitad} del bienestar alcanzable.
+\end{center}
+
+\vspace{0.3cm}
+\footnotesize
+La cifra es prácticamente igual en los cuatro tramos de tasa, con 0,03 puntos de variación,
+porque es un cociente donde el nivel de las tasas se cancela.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Resultado 2: cuánto recupera la red Alternativa}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.6cm, height=5.6cm, axis lines=left,
+  xlabel={Fricción de la red Alternativa, $\lambda_A$},
+  ylabel={Bienestar recuperado (\%)},
+  xmin=0, xmax=0.9, ymin=-40, ymax=108,
+  xtick={0,0.2,0.4,0.6,0.8}, ytick={-40,-20,0,20,40,60,80,100},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={draw=none, font=\scriptsize, at={(0.98,0.97)}, anchor=north east},
+  legend cell align=left,
+]
+  \fill[AzulArista!12]  (axis cs:0.127,-40) rectangle (axis cs:0.403,106);
+  \fill[MainRed!25]     (axis cs:0.765,-40) rectangle (axis cs:0.793,106);
+  \draw[gray!60]        (axis cs:0,0) -- (axis cs:0.9,0);
+  \addplot[AzulArista, line width=1.3pt] coordinates {
+    (0.0000,100.00) (0.0600,91.00) (0.1200,82.32) (0.1800,73.91) (0.2400,65.72) (0.3000,57.73)
+    (0.3600,49.91) (0.4200,42.23) (0.4800,34.67) (0.5400,27.21) (0.6000,19.85) (0.6600,12.57)
+    (0.7200,5.36) (0.7800,-1.79) (0.8400,-8.88) (0.9000,-15.93)};
+  \addlegendentry{Equicorrelada}
+  \addplot[orange!85!black, line width=1.3pt] coordinates {
+    (0.0000,100.00) (0.0600,91.32) (0.1200,82.94) (0.1800,74.80) (0.2400,66.89) (0.3000,59.16)
+    (0.3600,51.58) (0.4200,44.14) (0.4800,36.82) (0.5400,29.60) (0.6000,22.46) (0.6600,15.41)
+    (0.7200,8.43) (0.7800,1.51) (0.8400,-5.35) (0.9000,-12.17)};
+  \addlegendentry{Por ciclo}
+  \addplot[teal!75!black, line width=1.3pt] coordinates {
+    (0.0000,100.00) (0.0600,91.71) (0.1200,83.58) (0.1800,75.59) (0.2400,67.73) (0.3000,59.97)
+    (0.3600,52.32) (0.4200,44.74) (0.4800,37.24) (0.5400,29.81) (0.6000,22.44) (0.6600,15.11)
+    (0.7200,7.84) (0.7800,0.61) (0.8400,-6.59) (0.9000,-13.74)};
+  \addlegendentry{$\Sigma(C,M) = -0{,}20$}
+  \node[AzulArista, font=\scriptsize, align=center] at (axis cs:0.265,96)
+       {rango defendible\\ 0,13 a 0,40};
+  \node[MainRed, font=\scriptsize, align=center] at (axis cs:0.655,36)
+       {se anula\\ en 0,77};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.25cm}
+\footnotesize
+Entre 44\,\% y 82\,\% según la fricción de adopción. La fricción a la que la recuperación
+se anula está muy por encima del rango defendible.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{La condición que hay que declarar}
+
+El resultado anterior vale mientras la covarianza entre CORFO y la MiPyME no sea muy alta:
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Fricción $\lambda_A$ & La recuperación se anula sobre \\
+\midrule
+0,128 & $\Sigma(C,M) = 0,883$ \\
+0,243 & $\Sigma(C,M) = 0,788$ \\
+0,403 & $\Sigma(C,M) = 0,661$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+Las dos variantes que adopta el trabajo, $0,30$ y $-0,20$, están holgadamente dentro de la
+región positiva.
+
+\begin{block}{Y tiene lectura económica}
+A mayor covarianza, el contrato directo que la red Alternativa habilita es \textbf{más
+grande}; como la fricción es cuadrática en la posición, su costo crece más rápido que el
+beneficio. La infraestructura rinde cuando CORFO y la MiPyME \textbf{no} están ya muy
+correlacionados.
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Lo que fue difícil, y lo que queda abierto}
+
+\textbf{Lo que no fue calibrar}
+\begin{itemize}
+\item El diagnóstico de topología: por qué la capa dual no corre sobre cualquier red, y qué
+      condición tiene que cumplir el programa para admitirla
+\item El diagnóstico de identificabilidad: la red bipartita del programa no permite estimar
+      $\Sigma$, y eso no se arregla con más datos
+\item La auditoría del modelo, que devolvió los dos hallazgos contra el paper original
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Lo que queda abierto}
+\begin{itemize}
+\item $\Sigma$ sigue estipulada; se reporta como rango con el umbral declarado
+\item $\tau$ no está medido; se reporta su efecto sobre el volumen, no sobre el bienestar
+\item Las utilidades por agente no son reproducibles: las ecuaciones publicadas determinan
+      el diferencial $P^T - P^A$, no $P^T$ por separado
+\item La tasa a la que CORFO prestaría directo no existe en ninguna fuente; el cierre
+      adoptado mueve el resultado en 0,1 puntos
+\end{itemize}
+
+\end{frame}
+
+\end{document}
