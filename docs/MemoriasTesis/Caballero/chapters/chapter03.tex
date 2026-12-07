@@ -305,11 +305,20 @@ el resultado central de dicha tesis y a la vez los únicos que su código public
 no permite reproducir. Para examinarlos hubo que implementar la capa que acopla
 ambas redes, tarea que la Sección~\ref{c3:auditoria} ya había identificado como
 propia de este trabajo. Conviene precisar que esa capa resultó más simple de lo
-que su nombre sugiere, puesto que CORFO y el intermediario participan solo en la
-red Tradicional y el banco solo en la Alternativa, de modo que el único agente
-que debe repartir su portafolio es la MiPyME, y su problema se resuelve como una
-corrida del mismo punto estable ya auditado, sin necesidad de un algoritmo de
-negociación nuevo.
+que su nombre sugiere, puesto que el reparto entre ambas redes se reduce a una
+corrida del mismo punto estable ya auditado, mediante un cambio de variable que
+absorbe la fricción dentro de la matriz de riesgo, sin necesidad de un algoritmo
+de negociación nuevo.
+
+Corresponde registrar, no obstante, un punto sobre el alcance de esa
+simplificación. Bajo el encuadre de tres agentes que este trabajo adopta, la red
+Alternativa va sin restricciones, de modo que el reparto alcanza a los tres
+agentes y no solo a la MiPyME. Una formulación anterior, con un banco de mercado
+como cuarto agente, dejaba a la MiPyME como único agente que repartía su
+portafolio, ya que CORFO y el intermediario participaban solo en la red
+Tradicional y el banco solo en la Alternativa. Esa simplificación ya no aplica, y
+la Sección~\ref{c4:prediccion-reparto} documenta por qué se abandonó aquella
+partición.
 
 La Tabla~\ref{tab:reproduccion-dual} contrasta las cifras duales publicadas con
 las que entrega esa implementación, bajo los mismos valores de transparencia nula

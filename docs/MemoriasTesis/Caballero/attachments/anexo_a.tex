@@ -33,8 +33,14 @@ $Z_F$ & Matriz de coeficientes del sistema de precios de la Ecuación~\eqref{eq:
 $\eta$ & Factor de amortiguación del algoritmo de negociación bilateral, Ecuación~\eqref{eq:eta} \\
 $\lambda_A$ & Parámetro de fricción de acceso a la red Alternativa (modelo dual) \\
 $\tau$ & Parámetro de transparencia o fricción del modelo dual \\
+$w_i^*$ & Exposición total del agente $i$ en el modelo dual. Es un dato y corresponde a su óptimo de red única sin restricciones \\
+$w_i^T$, $w_i^A$ & Posición del agente $i$ en la red Tradicional y en la Alternativa, con $w_i^* = w_i^T + w_i^A$ \\
+$r_w$ & Tasa mayorista anual que CORFO cobra al intermediario \\
+$r_s$ & Tasa anual que el intermediario cobra a la MiPyME bajo el programa \\
+$r_m$ & Tasa de mercado anual que enfrenta la MiPyME fuera del programa \\
+$g$ & Ganancia neta de la MiPyME en el crédito del programa, es decir $\rho - r_s$ \\
 $m$ & Número de observaciones históricas por agente para estimar $\Sigma_i$ \\
-$n$ & Número de agentes de la red. En el caso de aplicación, $n=4$ \\
+$n$ & Número de agentes de la red. En el caso de aplicación, $n=3$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -59,12 +65,20 @@ Cuentas Públicas Participativas de CORFO, colección 2014--2024 & Público &
 Monto de préstamos de CORFO a los IFNB ($W_{12}$) para 2019, 2020 y 2024, y
 cifra de colocaciones del programa antecesor Microcrédito para 2016 \\
 DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 & Público &
-Tasa de interés mayorista CORFO$\to$IFNB, de 4,23\% a 4,73\% anual \\
+Tasa de interés mayorista CORFO$\to$IFNB ($r_w$), de 4,23\% a 4,73\% anual \\
+Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
+Tasa que cada intermediario cobra a la empresa beneficiaria, de la que salen las
+dos agregaciones ponderadas por monto que fijan $r_s$, a saber 18,68\% con los
+cuatro intermediarios no microfinancieros y 31,63\% con los siete que publican
+tasa \\
 DIPRES, ficha de Monitoreo 2021 del programa & Público &
-Spread de la tasa a cliente final respecto del benchmark de mercado ACHEF/EFA \\
+Spread de la tasa a cliente final respecto del benchmark de mercado ACHEF/EFA.
+Sustentaba la derivación indirecta de $r_s$ que la Sección~\ref{c3:supuesto-w23}
+descarta, y no alimenta la corrida \\
 ELE-7, microdatos \texttt{ele7-full.csv} & Público &
 Tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por
-tamaño de empresa, empleada como aproximación de $M_{34}$ \\
+tamaño de empresa, empleada como $r_m$, la tasa de mercado que enfrenta la
+MiPyME fuera del programa \\
 ELE-7, informe oficial de resultados & Público &
 Tasa de rechazo condicional a la solicitud de crédito por tamaño de empresa,
 empleada como ancla del supuesto sobre $\lambda_A$ \\
