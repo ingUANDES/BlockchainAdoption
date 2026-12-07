@@ -8,6 +8,15 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- Preguntas de investigación reformuladas en
+  [`chapter01.tex`](docs/MemoriasTesis/Caballero/chapters/chapter01.tex). Las tres
+  originales presuponían que el caso instanciaba el mecanismo bajo la partición anterior,
+  que el Capítulo 3 mostró que no lo hacía. Las cuatro nuevas preguntan por las condiciones
+  estructurales del mecanismo, por qué predicciones sobreviven a la calibración, por qué
+  parte de los primitivos admite estimación y por la sensibilidad a los parámetros no
+  observados. Un párrafo deja constancia del cambio y de su razón. El tercer objetivo
+  específico se ajusta en el mismo sentido. El Capítulo 5 pasa a responder las cuatro y el
+  Capítulo 4 actualiza el mapeo de su sección de alcance.
 - Reparto entre los capítulos 3 y 4 según la distinción entre metodología y análisis.
   Al Capítulo 3 pasan el método de los dos ejercicios de referencia, la verificación de la
   implementación con la reproducción de los escenarios publicados, el levantamiento de

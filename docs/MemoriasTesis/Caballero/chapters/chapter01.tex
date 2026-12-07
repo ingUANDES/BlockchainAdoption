@@ -31,29 +31,46 @@ Aplicar un modelo de redes financieras a datos reales para evaluar cambios en bi
 \begin{enumerate}
     \item Determinar si los primitivos del modelo de \citeA{venegas_dual_network_2024}, esto es, las creencias de retorno, las matrices de covarianza y los coeficientes de aversión al riesgo, pueden calibrarse con la información pública disponible sobre el programa Crédito Corfo Mipyme.
     \item Reproducir numéricamente los resultados que \citeA{venegas_dual_network_2024} publica, de modo que una discrepancia posterior entre el modelo y los datos reales no pueda atribuirse a un error de implementación. Dichos resultados corresponden a cuatro escenarios de referencia, a saber, la red de tres agentes con y sin la restricción regulatoria, y la red de cuatro agentes que incorpora un intermediario competidor, también en sus dos variantes.
-    \item Calibrar el modelo con los datos levantados del programa y contrastar sus predicciones de bienestar y de reparto de actividad entre la red Tradicional y la red Alternativa con la evidencia efectivamente observada.
+    \item Calibrar el modelo con los datos levantados del programa, cuantificar sus predicciones de bienestar bajo los supuestos que las variables no observadas exigen, y establecer qué parte de esas predicciones admite contraste con evidencia observada y qué parte no.
 \end{enumerate}
 
 \section{Preguntas de investigación}
 \label{c1:preguntas}
 
-Con base en el marco de \citeA{venegas_dual_network_2024} y bajo el enfoque empírico descrito en el Capítulo~\ref{c3}, este trabajo busca responder tres preguntas que el modelo original, calibrado solo con parámetros ilustrativos, no puede responder por sí mismo.
+Con base en el marco de \citeA{venegas_dual_network_2024} y bajo el enfoque empírico descrito en el Capítulo~\ref{c3}, este trabajo busca responder cuatro preguntas que el modelo original, calibrado solo con parámetros ilustrativos, no puede responder por sí mismo.
 
 \begin{enumerate}
-    \item ?`En qué medida persiste la recuperación de bienestar que predice el
-    modelo de \citeA{venegas_dual_network_2024} cuando sus primitivos, las
-    creencias de retorno y las matrices de covarianza, se calibran con datos
-    reales del programa Crédito Corfo Mipyme en lugar de los parámetros
-    ilustrativos originales?
-    \item ?`Es consistente el reparto de actividad entre la red Tradicional y
-    la red Alternativa que predice el modelo una vez calibrado con el reparto
-    efectivamente observado en el programa?
-    \item ?`Cómo se distribuyen, una vez calibrado el modelo con datos reales
-    del programa, las ganancias de bienestar entre los agentes de la red, y
-    coincide esa distribución con la que predice el modelo teórico?
+    \item ?`Bajo qué condiciones estructurales opera el mecanismo de
+    recuperación de bienestar de la extensión dual de
+    \citeA{venegas_dual_network_2024} sobre un caso real, y las satisface el
+    programa Crédito Corfo Mipyme?
+    \item ?`Cuáles de las predicciones del modelo se sostienen al reemplazar
+    los parámetros ilustrativos por datos reales del programa, y cuáles no?
+    \item ?`Qué parte de los primitivos del modelo admite estimación con la
+    información que el programa genera, qué parte no, y de qué depende ese
+    límite?
+    \item ?`Cómo depende la recuperación de bienestar de los parámetros que
+    ninguna fuente observa, y qué lectura de política admite esa dependencia?
 \end{enumerate}
 
-La primera pregunta pone a prueba el resultado central del modelo, que es la recuperación completa de bienestar mediante la red Alternativa, ya que esa es la predicción de mayor relevancia teórica y la que mejor resume el aporte original de \citeA{venegas_dual_network_2024}. La segunda pregunta desplaza el foco desde el nivel agregado de bienestar hacia el reparto de actividad entre redes, porque dos escenarios pueden alcanzar un bienestar agregado similar mediante asignaciones de actividad muy distintas, y esa diferencia solo es observable con datos reales. La tercera pregunta desagrega el análisis hasta el nivel de cada agente, ya que la recuperación del bienestar agregado no garantiza que todos los agentes se beneficien por igual.
+Conviene dejar constancia de que estas preguntas no son las que el trabajo se
+planteó al comenzar, y de por qué cambiaron, puesto que ese cambio es en sí
+mismo un resultado. La formulación inicial preguntaba en qué medida persistía la
+recuperación de bienestar, si el reparto predicho coincidía con el observado y
+cómo se distribuían las ganancias entre agentes. Las tres presuponían que el caso
+instanciaba el mecanismo del modelo bajo la partición de redes que el trabajo
+tenía en ese momento. El desarrollo del Capítulo~\ref{c3} mostró que esa
+presuposición no se cumplía, dado que la partición original no reconectaba al par
+que la restricción separa, y la corrección de ese punto es lo que abrió los
+resultados que el Capítulo~\ref{c4} reporta. Por lo tanto las preguntas se
+reformularon para que indaguen aquello que el caso efectivamente permite
+establecer. Lo que la segunda pregunta original buscaba sigue presente, aunque
+como resultado y no como pregunta, puesto que el trabajo establece que ese
+contraste no es posible y por qué razón estructural no lo es. Lo que la tercera
+buscaba queda como trabajo futuro, con su impedimento técnico declarado en la
+Sección~\ref{c5:pregunta3}.
+
+La primera pregunta antecede a las demás, ya que de su respuesta depende que las otras tengan sentido, puesto que calibrar un modelo sobre una topología que no instancia su mecanismo produce cifras sin contenido. La segunda pone a prueba el resultado central de la fuente, que es la recuperación completa de bienestar mediante la red Alternativa, y admite que la respuesta distinga entre las predicciones que sobreviven a la calibración y las que no. La tercera desplaza el foco desde lo que el modelo predice hacia lo que los datos permiten afirmar, ya que un resultado obtenido bajo supuestos y uno estimado desde observaciones no tienen el mismo valor probatorio. La cuarta cierra con la sensibilidad, dado que los parámetros no observados son los que concentran la incertidumbre del ejercicio y de ellos depende qué lectura de política admite el resultado.
 
 Estas preguntas guardan una relación directa con las que plantea el propio \citeA{venegas_dual_network_2024} al motivar, en su tesis, la extensión a redes duales. Dicha tesis pregunta qué ocurriría si una infraestructura alternativa permitiera ejecutar el contrato prohibido en la red tradicional y cómo responderían los agentes centrales a esa competencia entre infraestructuras. La diferencia sustantiva es que esas preguntas se formulan y se responden sobre una red de tres o cuatro agentes con parámetros ilustrativos elegidos para sostener el ejemplo, mientras que las preguntas de este trabajo se formulan para ser respondidas con primitivos calibrados contra datos reales del programa Crédito Corfo Mipyme. Por lo tanto, lo que en la tesis de \citeA{venegas_dual_network_2024} es un ejercicio exploratorio sobre un caso ilustrativo, en este trabajo se convierte en una validación empírica sobre un caso real.
 

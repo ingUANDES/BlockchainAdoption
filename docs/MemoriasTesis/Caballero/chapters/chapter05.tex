@@ -22,88 +22,37 @@ de supuestos y cuáles no.
 \section{Respuesta a las preguntas de investigación}
 \label{c5:preguntas}
 
-\subsection{Primera pregunta. La persistencia de la recuperación de bienestar}
+\subsection{Primera pregunta. Las condiciones bajo las que opera el mecanismo}
 \label{c5:pregunta1}
 
-La pregunta era en qué medida persiste la recuperación de bienestar que predice
-el modelo cuando sus primitivos se calibran con datos reales en lugar de
-parámetros ilustrativos. La respuesta tiene dos mitades que apuntan en
-direcciones opuestas, y por eso conviene darla separada.
+La pregunta era bajo qué condiciones estructurales opera el mecanismo de
+recuperación de la extensión dual sobre un caso real, y si el programa Crédito
+Corfo Mipyme las satisface. La respuesta es precisa y vale más allá de este
+caso.
 
-\paragraph{Lo que sí persiste.} El costo que el modelo atribuye a la prohibición
-sobrevive a la calibración. \citeA{venegas_dual_network_2024} obtiene con
-parámetros ilustrativos que prohibir el contrato directo destruye el $50{,}8$ por
-ciento del bienestar alcanzable, mientras que este trabajo obtiene $49{,}9$ por
-ciento con la matriz equicorrelada y $54{,}6$ con la de ciclo, calibrando las
-tasas contra fuentes oficiales chilenas, según la
-Tabla~\ref{tab:comparacion-resultados}. Las cifras coinciden dentro de un punto
-porcentual en el primer caso. Es decir que la magnitud del daño que el modelo
-atribuye a una restricción de este tipo no era un artefacto de los valores de
-ejemplo elegidos.
+\paragraph{La condición.} El mecanismo opera cuando la red Alternativa vuelve a
+conectar \emph{exactamente} al par que la restricción separa, según establece la
+Sección~\ref{c3:estructura}. No basta con que exista una segunda infraestructura,
+ni con que esa infraestructura ofrezca al agente restringido una contraparte
+nueva. Si el par prohibido sigue separado en ambas redes, las ecuaciones del
+modelo se pueden escribir igual y el mecanismo no tiene por dónde operar. Esa
+condición no está enunciada como tal en la fuente, puesto que su ejercicio
+ilustrativo la satisface por construcción y la cuestión no llega a plantearse.
 
-Corresponde sin embargo no sobreinterpretar esa coincidencia, según advierte la
-Sección~\ref{c4:comparacion-venegas-lectura}. El costo se expresa como fracción
-del bienestar de referencia, de modo que el nivel de las tasas se cancela en el
-cociente y lo que queda depende sobre todo de la estructura de la red y de la
-matriz de covarianzas. Lo que la coincidencia establece, por lo tanto, es que la
-estructura chilena se comporta como la ilustrativa, y no que las tasas chilenas
-confirmen los parámetros de dicha tesis.
+\paragraph{El caso la satisface, aunque no bajo cualquier partición.} El
+programa tiene tres agentes y una restricción que separa a CORFO de la MiPyME,
+de modo que una red Alternativa que habilite el préstamo directo reproduce el
+mecanismo en forma exacta y no por analogía. El Capítulo~\ref{c4} documenta
+además una partición que no lo reproduce, aquella en que la red Alternativa es
+el crédito bancario de mercado, y muestra qué produce el modelo cuando se lo
+fuerza sobre ella.
 
-\paragraph{Lo que no persiste.} La recuperación completa no sobrevive. Dicha
-tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
-mientras que este trabajo obtiene dos tercios, con $66{,}6$ y $67{,}4$ por ciento
-según la variante de covarianza. La diferencia no proviene de la calibración de
-las tasas sino de un solo parámetro, a saber la fricción de acceso, que el
-ejercicio ilustrativo no incorpora y que aquí queda anclada en la brecha de
-acceso al crédito que la Sección~\ref{c3:supuesto-lambda} documenta.
-
-Esa divergencia admite una lectura más fuerte y es la conclusión principal del
-trabajo. Con fricción nula este trabajo también obtiene exactamente cien por
-ciento, y la Sección~\ref{c4:prediccion-contrafactual} establece que ese valor no
-es un resultado del modelo sino una identidad algebraica del supuesto de
-portafolio fijo, puesto que el bienestar bajo riesgo combinado depende solo de la
-posición de referencia, que no cambia entre escenarios. \textbf{Por lo tanto la
-recuperación completa que da título a la tesis de referencia es esa identidad y
-no una propiedad que la red Alternativa produzca}, y vale cualquiera sea el
-conjunto de pares que esa red habilite. Lo que la calibración agrega es
-justamente el parámetro que la rompe.
-
-\paragraph{Una precisión sobre el alcance de la respuesta.} Las cifras anteriores
-provienen de un escenario y no de una observación, dado que el contrato directo
-entre CORFO y la MiPyME no se ejecuta. Además descansan sobre el cierre de la
-Sección~\ref{c3:cierre}, que supone nulo el costo de originación minorista de
-CORFO, supuesto contra el cual la propia historia del programa advierte. Por esa
-razón deben leerse como cota superior. Lo que no es una cota superior, sino un
-enunciado estructural, es la conclusión del párrafo anterior sobre la identidad.
-
-\subsection{Segunda pregunta. El reparto de actividad entre redes}
-\label{c5:pregunta2}
-
-La pregunta era si el reparto de actividad que predice el modelo calibrado es
-consistente con el reparto efectivamente observado. La respuesta honesta es que
-esta pregunta \textbf{no admite respuesta en los términos en que fue formulada},
-y la razón no es de datos insuficientes sino de diseño del caso.
-
-El reparto que el modelo predice sobre la topología correcta se distribuye entre
-una red Tradicional observable y una red Alternativa que habilita un contrato
-prohibido. Ese contrato no se ejecuta, por definición, de modo que no existe
-contraparte observada contra la cual contrastar la predicción. Ninguna fuente
-puede entregarla, ya que lo que impide observarla es la regla que define el caso
-y no una omisión de registro.
-
-La pregunta sí admite una respuesta parcial, y proviene de la especificación
-descartada de la Sección~\ref{c4:especificacion-descartada}. Bajo ella la red
-Alternativa es el crédito bancario de mercado, que sí se observa, y el contraste
-con la Séptima Encuesta Longitudinal de Empresas es desfavorable al modelo, dado
-que este predice una participación minoritaria del canal bancario, del orden de
-un quinto a un tercio, mientras que la encuesta muestra que el $82{,}6$ por
-ciento de las MiPyMEs lo usa. Ese contraste tiene además un límite de unidades
-que la Sección~\ref{c4:prediccion-ele7} declara, puesto que la encuesta mide
-incidencia de uso por empresa mientras el modelo predice participación de
-volumen, de manera que sostiene la dirección del desacuerdo y no su magnitud.
-
-La Figura~\ref{fig:disyuntiva} resume esa situación, que es la conclusión
-principal de esta pregunta.
+\paragraph{De la respuesta se sigue una disyuntiva que el caso no permite
+evitar.} La partición que reproduce el mecanismo habilita un contrato prohibido,
+y un contrato prohibido no se observa, por lo tanto sus predicciones de reparto
+no admiten contraste con evidencia. La partición que sí admite contraste, dado
+que el crédito bancario se observa, es justamente la que no reproduce el
+mecanismo. La Figura~\ref{fig:disyuntiva} resume esa situación.
 
 \begin{figure}[htbp]
 \centering
@@ -158,19 +107,147 @@ restricción vigente.}
 \label{fig:disyuntiva}
 \end{figure}
 
-De ahí se sigue una conclusión que vale la pena enunciar por separado. La
-especificación que admite contraste es la que no reproduce el mecanismo del
-modelo, mientras que la que lo reproduce no admite contraste. \textbf{Esa
-disyuntiva no es una limitación de este trabajo sino una propiedad del caso},
-puesto que el mecanismo exige habilitar un contrato prohibido y un contrato
-prohibido no se observa. Cualquier aplicación del modelo de
-\citeA{venegas_dual_network_2024} a un caso con una restricción vigente
-enfrentará la misma disyuntiva.
+Conviene enunciar esa disyuntiva con el alcance que le corresponde, puesto que no
+es una limitación de este trabajo sino una propiedad de cualquier caso con una
+restricción vigente. El mecanismo exige habilitar lo que está prohibido, y lo
+prohibido no se observa. Esto responde de paso lo que la formulación inicial de
+las preguntas buscaba sobre el reparto de actividad, a saber que ese contraste no
+es posible, y la razón por la que no lo es no se resuelve con más datos.
 
-\subsection{Tercera pregunta. El reparto de las ganancias entre agentes}
+El contraste parcial que sí resultó posible proviene de la especificación
+descartada y es desfavorable al modelo, dado que esta predice una participación
+minoritaria del canal bancario, del orden de un quinto a un tercio, mientras que
+la Séptima Encuesta Longitudinal de Empresas muestra que el $82{,}6$ por ciento
+de las MiPyMEs lo usa. La Sección~\ref{c4:prediccion-ele7} declara el límite de
+unidades de esa comparación, puesto que la encuesta mide incidencia de uso por
+empresa mientras el modelo predice participación de volumen, de manera que el
+contraste sostiene la dirección del desacuerdo y no su magnitud.
+
+\subsection{Segunda pregunta. Qué predicciones sobreviven a la calibración}
+\label{c5:pregunta2}
+
+La pregunta era cuáles de las predicciones del modelo se sostienen al reemplazar los parámetros ilustrativos por datos reales y cuáles no. La respuesta tiene dos mitades que apuntan en direcciones opuestas, y por eso conviene darla separada.
+el modelo cuando sus primitivos se calibran con datos reales en lugar de
+parámetros ilustrativos. La respuesta tiene dos mitades que apuntan en
+direcciones opuestas, y por eso conviene darla separada.
+
+\paragraph{Lo que sí persiste.} El costo que el modelo atribuye a la prohibición
+sobrevive a la calibración. \citeA{venegas_dual_network_2024} obtiene con
+parámetros ilustrativos que prohibir el contrato directo destruye el $50{,}8$ por
+ciento del bienestar alcanzable, mientras que este trabajo obtiene $49{,}9$ por
+ciento con la matriz equicorrelada y $54{,}6$ con la de ciclo, calibrando las
+tasas contra fuentes oficiales chilenas, según la
+Tabla~\ref{tab:comparacion-resultados}. Las cifras coinciden dentro de un punto
+porcentual en el primer caso. Es decir que la magnitud del daño que el modelo
+atribuye a una restricción de este tipo no era un artefacto de los valores de
+ejemplo elegidos.
+
+Corresponde sin embargo no sobreinterpretar esa coincidencia, según advierte la
+Sección~\ref{c4:comparacion-venegas-lectura}. El costo se expresa como fracción
+del bienestar de referencia, de modo que el nivel de las tasas se cancela en el
+cociente y lo que queda depende sobre todo de la estructura de la red y de la
+matriz de covarianzas. Lo que la coincidencia establece, por lo tanto, es que la
+estructura chilena se comporta como la ilustrativa, y no que las tasas chilenas
+confirmen los parámetros de dicha tesis.
+
+\paragraph{Lo que no persiste.} La recuperación completa no sobrevive. Dicha
+tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
+mientras que este trabajo obtiene dos tercios, con $66{,}6$ y $67{,}4$ por ciento
+según la variante de covarianza. La diferencia no proviene de la calibración de
+las tasas sino de un solo parámetro, a saber la fricción de acceso, que el
+ejercicio ilustrativo no incorpora y que aquí queda anclada en la brecha de
+acceso al crédito que la Sección~\ref{c3:supuesto-lambda} documenta.
+
+Esa divergencia admite una lectura más fuerte y es la conclusión principal del
+trabajo. Con fricción nula este trabajo también obtiene exactamente cien por
+ciento, y la Sección~\ref{c4:prediccion-contrafactual} establece que ese valor no
+es un resultado del modelo sino una identidad algebraica del supuesto de
+portafolio fijo, puesto que el bienestar bajo riesgo combinado depende solo de la
+posición de referencia, que no cambia entre escenarios. \textbf{Por lo tanto la
+recuperación completa que da título a la tesis de referencia es esa identidad y
+no una propiedad que la red Alternativa produzca}, y vale cualquiera sea el
+conjunto de pares que esa red habilite. Lo que la calibración agrega es
+justamente el parámetro que la rompe.
+
+\paragraph{Una precisión sobre el alcance de la respuesta.} Las cifras anteriores
+provienen de un escenario y no de una observación, dado que el contrato directo
+entre CORFO y la MiPyME no se ejecuta. Además descansan sobre el cierre de la
+Sección~\ref{c3:cierre}, que supone nulo el costo de originación minorista de
+CORFO, supuesto contra el cual la propia historia del programa advierte. Por esa
+razón deben leerse como cota superior. Lo que no es una cota superior, sino un
+enunciado estructural, es la conclusión del párrafo anterior sobre la identidad.
+
+\subsection{Tercera pregunta. Qué admite estimación y qué no}
+\label{c5:pregunta3-identificacion}
+
+La pregunta era qué parte de los primitivos del modelo admite estimación con la
+información que el programa genera, qué parte no, y de qué depende ese límite.
+La respuesta es la que más se aleja de lo que el trabajo esperaba encontrar al
+comenzar, y es también la más sólida de las cuatro, dado que no descansa sobre
+ningún supuesto de calibración.
+
+\paragraph{Qué admite estimación.} Muy poco. De las seis entradas libres que
+tiene la matriz de covarianzas sobre tres agentes, el estimador de la
+Proposición~1 determina tres, y la única que corresponde a un par concreto es la
+que vincula a CORFO con la MiPyME. Las varianzas propias y las covarianzas a lo
+largo de las aristas observadas quedan sin determinar de forma individual, según
+cuantifica la Sección~\ref{c3:identificabilidad}.
+
+\paragraph{De qué depende ese límite.} De la forma de la red y no del volumen de
+datos. La red del programa es bipartita, puesto que CORFO y la MiPyME quedan de
+un lado y los intermediarios del otro, de manera que el residuo del estimador
+solo toca covarianzas entre agentes del mismo lado. El déficit de rango crece
+como $2k+1$ con el número de intermediarios, por lo tanto agregar intermediarios
+lo empeora en lugar de repararlo, y agregar periodos no lo mueve, dado que el
+rango satura en dos.
+
+\paragraph{Qué lo repararía.} Una sola arista, y es la que el mandato prohíbe.
+Habilitar el par que une a CORFO con la MiPyME lleva el rango al total para
+cualquier número de intermediarios, según la Tabla~\ref{tab:rango-bipartita},
+porque es el único par que une a dos agentes del mismo lado de la bipartición.
+\textbf{Lo que cuesta bienestar y lo que impide medir tienen entonces una sola
+causa común.} Este resultado es propio y no una consecuencia enunciada en la
+fuente, cuyos resultados de identificación se formulan para redes sin aristas
+prohibidas.
+
+\paragraph{La consecuencia para el resto del trabajo.} Es la que explica por qué
+los resultados del Capítulo~\ref{c4} se reportan recorriendo la covarianza entre
+CORFO y la MiPyME como un rango en lugar de fijarla. Esa entrada es la única que
+los datos podrían determinar si se observara, de modo que es también el único
+enunciado del trabajo susceptible de contrastarse sin agregar supuestos de
+covarianza.
+
+\subsection{Cuarta pregunta. De qué depende la recuperación}
+\label{c5:pregunta4}
+
+La pregunta era cómo depende la recuperación de bienestar de los parámetros que
+ninguna fuente observa, y qué lectura de política admite esa dependencia.
+
+Depende sobre todo de dos. El primero es la fricción de acceso, y su efecto es
+monótono, ya que la recuperación cae desde el cien por ciento sin fricción hasta
+anularse en la fricción de equilibrio, que vale $0{,}789$ y $0{,}811$ según la
+variante de covarianza. El segundo es la covarianza entre CORFO y la MiPyME, y su
+efecto no es monótono, dado que la recuperación alcanza su máximo en torno a
+covarianza nula y cae hacia ambos extremos hasta cambiar de signo sobre los
+umbrales que recoge la Tabla~\ref{tab:umbral-sigma}.
+
+La lectura de política está en esa segunda dependencia y es el hallazgo que este
+trabajo agrega a la fuente. El costo del mandato crece de forma monótona con la
+covarianza, mientras que la fracción recuperada cae en ese mismo tramo, por lo
+tanto \textbf{un canal alternativo con fricciones de acceso compensa menos la
+prohibición precisamente en los casos en que esta es más onerosa}. La causa es
+que la misma covarianza que vuelve valioso el contrato directo encarece
+sostenerlo bajo una fricción cuadrática en la posición.
+
+De ahí se sigue que las fricciones de acceso merecen tratamiento propio y no
+quedar supuestas en cero, puesto que son las que determinan cuánto del remedio
+llega efectivamente al agente restringido.
+
+
+\subsection{Lo que queda fuera de respuesta y por qué}
 \label{c5:pregunta3}
 
-La pregunta era cómo se distribuyen las ganancias de bienestar entre los agentes
+La formulación inicial de las preguntas incluía una tercera sobre cómo se distribuyen las ganancias de bienestar entre los agentes de la red. El trabajo no la responde con cantidades identificadas y corresponde declarar la razón, puesto que no es de datos insuficientes sino de estructura.
 y si esa distribución coincide con la que predice el modelo teórico. La respuesta
 es que esta pregunta admite respuesta bajo supuestos declarados, aunque no una
 respuesta identificada a partir de los datos, y así corresponde reportarla.
