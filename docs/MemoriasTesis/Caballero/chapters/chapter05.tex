@@ -102,6 +102,62 @@ que la Sección~\ref{c4:prediccion-ele7} declara, puesto que la encuesta mide
 incidencia de uso por empresa mientras el modelo predice participación de
 volumen, de manera que sostiene la dirección del desacuerdo y no su magnitud.
 
+La Figura~\ref{fig:disyuntiva} resume esa situación, que es la conclusión
+principal de esta pregunta.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \tikzset{
+    agente/.style={draw=black!80, line width=0.8pt, rounded corners=2.5pt,
+                   minimum width=1.5cm, minimum height=0.6cm, font=\scriptsize,
+                   fill=white},
+    arista/.style={draw=black!45, line width=1pt},
+    reconecta/.style={draw=blue!55!black, line width=1.6pt},
+    otra/.style={draw=orange!80!black, line width=1.6pt},
+    rotulo/.style={font=\small\bfseries},
+    veredicto/.style={font=\scriptsize, align=center},
+  }
+  % --- izquierda: la especificacion que reproduce el mecanismo
+  \node[rotulo] at (2.1,2.2) {Reproduce el mecanismo};
+  \node[agente] (c) at (0,1.1)   {CORFO};
+  \node[agente] (i) at (2.1,1.1) {IFNB};
+  \node[agente] (m) at (4.2,1.1) {MiPyME};
+  \draw[arista]    (c) -- (i);
+  \draw[arista]    (i) -- (m);
+  \draw[reconecta] (c.south) .. controls (1.4,0.1) and (2.8,0.1) .. (m.south);
+  \node[veredicto, anchor=north] at (2.1,-0.25)
+    {La red Alternativa reconecta\\ al par que la restricción separa};
+  \node[veredicto, anchor=north, red!65!black] at (2.1,-1.25)
+    {Pero ese contrato está prohibido,\\ por lo tanto \textbf{no se observa}};
+  % --- derecha: la especificacion que admite contraste
+  \begin{scope}[xshift=7.4cm]
+    \node[rotulo] at (2.1,2.2) {Admite contraste};
+    \node[agente] (c2) at (0,1.1)   {CORFO};
+    \node[agente] (i2) at (2.1,1.1) {IFNB};
+    \node[agente] (m2) at (4.2,1.1) {MiPyME};
+    \node[agente] (b2) at (4.2,-0.1) {Banco};
+    \draw[arista] (c2) -- (i2);
+    \draw[arista] (i2) -- (m2);
+    \draw[otra]   (m2) -- (b2);
+    \node[veredicto, anchor=north] at (2.1,-0.95)
+      {La red Alternativa une a la MiPyME\\ con un prestamista distinto};
+    \node[veredicto, anchor=north, red!65!black] at (2.1,-1.95)
+      {El par prohibido sigue separado,\\ por lo tanto \textbf{el mecanismo no opera}};
+  \end{scope}
+\end{tikzpicture}
+\caption[La disyuntiva entre reproducir el mecanismo y admitir contraste]{Las dos
+particiones posibles del caso y por qué ninguna permite responder la segunda
+pregunta por completo. A la izquierda, la partición que reproduce el mecanismo de
+\citeA{venegas_dual_network_2024}, cuya arista azul es el contrato que el mandato
+prohíbe y que por esa misma razón no se observa. A la derecha, la partición
+descartada, cuya arista naranja sí se observa en la Séptima Encuesta Longitudinal
+de Empresas, aunque deja al par prohibido separado en ambas redes. La disyuntiva
+no es una limitación de este trabajo sino una propiedad de cualquier caso con una
+restricción vigente.}
+\label{fig:disyuntiva}
+\end{figure}
+
 De ahí se sigue una conclusión que vale la pena enunciar por separado. La
 especificación que admite contraste es la que no reproduce el mecanismo del
 modelo, mientras que la que lo reproduce no admite contraste. \textbf{Esa

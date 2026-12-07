@@ -32,6 +32,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import caballero_caso_chileno as cc  # noqa: E402  rango e intervalo de lambda_A
+
 RAIZ = Path(__file__).resolve().parents[2]
 CSV_CASO = RAIZ / "code/caballero/caballero_caso_chileno_resultados.csv"
 CSV_CONTRA = RAIZ / "code/caballero/caballero_contrafactual_resultados.csv"
@@ -199,12 +202,90 @@ propia.}}
 """
 
 
+
+def friccion(ruta=CSV_CONTRA):
+    """Fracción recuperada como función de la fricción de acceso.
+
+    Es la dimensión que la figura de covarianza no muestra y es donde cae el
+    resultado de la fuente, puesto que su ejercicio ilustrativo no incorpora
+    fricción y por lo tanto vive en el extremo izquierdo de esta curva.
+    """
+    d = pd.read_csv(ruta)
+    f = d[d["bloque"] == "lambda_A_fino"].sort_values("lambda_A")
+    salida = {}
+    for etiqueta in ("equicorrelada", "por ciclo"):
+        s = f[f["sigma"] == etiqueta]
+        salida[etiqueta] = dict(x=s["lambda_A"].values,
+                                y=100 * s["fraccion"].values)
+    return salida
+
+
+def tex_friccion(series, rango, central):
+    """Figura del Capítulo 4, con el punto de la fuente marcado en el origen."""
+    def serie(etiqueta, estilo):
+        s = series[etiqueta]
+        pts = " ".join(f"({a:.3f},{b:.1f})" for a, b in zip(s["x"], s["y"]))
+        return (f"\\addplot[{estilo}]\n  coordinates {{" + pts + " };\n"
+                f"\\addlegendentry{{{etiqueta}}}")
+
+    lo, hi = rango
+    eq = series["equicorrelada"]
+    y_central = float(np.interp(central, eq["x"], eq["y"]))
+    return f"""%% Fracción recuperada frente a la fricción de acceso. Generada desde
+%% code/caballero/caballero_contrafactual_resultados.csv, bloque lambda_A_fino.
+\\begin{{figure}}[H]
+\\centering
+\\begin{{tikzpicture}}
+\\begin{{axis}}[
+    width=0.82\\textwidth, height=0.42\\textwidth,
+    xmin=-0.03, xmax=1.02, ymin=-30, ymax=112,
+    xlabel={{Fricción de acceso $\\lambda_A$}},
+    ylabel={{\\% del costo del mandato que se recupera}},
+    tick label style={{font=\\small}}, label style={{font=\\small}},
+    legend style={{font=\\small, draw=none, fill=none}},
+    legend pos=north east,
+    ytick={{-25,0,25,50,75,100}},
+    axis lines=left, clip=false,
+]
+\\addplot[draw=none, fill=blue!7] coordinates
+  {{({lo},-30) ({hi},-30) ({hi},112) ({lo},112)}} \\closedcycle;
+\\addplot[black!45, line width=0.6pt, dashed] coordinates {{(-0.03,0) (1.02,0)}};
+{serie("equicorrelada", "green!35!black, line width=1.1pt, mark=*, mark size=1.5pt")}
+{serie("por ciclo", "teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed")}
+\\addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {{(0,100)}};
+\\node[font=\\small, anchor=west, red!75!black] at (axis cs:0.055,104)
+  {{Venegas, sin fricción}};
+\\node[font=\\small, anchor=south] at (axis cs:{(lo+hi)/2:.3f},-28)
+  {{intervalo ELE-5}};
+\\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates
+  {{({central},{y_central:.1f})}};
+\\node[font=\\small, anchor=south west] at (axis cs:{central},{y_central+3:.1f})
+  {{valor central, {_coma(y_central)}\\%}};
+\\end{{axis}}
+\\end{{tikzpicture}}
+\\caption[Recuperación frente a la fricción de acceso]{{Fracción del costo del
+mandato que recupera la red Alternativa, según la fricción de acceso
+$\\lambda_A$, en el punto central de los intervalos de tasas y con beneficio de
+transparencia nulo. El punto rojo es el escenario de
+\\citeA{{venegas_dual_network_2024}}, que no incorpora fricción y donde la
+recuperación vale cien por ciento por la identidad que documenta la
+Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
+Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
+fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
+que el propio mandato. Elaboración propia.}}
+\\label{{fig:recuperacion-friccion}}
+\\end{{figure}}
+"""
+
 def main(destino=DESTINO):
     grupos = nube(admisibles())
     series = curvas()
     escritos = []
+    fr = friccion()
     for nombre, texto in [("fig_escenarios_admisibles.tex", tex_escenarios(grupos)),
-                          ("fig_contrafactual_curvas.tex", tex_contrafactual(series))]:
+                          ("fig_contrafactual_curvas.tex", tex_contrafactual(series)),
+                          ("fig_recuperacion_friccion.tex",
+                           tex_friccion(fr, cc.LAMBDA_A_RANGO, cc.LAMBDA_A_PROPUESTO))]:
         (Path(destino) / nombre).write_text(texto, encoding="utf-8")
         escritos.append(nombre)
     print(f"  escenarios admisibles: {sum(len(g['y']) for g in grupos)} puntos "

@@ -1,0 +1,48 @@
+%% Fracción recuperada frente a la fricción de acceso. Generada desde
+%% code/caballero/caballero_contrafactual_resultados.csv, bloque lambda_A_fino.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.82\textwidth, height=0.42\textwidth,
+    xmin=-0.03, xmax=1.02, ymin=-30, ymax=112,
+    xlabel={Fricción de acceso $\lambda_A$},
+    ylabel={\% del costo del mandato que se recupera},
+    tick label style={font=\small}, label style={font=\small},
+    legend style={font=\small, draw=none, fill=none},
+    legend pos=north east,
+    ytick={-25,0,25,50,75,100},
+    axis lines=left, clip=false,
+]
+\addplot[draw=none, fill=blue!7] coordinates
+  {(0.128,-30) (0.403,-30) (0.403,112) (0.128,112)} \closedcycle;
+\addplot[black!45, line width=0.6pt, dashed] coordinates {(-0.03,0) (1.02,0)};
+\addplot[green!35!black, line width=1.1pt, mark=*, mark size=1.5pt]
+  coordinates {(0.000,100.0) (0.050,92.9) (0.100,85.9) (0.128,82.1) (0.150,79.1) (0.200,72.4) (0.243,66.8) (0.300,59.5) (0.350,53.1) (0.403,46.5) (0.450,40.6) (0.500,34.5) (0.600,22.4) (0.700,10.5) (0.800,-1.3) (0.900,-13.0) (1.000,-24.5) };
+\addlegendentry{equicorrelada}
+\addplot[teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed]
+  coordinates {(0.000,100.0) (0.050,93.0) (0.100,86.2) (0.128,82.5) (0.150,79.6) (0.200,73.0) (0.243,67.5) (0.300,60.4) (0.350,54.2) (0.403,47.7) (0.450,42.0) (0.500,36.1) (0.600,24.3) (0.700,12.7) (0.800,1.3) (0.900,-10.0) (1.000,-21.2) };
+\addlegendentry{por ciclo}
+\addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {(0,100)};
+\node[font=\small, anchor=west, red!75!black] at (axis cs:0.055,104)
+  {Venegas, sin fricción};
+\node[font=\small, anchor=south] at (axis cs:0.266,-28)
+  {intervalo ELE-5};
+\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates
+  {(0.243,66.8)};
+\node[font=\small, anchor=south west] at (axis cs:0.243,69.8)
+  {valor central, 66,8\%};
+\end{axis}
+\end{tikzpicture}
+\caption[Recuperación frente a la fricción de acceso]{Fracción del costo del
+mandato que recupera la red Alternativa, según la fricción de acceso
+$\lambda_A$, en el punto central de los intervalos de tasas y con beneficio de
+transparencia nulo. El punto rojo es el escenario de
+\citeA{venegas_dual_network_2024}, que no incorpora fricción y donde la
+recuperación vale cien por ciento por la identidad que documenta la
+Sección~\ref{c4:prediccion-contrafactual}. La banda es el intervalo que la
+Sección~\ref{c3:supuesto-lambda} ancla en la ELE-5. La curva cruza cero en la
+fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
+que el propio mandato. Elaboración propia.}
+\label{fig:recuperacion-friccion}
+\end{figure}

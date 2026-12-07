@@ -84,6 +84,21 @@ def main():
     print("  identidad algebraica del capítulo 4, dado que con portafolio total fijo")
     print("  el bienestar bajo riesgo combinado depende sólo de w*, que no cambia.")
 
+    # Barrido fino para la figura. Los siete nodos de arriba bastan para la
+    # tabla, pero una curva dibujada sobre ellos tendría quiebres donde el
+    # modelo es suave. Se recorre hasta pasada la fricción de equilibrio, que
+    # es donde la curva cruza cero, y se marcan los dos extremos del intervalo
+    # declarado para que la figura pueda sombrearlo sin coordenadas a mano.
+    finos = sorted({0.0, 0.05, 0.1, cc.LAMBDA_A_RANGO[0], 0.15, 0.2,
+                    cc.LAMBDA_A_PROPUESTO, 0.3, 0.35, cc.LAMBDA_A_RANGO[1],
+                    0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0})
+    for lam in finos:
+        for nom, S in SIG.items():
+            r = cm.fraccion_recuperada(S, _M_central(0.02), lam, 0.0)
+            filas.append(dict(bloque="lambda_A_fino", sigma=nom, **_plano(r)))
+    print(f"\n  Barrido fino para la figura: {len(finos)} nodos por matriz, "
+          f"de {finos[0]:.2f} a {finos[-1]:.2f}.")
+
     bloque("4. Efecto de tau, reportado sobre el volumen de la red Alternativa")
     print(f"  Intervalo declarado {cm.INTERVALO_TAU}, el mismo del caso principal.")
     print("  Se reporta el volumen y no la fracción recuperada, porque la referencia")
