@@ -120,31 +120,77 @@ $Q_i$ no cambió: lo que se movió fue el precio.
 % ============================================================
 \begin{frame}{Venegas: qué agrega al modelo}
 
-Dos redes sobre los mismos agentes, y una \textbf{restricción de portafolio}:
-\[
-w_i^* \;=\; w_i^T + w_i^A
-\]
+Dos redes sobre los mismos agentes. La exposición total $\bar{w}_i$ \textbf{es un dato},
+tomado del óptimo sin restricción, por lo tanto el agente no decide cuánto contratar
+sino \textbf{dónde}.
 
-\begin{itemize}
-\item $w_i^*$, la exposición total, es un \textbf{dato}: lo único que se decide es el reparto
-\item $w_i^T$ es la única variable que el agente elige; $w_i^A$ queda por diferencia
-\item $\tau$: beneficio de transparencia de la red Alternativa
-\item $\lambda_A$: fricción de usarla, cuadrática en la posición
-\end{itemize}
-
-\vspace{0.3cm}
-Sustituyendo la partición, la utilidad queda en forma cuadrática estándar
-$g_i(w) = C_i + w^\top a_i - w^\top H_i w$, con
-
+\vspace{0.15cm}
 \begin{equation*}
-H_i = 2\gamma_i\Sigma_i + \lambda_A I,
-\qquad
-a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i w_i^* + 2\lambda_A w_i^*
+\begin{aligned}
+\max_{w_i^T} \quad & g_i^T(w_i^T,P) \;+\; g_i^A(w_i^A,P) \\[0.12cm]
+\text{sujeto a} \quad & \boxed{\,\textcolor{MainRed}{w_i^A \;=\; \bar{w}_i \;-\; w_i^T}\,} \\[0.12cm]
+ & w_i^T \text{ respeta } \Psi_i^T, \qquad w_i^A \text{ respeta } \Psi_i^A
+\end{aligned}
 \end{equation*}
 
+\vspace{0.15cm}
+{\small
+\noindent donde
+\vspace{-0.15cm}
+\begin{equation*}
+\begin{aligned}
+g_i^T &= (w_i^T)^\top(\mu_i - Pe_i) - \gamma_i (w_i^T)^\top\Sigma_i w_i^T \\[0.05cm]
+g_i^A &= (w_i^A)^\top(\mu_i + \textcolor{AzulArista}{\tau\mathbf{1}} - Pe_i)
+        - \gamma_i (w_i^A)^\top\Sigma_i w_i^A
+        - \textcolor{AzulArista}{\lambda_A\lVert w_i^A\rVert^2}
+\end{aligned}
+\end{equation*}}
+
+\vspace{0.15cm}
+\footnotesize
+\textbf{La red Alternativa no se elige, se obtiene por resta.} Los dos términos en azul
+son lo único nuevo frente a Jalan, y actúan solo sobre $w_i^A$.
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Venegas: qué queda al sustituir la partición}
+
+Reemplazando $w_i^A = \bar{w}_i - w_i^T$ y expandiendo, todo queda en función de la
+única variable que se elige, $w = w_i^T$, en forma cuadrática estándar:
+
+\vspace{0.1cm}
+\begin{equation*}
+g_i(w) \;=\; C_i \;+\; w^\top a_i \;-\; w^\top H_i\, w
+\end{equation*}
+
+\vspace{0.1cm}
+\begin{equation*}
+H_i = 2\gamma_i\Sigma_i + \textcolor{AzulArista}{\lambda_A I},
+\qquad
+a_i = (P^A - P^T)e_i - \textcolor{AzulArista}{\tau\mathbf{1}}
+      + 2\gamma_i\Sigma_i \bar{w}_i + \textcolor{AzulArista}{2\lambda_A \bar{w}_i}
+\end{equation*}
+
+\vspace{0.25cm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
 \small
-$H_i$ es la \emph{resistencia} (riesgo cobrado en las dos redes, más la fricción);
-$a_i$ es el \emph{empuje} hacia una red o la otra.
+$H_i$ es la \textbf{resistencia}.\\
+Riesgo cobrado en las dos redes, más la fricción de usar la Alternativa.
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+$a_i$ es el \textbf{empuje}.\\
+Hacia qué red conviene mover la posición, dados los precios y $\bar{w}_i$.
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+\footnotesize
+Es la misma forma que resuelve Jalan. Lo que cambia es qué significa la variable, puesto
+que aquí $w$ no es el tamaño del contrato sino \textbf{la parte que se queda en la red
+Tradicional}.
 
 \end{frame}
 
