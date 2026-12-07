@@ -61,6 +61,13 @@ repositorio.
   [`referencias.bib`](docs/MemoriasTesis/Caballero/referencias.bib).
 
 ### Añadido
+- Dos figuras TikZ en
+  [`chapter02.tex`](docs/MemoriasTesis/Caballero/chapters/chapter02.tex), que no tenía
+  ninguna. `fig:dos-firmas` resuelve el ejemplo mínimo mostrando el tamaño que cada firma
+  desea en función del precio, con el desacuerdo de 1/4 contra 3/2 cuando no hay precio y
+  el cruce en 5/3 donde ambas quieren 2/3. `fig:particion-dual` contrasta el modelo de una
+  red con la extensión dual y hace visible que el portafolio total es fijo, que es el
+  supuesto del que depende la identidad del Capítulo 4.
 - [`chapter05.tex`](docs/MemoriasTesis/Caballero/chapters/chapter05.tex): capítulo de
   conclusiones y recomendaciones, que estaba vacío. Responde una por una las tres
   preguntas de investigación, separa lo que el trabajo establece sobre el modelo de lo

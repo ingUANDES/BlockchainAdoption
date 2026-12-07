@@ -274,6 +274,64 @@ donde el factor $2$ proviene de derivar el término cuadrático de riesgo. La ma
 \paragraph{Por qué hace falta un precio.}
 La Ecuación~\eqref{eq:optimo} entrega lo que \emph{cada} agente querría por separado, y en general esos deseos no coinciden, ya que el tamaño que $i$ quiere con $j$ no tiene por qué ser el que $j$ quiere con $i$. El precio $P_{ij}$ es la variable que concilia ambos. El ejemplo mínimo de \citeA{jalan_incentive-aware_2024} lo muestra con dos firmas. Sin precio la primera quiere una posición de $1/4$ y la segunda de $3/2$, de modo que el contrato no se forma pese a que ambas ganarían; con un precio de $5/3$ que la segunda paga a la primera, ambas quieren exactamente $2/3$. Las matrices $Q_i$ no cambiaron, lo que se movió fue el precio.
 
+La Figura~\ref{fig:dos-firmas} hace visible ese ejemplo y, con él, por qué el
+precio no es un detalle contable sino la variable que permite que el contrato
+exista. Cada firma tiene un tamaño preferido que depende del precio, puesto que
+a la firma que recibe el pago le conviene un contrato mayor mientras más le
+paguen, y a la que paga le conviene uno menor. Ambas preferencias se mueven en
+sentidos opuestos, por lo tanto se cruzan en un único punto, y ese cruce es el
+punto estable que el Teorema~1 generaliza a una red completa.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.80\textwidth, height=0.44\textwidth,
+    xmin=-0.08, xmax=3.05, ymin=-0.05, ymax=1.70,
+    xlabel={Precio $P$ por unidad que la firma 2 paga a la firma 1},
+    ylabel={Tamaño de contrato deseado},
+    tick label style={font=\small}, label style={font=\small},
+    legend style={font=\small, draw=none, fill=none}, legend pos=north east,
+    xtick={0,0.5,1,1.6667,2,2.5,3},
+    xticklabels={$0$,$0{,}5$,$1$,$\tfrac{5}{3}$,$2$,$2{,}5$,$3$},
+    ytick={0,0.25,0.6667,1,1.5},
+    yticklabels={$0$,$\tfrac{1}{4}$,$\tfrac{2}{3}$,$1$,$\tfrac{3}{2}$},
+    axis lines=left, clip=false,
+]
+% guias del punto estable
+\addplot[black!35, dashed, line width=0.6pt, forget plot]
+  coordinates {(0,0.6667) (1.6667,0.6667)};
+\addplot[black!35, dashed, line width=0.6pt, forget plot]
+  coordinates {(1.6667,0) (1.6667,0.6667)};
+% lo que quiere cada firma
+\addplot[blue!60!black, line width=1.2pt] coordinates {(0,0.25) (3,1.0)};
+\addlegendentry{lo que quiere la firma 1}
+\addplot[orange!85!black, line width=1.2pt, dashed] coordinates {(0,1.5) (3,0)};
+\addlegendentry{lo que quiere la firma 2}
+% el desacuerdo cuando no hay precio
+\draw[red!70!black, line width=1pt, <->] (axis cs:0.075,0.25) -- (axis cs:0.075,1.5);
+\node[font=\small, red!70!black, anchor=west, align=left]
+  at (axis cs:0.16,0.95) {desacuerdo\\ sin precio};
+% el punto estable
+\addplot[only marks, mark=*, mark size=3pt, black] coordinates {(1.6667,0.6667)};
+\draw[black!55, line width=0.5pt] (axis cs:1.72,0.63) -- (axis cs:2.12,0.30);
+\node[font=\small, anchor=west] at (axis cs:2.14,0.28)
+  {ambas quieren $\tfrac{2}{3}$};
+\end{axis}
+\end{tikzpicture}
+\caption[Por qué el precio es necesario para que el contrato se forme]{El
+ejemplo mínimo de dos firmas. Sin precio la firma 1 quiere un contrato de
+$\tfrac{1}{4}$ y la firma 2 uno de $\tfrac{3}{2}$, de modo que no hay acuerdo y
+el contrato no se forma pese a que ambas ganarían con él. A medida que la firma
+2 paga, el tamaño que la firma 1 desea crece y el que la firma 2 desea cae,
+puesto que el pago se suma al retorno de la primera y se resta al de la segunda.
+Las dos preferencias se cruzan en $P=\tfrac{5}{3}$, donde ambas quieren
+$\tfrac{2}{3}$. Las matrices $Q_i$ son las mismas en todo el gráfico, por lo
+tanto lo único que se mueve es el precio. Elaboración propia a partir del
+ejemplo de \citeA{jalan_incentive-aware_2024}.}
+\label{fig:dos-firmas}
+\end{figure}
+
 \subsection{Factibilidad y estabilidad de una asignación}
 \label{c24:estabilidad}
 
@@ -453,7 +511,56 @@ Ese último primitivo es el que cambia la naturaleza del problema. Cada agente r
 \label{eq:particion}
     \bar{w}_i = w_i^T + w_i^A ,
 \end{equation}
-de modo que lo único que el agente elige es $w_i^T$, y $w_i^A$ queda determinado por diferencia. En Jalan se decide \emph{cuánto} contratar; en la extensión dual el total ya viene dado y se decide \emph{por cuál red} se ejecuta.
+de modo que lo único que el agente elige es $w_i^T$, y $w_i^A$ queda determinado por diferencia.
+
+La Figura~\ref{fig:particion-dual} representa esa partición, y conviene mirarla
+con atención porque el supuesto que esconde es el que más consecuencias tiene
+para este trabajo. El largo total de la barra es $\bar{w}_i$ y no cambia, por lo
+tanto el agente no decide cuánto contratar sino solamente dónde. Entonces todo
+lo que sale de una red entra en la otra, y esa conservación es la que el
+Capítulo~\ref{c4} identifica como la causa de que la recuperación de bienestar
+valga cien por ciento cuando no hay fricción ni transparencia.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \tikzset{
+    tramoT/.style={draw=black!70, line width=0.8pt, fill=black!10},
+    tramoA/.style={draw=blue!55!black, line width=0.8pt, fill=blue!12},
+    rot/.style={font=\small},
+    peq/.style={font=\scriptsize},
+  }
+  % barra de Jalan
+  \node[rot, anchor=east] at (-0.25,2.5) {Jalan};
+  \draw[tramoT] (0,2.2) rectangle (5.0,2.8);
+  \node[peq] at (2.5,2.5) {el agente elige $w_i$, una sola red};
+  \draw[->, black!70, line width=0.7pt] (5.15,2.5) -- (6.1,2.5);
+  \node[peq, anchor=west] at (6.2,2.5) {el total no está acotado};
+  % barra de la extension dual
+  \node[rot, anchor=east] at (-0.25,0.9) {Extensión dual};
+  \draw[tramoT] (0,0.6) rectangle (3.1,1.2);
+  \draw[tramoA] (3.1,0.6) rectangle (5.0,1.2);
+  \node[peq] at (1.55,0.9) {$w_i^T$};
+  \node[peq, blue!35!black] at (4.05,0.9) {$w_i^A$};
+  % llave del total fijo
+  \draw[black!70, line width=0.7pt] (0,0.35) -- (0,0.2) -- (5.0,0.2) -- (5.0,0.35);
+  \node[peq, anchor=north] at (2.5,0.15) {$\bar{w}_i$ fijo, tomado del óptimo sin restricción};
+  % lo que opera sobre cada tramo
+  \draw[<->, black!60, line width=0.7pt] (3.1,1.45) -- (2.1,1.45);
+  \node[peq, anchor=south] at (2.6,1.5) {lo que migra};
+  \node[peq, blue!35!black, anchor=west, align=left] at (5.2,0.9)
+    {sobre este tramo actúan\\ el beneficio $\tau$ y la fricción $\lambda_A$};
+\end{tikzpicture}
+\caption[La partición del portafolio en la extensión dual]{La diferencia entre
+el modelo de una red y la extensión dual. En \citeA{jalan_incentive-aware_2024}
+el agente decide el tamaño de cada contrato y nada fija su total. En
+\citeA{venegas_dual_network_2024} ese total $\bar{w}_i$ se toma del óptimo sin
+restricción y queda fijo, de manera que el agente solo decide cómo repartirlo
+entre ambas redes. El beneficio de transparencia $\tau$ y la fricción de acceso
+$\lambda_A$ actúan únicamente sobre el tramo de la red Alternativa. Elaboración
+propia.}
+\label{fig:particion-dual}
+\end{figure} En Jalan se decide \emph{cuánto} contratar; en la extensión dual el total ya viene dado y se decide \emph{por cuál red} se ejecuta.
 
 \paragraph{El problema que resuelve cada agente.}
 La utilidad es la suma de una utilidad por red, cada una con su propio castigo por riesgo, y la red Alternativa carga además el beneficio de transparencia y la fricción:
