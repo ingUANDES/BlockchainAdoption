@@ -332,13 +332,12 @@ ningún parámetro no observable}, y por eso es lo más firme del ejercicio.
 
 \vspace{0.4cm}
 \begin{center}
-\begin{tabular}{lc}
+\begin{tabular}{lccc}
 \toprule
-Estructura de riesgo & Costo del mandato \\
+Estructura de riesgo & Mediana & Rango intercuartil & Mínimo y máximo \\
 \midrule
-$\Sigma(\text{CORFO},\text{MiPyME}) = -0,20$ & 37,1\,\% \\
-Equicorrelada & 44,8\,\% \\
-Por ciclo & 51,4\,\% \\
+Equicorrelada & 49,9\,\% & 44,8 a 56,8 & 44,8 a 59,7 \\
+Por ciclo     & 54,6\,\% & 51,4 a 58,7 & 51,4 a 60,4 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -347,13 +346,15 @@ Por ciclo & 51,4\,\% \\
 \begin{center}
 \large
 El mandato de segundo piso deja sobre la mesa
-\textbf{entre un tercio y la mitad} del bienestar alcanzable.
+\textbf{del orden de la mitad} del bienestar alcanzable.
 \end{center}
 
 \vspace{0.3cm}
 \footnotesize
-La cifra es prácticamente igual en los cuatro tramos de tasa, con 0,03 puntos de variación,
-porque es un cociente donde el nivel de las tasas se cancela.
+Medianas sobre las 192 combinaciones admisibles de las 384 que recorre el barrido.
+Los rangos son estrechos porque es un cociente donde el nivel de las tasas se cancela.
+\textbf{Es una cota superior}, dado que el cierre supone nulo el costo de originación
+minorista de CORFO.
 
 \end{frame}
 
@@ -373,39 +374,78 @@ porque es un cociente donde el nivel de las tasas se cancela.
   legend cell align=left,
 ]
   \fill[AzulArista!12]  (axis cs:0.127,-40) rectangle (axis cs:0.403,106);
-  \fill[MainRed!25]     (axis cs:0.765,-40) rectangle (axis cs:0.793,106);
+  \fill[MainRed!25]     (axis cs:0.785,-40) rectangle (axis cs:0.815,106);
   \draw[gray!60]        (axis cs:0,0) -- (axis cs:0.9,0);
   \addplot[AzulArista, line width=1.3pt] coordinates {
-    (0.0000,100.00) (0.0600,91.00) (0.1200,82.32) (0.1800,73.91) (0.2400,65.72) (0.3000,57.73)
-    (0.3600,49.91) (0.4200,42.23) (0.4800,34.67) (0.5400,27.21) (0.6000,19.85) (0.6600,12.57)
-    (0.7200,5.36) (0.7800,-1.79) (0.8400,-8.88) (0.9000,-15.93)};
+    (0.000,100.00) (0.050,92.86) (0.100,85.91) (0.128,82.08) (0.150,79.11) (0.200,72.44) (0.243,66.81) (0.300,59.46) (0.350,53.11) (0.403,46.47) (0.450,40.64) (0.500,34.51) (0.600,22.41) (0.700,10.48) (0.800,-1.30) (0.900,-12.96)};
   \addlegendentry{Equicorrelada}
-  \addplot[orange!85!black, line width=1.3pt] coordinates {
-    (0.0000,100.00) (0.0600,91.32) (0.1200,82.94) (0.1800,74.80) (0.2400,66.89) (0.3000,59.16)
-    (0.3600,51.58) (0.4200,44.14) (0.4800,36.82) (0.5400,29.60) (0.6000,22.46) (0.6600,15.41)
-    (0.7200,8.43) (0.7800,1.51) (0.8400,-5.35) (0.9000,-12.17)};
+  \addplot[orange!85!black, line width=1.3pt, dashed] coordinates {
+    (0.000,100.00) (0.050,93.01) (0.100,86.20) (0.128,82.46) (0.150,79.55) (0.200,73.04) (0.243,67.54) (0.300,60.37) (0.350,54.18) (0.403,47.71) (0.450,42.04) (0.500,36.07) (0.600,24.30) (0.700,12.72) (0.800,1.30) (0.900,-10.00)};
   \addlegendentry{Por ciclo}
-  \addplot[teal!75!black, line width=1.3pt] coordinates {
-    (0.0000,100.00) (0.0600,91.71) (0.1200,83.58) (0.1800,75.59) (0.2400,67.73) (0.3000,59.97)
-    (0.3600,52.32) (0.4200,44.74) (0.4800,37.24) (0.5400,29.81) (0.6000,22.44) (0.6600,15.11)
-    (0.7200,7.84) (0.7800,0.61) (0.8400,-6.59) (0.9000,-13.74)};
-  \addlegendentry{$\Sigma(C,M) = -0{,}20$}
   \node[AzulArista, font=\scriptsize, align=center] at (axis cs:0.265,96)
        {rango defendible\\ 0,13 a 0,40};
-  \node[MainRed, font=\scriptsize, align=center] at (axis cs:0.655,36)
-       {se anula\\ en 0,77};
+  \node[MainRed, font=\scriptsize, align=center] at (axis cs:0.645,36)
+       {se anula entre\\ 0,789 y 0,811};
+  \addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(0.243,66.81)};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:0.255,69) {66,8\%};
 \end{axis}
 \end{tikzpicture}
 \end{center}
 
 \vspace{-0.25cm}
 \footnotesize
-Entre 44\,\% y 82\,\% según la fricción de adopción. La fricción a la que la recuperación
-se anula está muy por encima del rango defendible.
+Dentro del rango defendible la recuperación va de 82\,\% a 46\,\%, con 66,8\,\% y 67,5\,\%
+en el valor central. La fricción a la que se anula queda muy por encima de ese rango.
+En $\lambda_A = 0$ vale cien por ciento, y eso \textbf{no es un resultado sino una identidad}
+del supuesto de portafolio fijo.
 
 \end{frame}
 
 % ============================================================
+\begin{frame}{Resultado 3: la comparación con Venegas}
+
+\small
+Mismo modelo, misma topología, mismo par prohibido. Él con parámetros ilustrativos,
+este trabajo con tasas chilenas medidas.
+
+\vspace{0.25cm}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Venegas & Este trabajo \\
+\midrule
+Costo de la restricción           & 50,8\,\%      & 49,9\,\% y 54,6\,\% \\
+Recuperación, sin fricción        & 100\,\%       & 100\,\% \\
+Recuperación, con fricción        & no se evalúa  & 66,6\,\% y 67,4\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.25cm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Lo que coincide.}\\
+El costo de la restricción, dentro de un punto porcentual. La magnitud del daño
+que el modelo atribuye a una prohibición de este tipo \textbf{no era un artefacto
+de los valores de ejemplo}.
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Lo que no.}\\
+Él obtiene recuperación completa y este trabajo dos tercios. La diferencia es un
+solo parámetro, la fricción de acceso, que su ejercicio no incorpora.
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+\begin{center}
+\small
+\textbf{Su recuperación completa es esa identidad}, no una propiedad de la red Alternativa.
+\end{center}
+
+\end{frame}
+
 \begin{frame}{La condición que hay que declarar}
 
 El resultado anterior vale mientras la covarianza entre CORFO y la MiPyME no sea muy alta:
