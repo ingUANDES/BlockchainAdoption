@@ -246,33 +246,6 @@ dirección que acerca ambos deseos, hasta que dejan de moverse.
 \end{frame}
 
 % ============================================================
-\begin{frame}{Dos hallazgos de la auditoría del modelo}
-
-Al contrastar la tesis de Venegas contra el paper original de Jalan aparecieron dos
-diferencias. Ninguna afecta las cifras de este trabajo.
-
-\vspace{0.3cm}
-\textbf{1. El signo de la matriz $C$ del Teorema 1.}
-Jalan (arXiv:2212.06808v3, p.~33) la escribe con un \textbf{menos};
-la tesis la escribe con un \textbf{más}.
-Verificado sobre el Ejemplo 5: con el menos, $Z_F$ reproduce los precios del punto estable;
-con el más, no. Con el más $C$ queda simétrica, y su traza contra una $P$ antisimétrica es
-idénticamente cero.
-
-\vspace{0.3cm}
-\textbf{2. La forma cerrada de $Q^{\text{dual}}$ con restricción.}
-No resuelve el problema restringido: falla en 5 de 5 ensayos aleatorios, y no es siquiera
-múltiplo del óptimo. Sin restricción, entrega exactamente el doble.
-
-\begin{block}{Por qué no afecta este trabajo}
-La implementación \textbf{no programa esa fórmula}: reduce el problema dual a una corrida
-del motor de Jalan, que construye $Q = \Psi^\top(2\gamma\,\Psi\Sigma\Psi^\top)^{-1}\Psi$,
-idéntico a la forma corregida.
-\end{block}
-
-\end{frame}
-
-% ============================================================
 \begin{frame}{El programa es el escenario de Venegas}
 
 Venegas nombra a sus tres agentes National Bank, Local Bank y Local Firm, y prohíbe el
@@ -355,7 +328,6 @@ $r_m$, tasa de mercado & 12,68 y 14,03\,\% & ELE-7, mediana ponderada por tramo 
 $\lambda_A$, fricción de la red A & 0,13 a 0,40 & ELE-5, rango de adopción digital \\
 \midrule
 $\delta$, excedente de la MiPyME & 0 & Criterio de la empresa marginal \\
-$v$, valoración de política & 0 & Acordado en reunión \\
 $\tau$, transparencia & 0 & Caso conservador; no afecta el titular \\
 $\gamma_i$, aversión al riesgo & 1 & Versión homogénea \\
 $\Sigma$, matriz de riesgo & dos variantes & \textbf{Estipulada}: se defiende el signo y el orden \\
