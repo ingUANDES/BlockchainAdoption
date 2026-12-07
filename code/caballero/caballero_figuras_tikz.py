@@ -217,19 +217,50 @@ def friccion(ruta=CSV_CONTRA):
         s = f[f["sigma"] == etiqueta]
         salida[etiqueta] = dict(x=s["lambda_A"].values,
                                 y=100 * s["fraccion"].values)
+    # Extremos del rango admisible de Sigma(CORFO,MiPyME). Sin ellos la figura
+    # invita a leer la cercanía de las dos variantes como robustez frente a la
+    # covarianza, y no lo es, puesto que ambas caen en la misma región benigna.
+    import caballero_contrafactual_mandato as _cm
+    import caballero_corrida_contrafactual as _crc
+    M = _crc._M_central(0.02)
+    xs = salida["equicorrelada"]["x"]
+    for v in _cm.RANGO_SIGMA_CM:
+        S = _cm.sigmas3(sigma_corfo_mipyme=v)["equicorrelada"]
+        salida[f"sigma={v}"] = dict(
+            x=xs,
+            y=np.array([100 * _cm.fraccion_recuperada(S, M, float(L), 0.0)["fraccion"]
+                        for L in xs]))
     return salida
 
 
-def tex_friccion(series, rango, central):
+def cm_rango():
+    import caballero_contrafactual_mandato as _cm
+    return _cm.RANGO_SIGMA_CM
+
+
+def tex_friccion(series, rango, central, rango_sigma=None):
     """Figura del Capítulo 4, con el punto de la fuente marcado en el origen."""
-    def serie(etiqueta, estilo):
+    if rango_sigma is None:
+        rango_sigma = cm_rango()
+
+    def _pts(etiqueta):
         s = series[etiqueta]
-        pts = " ".join(f"({a:.3f},{b:.1f})" for a, b in zip(s["x"], s["y"]))
-        return (f"\\addplot[{estilo}]\n  coordinates {{" + pts + " };\n"
+        return " ".join(f"({a:.3f},{b:.1f})" for a, b in zip(s["x"], s["y"]))
+
+    def serie(etiqueta, estilo):
+        return (f"\\addplot[{estilo}]\n  coordinates {{" + _pts(etiqueta) + " };\n"
                 f"\\addlegendentry{{{etiqueta}}}")
+
+    def serie_simple(etiqueta, estilo):
+        """Curva sin entrada de leyenda, para los extremos del rango."""
+        return (f"\\addplot[{estilo}, forget plot]\n  coordinates {{"
+                + _pts(etiqueta) + " };")
 
     lo, hi = rango
     eq = series["equicorrelada"]
+    ext = [series[f"sigma={v}"] for v in rango_sigma]
+    j = int(np.argmin(np.abs(eq["x"] - central)))
+    amp = abs(ext[0]["y"][j] - ext[1]["y"][j])
     y_central = float(np.interp(central, eq["x"], eq["y"]))
     return f"""%% Fracción recuperada frente a la fricción de acceso. Generada desde
 %% code/caballero/caballero_contrafactual_resultados.csv, bloque lambda_A_fino.
@@ -238,24 +269,28 @@ def tex_friccion(series, rango, central):
 \\begin{{tikzpicture}}
 \\begin{{axis}}[
     width=0.82\\textwidth, height=0.42\\textwidth,
-    xmin=-0.03, xmax=1.02, ymin=-30, ymax=112,
+    xmin=-0.03, xmax=1.02, ymin=-80, ymax=112,
     xlabel={{Fricción de acceso $\\lambda_A$}},
     ylabel={{\\% del costo del mandato que se recupera}},
     tick label style={{font=\\small}}, label style={{font=\\small}},
     legend style={{font=\\small, draw=none, fill=none}},
     legend pos=north east,
-    ytick={{-25,0,25,50,75,100}},
-    axis lines=left, clip=false,
+    ytick={{-75,-50,-25,0,25,50,75,100}},
+    axis lines=left, clip=true,
 ]
 \\addplot[draw=none, fill=blue!7] coordinates
-  {{({lo},-30) ({hi},-30) ({hi},112) ({lo},112)}} \\closedcycle;
+  {{({lo},-80) ({hi},-80) ({hi},112) ({lo},112)}} \\closedcycle;
 \\addplot[black!45, line width=0.6pt, dashed] coordinates {{(-0.03,0) (1.02,0)}};
+{serie_simple(f"sigma={rango_sigma[0]}", "black!30, line width=0.7pt")}
+{serie_simple(f"sigma={rango_sigma[1]}", "black!30, line width=0.7pt")}
+\\node[font=\\scriptsize, anchor=east, black!50] at (axis cs:0.99,-62)
+  {{extremos del rango de $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$}};
 {serie("equicorrelada", "green!35!black, line width=1.1pt, mark=*, mark size=1.5pt")}
 {serie("por ciclo", "teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed")}
 \\addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {{(0,100)}};
 \\node[font=\\small, anchor=west, red!75!black] at (axis cs:0.055,104)
   {{Venegas, sin fricción}};
-\\node[font=\\small, anchor=south] at (axis cs:{(lo+hi)/2:.3f},-28)
+\\node[font=\\small, anchor=north] at (axis cs:{(lo+hi)/2:.3f},-4)
   {{intervalo ELE-5}};
 \\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates
   {{({central},{y_central:.1f})}};
@@ -272,7 +307,12 @@ recuperación vale cien por ciento por la identidad que documenta la
 Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
 Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
 fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
-que el propio mandato. Elaboración propia.}}
+que el propio mandato. Las dos curvas grises son los extremos del rango
+admisible de $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$ y conviene retenerlas, puesto que
+la cercanía entre las dos variantes no debe leerse como independencia respecto
+de la covarianza. Ambas caen en la misma región benigna, mientras que recorrer
+esa entrada mueve la recuperación en {amp:.0f} puntos porcentuales en el valor central
+de fricción. Elaboración propia.}}
 \\label{{fig:recuperacion-friccion}}
 \\end{{figure}}
 """
@@ -282,10 +322,12 @@ def main(destino=DESTINO):
     series = curvas()
     escritos = []
     fr = friccion()
+    import caballero_contrafactual_mandato as _cm2
     for nombre, texto in [("fig_escenarios_admisibles.tex", tex_escenarios(grupos)),
                           ("fig_contrafactual_curvas.tex", tex_contrafactual(series)),
                           ("fig_recuperacion_friccion.tex",
-                           tex_friccion(fr, cc.LAMBDA_A_RANGO, cc.LAMBDA_A_PROPUESTO))]:
+                           tex_friccion(fr, cc.LAMBDA_A_RANGO, cc.LAMBDA_A_PROPUESTO,
+                                        _cm2.RANGO_SIGMA_CM))]:
         (Path(destino) / nombre).write_text(texto, encoding="utf-8")
         escritos.append(nombre)
     print(f"  escenarios admisibles: {sum(len(g['y']) for g in grupos)} puntos "
