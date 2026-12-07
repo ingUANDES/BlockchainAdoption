@@ -67,7 +67,9 @@ repositorio.
   desea en función del precio, con el desacuerdo de 1/4 contra 3/2 cuando no hay precio y
   el cruce en 5/3 donde ambas quieren 2/3. `fig:particion-dual` contrasta el modelo de una
   red con la extensión dual y hace visible que el portafolio total es fijo, que es el
-  supuesto del que depende la identidad del Capítulo 4.
+  supuesto del que depende la identidad del Capítulo 4. `fig:ejemplo5` dibuja la red de
+  referencia de tres agentes con su punto estable y la arista prohibida. Las tres son
+  TikZ y de elaboración propia, con la fuente del ejemplo citada en cada pie.
 - [`chapter05.tex`](docs/MemoriasTesis/Caballero/chapters/chapter05.tex): capítulo de
   conclusiones y recomendaciones, que estaba vacío. Responde una por una las tres
   preguntas de investigación, separa lo que el trabajo establece sobre el modelo de lo
