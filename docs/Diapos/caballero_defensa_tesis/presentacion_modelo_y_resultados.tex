@@ -120,7 +120,7 @@ $Q_i$ no cambió: lo que se movió fue el precio.
 % ============================================================
 \begin{frame}{Venegas: qué agrega al modelo}
 
-Dos redes sobre los mismos agentes. La exposición total $\bar{w}_i$ \textbf{es un dato},
+Dos redes sobre los mismos agentes. La exposición total $w_i^*$ \textbf{es un dato},
 tomado del óptimo sin restricción, por lo tanto el agente no decide cuánto contratar
 sino \textbf{dónde}.
 
@@ -128,7 +128,7 @@ sino \textbf{dónde}.
 \begin{equation*}
 \begin{aligned}
 \max_{w_i^T} \quad & g_i^T(w_i^T,P) \;+\; g_i^A(w_i^A,P) \\[0.12cm]
-\text{sujeto a} \quad & \boxed{\,\textcolor{MainRed}{w_i^A \;=\; \bar{w}_i \;-\; w_i^T}\,} \\[0.12cm]
+\text{sujeto a} \quad & \boxed{\,\textcolor{MainRed}{w_i^A \;=\; w_i^* \;-\; w_i^T}\,} \\[0.12cm]
  & w_i^T \text{ respeta } \Psi_i^T, \qquad w_i^A \text{ respeta } \Psi_i^A
 \end{aligned}
 \end{equation*}
@@ -156,7 +156,7 @@ son lo único nuevo frente a Jalan, y actúan solo sobre $w_i^A$.
 % ============================================================
 \begin{frame}{Venegas: qué queda al sustituir la partición}
 
-Reemplazando $w_i^A = \bar{w}_i - w_i^T$ y expandiendo, todo queda en función de la
+Reemplazando $w_i^A = w_i^* - w_i^T$ y expandiendo, todo queda en función de la
 única variable que se elige, $w = w_i^T$, en forma cuadrática estándar:
 
 \vspace{0.1cm}
@@ -169,7 +169,7 @@ g_i(w) \;=\; C_i \;+\; w^\top a_i \;-\; w^\top H_i\, w
 H_i = 2\gamma_i\Sigma_i + \textcolor{AzulArista}{\lambda_A I},
 \qquad
 a_i = (P^A - P^T)e_i - \textcolor{AzulArista}{\tau\mathbf{1}}
-      + 2\gamma_i\Sigma_i \bar{w}_i + \textcolor{AzulArista}{2\lambda_A \bar{w}_i}
+      + 2\gamma_i\Sigma_i w_i^* + \textcolor{AzulArista}{2\lambda_A w_i^*}
 \end{equation*}
 
 \vspace{0.25cm}
@@ -182,7 +182,7 @@ Riesgo cobrado en las dos redes, más la fricción de usar la Alternativa.
 \begin{column}{0.48\textwidth}
 \small
 $a_i$ es el \textbf{empuje}.\\
-Hacia qué red conviene mover la posición, dados los precios y $\bar{w}_i$.
+Hacia qué red conviene mover la posición, dados los precios y $w_i^*$.
 \end{column}
 \end{columns}
 

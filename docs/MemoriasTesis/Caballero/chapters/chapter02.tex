@@ -148,7 +148,7 @@ crecientes a la adopción. Cuando una tecnología exhibe retroalimentaciones
 positivas, pequeños accidentes históricos o ventajas tempranas pueden llevar a
 la dominancia permanente de una tecnología, incluso si otra es objetivamente
 superior. Aplicado al modelo dual, esto implica que la asignación inicial
-$\bar{w}_i$, heredada del equilibrio de red única sin restricciones, condiciona el
+$w_i^*$, heredada del equilibrio de red única sin restricciones, condiciona el
 punto de partida desde el cual se evalúa la adopción de la red Alternativa. La
 multiplicidad de equilibrios del modelo dual (cuando $Z_F^{\text{dual}}$ no
 tiene rango completo) puede interpretarse precisamente como una manifestación de
@@ -221,7 +221,7 @@ Mientras que entidades más pequeñas o menos reguladas adoptan más directament
 En ambos casos, la adopción se concentra en casos de uso específicos como pagos transfronterizos, financiamiento de comercio o liquidación de valores, en lugar de un reemplazo total de la infraestructura existente. 
 Este patrón de adopción parcial y heterogénea entre instituciones es consistente con la predicción del modelo dual de que la
 asignación óptima $w_i^{A*}$ es, en general, estrictamente interior
-($0 < w_i^{A*} < \bar{w}_i$) y no una migración completa hacia la red Alternativa.
+($0 < w_i^{A*} < w_i^*$) y no una migración completa hacia la red Alternativa.
 
 \section{Un modelo de redes duales}
 \label{c24}
@@ -569,21 +569,21 @@ Sobre los primitivos de la Sección~\ref{c24:jalan}, la extensión agrega cuatro
 \item $\Psi_i^T$ y $\Psi_i^A$, las contrapartes permitidas en la red \textbf{Tradicional} y en la \textbf{Alternativa}. Que difieran es lo que habilita el arbitraje regulatorio, es decir llegar por una red a contrapartes que la otra prohíbe.
 \item $\tau \geq 0$, el \textbf{beneficio de transparencia} de la red Alternativa, que se suma de forma uniforme a los retornos obtenidos en ella.
 \item $\lambda_A \geq 0$, el \textbf{costo friccional} de usarla, cuadrático en la posición. \citeA{venegas_dual_network_2024} justifica esa forma cuadrática con el argumento de que volúmenes mayores generan costos más que proporcionales.
-\item $\bar{w}_i \in \mathbb{R}^n$, la \textbf{exposición total} del agente, que es un dato y no una decisión. Su entrada $j$ es el tamaño total de la relación entre $i$ y $j$, sumando lo que se ejecuta en una red y en la otra.
+\item $w_i^* \in \mathbb{R}^n$, la \textbf{exposición total} del agente, que es un dato y no una decisión. Su entrada $j$ es el tamaño total de la relación entre $i$ y $j$, sumando lo que se ejecuta en una red y en la otra.
 \end{itemize}
 
-Conviene advertir un punto de notación, porque es fuente habitual de confusión. En la Ecuación~\eqref{eq:optimo} el asterisco de $w_i^*$ marca una \emph{solución óptima}, es decir el resultado de resolver el problema. La exposición total de la extensión dual es otra cosa, ya que es un dato que se entrega antes de resolver. Por eso este trabajo la escribe $\bar{w}_i$, con barra y sin asterisco, reservando el asterisco para los óptimos.
+Conviene advertir un punto de notación, porque la misma letra cumple dos papeles. En la Ecuación~\eqref{eq:optimo} el asterisco de $w_i^*$ marca una \emph{solución óptima} que depende de los precios y cambia en cada ronda del Algoritmo~1. En la extensión dual, en cambio, $w_i^*$ es un \emph{dato} que se entrega antes de resolver. No se trata de un abuso de notación, dado que ese dato es precisamente el óptimo de red única sin restricciones, es decir la Ecuación~\eqref{eq:optimo} evaluada una vez y congelada. Este trabajo conserva la notación de \citeA{venegas_dual_network_2024} y escribe ambos como $w_i^*$, puesto que son el mismo objeto cumpliendo papeles distintos.
 
 Ese último primitivo es el que cambia la naturaleza del problema. Cada agente reparte su exposición total entre ambas redes según la restricción de portafolio
 \begin{equation}
 \label{eq:particion}
-    \bar{w}_i = w_i^T + w_i^A ,
+    w_i^* = w_i^T + w_i^A ,
 \end{equation}
 de modo que lo único que el agente elige es $w_i^T$, y $w_i^A$ queda determinado por diferencia.
 
 La Figura~\ref{fig:particion-dual} representa esa partición, y conviene mirarla
 con atención porque el supuesto que esconde es el que más consecuencias tiene
-para este trabajo. El largo total de la barra es $\bar{w}_i$ y no cambia, por lo
+para este trabajo. El largo total de la barra es $w_i^*$ y no cambia, por lo
 tanto el agente no decide cuánto contratar sino solamente dónde. Entonces todo
 lo que sale de una red entra en la otra, y esa conservación es la que el
 Capítulo~\ref{c4} identifica como la causa de que la recuperación de bienestar
@@ -612,7 +612,7 @@ valga cien por ciento cuando no hay fricción ni transparencia.
   \node[peq, blue!35!black] at (4.05,0.9) {$w_i^A$};
   % llave del total fijo
   \draw[black!70, line width=0.7pt] (0,0.35) -- (0,0.2) -- (5.0,0.2) -- (5.0,0.35);
-  \node[peq, anchor=north] at (2.5,0.15) {$\bar{w}_i$ fijo, tomado del óptimo sin restricción};
+  \node[peq, anchor=north] at (2.5,0.15) {$w_i^*$ fijo, tomado del óptimo sin restricción};
   % lo que opera sobre cada tramo
   \draw[<->, black!60, line width=0.7pt] (3.1,1.45) -- (2.1,1.45);
   \node[peq, anchor=south] at (2.6,1.5) {lo que migra};
@@ -622,7 +622,7 @@ valga cien por ciento cuando no hay fricción ni transparencia.
 \caption[La partición del portafolio en la extensión dual]{La diferencia entre
 el modelo de una red y la extensión dual. En \citeA{jalan_incentive-aware_2024}
 el agente decide el tamaño de cada contrato y nada fija su total. En
-\citeA{venegas_dual_network_2024} ese total $\bar{w}_i$ se toma del óptimo sin
+\citeA{venegas_dual_network_2024} ese total $w_i^*$ se toma del óptimo sin
 restricción y queda fijo, de manera que el agente solo decide cómo repartirlo
 entre ambas redes. El beneficio de transparencia $\tau$ y la fricción de acceso
 $\lambda_A$ actúan únicamente sobre el tramo de la red Alternativa. Elaboración
@@ -638,7 +638,7 @@ La utilidad es la suma de una utilidad por red, cada una con su propio castigo p
 \max_{w_i^T} \quad & g_i^T(w_i^T,P) + g_i^A(w_i^A,P) \\[0.15cm]
 \text{con} \quad & g_i^T(w_i^T,P) = (w_i^T)^\top(\mu_i - Pe_i) - \gamma_i (w_i^T)^\top\Sigma_i w_i^T , \\[0.1cm]
 & g_i^A(w_i^A,P) = (w_i^A)^\top(\mu_i + \tau\mathbf{1} - Pe_i) - \gamma_i (w_i^A)^\top\Sigma_i w_i^A - \lambda_A\lVert w_i^A\rVert^2 , \\[0.15cm]
-\text{sujeto a} \quad & w_i^A = \bar{w}_i - w_i^T, \\[0.05cm]
+\text{sujeto a} \quad & w_i^A = w_i^* - w_i^T, \\[0.05cm]
 & w_i^T \text{ respeta } \Psi_i^T \quad\text{y}\quad w_i^A \text{ respeta } \Psi_i^A .
 \end{aligned}
 \end{equation}
@@ -650,7 +650,7 @@ Sustituyendo la partición y expandiendo los términos cuadráticos, toda la uti
 \label{eq:dual-Ha}
     H_i = 2\gamma_i\Sigma_i + \lambda_A I ,
     \qquad
-    a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i \bar{w}_i + 2\lambda_A \bar{w}_i .
+    a_i = (P^A - P^T)e_i - \tau\mathbf{1} + 2\gamma_i\Sigma_i w_i^* + 2\lambda_A w_i^* .
 \end{equation}
 El término $C_i$ reúne todo lo que no depende de $w$, es decir lo que el agente obtendría ejecutando la exposición entera en la red Alternativa; no influye en dónde está el máximo y por eso no vuelve a aparecer. La matriz identidad $I$ cumple aquí el papel de convertir el escalar $\lambda_A$ en una matriz que pueda sumarse a $2\gamma_i\Sigma_i$, sumando esa fricción a la diagonal.
 
