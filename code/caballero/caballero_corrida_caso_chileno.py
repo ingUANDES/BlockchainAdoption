@@ -65,8 +65,8 @@ def bloque(t):
 
 
 # ------------------------------------------------------------------ escenario
-def primitivos(r_w, r_s, r_m, delta, m_banco, v_corfo):
-    return cc.construir_M(r_w, r_s, r_m, delta, m_banco, v_corfo)
+def primitivos(r_w, r_s, r_m, g_mipyme, m_banco):
+    return cc.construir_M(r_w, r_s, r_m, g_mipyme, m_banco)
 
 
 def corrida(Sigma, M, lambda_A, tau):
@@ -98,9 +98,9 @@ def corrida(Sigma, M, lambda_A, tau):
 
 # --------------------------------------------------------- valores de partida
 R_W0, R_M0 = float(np.mean(cc.R_W)), float(np.mean(cc.R_M))
-R_S0 = float(np.mean(cc.R_S_DECLARADO))
+R_S0 = float(np.mean(cc.R_S))
 S0 = cc.subsidio(R_S0, R_M0)
-DELTA0, M_BANCO0, V_CORFO0 = S0 / 2, 0.02, 0.02
+G0, M_BANCO0 = (R_S0 - R_W0) / 2, 0.02
 LAMBDA0, TAU0 = cc.LAMBDA_A_PROPUESTO, 0.0
 
 SIGMAS = {"neutra": cc.sigma_neutra(), "economica": cc.sigma_economica()}
@@ -130,22 +130,22 @@ def main():
     bloque("2. Primitivos y región admisible")
     print(f"  r_w = {cc.R_W}   mayorista CORFO->IFNB        [verificado, DIPRES]")
     print(f"  r_m = {cc.R_M}   mercado Banco->MiPyME        [verificado, ELE-7]")
-    print(f"  r_s = {cc.R_S_DECLARADO}   declarado por el cap. 3")
+    print(f"  r_s = {cc.R_S}   IFNB->MiPyME   [Informe Público CORFO 2020]")
     print(f"        {tuple(round(x, 4) for x in cc.r_s_derivado())}   "
-          f"derivado de la mediana MiPyME AGRUPADA menos 7-10 pp")
-    print("  Queda un residuo de 0,32 pp en ambos extremos. El unico benchmark que")
-    print("  reproduce 3 a 6 exacto es uno puntual de 13,0%, que el cap. 3 no reporta.")
-    print("  Se usa el declarado, ver DERIVACION_R_S.")
+          f"ruta DESCARTADA, mediana agrupada menos 7-10 pp")
+    print("  La ruta anterior inferia r_s desde un descuento contra un benchmark de")
+    print("  factoring sustituido; ahora se mide directo. Ver DERIVACION_R_S_DESCARTADA.")
+    print(f"  Subsidio s = r_m - r_s = {S0:+.4f}, es decir NEGATIVO: el programa cobra")
+    print("  por sobre la mediana de mercado de la ELE-7.")
 
     ra = cc.region_admisible()
     print(f"\n  Margen del IFNB = r_s - r_w, entre {ra['margen_min']:+.4f} y "
           f"{ra['margen_max']:+.4f}.")
-    print(f"  Sólo el {100*ra['fraccion_admisible']:.1f} % del rectángulo (r_s, r_w) "
+    print(f"  El {100*ra['fraccion_admisible']:.1f} % del rectángulo (r_s, r_w) "
           f"deja margen positivo.")
-    print("  En el resto el modelo predice que el IFNB no coloca y el programa no opera.")
 
-    M0 = primitivos(R_W0, R_S0, R_M0, DELTA0, M_BANCO0, 0.0)
-    print(f"\n  Excedente conjunto por arista con v_corfo = 0")
+    M0 = primitivos(R_W0, R_S0, R_M0, G0, M_BANCO0)
+    print(f"\n  Excedente conjunto por arista")
     for k, v in cc.excedente_conjunto(M0).items():
         print(f"    {k:16s} {v:+.4f}")
     print("  CORFO--IFNB da exactamente cero, porque el ingreso de CORFO y el costo")
@@ -155,9 +155,9 @@ def main():
 
     # ================================================= 3. punto estable predicho
     bloque("3. Punto estable predicho (valores centrales de cada intervalo)")
-    M = primitivos(R_W0, R_S0, R_M0, DELTA0, M_BANCO0, V_CORFO0)
+    M = primitivos(R_W0, R_S0, R_M0, G0, M_BANCO0)
     print(f"  lambda_A = {LAMBDA0:.4f} (propuesto), tau = {TAU0}, "
-          f"delta = {DELTA0:.4f} = s/2, v_corfo = {V_CORFO0}, m_banco = {M_BANCO0}")
+          f"g_mipyme = {G0:.4f} = (r_s - r_w)/2, m_banco = {M_BANCO0}")
     print(f"\n  {'Sigma':10s} {'W(C-I)':>9s} {'W(I-M)':>9s} {'W(M-B)':>9s} "
           f"{'adopA':>7s} {'U_total':>9s}")
     base = {}
@@ -283,34 +283,31 @@ def _resumen_dominancia(filas):
 def _rango_global(filas):
     """Recorre el producto de los intervalos declarados y resume el resultado."""
     rejilla = dict(
-        r_w=list(cc.R_W), r_m=list(cc.R_M), r_s=list(cc.R_S_DECLARADO),
-        delta=[0.0, None], m_banco=[0.005, 0.04], v_corfo=[0.0, 0.05],
-        lambda_A=[0.0, LAMBDA0, 2.0], tau=[0.0, 0.05],
+        r_w=list(cc.R_W), r_m=list(cc.R_M), r_s=list(cc.R_S),
+        m_banco=[0.005, 0.04],
+        lambda_A=[cc.LAMBDA_A_RANGO[0], LAMBDA0, cc.LAMBDA_A_RANGO[1]],
+        tau=[0.0],
     )
     reg = []
     for r_w in rejilla["r_w"]:
         for r_m in rejilla["r_m"]:
             for r_s in rejilla["r_s"]:
-                s = cc.subsidio(r_s, r_m)
-                for delta in [0.0, s]:
+                for g in [0.0, r_s - r_w]:
                     for m_banco in rejilla["m_banco"]:
-                        for v_corfo in rejilla["v_corfo"]:
-                            for lam in rejilla["lambda_A"]:
-                                for tau in rejilla["tau"]:
-                                    for nom, S in SIGMAS.items():
-                                        M = primitivos(r_w, r_s, r_m, delta,
-                                                       m_banco, v_corfo)
-                                        try:
-                                            o = corrida(S, M, lam, tau)
-                                        except Exception:
-                                            continue
-                                        o.update(bloque="rango", sigma=nom,
-                                                 r_w=r_w, r_m=r_m, r_s=r_s,
-                                                 delta=delta, m_banco=m_banco,
-                                                 v_corfo=v_corfo,
-                                                 lambda_A=lam, tau=tau,
-                                                 margen_ifnb=cc.margen_ifnb(r_s, r_w))
-                                        reg.append(o)
+                        for lam in rejilla["lambda_A"]:
+                            for tau in rejilla["tau"]:
+                                for nom, S in SIGMAS.items():
+                                    M = primitivos(r_w, r_s, r_m, g, m_banco)
+                                    try:
+                                        o = corrida(S, M, lam, tau)
+                                    except Exception:
+                                        continue
+                                    o.update(bloque="rango", sigma=nom,
+                                             r_w=r_w, r_m=r_m, r_s=r_s,
+                                             g_mipyme=g, m_banco=m_banco,
+                                             lambda_A=lam, tau=tau,
+                                             margen_ifnb=cc.margen_ifnb(r_s, r_w))
+                                    reg.append(o)
     df = pd.DataFrame(reg)
     filas.extend(reg)
 
@@ -326,8 +323,8 @@ def _rango_global(filas):
         q = adm[col].quantile([0, .25, .5, .75, 1]).values * esc
         print(f"  {etq:22s} " + " ".join(f"{x:9.4f}" for x in q))
 
-    sinv = df[(df["v_corfo"] == 0.0)]
-    print(f"\n  Arista mayorista con v_corfo = 0 ({len(sinv)} combinaciones)")
+    sinv = df
+    print(f"\n  Arista mayorista, excedente conjunto cero ({len(sinv)} combinaciones)")
     print(f"    exactamente cero .......... {int((sinv['W_corfo_ifnb'].abs() < 1e-9).sum())}")
     print(f"    |W| mediana ............... {sinv['W_corfo_ifnb'].abs().median():.6f}")
     for nom in SIGMAS:

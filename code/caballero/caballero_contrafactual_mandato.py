@@ -96,21 +96,33 @@ CIERRE = "mayorista"
 PARES = [(CORFO, IFNB), (CORFO, MIPYME), (IFNB, MIPYME)]
 
 
-def construir_M3(r_w, r_s, r_m, delta, v_corfo, cierre=CIERRE):
+def construir_M3(r_w, r_s, g_mipyme, cierre=CIERRE):
     """Creencias de tres agentes, restringiendo la construcción de cuatro.
 
     Se elimina la fila y la columna del banco y se completan las dos entradas
     del par CORFO--MiPyME, que quedan en cero al restringir. Ver el encabezado
     para por qué hay que completarlas y con qué criterio.
+
+    ``g_mipyme`` es la ganancia neta de la MiPyME en el crédito del programa,
+    es decir $\\rho - r_s$, según documenta ``cc.construir_M``. Bajo el cierre
+    mayorista su ganancia en el crédito directo de CORFO es esa misma más el
+    margen de intermediación $r_s - r_w$, que es la diferencia entre ambos
+    canales y la única cantidad que los datos determinan sin supuestos sobre
+    $\\rho$. Ese margen es por lo tanto el motor aritmético de todo el
+    ejercicio: es lo que la MiPyME se ahorraría si CORFO le prestara directo.
+
+    Nótese que $r_m$ ya no aparece. El Banco no está en esta red, y la opción
+    externa de la MiPyME del programa no es el crédito de mercado sino no
+    financiarse, de modo que la tasa de mercado no entra como primitivo.
     """
-    M = cc.construir_M(r_w, r_s, r_m, delta, m_banco=0.0,
-                       v_corfo=v_corfo)[np.ix_(IDX, IDX)].copy()
+    M = cc.construir_M(r_w, r_s, r_m=0.0, g_mipyme=g_mipyme,
+                       m_banco=0.0)[np.ix_(IDX, IDX)].copy()
     if cierre == "mayorista":
-        M[CORFO, MIPYME] = r_w + v_corfo
-        M[MIPYME, CORFO] = (r_m - r_w) + delta
+        M[CORFO, MIPYME] = r_w
+        M[MIPYME, CORFO] = g_mipyme + (r_s - r_w)
     elif cierre == "subsidiada":
-        M[CORFO, MIPYME] = r_s + v_corfo
-        M[MIPYME, CORFO] = cc.subsidio(r_s, r_m) + delta
+        M[CORFO, MIPYME] = r_s
+        M[MIPYME, CORFO] = g_mipyme
     else:
         raise ValueError(f"cierre desconocido: {cierre!r}")
     return M
@@ -235,10 +247,30 @@ def descomponer_por_par(W_A, brecha, lambda_A, tau):
 #: Al eliminar al banco desaparece la dimensión de su creencia de retorno
 #: (``m_banco``), de modo que la rejilla de 768 del caso principal se reduce a
 #: la mitad. Se reporta el conteo efectivo en la corrida, no se asume.
+#:
+#: La rejilla recorre sólo lo que el documento defiende, criterio que la dejó en
+#: 48 combinaciones. Tres cambios respecto de la versión de 384.
+#:
+#:   v_corfo   se eliminó. No tiene fuente y el valor acordado es cero, de modo
+#:             que sólo duplicaba cada fila. Ver ``cc.excedente_conjunto`` para
+#:             qué queda sin cerrar al quitarlo.
+#:   tau       queda fijo en cero y sale de la rejilla. Con $\\tau > 0$ la
+#:             fracción recuperada deja de ser interpretable, según documenta el
+#:             encabezado de este módulo, por lo tanto no corresponde que entre
+#:             en la rejilla que produce justamente esa métrica. Su efecto se
+#:             reporta aparte, sobre el volumen de la red Alternativa.
+#:   lambda_A  recorre su rango declarado, 0,128 a 0,403 según la ELE-5, en vez
+#:             de 0, 0,243 y 2. Dos de aquellos tres valores quedaban fuera del
+#:             rango que el propio capítulo 3 defiende, y el 2 lo excedía cinco
+#:             veces, de modo que las medianas mezclaban escenarios declarados
+#:             indefendibles.
+#:
+#: ``g_mipyme`` no aparece aquí porque sus dos nodos, 0 y $r_s - r_w$, dependen
+#: de la combinación; la corrida los arma dentro del ciclo.
 REJILLA = dict(
-    r_w=list(cc.R_W), r_m=list(cc.R_M), r_s=list(cc.R_S_DECLARADO),
-    v_corfo=[0.0, 0.05], lambda_A=[0.0, cc.LAMBDA_A_PROPUESTO, 2.0],
-    tau=[0.0, 0.05],
+    r_w=list(cc.R_W), r_s=list(cc.R_S),
+    lambda_A=[cc.LAMBDA_A_RANGO[0], cc.LAMBDA_A_PROPUESTO, cc.LAMBDA_A_RANGO[1]],
+    tau=[0.0],
 )
 
 #: Intervalos de los dos barridos, declarados para que la comparación de

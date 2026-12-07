@@ -47,14 +47,14 @@ def main():
 
     # ====================================================== 0. la rejilla
     bloque("0. Rejilla tras eliminar al banco")
-    n_comb = (len(cm.REJILLA["r_w"]) * len(cm.REJILLA["r_m"]) *
-              len(cm.REJILLA["r_s"]) * 2 *                      # delta: 0 y s
-              len(cm.REJILLA["v_corfo"]) * len(cm.REJILLA["lambda_A"]) *
-              len(cm.REJILLA["tau"]) * len(SIG))
-    print(f"  El caso principal recorre 768 combinaciones. Al eliminar al banco")
-    print(f"  desaparece la dimensión de su creencia de retorno (m_banco), de modo")
-    print(f"  que aquí quedan {n_comb}. No se reutilizan las 312 admisibles del caso")
-    print(f"  principal, porque no son las mismas combinaciones.")
+    n_comb = (len(cm.REJILLA["r_w"]) * len(cm.REJILLA["r_s"]) *
+              2 *                                   # g_mipyme: 0 y r_s - r_w
+              len(cm.REJILLA["lambda_A"]) * len(cm.REJILLA["tau"]) * len(SIG))
+    print(f"  La rejilla recorre {n_comb} combinaciones, que son las que el documento")
+    print("  defiende. Quedó en ese tamaño al eliminar v_corfo, fijar tau en cero y")
+    print("  recorrer lambda_A dentro de su rango declarado; r_m salió de los")
+    print("  primitivos al no estar el Banco en esta red. Ver el comentario de")
+    print("  REJILLA en el módulo para la razón de cada uno.")
 
     # ============================================ 1a. costo del mandato
     bloque("1a. Costo del mandato de segundo piso (entrega 1, primera parte)")
@@ -63,7 +63,7 @@ def main():
     print("  ningún parámetro no observable, de modo que es la cifra más robusta.")
     print(f"\n  {'Sigma':16s} {'U_ref':>9s} {'U_T':>9s} {'brecha':>9s} {'% de U_ref':>11s}")
     for nom, S in SIG.items():
-        c = cm.costo_del_mandato(S, _M_central(0.02))
+        c = cm.costo_del_mandato(S, _M_central())
         print(f"  {nom:16s} {c['U_ref']:9.5f} {c['U_T']:9.5f} {c['brecha']:9.5f} "
               f"{100*c['brecha_relativa']:10.1f}%")
 
@@ -75,7 +75,7 @@ def main():
     for lam in [0.0, 0.1, cc.LAMBDA_A_PROPUESTO, 0.5, 1.0, 2.0, 5.0]:
         cel = []
         for nom, S in SIG.items():
-            r = cm.fraccion_recuperada(S, _M_central(0.02), lam, 0.0)
+            r = cm.fraccion_recuperada(S, _M_central(), lam, 0.0)
             filas.append(dict(bloque="lambda_A", sigma=nom, **_plano(r)))
             cel.append(f"{100*r['fraccion']:15.1f}%")
         marca = "   <- propuesto" if abs(lam - cc.LAMBDA_A_PROPUESTO) < 1e-9 else ""
@@ -94,7 +94,7 @@ def main():
                     0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0})
     for lam in finos:
         for nom, S in SIG.items():
-            r = cm.fraccion_recuperada(S, _M_central(0.02), lam, 0.0)
+            r = cm.fraccion_recuperada(S, _M_central(), lam, 0.0)
             filas.append(dict(bloque="lambda_A_fino", sigma=nom, **_plano(r)))
     print(f"\n  Barrido fino para la figura: {len(finos)} nodos por matriz, "
           f"de {finos[0]:.2f} a {finos[-1]:.2f}.")
@@ -109,7 +109,7 @@ def main():
     for tau in [0.0, 0.01, 0.025, 0.05, 0.10, 0.20]:
         cel = []
         for nom, S in SIG.items():
-            r = cm.fraccion_recuperada(S, _M_central(0.02), cc.LAMBDA_A_PROPUESTO, tau)
+            r = cm.fraccion_recuperada(S, _M_central(), cc.LAMBDA_A_PROPUESTO, tau)
             vol = sum(abs(r["W_A"][a, b]) for a, b in cm.PARES)
             filas.append(dict(bloque="tau", sigma=nom, volumen_A=float(vol), **_plano(r)))
             cel.append(f"{vol:12.5f} {100*r['fraccion']:12.0f}%")
@@ -130,7 +130,7 @@ def main():
             continue
         cel = []
         for nom, S in S3.items():
-            r = cm.fraccion_recuperada(S, _M_central(0.02), cc.LAMBDA_A_PROPUESTO, 0.0)
+            r = cm.fraccion_recuperada(S, _M_central(), cc.LAMBDA_A_PROPUESTO, 0.0)
             filas.append(dict(bloque="sigma_corfo_mipyme", sigma=nom,
                               sigma_cm=float(v), **_plano(r)))
             cel.append(f"{100*r['brecha_relativa']:17.1f}% {100*r['fraccion']:15.1f}%")
@@ -148,7 +148,7 @@ def main():
     print("  Lo que sí se descompone de forma exacta es el DÉFICIT respecto de ese")
     print("  100 %, que es lo que se reporta.")
     for nom, S in SIG.items():
-        r = cm.fraccion_recuperada(S, _M_central(0.02), cc.LAMBDA_A_PROPUESTO, 0.0)
+        r = cm.fraccion_recuperada(S, _M_central(), cc.LAMBDA_A_PROPUESTO, 0.0)
         d = cm.descomponer_por_par(r["W_A"], r["brecha"], cc.LAMBDA_A_PROPUESTO, 0.0)
         print(f"\n  {nom} (fracción recuperada {100*r['fraccion']:.1f} %)")
         print(f"    {'coordenada':28s} {'W^A':>10s} {'% volumen':>10s} {'% déficit':>10s}")
@@ -174,9 +174,16 @@ def main():
     return pd.DataFrame(filas), adm
 
 
-def _M_central(v_corfo):
-    rw, rm_, rs = np.mean(cc.R_W), np.mean(cc.R_M), np.mean(cc.R_S_DECLARADO)
-    return cm.construir_M3(rw, rs, rm_, cc.subsidio(rs, rm_) / 2, v_corfo)
+def _M_central():
+    """Punto central de la rejilla, que es el que ilustran las tablas y figuras.
+
+    La ganancia de la MiPyME se fija en la mitad de su rango, es decir la mitad
+    del margen de intermediación, por la misma razón que antes se fijaba en la
+    mitad del subsidio: es el punto medio del único intervalo que el trabajo
+    puede defender para una cantidad que ninguna fuente mide.
+    """
+    rw, rs = np.mean(cc.R_W), np.mean(cc.R_S)
+    return cm.construir_M3(rw, rs, (rs - rw) / 2)
 
 
 def _plano(r):
@@ -188,32 +195,31 @@ def _plano(r):
 def _rejilla(filas, SIG):
     reg = []
     for r_w in cm.REJILLA["r_w"]:
-        for r_m in cm.REJILLA["r_m"]:
-            for r_s in cm.REJILLA["r_s"]:
-                s = cc.subsidio(r_s, r_m)
-                for delta in [0.0, s]:
-                    for v_corfo in cm.REJILLA["v_corfo"]:
-                        for lam in cm.REJILLA["lambda_A"]:
-                            for tau in cm.REJILLA["tau"]:
-                                M = cm.construir_M3(r_w, r_s, r_m, delta, v_corfo)
-                                for nom, S in SIG.items():
-                                    try:
-                                        r = cm.fraccion_recuperada(S, M, lam, tau)
-                                    except Exception:
-                                        continue
-                                    reg.append(dict(
-                                        bloque="rejilla", sigma=nom, r_w=r_w,
-                                        r_m=r_m, r_s=r_s, delta=delta,
-                                        v_corfo=v_corfo,
-                                        margen_ifnb=cc.margen_ifnb(r_s, r_w),
-                                        **_plano(r)))
+        for r_s in cm.REJILLA["r_s"]:
+            margen = cc.margen_ifnb(r_s, r_w)
+            for g in [0.0, margen]:
+                for lam in cm.REJILLA["lambda_A"]:
+                    for tau in cm.REJILLA["tau"]:
+                        M = cm.construir_M3(r_w, r_s, g)
+                        for nom, S in SIG.items():
+                            try:
+                                r = cm.fraccion_recuperada(S, M, lam, tau)
+                            except Exception:
+                                continue
+                            reg.append(dict(
+                                bloque="rejilla", sigma=nom, r_w=r_w,
+                                r_s=r_s, g_mipyme=g,
+                                margen_ifnb=margen, **_plano(r)))
     df = pd.DataFrame(reg)
     filas.extend(reg)
 
     adm = df[df["margen_ifnb"] > 0]
     print(f"  Combinaciones evaluadas .......................... {len(df)}")
     print(f"  Admisibles, margen del IFNB positivo ............. {len(adm)}")
-    print(f"  (el caso principal tiene 312 admisibles de 768; no son las mismas)")
+    print("  El margen del IFNB es ahora positivo en toda la rejilla, puesto que")
+    print("  r_s se mide directamente y supera a r_w por entre 14,0 y 27,4 puntos.")
+    print("  La versión anterior descartaba la mitad de las combinaciones, que es")
+    print("  lo que ocurría al derivar r_s de un descuento contra otro mercado.")
 
     sub = adm[adm["tau"] == 0.0]
     print(f"\n  Costo del mandato, como % del bienestar de referencia")

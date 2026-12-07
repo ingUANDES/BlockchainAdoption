@@ -82,9 +82,10 @@ VERIFICADO, con fuente en el capítulo 3
   r_w   tasa mayorista CORFO hacia IFNB, 4,23 a 4,73 por ciento anual.
   r_m   tasa de mercado que enfrenta la MiPyME, 12,68 a 14,03 por ciento anual,
         mediana ponderada por factor de expansion de Micro y Pequena 1.
-  r_s   tasa subsidiada IFNB hacia MiPyME. El capítulo declara 3 a 6 por
-        ciento; derivarlo de la mediana MiPyME agrupada deja un residuo de
-        0,32 puntos, ver ``DERIVACION_R_S`` más abajo.
+  r_s   tasa que el IFNB cobra a la MiPyME, 18,68 a 31,63 por ciento anual,
+        promedio ponderado por monto de las tasas que publica el Informe
+        Público CORFO 2020. Ver ``R_S``, y ``DERIVACION_R_S_DESCARTADA`` para
+        la derivación indirecta que este valor reemplaza.
   gamma aversión al riesgo igual a uno para todos, por alcance del capítulo 1.
 
 SUPUESTO EN ESTE MÓDULO, porque el capítulo 3 no lo fija
@@ -131,8 +132,35 @@ R_W = (0.0423, 0.0473)      # mayorista CORFO -> IFNB        [DIPRES, verificado
 #: ``caballero_verificacion_tasas.py`` para las dos convenciones de mediana
 #: ponderada y el tratamiento de los 44 casos de periodicidad ambigua.
 R_M = (0.126825, 0.140286)
-R_S_DECLARADO = (0.03, 0.06)  # subsidiada IFNB -> MiPyME, cifra que declara el cap. 3
-DESCUENTO_PP = (0.07, 0.10)   # puntos bajo el benchmark, cifra que declara el cap. 3
+
+#: Tasa que el IFNB cobra a la MiPyME bajo el programa. Es la ÚNICA de las tres
+#: tasas que proviene de una fuente que la reporta directamente, a saber el
+#: Informe Público CORFO 2020, que publica la tasa cobrada por intermediario.
+#: Los dos extremos son las dos agregaciones posibles de esa misma tabla,
+#: ambas ponderadas por monto colocado.
+#:
+#:   18,68 %  los cuatro IFNB no microfinancieros. Son el 14 por ciento del
+#:            monto colocado del programa.
+#:   31,63 %  los siete intermediarios con tasa publicada, que agregan a los
+#:            anteriores los microfinancieros, cuyas operaciones son de monto
+#:            mucho menor y tasa mucho más alta.
+#:
+#: Se adoptan ambos extremos como intervalo y no un punto, dado que la distancia
+#: entre las dos agregaciones no es error de medición sino composición de
+#: cartera, y ninguna fuente dice cuál de las dos representa a la MiPyME
+#: representativa del programa.
+#:
+#: CONSECUENCIA QUE HAY QUE DECLARAR. Con estos valores r_s > r_m en todo el
+#: rectángulo, de modo que el subsidio observado ``subsidio(r_s, r_m)`` es
+#: NEGATIVO, entre -6,0 y -18,9 puntos porcentuales. El programa no abarata el
+#: crédito respecto de la mediana de mercado de la ELE-7. Eso no lo invalida,
+#: pero sí fija cuál es la opción externa pertinente: la MiPyME del programa es
+#: una empresa racionada, que no accede al crédito de la mediana, por lo tanto
+#: su alternativa no es financiarse a r_m sino no financiarse. Ver
+#: ``construir_M`` para cómo entra esto en la columna de la MiPyME.
+R_S = (0.186757, 0.3163)
+
+DESCUENTO_PP = (0.07, 0.10)   # puntos bajo el benchmark, según DIPRES
 
 #: Mediana de la ELE-7 sobre los cuatro tramos MiPyME AGRUPADOS, ponderada. Vale
 #: 12,6825 por ciento bajo las cuatro convenciones probadas, con y sin ponderar y
@@ -140,25 +168,26 @@ DESCUENTO_PP = (0.07, 0.10)   # puntos bajo el benchmark, cifra que declara el c
 #: distribución, a saber el 1,0 por ciento mensual capitalizado a doce meses.
 R_MIPYME_AGRUPADA = 0.126825
 
-#: De dónde sale r_s, y qué residuo queda sin explicar.
+#: La derivación indirecta que ``R_S`` reemplaza, conservada porque el capítulo 3
+#: la expone y porque la distancia entre ambas es un resultado en sí misma.
 #:
-#: El 3 a 6 por ciento NO se obtiene del intervalo por tramo ``R_M``, que
-#: responde otra pregunta: ése es la tasa que enfrenta una MiPyME según su
-#: tramo, mientras que r_s se deriva de la mediana AGRUPADA. Son dos cifras
-#: distintas por construcción y no una inconsistencia aritmética, que es lo que
-#: una versión anterior de este bloque afirmaba.
+#: La ruta anterior no medía r_s sino que la inferÍa: DIPRES reporta que el
+#: programa cobra entre 7 y 10 puntos por debajo de un benchmark, pero no
+#: publica el nivel de ese benchmark, que además es una referencia de factoring
+#: (ACHEF/EFA). Al sustituirlo por la mediana MiPyME agrupada de la ELE-7
+#: (12,6825 por ciento) se obtenía 2,68 a 5,68, redondeado a 3 a 6 con 0,32
+#: puntos de residuo en cada extremo. El único benchmark puntual que reproduce
+#: 3 a 6 exacto es uno de 13,0 por ciento, que ninguna fuente reporta.
 #:
-#: Dicho eso, la derivación correcta tampoco reproduce el 3 a 6 de forma exacta.
-#: Restar el descuento DIPRES a la mediana agrupada da 2,68 a 5,68, de modo que
-#: queda un residuo de 0,32 puntos en ambos extremos. El único benchmark que
-#: reproduce 3 a 6 exactamente es uno PUNTUAL de 13,0 por ciento, solución única
-#: porque 13 menos 10 da 3 y 13 menos 7 da 6, que el documento no reporta y que
-#: ningún agregado de la encuesta produce. Es consistente con el benchmark
-#: ACHEF/EFA de factoring contra el que DIPRES mide el descuento, cuyo nivel el
-#: capítulo 3 no declara. Se mantiene el intervalo declarado como base por ser
-#: el que el documento afirma, y el residuo queda registrado aquí.
-DERIVACION_R_S = dict(
-    declarado=R_S_DECLARADO,
+#: Esa ruta se descarta por dos razones. Primero, existe una fuente que mide la
+#: tasa directamente, de modo que inferirla desde un descuento contra un
+#: benchmark sustituido ya no se justifica. Segundo, la cifra que produce dista
+#: un orden de magnitud de la medida, puesto que 3 a 6 contra 18,7 a 31,6 no es
+#: una discrepancia de calibración sino de objeto: el descuento de DIPRES se
+#: mide contra factoring y no contra crédito, y aplicarlo a una mediana de
+#: crédito mezcla dos mercados distintos.
+DERIVACION_R_S_DESCARTADA = dict(
+    intervalo=(0.03, 0.06),
     desde_mediana_agrupada=(R_MIPYME_AGRUPADA - DESCUENTO_PP[1],
                             R_MIPYME_AGRUPADA - DESCUENTO_PP[0]),
     benchmark_que_lo_reproduce_exacto=0.13,
@@ -166,12 +195,11 @@ DERIVACION_R_S = dict(
 
 
 def r_s_derivado():
-    """Intervalo de r_s que se sigue de la mediana MiPyME agrupada de la ELE-7.
+    """Intervalo de r_s de la ruta descartada, para poder contrastarlo.
 
-    No coincide exactamente con el declarado: deja 0,32 puntos de residuo en
-    ambos extremos. Ver ``DERIVACION_R_S``.
+    Ver ``DERIVACION_R_S_DESCARTADA``. No es el que usa ninguna corrida.
     """
-    return DERIVACION_R_S["desde_mediana_agrupada"]
+    return DERIVACION_R_S_DESCARTADA["desde_mediana_agrupada"]
 
 
 def margen_ifnb(r_s, r_w):
@@ -185,7 +213,7 @@ def margen_ifnb(r_s, r_w):
     return r_s - r_w
 
 
-def region_admisible(r_s_rango=R_S_DECLARADO, r_w_rango=R_W):
+def region_admisible(r_s_rango=R_S, r_w_rango=R_W):
     """Fracción del rectángulo (r_s, r_w) donde el IFNB tiene margen positivo."""
     rs = np.linspace(*r_s_rango, 201)
     rw = np.linspace(*r_w_rango, 201)
@@ -220,7 +248,7 @@ def proyectores_alternativa():
     return Pis
 
 
-def construir_M(r_w, r_s, r_m, delta, m_banco, v_corfo=0.0):
+def construir_M(r_w, r_s, r_m, g_mipyme, m_banco):
     """Matriz de creencias de retorno esperado, en tasa anual decimal.
 
     Este es el paso que el capítulo 3 no deja explícito, de modo que la
@@ -246,61 +274,50 @@ def construir_M(r_w, r_s, r_m, delta, m_banco, v_corfo=0.0):
       M[IFNB, CORFO]   = -r_w        costo del fondeo para el IFNB. Es negativo
                                      y debe serlo, ya que tomar fondeo sólo
                                      tiene valor por lo que permite colocar.
-      M[IFNB, MiPyME]  = +r_s        ingreso del IFNB al colocar al subsidio.
-      M[MiPyME, IFNB]  = s + delta   con s = r_m - r_s el subsidio observado.
+      M[IFNB, MiPyME]  = +r_s        ingreso del IFNB al colocar.
+      M[MiPyME, IFNB]  = g_mipyme    ganancia neta de la MiPyME en el crédito
+                                     del programa, es decir rho - r_s.
       M[Banco, MiPyME] = m_banco     margen neto del Banco sobre su costo de
                                      fondo, que el cap. 3 no observa.
-      M[MiPyME, Banco] = delta       excedente de la MiPyME en el canal de
-                                     mercado.
+      M[MiPyME, Banco] = g_mipyme    ganancia neta en el canal de mercado,
+                        - s          es decir rho - r_m, con s = r_m - r_s.
 
-    Sobre ``delta``. La columna de la MiPyME es $\\rho - r$, con $\\rho$ el
-    retorno esperado de lo que financia, cantidad que el capítulo 3 no
-    determina. Escribiendo $\\delta = \\rho - r_m$ queda que sólo $\\delta$ es
-    desconocido, mientras que la DIFERENCIA entre ambos canales es
-    $s = r_m - r_s$, el subsidio, que sí está determinado por cantidades
-    observadas. Dicho de otro modo, los datos fijan cuánto más conviene el
-    canal subsidiado, pero no cuánto conviene cada uno en términos absolutos.
+    Sobre ``g_mipyme``. La columna de la MiPyME es $\\rho - r$, con $\\rho$ el
+    retorno esperado de lo que financia, cantidad que ninguna fuente determina.
+    Lo que los datos sí determinan son las DIFERENCIAS entre canales, puesto
+    que cada una es una diferencia de tasas observadas. Por eso se parametriza
+    con la ganancia en una arista y se derivan las demás, y la elegida es la
+    arista del programa, $g = \\rho - r_s$, que es la que el ejercicio estudia.
 
-    $\\delta = 0$ significa que la MiPyME marginal es indiferente ante el
-    crédito bancario, lo que anula el valor del canal de mercado y, por esa
-    vía, de la red Alternativa completa. Es el borde inferior del rango
-    admisible y no un valor central, puesto que las MiPyMEs efectivamente se
-    endeudan con bancos a tasa de mercado. Como ninguna fuente lo fija, se
-    recorre $\\delta \\in [0, s]$, cota superior que equivale a suponer que el
-    canal de mercado, por sí solo, vale tanto como el subsidio entero.
+    La versión anterior anclaba en el canal de mercado, escribiendo
+    $\\delta = \\rho - r_m$ y recorriéndolo sobre $[0, s]$ con $s = r_m - r_s$
+    el subsidio. Ese anclaje dejó de ser admisible al medir $r_s$ directamente,
+    por la razón siguiente. Con $r_s > r_m$ el subsidio es negativo, de modo
+    que $\\delta = 0$ ya no describe a una empresa indiferente sino a una que
+    pierde al tomar el crédito del programa, y el intervalo $[0, s]$ queda
+    invertido. El problema de fondo es que $r_m$ no es la opción externa de
+    esta empresa: la MiPyME que toma un crédito al 18,7 o al 31,6 por ciento
+    anual es, por revelación de preferencia, una empresa que no accede al
+    crédito de la mediana, por lo tanto su alternativa es no financiarse.
 
-    Sobre ``v_corfo``. Con sólo los supuestos del capítulo 3, el ingreso de
-    CORFO y el costo del IFNB en la arista mayorista son exactamente opuestos,
-    de modo que su excedente conjunto es cero y esa arista no tiene ganancia de
-    intercambio que la sostenga.
+    Se recorre entonces $g \\in [0, r_s - r_w]$. El piso es la empresa marginal,
+    que apenas empata con el crédito del programa. El techo es el margen de
+    intermediación completo, es decir suponer que el proyecto rinde tanto como
+    lo que hoy se reparte entre CORFO y el intermediario, y es cota superior
+    porque por sobre ella la empresa estaría dejando sobre la mesa más de lo
+    que el programa entero mueve.
 
-    Conviene no exagerar la consecuencia, porque el contrato NO se anula. Sobre
-    las 384 combinaciones del barrido con $v = 0$ queda en una mediana de
-    0,0045 en valor absoluto, nunca exactamente cero, y lo que persiste es una
-    posición de cobertura cuyo signo lo fija $\\Sigma$ y no la economía del
-    programa, con mediana -0,0057 bajo la matriz equicorrelada y +0,0034 bajo
-    la de ciclo, es decir el 9 por ciento de la arista IFNB--MiPyME. Sin
-    valoración de política el modelo no representa el programa en esa arista,
-    puesto que lo que predice ahí es un residuo de cobertura que puede ir en
-    cualquier dirección.
-
-    La causa es que el modelo no tiene restricción de balance que ate lo que el
-    IFNB coloca a lo que se fondea, de manera que nada lo obliga a tomar el
-    fondeo mayorista. Se cierra agregando a CORFO una valoración de política
-    $v$ por unidad colocada, que es lo que distingue a una agencia de fomento
-    de un prestamista comercial. El capítulo 3 no la cuantifica, de modo que
-    entra al barrido. La alternativa sería imponer la restricción de balance,
-    lo que cambia el modelo y excede este encargo; queda anotada como la vía
-    estructural.
+    Nótese que con esta parametrización $r_m$ ya no entra en la construcción de
+    tres agentes, puesto que el Banco no está en ella. Su papel pasa a ser el de
+    establecer que $s < 0$, que es un resultado y no un insumo.
     """
-    s = subsidio(r_s, r_m)
     M = np.zeros((N, N))
-    M[CORFO, IFNB] = r_w + v_corfo
+    M[CORFO, IFNB] = r_w
     M[IFNB, CORFO] = -r_w
     M[IFNB, MIPYME] = r_s
-    M[MIPYME, IFNB] = s + delta
+    M[MIPYME, IFNB] = g_mipyme
     M[BANCO, MIPYME] = m_banco
-    M[MIPYME, BANCO] = delta
+    M[MIPYME, BANCO] = g_mipyme - subsidio(r_s, r_m)
     return M
 
 
@@ -317,6 +334,24 @@ def excedente_conjunto(M):
     lleva ese contrato a cero, dado que el precio sólo reparte excedente y no
     lo crea. Conviene revisarlo antes de interpretar cualquier corrida, porque
     un contrato nulo puede venir de aquí y no de la estructura de riesgo.
+
+    LA ARISTA MAYORISTA TIENE EXCEDENTE CONJUNTO EXACTAMENTE CERO, y conviene
+    no pasarlo por alto. El ingreso de CORFO y el costo del IFNB en el par
+    CORFO--IFNB son opuestos por construcción, de modo que su suma se anula.
+    Una versión anterior lo cerraba agregando a CORFO una valoración de
+    política $v$ por unidad colocada; ese parámetro se eliminó porque no tiene
+    fuente y porque el valor acordado para él es cero, con lo cual sólo
+    agregaba una dimensión inerte al barrido.
+
+    El contrato no se anula pese a ello, puesto que el modelo resuelve un
+    problema de cartera y no un problema de excedente arista por arista. Lo que
+    queda en esa coordenada es una posición de cobertura, cuyo signo lo fija
+    $\\Sigma$ y no la economía del programa. Por lo tanto el modelo no
+    representa la arista mayorista, y la corrida no debe citarse como
+    predicción sobre ella. La causa es estructural y está identificada: no hay
+    restricción de balance que ate lo que el IFNB coloca a lo que se fondea, de
+    manera que nada lo obliga a tomar el fondeo. Imponerla cambia el modelo y
+    queda anotada como la vía de corrección.
     """
     return {f"{NOMBRES[a]}--{NOMBRES[b]}": float(M[a, b] + M[b, a])
             for a, b in ARISTAS_T + ARISTAS_A}

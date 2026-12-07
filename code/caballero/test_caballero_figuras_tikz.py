@@ -48,9 +48,16 @@ def _tex_en_el_repo(nombre):
 
 # ===================================================== generación
 
-def test_genera_los_312_escenarios_repartidos_168_y_144(grupos):
-    assert [len(g["y"]) for g in grupos] == [168, 144]
-    assert sum(len(g["y"]) for g in grupos) == 312
+def test_genera_los_180_escenarios_repartidos_96_y_84(grupos):
+    """La rejilla de cuatro agentes pasó de 768 a 192 combinaciones.
+
+    Es consecuencia de los tres cambios de parámetros: se eliminó ``v_corfo``,
+    $\\tau$ quedó fijo en cero y $\\lambda_A$ se recorre dentro del rango que
+    declara la ELE-5 en vez de incluir valores fuera de él. De las 192 quedan
+    180 admisibles, repartidas 96 y 84 entre las dos matrices.
+    """
+    assert [len(g["y"]) for g in grupos] == [96, 84]
+    assert sum(len(g["y"]) for g in grupos) == 180
 
 
 def test_genera_nueve_puntos_por_serie_del_contrafactual(series):

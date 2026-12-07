@@ -222,7 +222,7 @@ def friccion(ruta=CSV_CONTRA):
     # covarianza, y no lo es, puesto que ambas caen en la misma región benigna.
     import caballero_contrafactual_mandato as _cm
     import caballero_corrida_contrafactual as _crc
-    M = _crc._M_central(0.02)
+    M = _crc._M_central()
     xs = salida["equicorrelada"]["x"]
     for v in _cm.RANGO_SIGMA_CM:
         S = _cm.sigmas3(sigma_corfo_mipyme=v)["equicorrelada"]

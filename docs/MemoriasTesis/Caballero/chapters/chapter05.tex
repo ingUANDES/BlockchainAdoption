@@ -134,11 +134,11 @@ direcciones opuestas, y por eso conviene darla separada.
 \paragraph{Lo que sí persiste.} El costo que el modelo atribuye a la prohibición
 sobrevive a la calibración. \citeA{venegas_dual_network_2024} obtiene con
 parámetros ilustrativos que prohibir el contrato directo destruye el $50{,}8$ por
-ciento del bienestar alcanzable, mientras que este trabajo obtiene $49{,}9$ por
-ciento con la matriz equicorrelada y $54{,}6$ con la de ciclo, calibrando las
+ciento del bienestar alcanzable, mientras que este trabajo obtiene $44{,}8$ por
+ciento con la matriz equicorrelada y $51{,}4$ con la de ciclo, calibrando las
 tasas contra fuentes oficiales chilenas, según la
 Tabla~\ref{tab:comparacion-resultados}. Las cifras coinciden dentro de un punto
-porcentual en el primer caso. Es decir que la magnitud del daño que el modelo
+porcentual con la matriz de ciclo y dentro de seis con la equicorrelada. Es decir que la magnitud del daño que el modelo
 atribuye a una restricción de este tipo no era un artefacto de los valores de
 ejemplo elegidos.
 
@@ -152,7 +152,7 @@ confirmen los parámetros de dicha tesis.
 
 \paragraph{Lo que no persiste.} La recuperación completa no sobrevive. Dicha
 tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
-mientras que este trabajo obtiene dos tercios, con $66{,}6$ y $67{,}4$ por ciento
+mientras que este trabajo obtiene dos tercios, con $65{,}4$ y $66{,}5$ por ciento
 según la variante de covarianza. La diferencia no proviene de la calibración de
 las tasas sino de un solo parámetro, a saber la fricción de acceso, que el
 ejercicio ilustrativo no incorpora y que aquí queda anclada en la brecha de
@@ -225,7 +225,7 @@ ninguna fuente observa, y qué lectura de política admite esa dependencia.
 
 Depende sobre todo de dos. El primero es la fricción de acceso, y su efecto es
 monótono, ya que la recuperación cae desde el cien por ciento sin fricción hasta
-anularse en la fricción de equilibrio, que vale $0{,}789$ y $0{,}811$ según la
+anularse en la fricción de equilibrio, que vale $0{,}765$ y $0{,}794$ según la
 variante de covarianza. El segundo es la covarianza entre CORFO y la MiPyME, y su
 efecto no es monótono, dado que la recuperación alcanza su máximo en torno a
 covarianza nula y cae hacia ambos extremos hasta cambiar de signo sobre los
@@ -282,6 +282,28 @@ ecuaciones sin reproducir el mecanismo, y el Capítulo~\ref{c4} documenta las
 consecuencias cuantitativas de hacerlo. Es decir que antes de calibrar
 corresponde verificar la topología, y ese orden no está declarado en la fuente.
 
+\paragraph{El costo de la prohibición no depende de las tasas.} El enunciado
+anterior admite una forma más fuerte, que este trabajo establece por cálculo. Una
+vez fijada la estructura contable del programa, el costo relativo del mandato y
+la fracción que la red Alternativa recupera resultan invariantes al nivel y a la
+razón de las tres tasas. Recorriendo un rectángulo mucho más ancho que el
+declarado, con la tasa mayorista entre 0,1\% y 30\% anual y la tasa cobrada a la
+MiPyME entre 4,2\% y 95\%, ambas cifras se mueven menos de un cuarto de punto,
+según documenta la Sección~\ref{c4:prediccion-contrafactual}. Lo que las
+determina es la matriz de covarianzas y la forma de la red.
+
+Dos consecuencias se siguen de ahí, y van en direcciones opuestas. La primera
+favorece al resultado, dado que lo vuelve robusto a la discusión sobre cuál tasa
+corresponde usar, discusión que la Sección~\ref{c3:supuesto-w23} documenta y que
+en este trabajo llegó a mover la tasa cobrada a la MiPyME en un orden de
+magnitud sin alterar ninguna cifra del Capítulo~\ref{c4}. La segunda lo acota,
+puesto que si las tasas no mueven el resultado, entonces calibrarlas contra
+fuentes oficiales no es lo que sostiene las cifras reportadas. El aporte empírico
+del trabajo no está, por lo tanto, en el nivel de los parámetros sino en haber
+establecido cuál es la topología real del programa, cuál arista prohíbe el
+mandato y qué rango admite la fricción de acceso, que es el único parámetro que
+sí mueve el resultado.
+
 \paragraph{La recuperación completa es una identidad y no un resultado.} Bajo el
 supuesto de portafolio total fijo, con fricción y transparencia nulas, el
 bienestar agregado no depende de qué pares habilite la red Alternativa. La
@@ -321,6 +343,26 @@ quien continúe este desarrollo.
 
 \section{Lo que el trabajo establece sobre el caso}
 \label{c5:sobre-el-caso}
+
+\paragraph{El programa no abarata el crédito respecto de la mediana de mercado.}
+La tasa que los intermediarios cobran a la empresa beneficiaria, según el Informe
+Público 2020 del propio programa, se ubica entre 18,68\% y 31,63\% anual según
+cuáles intermediarios se agreguen, mientras que la mediana de mercado que la
+ELE-7 reporta para los tramos Micro y Pequeña se ubica entre 12,68\% y 14,03\%.
+El subsidio observado es entonces negativo, entre $-4{,}65$ y $-18{,}95$ puntos
+porcentuales, según establece la Sección~\ref{c3:supuesto-w23}.
+
+Ese hecho no desacredita al programa, no obstante sí corrige cómo leerlo. Una
+empresa con acceso al crédito de la mediana no tomaría uno de estos créditos, por
+lo tanto la que sí lo toma es una empresa racionada, cuya alternativa no es
+financiarse más caro sino no financiarse. El programa opera entonces como un
+mecanismo de acceso y no como un subsidio de tasa, distinción que importa para
+evaluarlo, ya que la métrica pertinente deja de ser cuánto ahorra la empresa
+frente al mercado y pasa a ser cuántas empresas se financian que de otro modo no
+lo harían. Conviene registrar además que el margen entre lo que el intermediario
+cobra y lo que paga por su fondeo recorre entre 13,95 y 27,40 puntos
+porcentuales, y que ese margen es exactamente lo que el escenario contrafactual
+del Capítulo~\ref{c4} transfiere a la empresa.
 
 \paragraph{El mandato de segundo piso es operativo y no estatutario.} El artículo
 20 del Decreto con Fuerza de Ley 211 de 1960 faculta a CORFO para conceder

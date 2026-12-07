@@ -21,17 +21,21 @@ El modelo se corre sobre la estructura que la Sección~\ref{c3:estructura} defin
 
 Responder esa pregunta exige construir de forma explícita la situación que el mandato impide, lo que define un escenario y no una descripción del programa tal como opera. Esa condición acompaña a toda cifra de esta subsección, junto con la que establece la Sección~\ref{c3:cierre}, a saber que el cierre adoptado supone nulo el costo de originación minorista de CORFO.
 
-La corrida usa tres agentes, es decir CORFO, el intermediario y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa no tiene restricción, de modo que en ella CORFO sí puede prestar directo. El barrido recorre 384 combinaciones, de las que 192 resultan admisibles bajo un doble criterio, a saber que el margen del intermediario sea positivo, sin el cual el programa no opera, y que la posición en la red Alternativa no sea negativa, sin lo cual la cuota no admite lectura como uso del canal.
+La corrida usa tres agentes, es decir CORFO, el intermediario y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa no tiene restricción, de modo que en ella CORFO sí puede prestar directo. El barrido recorre las 48 combinaciones de la Tabla~\ref{tab:rejilla-supuestos}, todas admisibles, puesto que al medir la tasa cobrada a la MiPyME de forma directa el margen del intermediario resulta positivo en todo el rectángulo, según establece la Sección~\ref{c3:supuesto-w23}. Una versión anterior de esta corrida recorría 384 combinaciones y descartaba la mitad por predecir margen negativo, descarte que desaparece.
 
-\paragraph{El costo del mandato.} Es la brecha entre el bienestar alcanzable sin restricción y el que logra la red Tradicional con la arista prohibida. No interviene la capa dual ni ningún parámetro no observable, lo que la convierte en la cifra más robusta del ejercicio. Su mediana sobre las combinaciones admisibles es de 49,9 por ciento del bienestar sin restricción con la matriz equicorrelada y de 54,6 por ciento con la de ciclo, con rangos estrechos que van de 44,8 a 59,7 y de 51,4 a 60,4 puntos. Es decir que, bajo estos supuestos, el mandato deja sobre la mesa del orden de la mitad del bienestar alcanzable, y esa mitad debe leerse como cota superior y no como valor, puesto que el cierre adoptado supone que CORFO puede originar crédito minorista al mismo costo que el mayorista, es decir sin costo de evaluación ni de cobranza, que es parte de aquello que el propio mandato justifica.
+\paragraph{El costo del mandato.} Es la brecha entre el bienestar alcanzable sin restricción y el que logra la red Tradicional con la arista prohibida. No interviene la capa dual ni ningún parámetro no observable, lo que la convierte en la cifra más robusta del ejercicio. Vale 44,8 por ciento del bienestar sin restricción con la matriz equicorrelada y 51,4 por ciento con la de ciclo. Es decir que, bajo estos supuestos, el mandato deja sobre la mesa del orden de la mitad del bienestar alcanzable, y esa mitad debe leerse como cota superior y no como valor, puesto que el cierre adoptado supone que CORFO puede originar crédito minorista al mismo costo que el mayorista, es decir sin costo de evaluación ni de cobranza, que es parte de aquello que el propio mandato justifica.
 
-\paragraph{La fracción del costo que la red Alternativa recupera.} Con fricción de acceso nula esa fracción vale exactamente cien por ciento, y ese valor no es un resultado sino la identidad algebraica que la Sección~\ref{c3:venegas-dual-tension} documenta, dado que con portafolio total fijo el bienestar depende solo de la posición de referencia, que no cambia entre escenarios, y vale cualquiera sea el conjunto de pares que la red Alternativa habilite. El resultado aparece al introducir la fricción. En el valor propuesto de 0,243, la recuperación es de 66,6 por ciento con la matriz equicorrelada y de 67,4 con la de ciclo, es decir dos tercios, y con rangos intercuartiles de apenas 2,7 y 2,1 puntos sobre las combinaciones admisibles, porque se trata de un cociente en el que el nivel de las tasas se cancela.
+\paragraph{El costo no depende de las tasas.} Esas dos cifras no son medianas de una distribución sino valores únicos, ya que el costo relativo del mandato resulta idéntico en las 48 combinaciones. No se trata de una rejilla demasiado estrecha. Recorriendo un rectángulo mucho más ancho que el declarado, con la tasa mayorista entre 0,1\% y 30\%, la tasa cobrada a la MiPyME entre 4,2\% y 95\% y la ganancia de la empresa entre cero y tres, el costo se mueve menos de un cuarto de punto porcentual. Depende, entonces, solo de la matriz de covarianzas y de la topología de la red.
 
-Existe además una fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más que el propio mandato, y que vale 0,789 con la matriz equicorrelada y 0,811 con la de ciclo. Conviene no leer el cociente entre ese umbral y el valor propuesto como un margen de seguridad calibrado, dado que comparar ambos exige la convención de escala declarada en la Sección~\ref{c3:supuestos-modulo}, mientras que el umbral mismo es una propiedad del modelo e independiente de esa convención.
+Conviene acotar el alcance de esa invariancia, porque no es una propiedad general del modelo. Con una matriz de creencias arbitraria el mismo cociente recorre desde 0,4 hasta 66 por ciento, y alterar una sola de las relaciones contables de la Ecuación~\eqref{eq:cierre} lo desplaza entre 8,6 y 72,5 por ciento. Lo que lo vuelve invariante es la estructura que la contabilidad del programa impone, a saber que el ingreso de CORFO y el costo del intermediario en el tramo mayorista se cancelan, y que la ganancia de la MiPyME en el crédito directo excede a la del crédito del programa exactamente en el margen de intermediación. La lectura es que, una vez fijada esa estructura, el costo del mandato queda determinado por el riesgo y la topología, mientras que el nivel de las tasas decide la escala del bienestar y no su reparto. Esto también explica por qué el cambio de la tasa cobrada a la MiPyME, descrito en la Sección~\ref{c3:supuesto-w23}, no movió el resultado pese a tratarse de un cambio de un orden de magnitud.
+
+\paragraph{La fracción del costo que la red Alternativa recupera.} Con fricción de acceso nula esa fracción vale exactamente cien por ciento, y ese valor no es un resultado sino la identidad algebraica que la Sección~\ref{c3:venegas-dual-tension} documenta, dado que con portafolio total fijo el bienestar depende solo de la posición de referencia, que no cambia entre escenarios, y vale cualquiera sea el conjunto de pares que la red Alternativa habilite. El resultado aparece al introducir la fricción. En el valor central de 0,243 la recuperación es de 65,4 por ciento con la matriz equicorrelada y de 66,5 con la de ciclo, es decir dos tercios. En los extremos del rango que la ELE-5 acota la recuperación va de 81,2 por ciento en 0,128 a 44,5 por ciento en 0,403 con la matriz equicorrelada, y de 81,8 a 46,3 por ciento con la de ciclo. Por la misma invariancia del párrafo anterior, esas cifras tampoco dependen de las tasas, de modo que la fricción de acceso es el único parámetro que las mueve.
+
+Existe además una fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más que el propio mandato, y que vale 0,765 con la matriz equicorrelada y 0,794 con la de ciclo. Conviene no leer el cociente entre ese umbral y el valor central como un margen de seguridad calibrado, dado que comparar ambos exige la convención de escala declarada en la Sección~\ref{c3:supuestos-modulo}, mientras que el umbral mismo es una propiedad del modelo e independiente de esa convención. Sí corresponde notar que ese umbral queda por sobre el extremo superior del rango que la ELE-5 acota, el cual vale 0,403, de modo que dentro del rango declarado la recuperación es positiva en toda su extensión.
 
 Por sobre ese umbral la fracción recuperada se vuelve negativa, y corresponde precisar qué significa. No significa que la red Alternativa destruya bienestar por sí misma, sino que el contrato prohibido está forzado a ejecutarse en ella por factibilidad y no por conveniencia, de modo que a fricciones altas sostenerlo cuesta más de lo que aporta. Un agente con libertad para abstenerse simplemente no tomaría ese contrato, de manera que la región negativa describe el límite del supuesto de portafolio fijo y no una predicción de comportamiento.
 
-\paragraph{Con qué precisión el ejercicio aísla el mandato.} Como la red Alternativa de esta rama no tiene restricción, habilita los tres pares y no solo el del mandato, de modo que el cambio de bienestar no es atribuible por completo a que CORFO preste directo. El par del mandato concentra el 70,2 por ciento del volumen de la red Alternativa y el 82,4 por ciento de la desviación respecto del bienestar de referencia, de manera que el ejercicio lo aísla en torno a cuatro quintos. El resto se reparte entre el par que une al intermediario con la MiPyME, que esta red también habilita, y las posiciones propias de cada agente.
+\paragraph{Con qué precisión el ejercicio aísla el mandato.} Como la red Alternativa de esta rama no tiene restricción, habilita los tres pares y no solo el del mandato, de modo que el cambio de bienestar no es atribuible por completo a que CORFO preste directo. El par del mandato concentra el 65,3 por ciento del volumen de la red Alternativa y el 78,9 por ciento de la desviación respecto del bienestar de referencia con la matriz equicorrelada, y el 62,2 y el 77,9 por ciento con la de ciclo, de manera que el ejercicio lo aísla en torno a cuatro quintos de la desviación. El resto se reparte entre el par que une al intermediario con la MiPyME, que esta red también habilita, y las posiciones propias de cada agente.
 
 \paragraph{El resultado principal de la rama.} Está en cómo varían ambas magnitudes con la covarianza entre CORFO y la MiPyME, que es la única entrada que la estructura bipartita identifica y por lo tanto el único resultado del trabajo que no descansa sobre un supuesto de covarianza. La Figura~\ref{fig:contrafactual-curvas} y la Tabla~\ref{tab:contrafactual-sigma} la recorren en el punto central de los intervalos de tasas, condición que conviene retener, puesto que las medianas citadas antes se calculan en cambio sobre la grilla de combinaciones admisibles y por eso no coinciden con ninguna fila de la tabla.
 
@@ -51,20 +55,20 @@ Por sobre ese umbral la fracción recuperada se vuelve negativa, y corresponde p
         \cmidrule(lr){2-3} \cmidrule(lr){4-5}
         $\Sigma_{\text{CORFO,MiPyME}}$ & equicorrelada & por ciclo & equicorrelada & por ciclo \\
         \midrule
-        $-0{,}45$ & 39,0 & 54,9 & 55,1 & 60,5 \\
-        $-0{,}30$ & 40,0 & 54,5 & 65,4 & 66,0 \\
-        $-0{,}15$ & 41,9 & 55,4 & 69,7 & 67,9 \\
-        $0{,}00$ & 44,2 & 57,3 & 71,0 & 67,3 \\
-        $0{,}15$ & 47,0 & 60,3 & 70,1 & 64,0 \\
-        $0{,}30$ & 50,5 & 64,5 & 66,8 & 56,9 \\
-        $0{,}45$ & 54,9 & 70,3 & 60,3 & 42,9 \\
-        $0{,}60$ & 60,8 & 78,3 & 47,2 & 10,2 \\
-        $0{,}75$ & 69,4 & 89,7 & 16,3 & $-125{,}1$ \\
+        $-0{,}45$ & 35,7 & 51,6 & 54,0 & 59,7 \\
+        $-0{,}30$ & 36,4 & 51,0 & 64,2 & 65,0 \\
+        $-0{,}15$ & 37,7 & 51,8 & 68,4 & 66,8 \\
+        $0{,}00$ & 39,5 & 53,6 & 69,6 & 65,9 \\
+        $0{,}15$ & 41,9 & 56,5 & 68,6 & 62,4 \\
+        $0{,}30$ & 44,8 & 60,7 & 65,3 & 55,2 \\
+        $0{,}45$ & 48,8 & 66,7 & 58,8 & 41,1 \\
+        $0{,}60$ & 54,3 & 75,3 & 45,8 & 8,3 \\
+        $0{,}75$ & 63,1 & 88,0 & 15,2 & $-127{,}2$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Las dos columnas se comportan de forma distinta y esa diferencia es el hallazgo. El costo del mandato crece de manera monótona con la covarianza, desde 39,0 hasta 69,4 por ciento con la matriz equicorrelada, lo que resulta esperable, puesto que cuanto más se parecen las perspectivas de CORFO y de la MiPyME más valioso sería el contrato que la prohibición impide. La fracción recuperada, en cambio, no es monótona, sino que alcanza su máximo en torno a covarianza nula, con 71,0 por ciento, y cae hacia ambos extremos hasta 55,1 por ciento en el extremo negativo y 16,3 en el positivo.
+Las dos columnas se comportan de forma distinta y esa diferencia es el hallazgo. El costo del mandato crece de manera monótona con la covarianza, desde 35,7 hasta 63,1 por ciento con la matriz equicorrelada, lo que resulta esperable, puesto que cuanto más se parecen las perspectivas de CORFO y de la MiPyME más valioso sería el contrato que la prohibición impide. La fracción recuperada, en cambio, no es monótona, sino que alcanza su máximo en torno a covarianza nula, con 69,6 por ciento, y cae hacia ambos extremos hasta 54,0 por ciento en el extremo negativo y 15,2 en el positivo. Nótese que esta es la única dimensión que mueve ambas magnitudes, dado que el párrafo sobre la invariancia estableció que las tasas no lo hacen.
 
 En el tramo positivo, que es el relevante si se acepta que las perspectivas de ambos agentes se mueven en el mismo sentido, las dos magnitudes apuntan en direcciones opuestas. Cuanto más cuesta el mandato, menos lo recupera la red Alternativa. La razón es que la misma covarianza que vuelve valioso el contrato directo encarece sostenerlo bajo la fricción de acceso, de modo que el canal alternativo sirve justamente menos en los casos en que la prohibición es más onerosa. Con la matriz por ciclo el efecto es más pronunciado y la fracción llega a ser fuertemente negativa en el extremo, lo que debe leerse con la precisión sobre participación forzada señalada más arriba.
 
@@ -83,8 +87,8 @@ Puesto que la fracción cambia de signo dentro del rango recorrido, corresponde 
         \toprule
         & $\lambda_A = 0{,}128$ & $\lambda_A = 0{,}243$ & $\lambda_A = 0{,}403$ \\
         \midrule
-        Equicorrelada & 0,883 & 0,790 & 0,667 \\
-        Por ciclo     & 0,720 & 0,626 & 0,503 \\
+        Equicorrelada & 0,883 & 0,788 & 0,661 \\
+        Por ciclo     & 0,719 & 0,621 & 0,494 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -195,24 +199,24 @@ La Tabla~\ref{tab:comparacion-resultados} pone las dos magnitudes comparables un
     \caption[Comparación de resultados con el trabajo que se continúa]{Costo de
     la restricción y fracción recuperada en el ejercicio ilustrativo de
     \citeA{venegas_dual_network_2024} y en la calibración de este trabajo, ambos
-    sobre tres agentes con el mismo par prohibido. Las cifras de este trabajo son
-    medianas sobre las combinaciones admisibles, según la
-    Sección~\ref{c4:prediccion-contrafactual}.}
+    sobre tres agentes con el mismo par prohibido. Las cifras de este trabajo
+    corresponden a las dos variantes de covarianza y son invariantes a las tasas,
+    según la Sección~\ref{c4:prediccion-contrafactual}.}
     \label{tab:comparacion-resultados}
     \begin{tabular}{lcc}
         \toprule
         Magnitud & \citeA{venegas_dual_network_2024} & Este trabajo \\
         \midrule
-        Costo de la restricción & 50,8 \% & 49,9 \% y 54,6 \% \\
+        Costo de la restricción & 50,8 \% & 44,8 \% y 51,4 \% \\
         Fracción recuperada, sin fricción & 100 \% & 100 \% \\
-        Fracción recuperada, con fricción & no se evalúa & 66,6 \% y 67,4 \% \\
+        Fracción recuperada, con fricción & no se evalúa & 65,4 \% y 66,5 \% \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-El primer resultado de la comparación es de coincidencia y es el que sostiene el ejercicio de validación. El costo de la restricción que dicha tesis obtiene con parámetros ilustrativos es de $50{,}8$ por ciento de la utilidad alcanzable, mientras que este trabajo obtiene $49{,}9$ por ciento con la matriz equicorrelada y $54{,}6$ con la de ciclo, calibrando las tasas contra fuentes oficiales chilenas. Las cifras coinciden dentro de un punto porcentual en el primer caso y dentro de cuatro en el segundo. Es decir que la magnitud del costo que el modelo atribuye a una prohibición de este tipo sobrevive al reemplazo de parámetros ilustrativos por datos reales, que es precisamente lo que una validación empírica debe establecer.
+El primer resultado de la comparación es de coincidencia y es el que sostiene el ejercicio de validación. El costo de la restricción que dicha tesis obtiene con parámetros ilustrativos es de $50{,}8$ por ciento de la utilidad alcanzable, mientras que este trabajo obtiene $44{,}8$ por ciento con la matriz equicorrelada y $51{,}4$ con la de ciclo, calibrando las tasas contra fuentes oficiales chilenas. Las cifras coinciden dentro de un punto porcentual en el segundo caso y dentro de seis en el primero. Es decir que la magnitud del costo que el modelo atribuye a una prohibición de este tipo sobrevive al reemplazo de parámetros ilustrativos por datos reales, que es precisamente lo que una validación empírica debe establecer.
 
-Conviene no sobreinterpretar esa coincidencia. El costo de la restricción se expresa como fracción del bienestar de referencia, de modo que el nivel de las tasas se cancela en el cociente y lo que queda depende sobre todo de la estructura de la red y de la matriz de covarianzas. Entonces lo que la coincidencia establece es que la estructura chilena se comporta como la ilustrativa, y no que las tasas chilenas confirmen los parámetros de dicha tesis.
+Conviene no sobreinterpretar esa coincidencia, y el resultado de invariancia de la Sección~\ref{c4:prediccion-contrafactual} permite ahora decir con precisión cuánto vale. El costo de la restricción se expresa como fracción del bienestar de referencia, de modo que el nivel de las tasas no solo se cancela sino que el cociente completo resulta invariante a ellas dentro de la estructura contable del programa. Entonces la coincidencia no es evidencia de que las tasas chilenas confirmen los parámetros de dicha tesis, puesto que cualquier conjunto de tasas con esta misma estructura habría entregado las mismas cifras. Lo que la coincidencia establece es algo más modesto y a la vez más preciso, a saber que la topología chilena, con un prestamista mayorista, un intermediario y una empresa y el par extremo prohibido, reproduce el orden de magnitud del ejercicio ilustrativo, y que la diferencia que queda entre ambos proviene de la matriz de covarianzas y no de los datos.
 
 El segundo resultado de la comparación es de divergencia y es el más informativo. Dicha tesis obtiene \textbf{recuperación completa}, dado que su escenario dual alcanza exactamente la utilidad de la referencia sin restricción. Este trabajo obtiene \textbf{dos tercios}. La diferencia no proviene de la calibración de las tasas sino de un solo parámetro, a saber la fricción de acceso, que el ejercicio ilustrativo no incorpora y que aquí queda anclada en la brecha de acceso de la Sección~\ref{c3:supuesto-lambda}.
 
@@ -251,15 +255,15 @@ Antes de leer las cifras que siguen conviene tener presente la Sección~\ref{c3:
 \subsection{El reparto de actividad que predice esa especificación}
 \label{c4:prediccion-reparto}
 
-Bajo esa especificación el barrido recorre 768 combinaciones de los intervalos declarados, puesto que la creencia de retorno del banco agrega una dimensión que la partición de tres agentes no tiene. De ellas resultan admisibles 312, bajo el mismo doble criterio de la Sección~\ref{c4:prediccion-contrafactual}.
+Bajo esa especificación el barrido recorre 192 combinaciones de los intervalos declarados, puesto que la creencia de retorno del banco agrega una dimensión que la partición de tres agentes no tiene. De ellas resultan admisibles 180, bajo el mismo doble criterio de la Sección~\ref{c4:prediccion-contrafactual}. Lo que aquí descarta combinaciones no es el margen del intermediario, que es positivo en todas, sino la posición negativa en la arista de la red Alternativa, que impide leer la cuota como uso del canal.
 
-La cuota de la red Alternativa tiene mediana de 21,5 por ciento con la matriz equicorrelada y de 17,3 por ciento con la de ciclo, con rangos intercuartiles de 15,4 a 38,2 y de 10,4 a 34,1 puntos respectivamente, y un rango completo que va de 0,1 a 53,4 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
+La cuota de la red Alternativa tiene mediana de 28,3 por ciento con la matriz equicorrelada y de 22,4 por ciento con la de ciclo, con rangos intercuartiles de 23,5 a 32,1 y de 16,7 a 27,6 puntos respectivamente, y un rango completo que va de 6,9 a 38,5 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
 
 \input{fig_escenarios_admisibles}
 
-El parámetro que más mueve esa predicción es el beneficio de transparencia, y conviene declarar que los dos barridos no tienen la misma amplitud, puesto que ese parámetro recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 54,8 puntos porcentuales con la matriz equicorrelada y 81,9 con la de ciclo, mientras que el segundo la mueve 16,8 y 0,05 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre el beneficio de transparencia domina el resultado. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al subsidio completo, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
+Dos parámetros mueven esa predicción y conviene declarar que sus barridos no tienen la misma amplitud, puesto que el beneficio de transparencia recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 29,0 puntos porcentuales con la matriz equicorrelada y 45,7 con la de ciclo, mientras que el segundo la mueve 27,9 y 23,9 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre ambos tienen efectos del mismo orden con la matriz equicorrelada, mientras que con la de ciclo el beneficio de transparencia domina. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al margen de intermediación completo que la Sección~\ref{c3:supuesto-w23} establece, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
 
-Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 21,5 por ciento.
+Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 28,3 por ciento.
 
 \begin{table}[H]
     \centering
@@ -274,18 +278,18 @@ Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar 
         \toprule
         Arista & Tamaño de contrato & Precio \\
         \midrule
-        CORFO--IFNB & $-$0,0060 & 0,0314 \\
-        IFNB--MiPyME & 0,0521 & $-$0,0414 \\
-        MiPyME--Banco & 0,0159 & 0,0243 \\
+        CORFO--IFNB & $-$0,0097 & 0,0247 \\
+        IFNB--MiPyME & 0,0837 & 0,1484 \\
+        MiPyME--Banco & 0,0370 & 0,0923 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Dos precisiones acompañan a esta tabla. La primera es que el escenario toma valores extremos en varios de sus intervalos, lo que no es una peculiaridad suya sino una propiedad de la grilla, puesto que el barrido recorre los extremos de cada intervalo declarado y por lo tanto ninguno de los 768 escenarios es central. La segunda es que el tamaño negativo en la arista mayorista es el residuo de cobertura que la Sección~\ref{c3:supuestos-modulo} documenta y no una predicción sobre el programa.
+Dos precisiones acompañan a esta tabla. La primera es que el escenario toma valores extremos en varios de sus intervalos, lo que no es una peculiaridad suya sino una propiedad de la grilla, puesto que el barrido recorre los extremos de cada intervalo declarado y por lo tanto ninguno de los 192 escenarios es central. La segunda es que el tamaño negativo en la arista mayorista es el residuo de cobertura que la Sección~\ref{c3:supuestos-modulo} documenta y no una predicción sobre el programa.
 
-Sobre las 312 combinaciones admisibles, el contrato entre el intermediario y la MiPyME recorre de 0,0252 a 0,0640, el de la MiPyME con el banco de 0,0001 a 0,0544 y el del tramo mayorista de $-$0,0070 a 0,0173. Los precios recorren de 0,0295 a 0,0806 en la arista mayorista, de $-$0,0811 a $-$0,0018 en la del programa y de $-$0,0138 a 0,0778 en la de mercado.
+Sobre las 180 combinaciones admisibles, el contrato entre el intermediario y la MiPyME recorre de 0,0498 a 0,1557, el de la MiPyME con el banco de 0,0041 a 0,1059 y el del tramo mayorista de $-$0,0180 a 0,0102. Los precios recorren de 0,0096 a 0,0667 en la arista mayorista, de $-$0,0313 a 0,1503 en la del programa y de 0,0138 a 0,3229 en la de mercado.
 
-Queda una limitación del ejercicio que conviene dejar anotada. Con los supuestos declarados, el ingreso de CORFO y el costo del intermediario en el tramo mayorista son exactamente opuestos, de modo que el excedente conjunto de esa arista es nulo y nada en el modelo obliga al intermediario a tomar ese fondeo. La causa es que el modelo heredado no incorpora una restricción de balance que ate lo que el intermediario coloca con aquello de lo que se fondea. De las 312 combinaciones admisibles, 84 conservan alguna posición negativa en ese tramo, lo que confirma que no se trata de un caso de borde sino de una propiedad de la especificación.
+Queda una limitación del ejercicio que conviene dejar anotada. Con los supuestos declarados, el ingreso de CORFO y el costo del intermediario en el tramo mayorista son exactamente opuestos, de modo que el excedente conjunto de esa arista es nulo y nada en el modelo obliga al intermediario a tomar ese fondeo. La causa es que el modelo heredado no incorpora una restricción de balance que ate lo que el intermediario coloca con aquello de lo que se fondea. De las 180 combinaciones admisibles, 96 conservan una posición negativa en ese tramo, es decir algo más de la mitad, lo que confirma que no se trata de un caso de borde sino de una propiedad de la especificación. Una versión anterior de este trabajo atenuaba ese hecho agregando a CORFO una valoración de política por unidad colocada, parámetro que se eliminó por carecer de fuente, de manera que la limitación queda ahora declarada en lugar de compensada.
 
 \subsection{El reparto observado en la Séptima Encuesta Longitudinal de Empresas}
 \label{c4:prediccion-ele7}

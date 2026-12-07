@@ -8,6 +8,31 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- Parámetros de la corrida fijados en lo que el documento defiende, con tres
+  consecuencias. (a) `r_s` pasa de 3–6 % derivado a 18,68 % y 31,63 % medidos del Informe
+  Público CORFO 2020, lo que vuelve negativo el subsidio observado, vuelve positivo el
+  margen del intermediario en toda la rejilla y obliga a reanclar la ganancia de la MiPyME
+  contra el crédito del programa y no contra el mercado. (b) `v_corfo` se elimina del
+  modelo en vez de fijarse en cero, de modo que el hueco de la arista mayorista queda
+  declarado y no compensado. (c) `tau` queda fijo en 0 y `lambda_A` recorre su rango
+  declarado 0,128–0,403. La rejilla pasa de 384 combinaciones con la mitad descartada a 48
+  todas admisibles. Cifras nuevas: costo del mandato 44,8 % y 51,4 %, recuperación 65,4 % y
+  66,5 %, fricción de equilibrio 0,765 y 0,794. Ver
+  [`caballero_caso_chileno.py`](code/caballero/caballero_caso_chileno.py),
+  [`caballero_contrafactual_mandato.py`](code/caballero/caballero_contrafactual_mandato.py)
+  y la Sección `c3:supuesto-w23` de
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
+
+### Agregado
+- Resultado de invariancia. El costo relativo del mandato y la fracción recuperada no
+  dependen del nivel ni de la razón de las tasas dentro de la estructura contable del
+  programa, y se mueven menos de un cuarto de punto sobre un rectángulo mucho más ancho que
+  el declarado. No es una propiedad general del modelo, ya que con creencias arbitrarias el
+  mismo cociente recorre de 0,4 % a 66 %. Fijado por
+  `test_el_costo_no_depende_de_las_tasas` en
+  [`test_caballero_contrafactual.py`](code/caballero/test_caballero_contrafactual.py) y
+  declarado en la Sección `c4:prediccion-contrafactual` de
+  [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex).
 - Preguntas de investigación reformuladas en
   [`chapter01.tex`](docs/MemoriasTesis/Caballero/chapters/chapter01.tex). Las tres
   originales presuponían que el caso instanciaba el mecanismo bajo la partición anterior,
