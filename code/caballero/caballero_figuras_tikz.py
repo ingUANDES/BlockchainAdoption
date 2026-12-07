@@ -269,28 +269,24 @@ def tex_friccion(series, rango, central, rango_sigma=None):
 \\begin{{tikzpicture}}
 \\begin{{axis}}[
     width=0.82\\textwidth, height=0.42\\textwidth,
-    xmin=-0.03, xmax=1.02, ymin=-80, ymax=112,
+    xmin=-0.03, xmax=1.02, ymin=-32, ymax=112,
     xlabel={{Fricción de acceso $\\lambda_A$}},
     ylabel={{\\% del costo del mandato que se recupera}},
     tick label style={{font=\\small}}, label style={{font=\\small}},
     legend style={{font=\\small, draw=none, fill=none}},
     legend pos=north east,
-    ytick={{-75,-50,-25,0,25,50,75,100}},
+    ytick={{-25,0,25,50,75,100}},
     axis lines=left, clip=true,
 ]
 \\addplot[draw=none, fill=blue!7] coordinates
-  {{({lo},-80) ({hi},-80) ({hi},112) ({lo},112)}} \\closedcycle;
+  {{({lo},-32) ({hi},-32) ({hi},112) ({lo},112)}} \\closedcycle;
 \\addplot[black!45, line width=0.6pt, dashed] coordinates {{(-0.03,0) (1.02,0)}};
-{serie_simple(f"sigma={rango_sigma[0]}", "black!30, line width=0.7pt")}
-{serie_simple(f"sigma={rango_sigma[1]}", "black!30, line width=0.7pt")}
-\\node[font=\\scriptsize, anchor=east, black!50] at (axis cs:0.99,-62)
-  {{extremos del rango de $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$}};
 {serie("equicorrelada", "green!35!black, line width=1.1pt, mark=*, mark size=1.5pt")}
 {serie("por ciclo", "teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed")}
 \\addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {{(0,100)}};
 \\node[font=\\small, anchor=west, red!75!black] at (axis cs:0.055,104)
   {{Venegas, sin fricción}};
-\\node[font=\\small, anchor=north] at (axis cs:{(lo+hi)/2:.3f},-4)
+\\node[font=\\small, anchor=north] at (axis cs:{(lo+hi)/2:.3f},-6)
   {{intervalo ELE-5}};
 \\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates
   {{({central},{y_central:.1f})}};
@@ -307,12 +303,15 @@ recuperación vale cien por ciento por la identidad que documenta la
 Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
 Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
 fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
-que el propio mandato. Las dos curvas grises son los extremos del rango
-admisible de $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$ y conviene retenerlas, puesto que
-la cercanía entre las dos variantes no debe leerse como independencia respecto
-de la covarianza. Ambas caen en la misma región benigna, mientras que recorrer
-esa entrada mueve la recuperación en {amp:.0f} puntos porcentuales en el valor central
-de fricción. Elaboración propia.}}
+que el propio mandato. Las dos variantes de covarianza casi
+coinciden aquí, con una separación menor a cuatro puntos porcentuales, y esa
+cercanía \\emph{{no}} debe leerse como independencia respecto de la covarianza. Lo
+que muestra es que la forma de la matriz importa poco sobre este eje, mientras
+que el nivel de la entrada $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$ importa mucho, dado
+que recorrerla sobre su rango admisible mueve la recuperación {amp:.0f} puntos
+porcentuales en este mismo valor de fricción. Esa otra dimensión es la que
+recorre la Figura~\\ref{{fig:contrafactual-curvas}}, y ambas variantes coinciden
+porque las dos caen en la misma región de esa figura. Elaboración propia.}}
 \\label{{fig:recuperacion-friccion}}
 \\end{{figure}}
 """
