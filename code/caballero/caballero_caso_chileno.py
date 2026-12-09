@@ -519,7 +519,21 @@ TASA_RECHAZO_MIPYME = 0.15
 TASA_RECHAZO_GRANDE = 0.03
 
 #: Extremos del rango, del boletín TIC de la ELE-5 (Ministerio de Economía, 2019).
+#: Ambas cotas son del tramo Micro, que es el caso base puesto que concentra el
+#: 91,6 por ciento del monto del programa en 2019 y el 50,0 en 2020.
 LAMBDA_A_RANGO = (0.128, 0.403)
+
+#: Las mismas dos cotas para cada tramo, de la misma tabla del boletín, a saber
+#: la fracción sin acceso a internet y la que no realiza trámites en
+#: instituciones financieras por esa vía. Se usan sólo como sensibilidad
+#: (tarea T-24). Sin verificar si el denominador de la segunda es el total de
+#: empresas o sólo las conectadas, ya que el boletín no lo dice.
+LAMBDA_A_POR_TRAMO = {
+    "Micro":   (0.128, 0.403),
+    "Pequeña": (0.042, 0.266),
+    "Mediana": (0.013, 0.122),
+    "Grande":  (0.006, 0.081),
+}
 
 #: Valor central ilustrativo, dentro del rango. Se conserva el de las corridas
 #: anteriores para no invalidar las tablas ya publicadas; no es una medición.

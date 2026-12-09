@@ -24,6 +24,13 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-09. Sensibilidad de `lambda_A` por tramo de tamaño (T-24). Se declara que el rango
+  0,128 a 0,403 es del tramo Micro, que queda como caso base, y se recorren las cotas de la
+  ELE-5 para Pequeña, Mediana y Grande. Ver `tab:lambda-tramo` en
+  [`chapter04.tex`](docs/MemoriasTesis/Caballero/chapters/chapter04.tex), la cautela del
+  denominador en [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y el
+  bloque 1c de
+  [`caballero_corrida_contrafactual.py`](code/caballero/caballero_corrida_contrafactual.py).
 - Resultado de invariancia. El costo relativo del mandato y la fracción recuperada no
   dependen del nivel ni de la razón de las tasas dentro de la estructura contable del
   programa, y se mueven menos de un cuarto de punto sobre un rectángulo mucho más ancho que

@@ -33,6 +33,42 @@ Conviene acotar el alcance de esa invariancia, porque no es una propiedad genera
 
 Existe además una fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más que el propio mandato, y que vale 0,765 con la matriz equicorrelada y 0,794 con la de ciclo. Conviene no leer el cociente entre ese umbral y el valor central como un margen de seguridad calibrado, dado que comparar ambos exige la convención de escala declarada en la Sección~\ref{c3:supuestos-modulo}, mientras que el umbral mismo es una propiedad del modelo e independiente de esa convención. Sí corresponde notar que ese umbral queda por sobre el extremo superior del rango que la ELE-5 acota, el cual vale 0,403, de modo que dentro del rango declarado la recuperación es positiva en toda su extensión.
 
+\paragraph{La fricción por tramo de tamaño.} Las cifras anteriores usan las cotas del tramo Micro, que es el caso base según la Sección~\ref{c3:supuesto-lambda}. La Tabla~\ref{tab:lambda-tramo} repite el cálculo con las cotas que el mismo boletín entrega para los otros tres tramos. La tasa cobrada a la MiPyME no se ajusta por tramo, puesto que en el Informe Público 2020 la tasa depende del intermediario y no del tamaño de la empresa, ya que la misma institución cobra lo mismo en Micro y en Pequeña. Por la invariancia descrita antes, el cambio de tramo mueve entonces solo la fricción.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Recuperación y umbral de covarianza por tramo de tamaño]{Fracción
+    del costo del mandato que recupera la red Alternativa, en porcentaje, y
+    valor de $\Sigma_{\text{CORFO,MiPyME}}$ sobre el cual se vuelve negativa,
+    evaluadas en las dos cotas de $\lambda_A$ de cada tramo, con beneficio de
+    transparencia nulo. La fracción es la mediana sobre las combinaciones de
+    tasas de la rejilla, cuyo recorrido no supera 0,1 puntos en ninguna fila.
+    La sigla n.c. indica que no hay cambio de signo dentro del tramo en que la
+    matriz es definida positiva. Elaboración propia a partir de
+    \texttt{caballero\_corrida\_contrafactual}, bloque 1c, y de
+    \texttt{caballero\_contrafactual\_mandato.umbral\_de\_signo}.}
+    \label{tab:lambda-tramo}
+    \begin{tabular}{llcccc}
+        \toprule
+        & & \multicolumn{2}{c}{Equicorrelada} & \multicolumn{2}{c}{Por ciclo} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        Tramo & $\lambda_A$ & Recuperación & Umbral & Recuperación & Umbral \\
+        \midrule
+        Micro, caso base & 0,128 & 81,2 & 0,883 & 81,8 & 0,719 \\
+                         & 0,403 & 44,5 & 0,661 & 46,3 & 0,494 \\
+        Pequeña          & 0,042 & 93,7 & n.c.  & 93,9 & 0,802 \\
+                         & 0,266 & 62,3 & 0,770 & 63,5 & 0,603 \\
+        Mediana          & 0,013 & 98,0 & n.c.  & 98,1 & 0,833 \\
+                         & 0,122 & 82,1 & 0,888 & 82,7 & 0,724 \\
+        Grande           & 0,006 & 99,1 & n.c.  & 99,1 & 0,841 \\
+                         & 0,081 & 87,9 & 0,924 & 88,4 & 0,763 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Tres lecturas se siguen de la tabla. La primera es que el caso base es el más exigente de los cuatro, ya que las microempresas son las de menor adopción digital y por lo tanto las que más fricción enfrentan, de modo que la recuperación de dos tercios que el trabajo reporta es la cifra conservadora y no la optimista. La segunda es que en ningún tramo la fricción alcanza la de equilibrio, por lo tanto la recuperación es positiva en las ocho cotas. La tercera es que el umbral de covarianza más bajo de toda la tabla, 0,494, es el que ya informa la Tabla~\ref{tab:umbral-sigma}, mientras que los demás tramos lo suben. Los tramos Pequeña, Mediana y Grande son, no obstante, una fracción menor del programa, de manera que esta tabla mide la sensibilidad del resultado y no describe al beneficiario típico.
+
 Por sobre ese umbral la fracción recuperada se vuelve negativa, y corresponde precisar qué significa. No significa que la red Alternativa destruya bienestar por sí misma, sino que el contrato prohibido está forzado a ejecutarse en ella por factibilidad y no por conveniencia, de modo que a fricciones altas sostenerlo cuesta más de lo que aporta. Un agente con libertad para abstenerse simplemente no tomaría ese contrato, de manera que la región negativa describe el límite del supuesto de portafolio fijo y no una predicción de comportamiento.
 
 \paragraph{Con qué precisión el ejercicio aísla el mandato.} Como la red Alternativa de esta rama no tiene restricción, habilita los tres pares y no solo el del mandato, de modo que el cambio de bienestar no es atribuible por completo a que CORFO preste directo. El par del mandato concentra el 65,3 por ciento del volumen de la red Alternativa y el 78,9 por ciento de la desviación respecto del bienestar de referencia con la matriz equicorrelada, y el 62,2 y el 77,9 por ciento con la de ciclo, de manera que el ejercicio lo aísla en torno a cuatro quintos de la desviación. El resto se reparte entre el par que une al intermediario con la MiPyME, que esta red también habilita, y las posiciones propias de cada agente.

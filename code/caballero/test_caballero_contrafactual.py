@@ -295,3 +295,25 @@ def test_cifras_mayor_covarianza_cuesta_mas_y_recupera_menos(M):
             costos.append(r["brecha_relativa"]); fracs.append(r["fraccion"])
         assert costos == sorted(costos), f"{nom}: el costo no es monótono creciente"
         assert fracs[-1] < fracs[0], f"{nom}: la fracción no decae"
+
+
+def test_cifras_lambda_por_tramo(M, sigmas):
+    """Tabla tab:lambda-tramo del capítulo 4 (T-24), en el punto central.
+
+    Micro es el caso base y su rango coincide con LAMBDA_A_RANGO. En todos los
+    tramos la recuperación es positiva y mayor que en Micro, puesto que la
+    fricción de cada otro tramo es menor.
+    """
+    assert cc.LAMBDA_A_POR_TRAMO["Micro"] == cc.LAMBDA_A_RANGO
+    esperado = {  # (equicorrelada, por ciclo) en la cota inferior y la superior
+        "Micro":   ((0.8119, 0.8185), (0.4442, 0.4626)),
+        "Pequeña": ((0.9367, 0.9389), (0.6226, 0.6354)),
+        "Mediana": ((0.9802, 0.9809), (0.8205, 0.8267)),
+        "Grande":  ((0.9908, 0.9912), (0.8794, 0.8836)),
+    }
+    for tramo, cotas in cc.LAMBDA_A_POR_TRAMO.items():
+        for lam, esp in zip(cotas, esperado[tramo]):
+            for nom, e in zip(("equicorrelada", "por ciclo"), esp):
+                f = cm.fraccion_recuperada(sigmas[nom], M, lam, 0.0)["fraccion"]
+                assert f == pytest.approx(e, abs=2e-3)
+                assert f >= esperado["Micro"][1][0 if nom == "equicorrelada" else 1] - 2e-3

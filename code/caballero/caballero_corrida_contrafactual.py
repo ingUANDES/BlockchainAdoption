@@ -115,6 +115,32 @@ def main():
             cel.append(f"{vol:12.5f} {100*r['fraccion']:12.0f}%")
         print(f"  {tau:7.3f} " + " ".join(cel))
 
+    # ================================ 1c. lambda_A por tramo de tamaño (T-24)
+    bloque("1c. Fracción recuperada con las cotas de lambda_A de cada tramo")
+    print("  Las cotas del rango declarado son del tramo Micro, que es el caso base.")
+    print("  Los otros tres tramos van como sensibilidad. r_s no se mueve por tramo")
+    print("  y, por la invariancia a las tasas, la fracción depende sólo de lambda_A")
+    print("  y de Sigma. Se reporta la mediana sobre las combinaciones de tasas, cuyo")
+    print("  recorrido no supera 0,1 puntos, para que coincida con tab:lambda-tramo.")
+    print(f"\n  {'tramo':9s} {'cota':5s} {'lambda_A':>9s} " +
+          " ".join(f"{n+' med%':>18s} {n+' umbral':>18s}" for n in SIG))
+    for tramo, cotas in cc.LAMBDA_A_POR_TRAMO.items():
+        for cota, lam in zip(("inf", "sup"), cotas):
+            cel = []
+            for nom, S in SIG.items():
+                r = cm.fraccion_recuperada(S, _M_central(), lam, 0.0)
+                med = float(np.median([
+                    cm.fraccion_recuperada(S, cm.construir_M3(a, b, g), lam, 0.0)["fraccion"]
+                    for a in cm.REJILLA["r_w"] for b in cm.REJILLA["r_s"]
+                    for g in (0.0, cc.margen_ifnb(b, a))]))
+                u = cm.umbral_de_signo(nom, _M_central(), lam)
+                filas.append(dict(bloque="lambda_A_tramo", sigma=nom, tramo=tramo,
+                                  cota=cota, umbral_sigma_cm=u,
+                                  fraccion_mediana_rejilla=med, **_plano(r)))
+                u_txt = f"{u:18.3f}" if u is not None else f"{'sin cruce':>18s}"
+                cel.append(f"{100*med:17.1f}% {u_txt}")
+            print(f"  {tramo:9s} {cota:5s} {lam:9.3f} " + " ".join(cel))
+
     # ======================================= 2. barrido de Sigma[CORFO,MiPyME]
     bloque("2. Variación con Sigma[CORFO,MiPyME] (entrega 2)")
     print("  Es la única entrada que la estructura bipartita identifica, de modo que")
