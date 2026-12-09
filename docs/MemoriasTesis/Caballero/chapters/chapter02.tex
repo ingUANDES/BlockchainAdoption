@@ -7,14 +7,14 @@
 % Contenido retomado de Proyecto de Título I (PT1), Hito 1 (Hito_1.tex)
 % ============================================================
 
-El presente capítulo contiene el marco teórico necesario para sustentar el análisis de redes financieras. De esta forma se estudiara bajo el siguiente marco teorico, la competencia que surge entre infraestructuras tradicionales y alternativas.
+Este capítulo reúne el marco teórico del trabajo. Parte por los modelos de redes financieras y la competencia entre infraestructuras tradicionales y alternativas, y termina en el modelo de redes duales que el trabajo aplica.
 
 \section{Modelos de redes financieras}\label{c22}
 
 Se definen las redes como conexiones entre nodos y \textit{links}, en que los agentes
 (nodos) toman decisiones estratégicas sobre con quiénes formar vínculos,
 considerando los beneficios esperados y sus costos. Con base en estas redes se modelan fenómenos como el contagio financiero, la propagación del riesgo sistémico y la estabilidad del sistema económico. La literatura distingue tres
-modelos de referencia:
+modelos de referencia.
 
 \begin{itemize}
     \item \textbf{\citeA{eisenberg_systemic_2001}:} Representan las redes
@@ -22,10 +22,10 @@ modelos de referencia:
     cascada en la red cuando ocurre un \textit{default}, mostrando la existencia
     y unicidad de un vector de pagos que liquida el sistema.
 
-    \item \textbf{\citeA{elliott_financial_2014}:} Modelan el contagio financiero en dos dimensiones. La primera dimensión corresponde a la dependencia de contraparte (integración) y la segunda por el numero de contrapartes por agente (diversificación). Se distingue en el modelo que ambas dimensiones tienen efectos no monótonos sobre la amplificación o mitigación del riesgo sistemático.
+    \item \textbf{\citeA{elliott_financial_2014}:} Modelan el contagio financiero en dos dimensiones. La primera es la dependencia de contraparte, llamada integración, y la segunda el número de contrapartes por agente, llamada diversificación. El modelo muestra que ambas tienen efectos no monótonos sobre la amplificación o mitigación del riesgo sistémico.
 
     \item \textbf{\citeA{jalan_incentive-aware_2024}:} Introducen una matriz cuadrada para representar origen-destino junto con otra matriz $Q$, simétrica y semidefinida positiva, que captura la estructura de costos y
-    beneficios entre pares de agentes. Además utiliza una función de utilidad media-varianza que permite modelar decisiones óptimas de contratación bilateral en un equilibrio \textit{pairwise stable}. Es el modelo base sobre
+    beneficios entre pares de agentes. Además utilizan una función de utilidad media-varianza que permite modelar decisiones óptimas de contratación bilateral en un equilibrio \textit{pairwise stable}. Es el modelo base sobre
     el cual se construye la tesis de \citeA{venegas_dual_network_2024}, que este
     trabajo extiende.
 \end{itemize}
@@ -39,10 +39,10 @@ umbral la interdependencia generada abre nuevos canales de riesgo sistémico. Es
 decir, la relación entre conectividad y estabilidad no es monótona.
 
 Las redes financieras tradicionales presentan, además, limitaciones estructurales
-documentadas extensamente en la literatura:
+documentadas extensamente en la literatura, que se resumen a continuación.
 
 \paragraph{Altos costos de intermediación}
-Los intermediarios financieros tales como bancos o cámaras de compensación, imponen
+Los intermediarios financieros, tales como bancos o cámaras de compensación, imponen
 comisiones sustanciales por transferencias internacionales y por gestión de
 riesgo y cumplimiento regulatorio. Esto constituye una barrera a la
 inclusión financiera, en particular en mercados emergentes.
@@ -59,11 +59,11 @@ señalan que esta concentración del riesgo hace a las redes tradicionales más
 susceptibles de propagar shocks macroeconómicos o eventos de liquidez. En
 contraste, \citeA{gofman_efficiency_2017} argumentan que los bancos grandes e
 interconectados pueden mejorar la eficiencia agregada. Esto, precisamente porque
-reducen el largo de las cadenas de intermediación en el mercado. El efecto neto depende de si domina la reduccion de fricciones de intermediacion o la concentracion del riesgo. De modo que la centralizacion no es precisamente negativa.
+reducen el largo de las cadenas de intermediación en el mercado. El efecto neto depende de si domina la reducción de fricciones de intermediación o la concentración del riesgo, de modo que la centralización no es necesariamente negativa.
 
 \paragraph{Baja inclusión financiera}
 Las redes tradicionales suelen excluir a agentes que no cumplen criterios
-formales de acceso como un historial crediticio, cuenta bancaria. Un problema
+formales de acceso, como un historial crediticio o una cuenta bancaria, problema
 particularmente agudo en economías en desarrollo, donde una parte importante de
 la población permanece fuera del sistema financiero formal \cite{singer_financial_2017}.
 
@@ -74,8 +74,8 @@ riesgo. Por otra parte, también puede generar congestión operacional y mayores
 \section{Competencia entre infraestructuras financieras}\label{c23}
 
 La competencia entre redes Tradicional y Alternativa que este trabajo analiza, que \citeA{venegas_dual_network_2024} modela formalmente, se apoya en dos
-cuerpos de literatura complementarios. El primero, la teoría de plataformas y mercados de
-dos lados que explica cómo compiten infraestructuras con efectos de red. Segundo, el arbitraje regulatorio que explica por qué surgen infraestructuras alternativas.
+cuerpos de literatura complementarios. El primero es la teoría de plataformas y mercados de
+dos lados, que explica cómo compiten infraestructuras con efectos de red. El segundo es el arbitraje regulatorio, que explica por qué surgen infraestructuras alternativas.
 
 \subsection{Mercados de dos lados y competencia entre plataformas}
 
@@ -92,26 +92,26 @@ cobertura).
 
 Por su parte, \citeA{armstrong_competition_2006} extiende este marco a la competencia entre
 múltiples plataformas e identifica tres escenarios según el patrón de
-participación de los agentes. \textit{single-homing}, los usuarios se afilian a
+participación de los agentes. En el \textit{single-homing} los usuarios se afilian a
 una sola plataforma, lo que tiende a generar resultados de tipo
-\textit{winner-take-all}. \textit{multi-homing}, donde los usuarios se afilian a varias plataformas simultáneamente, lo que suaviza la competencia y permite la coexistencia. Por ultimo \textit{cuellos de botella
-competitivos}, un lado se afilia a una sola plataforma mientras el otro se
+\textit{winner-take-all}. En el \textit{multi-homing} los usuarios se afilian a varias plataformas simultáneamente, lo que suaviza la competencia y permite la coexistencia. Por último, en los \textit{cuellos de botella
+competitivos} un lado se afilia a una sola plataforma mientras el otro se
 multi-afilia. El resultado central de Armstrong es que la coexistencia de
 infraestructuras es viable cuando el costo de multi-homing es moderado y las
-plataformas se diferencian. Ya que, si el costo es muy alto, el mercado tiende a concentrarse en una sola infraestructura.
+plataformas se diferencian, ya que si el costo es muy alto el mercado tiende a concentrarse en una sola infraestructura.
 
-Este marco aplica directamente al modelo dual de \citeA{venegas_dual_network_2024}
-la variable de decisión $(w_i^T, w_i^A)$. Que es finalmente, una decisión de
+Este marco se aplica directamente al modelo dual de \citeA{venegas_dual_network_2024},
+ya que su variable de decisión $(w_i^T, w_i^A)$ es una decisión de
 multi-homing entre la red Tradicional y la Alternativa. El parámetro de
-fricción $\lambda_A$ representa el costo de ese multi-homing. \citeA{caillaud_chicken_2003} muestran que la diferenciación entre plataformas actúa como un mecanismo que suaviza la competencia directa. Esta diferenciación puede darse por ejemplo en la transapencia o en el tipo de contratos que cada red permite. De esta forma se sostiene la coexistencia entre plataformas, en lugar de forzar un resultado de dominancia total de una infraestructura sobre la otra.
+fricción $\lambda_A$ representa el costo de ese multi-homing. \citeA{caillaud_chicken_2003} muestran que la diferenciación entre plataformas actúa como un mecanismo que suaviza la competencia directa. Esta diferenciación puede darse, por ejemplo, en la transparencia o en el tipo de contratos que cada red permite. De esta forma se sostiene la coexistencia entre plataformas, en lugar de forzar un resultado de dominancia total de una infraestructura sobre la otra.
 
 \subsection{Arbitraje regulatorio}
 
-Un elemento central para entender por qué surgen infraestructuras alternativas es el concepto de \textbf{arbitraje regulatorio}. Se conceptualiza esta dinamica por \citeA{kane_good_1977} como la "dialética regulatoria". Quien a su vez la define como un proceso cíclico en que la regulación induce a los agentes económicos a innovar tecnológicamente, con el único fin de eludir restricciones costosas. A diferencia de modelos estáticos donde los agentes aceptan pasivamente las restricciones, el volumen "excluido" busca nuevos canales, dando origen a un sistema "en la sombra".
+Un elemento central para entender por qué surgen infraestructuras alternativas es el concepto de \textbf{arbitraje regulatorio}. \citeA{kane_good_1977} conceptualiza esta dinámica como la ``dialéctica regulatoria'', que define como un proceso cíclico en que la regulación induce a los agentes económicos a innovar tecnológicamente, con el único fin de eludir restricciones costosas. A diferencia de modelos estáticos donde los agentes aceptan pasivamente las restricciones, el volumen ``excluido'' busca nuevos canales, dando origen a un sistema ``en la sombra''.
 
 Esta dinámica está documentada empíricamente por \citeA{buchak_fintech_2018}, quienes encuentran evidencia causal de que el arbitraje regulatorio es un motor determinante del crecimiento \textit{Fintech}. 
 Estiman que cerca del $50\%$ de la expansión del \textit{shadow banking} responde a la carga regulatoria sobre la banca tradicional (mayores requerimientos de capital, entre otros).
-Por lo tanto, no se trata solo de un decision de preferencia por la tecnología que la acompaña.
+Por lo tanto, no se trata solo de una preferencia por la tecnología que la acompaña.
 Esto valida el mecanismo central del modelo dual, que consiste en que la migración de volumen hacia la red Alternativa ($w_i^A$) es una respuesta económica racional a la fricción regulatoria en el sector incumbente, no meramente una preferencia tecnológica.
 La literatura, sin embargo, no es unánime sobre las implicancias de bienestar de
 este arbitraje. \citeA{buchak_fintech_2018} lo interpretan como una
@@ -129,18 +129,17 @@ problemas de coordinación característicos de mercados con externalidades de
 red. \citeA{katz_network_1985} muestran que las tecnologías con externalidades
 de red positivas, donde el valor para cada usuario aumenta con el número de
 otros usuarios, enfrentan un problema de coordinación fundamental. Los adoptantes potenciales pueden preferir no adoptar si esperan que pocos otros lo hagan, incluso cuando la adopción universal beneficiaría a todos. 
-Esto genera \textit{exceso de inercia}, que consiste en que el mercado permanece anclado a una tecnología
+Esto genera \textit{exceso de inercia}, es decir que el mercado permanece anclado a una tecnología
 inferior porque los agentes esperan racionalmente que otros sigan usando el
 estándar establecido. También causa equilibrios múltiples para los mismos parámetros
 fundamentales, dependiendo únicamente de las expectativas sobre el
 comportamiento de los demás.
 
 \citeA{farrell_installed_1986} formalizan el concepto de \textit{exceso de
-inercia} sobre como una tecnología establecida con una base
+inercia}, que describe cómo una tecnología establecida con una base
 de usuarios grande puede resistir la competencia de alternativas objetivamente
 superiores, porque cada agente racionalmente espera que otros se muevan
-primero. La red Tradicional posee, en este sentido, una base ya instalada con relaciones existentes, infraestructura, marcos regulatorios y procedimientos operacionales. 
-Base, que la red Alternativa debe superar con beneficios de transparencia ($\tau$) suficientemente grandes para compensar tanto, los costos de fricción directos ($\lambda_A$) como la ventaja de coordinación de la red incumbente.
+primero. La red Tradicional posee, en este sentido, una base ya instalada con relaciones existentes, infraestructura, marcos regulatorios y procedimientos operacionales, y la red Alternativa debe superar esa base con beneficios de transparencia ($\tau$) suficientemente grandes para compensar tanto los costos de fricción directos ($\lambda_A$) como la ventaja de coordinación de la red incumbente.
 
 \citeA{arthur_competing_1989} extiende esta lógica introduciendo los conceptos
 de \textit{path dependence} y \textit{lock-in} en mercados con retornos
@@ -162,10 +161,10 @@ distribuido que permite consignar transacciones de forma segura, transparente e
 inmutable. Esto se logra a través de una red de nodos, sin requerir una autoridad central que
 controle el libro de cuentas. \citeA{cong_blockchain_2019} identifican cuatro
 mecanismos económicos centrales a través de los cuales blockchain afecta los
-resultados de mercado:
+resultados de mercado.
 
 \begin{itemize}
-    \item \textbf{Transaparencia y auditabilidad}, ya que todas las transacciones quedan registradas en un libro público e inmutable, verificable por cualquier participante.
+    \item \textbf{Transparencia y auditabilidad}, ya que todas las transacciones quedan registradas en un libro público e inmutable, verificable por cualquier participante.
     \item \textbf{Automatización vía \textit{smart contracts}}, que permite ejecutar términos contractuales sin depender de intermediarios de confianza, reduciendo el riesgo de contraparte.
     \item \textbf{Desintermediación}, al habilitar transacciones directas entre pares.
     \item \textbf{Composabilidad}, que permite construir productos financieros complejos combinando contratos más simples.
@@ -184,7 +183,7 @@ nuevas ventajas de información para quienes tienen mayor capacidad analítica
 sobre los datos \textit{on-chain}. Además, encuentran que los costos de
 transacción son altamente variables y pueden dispararse durante periodos de
 congestión de red. \citeA{huberman_monopoly_2021} caracterizan este fenómeno
-como un "monopolio sin monopolista". El protocolo restringe la oferta de
+como un ``monopolio sin monopolista''. El protocolo restringe la oferta de
 espacio de bloque, generando precios de monopolio, pero ninguna entidad
 individual captura esas rentas (que van, en cambio, a los mineros o validadores).
 Esta evidencia empírica sobre costos variables y crecientes con la congestión es
@@ -194,16 +193,16 @@ modelo dual utiliza para representar el costo de fricción de la red Alternativa
 \citeA{schar_decentralized_2021} identifica los canales concretos a través de
 los cuales la transparencia de blockchain crea valor económico. En primer lugar, reduce la
 selección adversa en mercados \textit{over-the-counter} al hacer observables
-los historiales transaccionales. Ademas, mejora el monitoreo de riesgo de contraparte.
+los historiales transaccionales. Además, mejora el monitoreo de riesgo de contraparte.
 También habilita la ejecución \textit{trustless} de operaciones complejas sin depender
-de intermediarios humanos. Por ultimo, facilita la auditoría regulatoria. Sin embargo,
+de intermediarios humanos. Por último, facilita la auditoría regulatoria. Sin embargo,
 \citeA{werbach_trust_2018} matiza esta lectura. La evidencia de vulnerabilidades
 en \textit{smart contracts}, la persistencia de mecanismos de gobernanza humana
-para resolver disputas, y el llamado "problema del oráculo" (la necesidad de
+para resolver disputas, y el llamado ``problema del oráculo'' (la necesidad de
 información externa confiable para que los contratos inteligentes funcionen)
 muestran que blockchain no elimina la confianza. En realidad, la redistribuye de
 la confianza en instituciones humanas a la confianza en código, criptografía y
-mecanismos de consenso. Sus beneficios, dependen del contexto institucional
+mecanismos de consenso. Sus beneficios dependen del contexto institucional
 específico. Estos mecanismos, transparencia con beneficios acotados por
 limitaciones prácticas, son los que el parámetro $\tau$ del modelo dual busca
 capturar de forma neta.
@@ -237,7 +236,7 @@ La exposición sigue el orden en que los modelos se construyen uno sobre otro. L
 El objeto que el modelo explica es una \textbf{red de contratos bilaterales} entre $n$ agentes. Esos agentes pueden ser bancos, empresas o países; lo que el modelo exige de ellos es solamente que negocien de a pares. El estado de la red queda descrito por dos matrices de $n\times n$. La primera, $W$, recoge el \textbf{tamaño} de cada contrato, de modo que $W_{ij}$ es la posición que los agentes $i$ y $j$ mantienen entre sí; como un contrato tiene un solo tamaño, $W$ es simétrica. La segunda, $P$, recoge el \textbf{precio} de cada contrato, entendido como la transferencia que una parte hace a la otra por unidad de posición; como lo que una paga la otra lo cobra, $P$ es antisimétrica. Conviene fijar desde ya que $P$ no es la tasa de interés del contrato, sino el ajuste que las partes negocian para ponerse de acuerdo en su tamaño.
 
 \paragraph{Lo que hay que conocer antes de resolver.}
-Cada agente $i$ queda caracterizado por cuatro primitivos.
+Cada agente $i$ queda caracterizado por cuatro parámetros de entrada.
 
 \begin{itemize}
 \item $\mu_i \in \mathbb{R}^n$, sus \textbf{creencias de retorno}. La entrada $j$ es lo que el agente $i$ espera ganar por unidad de contrato con el agente $j$. Reunidas por columnas forman la matriz $M$.
@@ -246,12 +245,12 @@ Cada agente $i$ queda caracterizado por cuatro primitivos.
 \item $\Psi_i$, la \textbf{restricción regulatoria}. Llamando $J_i$ al conjunto de contrapartes con las que $i$ tiene permitido contratar, $\Psi_i$ es una matriz de $|J_i| \times n$ con una fila por cada una de ellas y un uno en su columna. Sin restricciones, $J_i$ son todos los agentes y $\Psi_i = I_n$, la matriz identidad.
 \end{itemize}
 
-Las tres matrices que reúnen los primitivos de toda la red son, entonces, $M$ con las creencias por columnas, $\Gamma$ con las aversiones al riesgo en la diagonal, y $\Sigma$ cuando la covarianza es común a todos los agentes. La terna $(M,\Gamma,\Sigma)$ aparece más adelante como el objeto que la calibración intenta recuperar desde los datos.
+Las tres matrices que reúnen los parámetros de entrada de toda la red son, entonces, $M$ con las creencias por columnas, $\Gamma$ con las aversiones al riesgo en la diagonal, y $\Sigma$ cuando la covarianza es común a todos los agentes. La terna $(M,\Gamma,\Sigma)$ aparece más adelante como el objeto que la calibración intenta recuperar desde los datos.
 
 La distinción que $\Psi_i$ introduce es central para este trabajo y conviene enunciarla aparte. Una \textbf{fricción} encarece una arista, y un precio suficientemente favorable puede vencerla; una \textbf{restricción regulatoria} elimina la arista, y ningún precio la vence. \citeA{jalan_incentive-aware_2024} la codifican en $\Psi_i$ y no en el costo, de modo que lo prohibido queda fuera del conjunto factible por construcción y no por ser caro.
 
 \paragraph{El problema que resuelve cada agente.}
-Dados los precios vigentes, el agente $i$ elige el vector de posiciones $w_i$, que es la columna $i$ de $W$, maximizando una utilidad de media-varianza:
+Dados los precios vigentes, el agente $i$ elige el vector de posiciones $w_i$, que es la columna $i$ de $W$, maximizando una utilidad de media-varianza,
 \begin{equation}
 \label{eq:utilidad}
 \begin{aligned}
@@ -261,15 +260,15 @@ Dados los precios vigentes, el agente $i$ elige el vector de posiciones $w_i$, q
 \end{equation}
 donde $e_i$ es el vector canónico, es decir el que tiene un uno en la posición $i$ y ceros en el resto, de modo que $Pe_i$ selecciona la columna $i$ de la matriz de precios y reúne los que afectan al agente $i$. La restricción se impone escribiendo la cartera como $w_i = \Psi_i^\top x$, donde $x$ recoge las $|J_i|$ posiciones que el agente sí puede elegir y $\Psi_i^\top$ las devuelve a su lugar dentro del vector de largo $n$. Así el agente solo toma posiciones permitidas por construcción, y las demás coordenadas quedan en cero sin necesidad de imponerlo aparte.
 
-\paragraph{La solución.}
-Sustituyendo la restricción, derivando en $x$ e igualando a cero, el óptimo admite la forma cerrada
+\paragraph{Lo que elige cada agente.}
+Sustituyendo la restricción, derivando en $x$ e igualando a cero se obtiene la \textbf{condición de primer orden}, que es la condición que cumple el máximo de la utilidad, y de ella sale la forma cerrada
 \begin{equation}
 \label{eq:optimo}
     w_i^* = Q_i(\mu_i - P e_i),
     \qquad
     Q_i = \Psi_i^\top \left( 2\gamma_i\, \Psi_i \Sigma_i \Psi_i^\top \right)^{-1} \Psi_i ,
 \end{equation}
-donde el factor $2$ proviene de derivar el término cuadrático de riesgo. La matriz $Q_i$ admite una lectura directa, ya que $Q_i^{-1} = 2\gamma_i\Sigma_i$ es el costo de mantener una cartera, que combina aversión al riesgo y riesgo percibido, de modo que $Q_i$ es su inverso y la posición resulta ser la ganancia esperada dividida por ese costo. Sin restricciones se reduce a $Q_i = (2\gamma_i\Sigma_i)^{-1}$, que es la forma familiar del portafolio de media-varianza. Con restricciones, el sándwich $\Psi_i^\top(\cdot)^{-1}\Psi_i$ recorta $\Sigma_i$ a las contrapartes permitidas, invierte ese costo recortado y devuelve el resultado al tamaño $n\times n$ con ceros en las filas y columnas prohibidas. Cada entrada $Q_i[a,b]$ responde cuánto cambia la posición de $i$ con $a$ si mejora en una unidad lo que espera ganar con $b$, de modo que la diagonal recoge el efecto directo y las entradas restantes el efecto cruzado que induce la correlación de riesgos.
+donde el factor $2$ proviene de derivar el término cuadrático de riesgo. La matriz $Q_i$ admite una lectura directa, ya que $Q_i^{-1} = 2\gamma_i\Sigma_i$ es el costo de mantener una cartera, que combina aversión al riesgo y riesgo percibido, de modo que $Q_i$ es su inverso y la posición resulta ser la ganancia esperada dividida por ese costo. Sin restricciones se reduce a $Q_i = (2\gamma_i\Sigma_i)^{-1}$, que es la forma familiar del portafolio de media-varianza. Con restricciones, el sándwich $\Psi_i^\top(\cdot)^{-1}\Psi_i$ recorta $\Sigma_i$ a las contrapartes permitidas, invierte ese costo recortado y devuelve el resultado al tamaño $n\times n$ con ceros en las filas y columnas prohibidas. Cada entrada $Q_i[a,b]$ responde cuánto cambia la posición de $i$ con $a$ si mejora en una unidad lo que espera ganar con $b$, de modo que la diagonal recoge el efecto directo y las entradas restantes el efecto cruzado que induce la correlación de riesgos. Conviene notar que la Ecuación~\eqref{eq:optimo} no es todavía la solución del modelo, ya que depende de los precios $P$, que también son incógnita. Dice lo que cada agente elegiría si los precios estuvieran dados. La solución es el punto estable de la Sección~\ref{c24:estabilidad}, donde los precios son tales que ambas partes de cada contrato eligen el mismo tamaño.
 
 \paragraph{Por qué hace falta un precio.}
 La Ecuación~\eqref{eq:optimo} entrega lo que \emph{cada} agente querría por separado, y en general esos deseos no coinciden, ya que el tamaño que $i$ quiere con $j$ no tiene por qué ser el que $j$ quiere con $i$. El precio $P_{ij}$ es la variable que concilia ambos. El ejemplo mínimo de \citeA{jalan_incentive-aware_2024} lo muestra con dos firmas. Sin precio la primera quiere una posición de $1/4$ y la segunda de $3/2$, de modo que el contrato no se forma pese a que ambas ganarían; con un precio de $5/3$ que la segunda paga a la primera, ambas quieren exactamente $2/3$. Las matrices $Q_i$ no cambiaron, lo que se movió fue el precio.
@@ -524,7 +523,7 @@ Dos rasgos de este caso importan para el Capítulo~\ref{c3}. El primero es de es
 \subsection{Identificación y estimación desde datos}
 \label{c24:identificacion}
 
-El objetivo específico 1 de este trabajo (Capítulo~\ref{c1}) es evaluar la factibilidad de calibrar $\mu_i$, $\Sigma_i$ y $\gamma_i$ con datos reales. La extensión dual no aborda esta pregunta, ya que trabaja con esos primitivos dados como parámetros ilustrativos, nunca estimados. El modelo base de \citeA{jalan_incentive-aware_2024}, en cambio, sí ofrece resultados formales sobre qué tan factible es estimar estos primitivos desde datos y bajo qué condiciones, los que no son retomados por la extensión dual pero constituyen el respaldo teórico directo de la validación empírica de este trabajo.
+El objetivo específico 1 de este trabajo (Capítulo~\ref{c1}) es evaluar la factibilidad de calibrar $\mu_i$, $\Sigma_i$ y $\gamma_i$ con datos reales. La extensión dual no aborda esta pregunta, ya que trabaja con esos parámetros dados como valores ilustrativos, nunca estimados. El modelo base de \citeA{jalan_incentive-aware_2024}, en cambio, sí ofrece resultados formales sobre qué tan factible es estimar estos parámetros de entrada desde datos y bajo qué condiciones, los que no son retomados por la extensión dual pero constituyen el respaldo teórico directo de la aplicación empírica de este trabajo.
 
 \paragraph{Estimación de la covarianza desde retornos históricos.}
 Un primer enfoque estima $\Sigma_i$ a partir del historial de retornos observado por cada agente. Si el agente $i$ observa $m$ muestras independientes de los retornos de contratos unitarios con los $n$ agentes de la red, recogidas en una matriz $X_i \in \mathbb{R}^{n \times m}$, la covarianza muestral $\hat\Sigma_i$ converge en probabilidad a la covarianza poblacional $\Sigma$, pero con muestras finitas cada agente puede terminar con una $\hat\Sigma_i$ distinta, lo que degrada el factor de amortiguación seguro $\eta^*$ de la Ecuación~\eqref{eq:eta} y con ello la velocidad de convergencia del Algoritmo~1 presentado en la Sección~\ref{c24:algoritmo1}. \citeA{jalan_incentive-aware_2024} acotan qué tan severa es esa degradación. Bajo condiciones de regularidad estándar sobre $\Sigma$ y $\Gamma$, es decir, con las normas de $\Sigma$, $\Sigma^{-1}$, $\Gamma$ y $\Gamma^{-1}$ acotadas independientemente de $n$ y sin aristas prohibidas, si cada agente estima su covarianza con
@@ -534,10 +533,10 @@ Un primer enfoque estima $\Sigma_i$ a partir del historial de retornos observado
 \end{equation}
 muestras independientes, el factor de amortiguación estimado $\hat\eta^*$ se mantiene arbitrariamente cerca del valor verdadero $\eta^*$ con probabilidad que tiende a uno exponencialmente en $n$. La cota admite tamaños de muestra heterogéneos entre agentes, $m_1,\dots,m_n$, ya que basta con que el menor de ellos satisfaga $\min_i m_i \geq \lceil n \log n \rceil$, lo que permite a instituciones con distinto historial disponible usar ventanas de estimación de largo distinto.
 
-La lectura correcta de este resultado no es que el requisito de datos disminuya al crecer $n$, puesto que $\lceil n \log n \rceil$ sí crece con $n$ aunque moderadamente, sino que crece muy poco comparado con lo que exigiría estimar sin estructura una matriz de covarianza $n \times n$ completa, que tiene $n(n+1)/2$ entradas libres. En efecto, la cota mínima teórica conocida para ese problema general es de orden $n$ muestras, de modo que $n \log n$ queda solo un factor logarítmico por encima del óptimo. Para la red de $n=4$ agentes del caso de aplicación de este trabajo (Capítulo~\ref{c3}), la Ecuación~\eqref{eq:teorema5} se traduce en entre $6$ y $8$ periodos históricos por agente según la base del logaritmo, un requisito de datos modesto y no las decenas o cientos que una estimación sin estructura podría sugerir.
+La lectura correcta de este resultado no es que el requisito de datos disminuya al crecer $n$, puesto que $\lceil n \log n \rceil$ sí crece con $n$ aunque moderadamente, sino que crece muy poco comparado con lo que exigiría estimar sin estructura una matriz de covarianza $n \times n$ completa, que tiene $n(n+1)/2$ entradas libres. En efecto, la cota mínima teórica conocida para ese problema general es de orden $n$ muestras, de modo que $n \log n$ queda solo un factor logarítmico por encima del óptimo. Para la red de $n=3$ agentes del caso de aplicación de este trabajo (Capítulo~\ref{c3}), la Ecuación~\eqref{eq:teorema5} se traduce en $4$ o $5$ periodos históricos por agente según la base del logaritmo, un requisito de datos modesto. La Sección~\ref{c3:teorema5-aplicado} explica por qué, aun así, esa cota no decide si el panel del programa alcanza.
 
 \paragraph{Inferir creencias a partir de la estructura de la red.}
-Un obstáculo anterior a la pregunta de cuántos datos bastan es de identificabilidad. \citeA{jalan_incentive-aware_2024} muestran que, dado un único corte transversal de la red observada $W$ en su punto estable, $(M,\Gamma,\Sigma)$ no pueden recuperarse de forma única, ni siquiera fijando una escala mediante $\operatorname{tr}(\Gamma)=\operatorname{tr}(\Sigma)=1$, porque para cualquier elección válida de $\Gamma$ y $\Sigma$ existe una $M$ correspondiente consistente con la misma $W$. Observar varias redes generadas con la misma $\Sigma$ y $\Gamma$ pero distinta $M$ tampoco resuelve el problema. La consecuencia práctica es directa, ya que una sola observación de la red del caso de aplicación, por completa que sea, nunca bastaría para calibrar el modelo. El dato requerido es necesariamente longitudinal, una secuencia $W(t)$ observada en $T$ periodos distintos, no un corte transversal.
+Un obstáculo anterior a la pregunta de cuántos datos bastan es de \textbf{identificabilidad}. Un parámetro es identificable cuando los datos, por muchos que sean, permiten calcular su valor, y no lo es cuando dos valores distintos producirían exactamente los mismos datos. \citeA{jalan_incentive-aware_2024} muestran que, dado un único corte transversal de la red observada $W$ en su punto estable, $(M,\Gamma,\Sigma)$ no pueden recuperarse de forma única, ni siquiera fijando una escala mediante $\operatorname{tr}(\Gamma)=\operatorname{tr}(\Sigma)=1$, porque para cualquier elección válida de $\Gamma$ y $\Sigma$ existe una $M$ correspondiente consistente con la misma $W$. Observar varias redes generadas con la misma $\Sigma$ y $\Gamma$ pero distinta $M$ tampoco resuelve el problema. La consecuencia práctica es directa, ya que una sola observación de la red del caso de aplicación, por completa que sea, nunca bastaría para calibrar el modelo. El dato requerido es necesariamente longitudinal, una secuencia $W(t)$ observada en $T$ periodos distintos, no un corte transversal.
 
 Para hacer tratable la inferencia sobre esa secuencia, \citeA{jalan_incentive-aware_2024} introducen el Supuesto~1, que consta de tres partes. La primera establece que $\Gamma(t)=I$ y $\Sigma_i(t)=\Sigma$ para todo $t\in[T]$, es decir, aversión al riesgo y covarianza homogéneas y constantes en el periodo. La segunda establece que cada entrada $M_{ij}(t)$ evoluciona de forma independiente según un movimiento browniano con los mismos parámetros para todos los pares $(i,j)$. La tercera fija $\operatorname{tr}(\Sigma)=1$ como normalización de escala. El supuesto (a) se motiva en la literatura de teoría de portafolios, donde los errores de estimación de la media suelen dominar sobre los de la covarianza, de modo que fijar $\Gamma=I$ y una $\Sigma$ constante concentra el problema de estimación en $M$, que es lo que efectivamente varía en el tiempo. Cabe notar que $\Gamma=I$ es, a la vez, el supuesto de homogeneidad de \citeA{venegas_dual_network_2024} y la condición que \citeA{jalan_incentive-aware_2024} necesitan para que la inferencia de $\Sigma$ sea tratable, lo cual es compatible con la decisión de alcance de este trabajo (Capítulo~\ref{c1}) de no abordar heterogeneidad en
 $\gamma_i$ por ahora.
@@ -549,10 +548,10 @@ Bajo el Supuesto~1, \citeA{jalan_incentive-aware_2024} muestran que el estimador
     \min_{\Sigma} \sum_{t=1}^{T-1} \left\| \Sigma\big(W(t+1)-W(t)\big) + \big(W(t+1)-W(t)\big)\Sigma \right\|_F^2
     \quad \text{sujeto a } \Sigma \succeq 0,\ \operatorname{tr}(\Sigma)=1.
 \end{equation}
-La razón por la que este resultado es más relevante que el Teorema~5 para la aplicación a datos de BID/CORFO es que la variable de entrada del problema es directamente la secuencia de incrementos $\Delta W(t) = W(t+1)-W(t)$ del propio contrato observado, es decir, los montos de financiamiento entre CORFO, el intermediario financiero y la MiPyME año a año, no una serie de retornos internos de cada institución que en la práctica no está disponible públicamente. En vez de estimar $\Sigma_i$ contrato por contrato a partir de datos que las instituciones normalmente no publican, la Proposición~1 solo exige la misma serie de flujos de financiamiento $W(t)$ que ya es el objeto de interés de la validación empírica de este trabajo. El Remark~2 del paper generaliza además la Proposición~1 a una $\Sigma$ que varía en el tiempo, agregando un regularizador $\nu\sum_j \|\Sigma_{(j+1)}-\Sigma_{(j)}\|$ al objetivo del SDP que preserva la convexidad del problema, lo cual sería relevante si el perfil de riesgo del programa cambió estructuralmente durante 2016--2024 (p.ej. tras 2020).
+La razón por la que este resultado es más relevante que el Teorema~5 para la aplicación a datos de BID/CORFO es que la variable de entrada del problema es directamente la secuencia de incrementos $\Delta W(t) = W(t+1)-W(t)$ del propio contrato observado, es decir, los montos de financiamiento entre CORFO, el intermediario financiero y la MiPyME año a año, no una serie de retornos internos de cada institución que en la práctica no está disponible públicamente. En vez de estimar $\Sigma_i$ contrato por contrato a partir de datos que las instituciones normalmente no publican, la Proposición~1 solo exige la misma serie de flujos de financiamiento $W(t)$ que ya es el objeto de interés de la aplicación empírica de este trabajo. El Remark~2 del paper generaliza además la Proposición~1 a una $\Sigma$ que varía en el tiempo, agregando un regularizador $\nu\sum_j \|\Sigma_{(j+1)}-\Sigma_{(j)}\|$ al objetivo del SDP que preserva la convexidad del problema, lo cual sería relevante si el perfil de riesgo del programa cambió estructuralmente durante 2016--2024 (p.ej. tras 2020).
 
 \paragraph{Una limitación no resuelta por la literatura, relevante para redes reguladas.}
-Ni el Teorema~5 ni la Proposición~1 discuten qué ocurre cuando la red tiene aristas prohibidas por regulación, precisamente el caso de este trabajo, donde el contrato directo entre CORFO y la MiPyME está excluido por diseño. Un análisis del rango de la información del estimador de la Proposición~1, realizado en el marco de este trabajo, muestra que en esa situación $\Sigma$ no puede recuperarse por completo. Sobre la cadena de tres agentes formada por CORFO, el Intermediario y la MiPyME, con la arista entre 1 y 3 prohibida, el rango es 3 de 6 grados de libertad. Quedan determinadas las covarianzas entre agentes que no contratan entre sí, en particular $\Sigma_{13}$, ya que esa entrada interviene en el residuo a través de los flujos de las aristas vecinas aunque $W_{13}(t)\equiv 0$. En cambio, no quedan determinadas ni las varianzas propias ni las covarianzas a lo largo de las aristas observadas.
+Ni el Teorema~5 ni la Proposición~1 discuten qué ocurre cuando la red tiene aristas prohibidas por regulación, precisamente el caso de este trabajo, donde el contrato directo entre CORFO y la MiPyME está excluido por diseño. Un análisis del rango de la información del estimador de la Proposición~1, realizado en el marco de este trabajo, muestra que en esa situación $\Sigma$ no puede recuperarse por completo. Sobre la cadena de tres agentes formada por CORFO, el Intermediario y la MiPyME, con la arista entre 1 y 3 prohibida, el rango es 3 de 6 grados de libertad, es decir que de las seis cantidades libres de $\Sigma$ los datos fijan solo tres. Quedan determinadas las covarianzas entre agentes que no contratan entre sí, en particular $\Sigma_{13}$, ya que esa entrada interviene en el residuo a través de los flujos de las aristas vecinas aunque $W_{13}(t)\equiv 0$. En cambio, no quedan determinadas ni las varianzas propias ni las covarianzas a lo largo de las aristas observadas.
 
 La misma estructura se mantiene al agregar intermediarios. La red CORFO, intermediarios y MiPyME es bipartita, de modo que con tres intermediarios el rango es 8 de 15 y el déficit crece con el número de intermediarios, sin que aumentar el número de periodos observados $T$ lo repare. Esta es una limitación propia de la aplicación de este trabajo, no señalada por \citeA{jalan_incentive-aware_2024}, cuyos resultados de identificación se enuncian para redes sin restricciones de arista, y se retoma como hallazgo de factibilidad en la Sección~\ref{c3:diagnostico}.
 
@@ -563,7 +562,7 @@ La misma estructura se mantiene al agregar intermediarios. La red CORFO, interme
 Todo lo anterior describe una sola red. \citeA{venegas_dual_network_2024} parte de una observación distinta, ya que cuando una restricción regulatoria prohíbe un contrato, el bienestar que esa prohibición destruye podría recuperarse si existiera una \textbf{segunda infraestructura} sobre los mismos agentes, con reglas propias, en la que ese contrato sí fuera posible. La pregunta que formula es si esa segunda infraestructura recupera lo perdido y a qué costo.
 
 \paragraph{Lo que hay que conocer de más.}
-Sobre los primitivos de la Sección~\ref{c24:jalan}, la extensión agrega cuatro.
+Sobre los parámetros de entrada de la Sección~\ref{c24:jalan}, la extensión agrega cuatro.
 
 \begin{itemize}
 \item $\Psi_i^T$ y $\Psi_i^A$, las contrapartes permitidas en la red \textbf{Tradicional} y en la \textbf{Alternativa}. Que difieran es lo que habilita el arbitraje regulatorio, es decir llegar por una red a contrapartes que la otra prohíbe.
@@ -574,7 +573,7 @@ Sobre los primitivos de la Sección~\ref{c24:jalan}, la extensión agrega cuatro
 
 Conviene advertir un punto de notación, porque la misma letra cumple dos papeles. En la Ecuación~\eqref{eq:optimo} el asterisco de $w_i^*$ marca una \emph{solución óptima} que depende de los precios y cambia en cada ronda del Algoritmo~1. En la extensión dual, en cambio, $w_i^*$ es un \emph{dato} que se entrega antes de resolver. No se trata de un abuso de notación, dado que ese dato es precisamente el óptimo de red única sin restricciones, es decir la Ecuación~\eqref{eq:optimo} evaluada una vez y congelada. Este trabajo conserva la notación de \citeA{venegas_dual_network_2024} y escribe ambos como $w_i^*$, puesto que son el mismo objeto cumpliendo papeles distintos.
 
-Ese último primitivo es el que cambia la naturaleza del problema. Cada agente reparte su exposición total entre ambas redes según la restricción de portafolio
+Ese último parámetro es el que cambia la naturaleza del problema. Cada agente reparte su exposición total entre ambas redes según la restricción de portafolio
 \begin{equation}
 \label{eq:particion}
     w_i^* = w_i^T + w_i^A ,
@@ -628,23 +627,23 @@ entre ambas redes. El beneficio de transparencia $\tau$ y la fricción de acceso
 $\lambda_A$ actúan únicamente sobre el tramo de la red Alternativa. Elaboración
 propia.}
 \label{fig:particion-dual}
-\end{figure} En Jalan se decide \emph{cuánto} contratar; en la extensión dual el total ya viene dado y se decide \emph{por cuál red} se ejecuta.
+\end{figure}
 
 \paragraph{El problema que resuelve cada agente.}
-La utilidad es la suma de una utilidad por red, cada una con su propio castigo por riesgo, y la red Alternativa carga además el beneficio de transparencia y la fricción:
+La utilidad es la suma de una utilidad por red, cada una con su propio castigo por riesgo, y la red Alternativa carga además el beneficio de transparencia y la fricción,
 \begin{equation}
 \label{eq:utilidad-dual}
 \begin{aligned}
-\max_{w_i^T} \quad & g_i^T(w_i^T,P) + g_i^A(w_i^A,P) \\[0.15cm]
-\text{con} \quad & g_i^T(w_i^T,P) = (w_i^T)^\top(\mu_i - Pe_i) - \gamma_i (w_i^T)^\top\Sigma_i w_i^T , \\[0.1cm]
-& g_i^A(w_i^A,P) = (w_i^A)^\top(\mu_i + \tau\mathbf{1} - Pe_i) - \gamma_i (w_i^A)^\top\Sigma_i w_i^A - \lambda_A\lVert w_i^A\rVert^2 , \\[0.15cm]
+\max_{w_i^T} \quad & g_i^T(w_i^T,P^T) + g_i^A(w_i^A,P^A) \\[0.15cm]
+\text{con} \quad & g_i^T(w_i^T,P^T) = (w_i^T)^\top(\mu_i - P^Te_i) - \gamma_i (w_i^T)^\top\Sigma_i w_i^T , \\[0.1cm]
+& g_i^A(w_i^A,P^A) = (w_i^A)^\top(\mu_i + \tau\mathbf{1} - P^Ae_i) - \gamma_i (w_i^A)^\top\Sigma_i w_i^A - \lambda_A\lVert w_i^A\rVert^2 , \\[0.15cm]
 \text{sujeto a} \quad & w_i^A = w_i^* - w_i^T, \\[0.05cm]
 & w_i^T \text{ respeta } \Psi_i^T \quad\text{y}\quad w_i^A \text{ respeta } \Psi_i^A .
 \end{aligned}
 \end{equation}
 donde $\mathbf{1}$ es el vector de unos, de modo que $\tau\mathbf{1}$ suma el mismo beneficio de transparencia a todas las coordenadas de la red Alternativa, y $P^T$ y $P^A$ son las matrices de precios de cada red.
 
-\paragraph{La solución.}
+\paragraph{Lo que elige cada agente en el modelo dual.}
 Sustituyendo la partición y expandiendo los términos cuadráticos, toda la utilidad queda en función de la única variable que se elige, $w = w_i^T$, en la forma cuadrática estándar $g_i(w) = C_i + w^\top a_i - w^\top H_i w$, con
 \begin{equation}
 \label{eq:dual-Ha}
@@ -676,11 +675,11 @@ El mecanismo que produce ese resultado conviene enunciarlo con precisión, porqu
 
 Corresponde declarar con qué datos se obtuvieron los resultados de la Sección~\ref{c24:resultado}, porque condiciona lo que este trabajo puede afirmar apoyándose en ellos.
 
-\citeA{venegas_dual_network_2024} \textbf{no estima ninguno de sus primitivos}. Los valores de $\mu_i$, $\Sigma_i$ y $\gamma_i$ son los del Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, elegidos allí para ilustrar un mecanismo, y los dos parámetros que la extensión agrega, $\tau$ y $\lambda_A$, se fijan en valores escogidos para el ejercicio. La revisión de literatura sobre transparencia y costos de infraestructura que acompaña a su marco teórico está planteada como orientación cualitativa sobre el orden de magnitud de esos dos parámetros, no como su medición. El propio autor lo declara al cerrar esa revisión, cuando señala que estimar $\lambda_A$ directamente a partir de las preferencias reveladas de instituciones que han adoptado estas infraestructuras, y con ello calibrar el modelo a condiciones reales, queda como \textbf{trabajo futuro}.
+\citeA{venegas_dual_network_2024} \textbf{no estima ninguno de sus parámetros de entrada}. Los valores de $\mu_i$, $\Sigma_i$ y $\gamma_i$ son los del Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, elegidos allí para ilustrar un mecanismo, y los dos parámetros que la extensión agrega, $\tau$ y $\lambda_A$, se fijan en valores escogidos para el ejercicio. La revisión de literatura sobre transparencia y costos de infraestructura que acompaña a su marco teórico está planteada como orientación cualitativa sobre el orden de magnitud de esos dos parámetros, no como su medición. El propio autor lo declara al cerrar esa revisión, cuando señala que estimar $\lambda_A$ directamente a partir de las preferencias reveladas de instituciones que han adoptado estas infraestructuras, y con ello calibrar el modelo a condiciones reales, queda como \textbf{trabajo futuro}.
 
-De ahí se siguen dos consecuencias para este trabajo. La primera es que la recuperación completa de bienestar de la Sección~\ref{c24:resultado} es una propiedad del escenario ilustrativo y no un hallazgo empírico, de modo que preguntarse si se sostiene con datos medidos es una pregunta abierta y no una verificación de rutina. La segunda es que la extensión dual no ofrece resultados de identificabilidad propios, puesto que trabaja con primitivos dados; los únicos resultados formales disponibles sobre qué tan factible es estimarlos son los de \citeA{jalan_incentive-aware_2024} que la Sección~\ref{c24:identificacion} recoge, y que la extensión no retoma. Ambas consecuencias son las que ubican a este trabajo exactamente en el espacio que la extensión dual deja abierto.
+De ahí se siguen dos consecuencias para este trabajo. La primera es que la recuperación completa de bienestar de la Sección~\ref{c24:resultado} es una propiedad del escenario ilustrativo y no un hallazgo empírico, de modo que preguntarse si se sostiene con datos medidos es una pregunta abierta y no una verificación de rutina. La segunda es que la extensión dual no ofrece resultados de identificabilidad propios, puesto que trabaja con parámetros de entrada dados; los únicos resultados formales disponibles sobre qué tan factible es estimarlos son los de \citeA{jalan_incentive-aware_2024} que la Sección~\ref{c24:identificacion} recoge, y que la extensión no retoma. Ambas consecuencias son las que ubican a este trabajo exactamente en el espacio que la extensión dual deja abierto.
 
 \subsection{Oportunidades de mejora identificadas}
 \label{c24:oportunidades}
 
-El modelo de \citeA{venegas_dual_network_2024} obtiene su resultado de bienestar bajo parámetros ilustrativos para $\mu_i$, $\Sigma_i$, $\gamma_i$ elegidos para sostener los experimentos numéricos, no estimados de datos reales. Además, trabaja bajo dos supuestos de homogeneidad entre agentes, con $\gamma_i = 1$ para todo agente y $\mu_i = \mu_j$, que el propio autor reconoce como limitaciones. De las oportunidades de mejora identificadas (calibración empírica de los primitivos del modelo, incorporación de dinámica y dependencia de trayectoria, e incorporación de riesgo sistémico y contagio), este trabajo retoma la primera, es decir, calibrar el modelo con datos reales, según se detalla en el Capítulo~\ref{c3}.
+El modelo de \citeA{venegas_dual_network_2024} obtiene su resultado de bienestar bajo parámetros ilustrativos para $\mu_i$, $\Sigma_i$, $\gamma_i$ elegidos para sostener los experimentos numéricos, no estimados de datos reales. Además, trabaja bajo dos supuestos de homogeneidad entre agentes, con $\gamma_i = 1$ para todo agente y $\mu_i = \mu_j$, que el propio autor reconoce como limitaciones. De las oportunidades de mejora identificadas (calibración empírica de los parámetros de entrada del modelo, incorporación de dinámica y dependencia de trayectoria, e incorporación de riesgo sistémico y contagio), este trabajo retoma la primera, es decir, calibrar el modelo con datos reales, según se detalla en el Capítulo~\ref{c3}.

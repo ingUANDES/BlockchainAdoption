@@ -24,6 +24,12 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-09. Revisión completa del documento tras la lectura crítica (T-29). Se corrigen los
+  pasajes que aún describían la especificación con banco y las cifras que no cuadraban, se
+  ajusta el encuadre de «validación» a «aplicación bajo supuestos declarados», se retira la
+  auditoría del estimador de Jalan a pedido del autor y se pasa a lenguaje simple (T-28).
+  Ver [`Caballero.tex`](docs/MemoriasTesis/Caballero/Caballero.tex) y los capítulos en
+  [`chapters/`](docs/MemoriasTesis/Caballero/chapters/).
 - 2026-12-09. Sensibilidad de `lambda_A` por tramo de tamaño (T-24). Se declara que el rango
   0,128 a 0,403 es del tramo Micro, que queda como caso base, y se recorren las cotas de la
   ELE-5 para Pequeña, Mediana y Grande. Ver `tab:lambda-tramo` en

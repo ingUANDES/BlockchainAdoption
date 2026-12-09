@@ -4,7 +4,7 @@
 \label{c5} % la etiqueta para referencias
 
 Este capítulo cierra el trabajo en tres pasos. Primero responde una por una las
-tres preguntas de investigación de la Sección~\ref{c1:preguntas}, con el alcance
+cuatro preguntas de investigación de la Sección~\ref{c1:preguntas}, con el alcance
 que el análisis del Capítulo~\ref{c4} permite y no con más. Enseguida reúne lo
 que el ejercicio deja establecido, separando lo que se aprendió sobre el modelo
 de lo que se aprendió sobre el caso chileno, puesto que son dos conjuntos de
@@ -130,22 +130,19 @@ La pregunta era cuáles de las predicciones del modelo se sostienen al reemplaza
 los parámetros ilustrativos por datos reales y cuáles no. La respuesta tiene dos
 mitades que apuntan en direcciones opuestas, y por eso se da separada.
 
-\paragraph{Lo que sí persiste.} El costo que el modelo atribuye a la prohibición
-sobrevive a la calibración. \citeA{venegas_dual_network_2024} obtiene con
-parámetros ilustrativos que prohibir el contrato directo destruye el $50{,}8$ por
-ciento del bienestar alcanzable, mientras que este trabajo obtiene $44{,}8$ por
-ciento con la matriz equicorrelada y $51{,}4$ con la de ciclo, calibrando las
-tasas contra fuentes oficiales chilenas, según la
-Tabla~\ref{tab:comparacion-resultados}. Las cifras coinciden dentro de un punto
-porcentual con la matriz de ciclo y dentro de seis con la equicorrelada. Es decir que la magnitud del daño que el modelo
-atribuye a una restricción de este tipo no era un artefacto de los valores de
-ejemplo elegidos.
+\paragraph{Lo que persiste.} El costo que el modelo atribuye a la prohibición
+resulta del mismo orden que en la fuente. \citeA{venegas_dual_network_2024}
+obtiene con parámetros ilustrativos que prohibir el contrato directo destruye el
+$50{,}8$ por ciento del bienestar alcanzable, mientras que este trabajo obtiene
+$44{,}8$ por ciento con la matriz equicorrelada y $51{,}4$ con la de ciclo, según
+la Tabla~\ref{tab:comparacion-resultados}. Las cifras coinciden dentro de un punto
+porcentual con la matriz de ciclo y dentro de seis con la equicorrelada.
 
 Corresponde sin embargo no sobreinterpretar esa coincidencia, según advierte la
 Sección~\ref{c4:comparacion-venegas-lectura}. El costo se expresa como fracción
 del bienestar de referencia, de modo que el nivel de las tasas se cancela en el
 cociente y lo que queda depende sobre todo de la estructura de la red y de la
-matriz de covarianzas. Lo que la coincidencia establece, por lo tanto, es que la
+matriz de covarianzas, que es supuesta. Lo que la coincidencia establece, por lo tanto, es que la
 estructura chilena se comporta como la ilustrativa, y no que las tasas chilenas
 confirmen los parámetros de dicha tesis.
 
@@ -154,32 +151,37 @@ tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
 mientras que este trabajo obtiene dos tercios, con $65{,}4$ y $66{,}5$ por ciento
 según la variante de covarianza. La diferencia no proviene de la calibración de
 las tasas sino de un solo parámetro, a saber la fricción de acceso, que el
-ejercicio ilustrativo no incorpora y que aquí queda anclada en la brecha de
-acceso al crédito que la Sección~\ref{c3:supuesto-lambda} documenta.
+escenario de recuperación completa de esa tesis fija en cero, aunque sus
+barridos sí la recorren, y que aquí queda acotada por la adopción digital del
+tramo Micro según la Sección~\ref{c3:supuesto-lambda}.
 
 Esa divergencia admite una lectura más fuerte y es la conclusión principal del
 trabajo. Con fricción nula este trabajo también obtiene exactamente cien por
 ciento, y la Sección~\ref{c4:prediccion-contrafactual} establece que ese valor no
 es un resultado del modelo sino una identidad algebraica del supuesto de
-portafolio fijo, puesto que el bienestar bajo riesgo combinado depende solo de la
+portafolio fijo, evaluado con la contabilidad del riesgo que reproduce las cifras
+publicadas por la fuente según la Sección~\ref{c3:venegas-dual-tension}, puesto que el bienestar bajo riesgo combinado depende solo de la
 posición de referencia, que no cambia entre escenarios. \textbf{Por lo tanto la
 recuperación completa que da título a la tesis de referencia es esa identidad y
 no una propiedad que la red Alternativa produzca}, y vale cualquiera sea el
-conjunto de pares que esa red habilite. Lo que la calibración agrega es
-justamente el parámetro que la rompe.
+conjunto de pares que esa red habilite. Lo que este trabajo agrega es un rango
+para el parámetro que la rompe.
 
 \paragraph{Una precisión sobre el alcance de la respuesta.} Las cifras anteriores
 provienen de un escenario y no de una observación, dado que el contrato directo
 entre CORFO y la MiPyME no se ejecuta. Además descansan sobre el cierre de la
 Sección~\ref{c3:cierre}, que supone nulo el costo de originación minorista de
 CORFO, supuesto contra el cual la propia historia del programa advierte. Por esa
-razón deben leerse como cota superior. Lo que no es una cota superior, sino un
+razón deben leerse como cota superior. A eso se suma que la cifra de dos tercios
+depende de la convención de escala con que la adopción digital se traduce en
+fricción, según la Sección~\ref{c3:supuesto-lambda}, de modo que es un orden de
+magnitud. Lo que no es una cota superior, sino un
 enunciado estructural, es la conclusión del párrafo anterior sobre la identidad.
 
 \subsection{Tercera pregunta. Qué admite estimación y qué no}
 \label{c5:pregunta3-identificacion}
 
-La pregunta era qué parte de los primitivos del modelo admite estimación con la
+La pregunta era qué parte de los parámetros de entrada del modelo admite estimación con la
 información que el programa genera, qué parte no, y de qué depende ese límite.
 La respuesta es la que más se aleja de lo que el trabajo esperaba encontrar al
 comenzar, y es también la más sólida de las cuatro, dado que no descansa sobre
@@ -212,9 +214,9 @@ prohibidas.
 \paragraph{La consecuencia para el resto del trabajo.} Es la que explica por qué
 los resultados del Capítulo~\ref{c4} se reportan recorriendo la covarianza entre
 CORFO y la MiPyME como un rango en lugar de fijarla. Esa entrada es la única que
-los datos podrían determinar si se observara, de modo que es también el único
-enunciado del trabajo susceptible de contrastarse sin agregar supuestos de
-covarianza.
+los datos podrían determinar, de modo que es la parte del resultado más cercana a
+poder contrastarse, aunque las demás entradas, que siguen supuestas, también lo
+mueven.
 
 \subsection{Cuarta pregunta. De qué depende la recuperación}
 \label{c5:pregunta4}
@@ -301,11 +303,12 @@ puesto que si las tasas no mueven el resultado, entonces calibrarlas contra
 fuentes oficiales no es lo que sostiene las cifras reportadas. El aporte empírico
 del trabajo no está, por lo tanto, en el nivel de los parámetros sino en haber
 establecido cuál es la topología real del programa, cuál arista prohíbe el
-mandato y qué rango admite la fricción de acceso, que es el único parámetro que
-sí mueve el resultado.
+mandato y qué rango admite la fricción de acceso, que junto con la matriz de
+covarianzas es lo que mueve el resultado.
 
 \paragraph{La recuperación completa es una identidad y no un resultado.} Bajo el
-supuesto de portafolio total fijo, con fricción y transparencia nulas, el
+supuesto de portafolio total fijo, y con la contabilidad del riesgo que reproduce
+las cifras de la fuente, con fricción y transparencia nulas, el
 bienestar agregado no depende de qué pares habilite la red Alternativa. La
 recuperación vale cien por ciento por construcción. Este trabajo lo verifica
 numéricamente y lo documenta en la Sección~\ref{c4:prediccion-contrafactual}. Por
@@ -344,25 +347,37 @@ quien continúe este desarrollo.
 \section{Lo que el trabajo establece sobre el caso}
 \label{c5:sobre-el-caso}
 
-\paragraph{El programa no abarata el crédito respecto de la mediana de mercado.}
-El Informe Público 2020 del propio programa reporta la tasa que los intermediarios
-cobran a la empresa beneficiaria. Según cuáles intermediarios se agreguen, esa tasa
-va de 18,68\% a 31,63\% anual. La mediana de mercado que la ELE-7 reporta para los
-tramos Micro y Pequeña, en cambio, va de 12,68\% a 14,03\%.
-El subsidio observado es entonces negativo, entre $-4{,}65$ y $-18{,}95$ puntos
-porcentuales, según establece la Sección~\ref{c3:supuesto-w23}.
+\paragraph{El programa cobra más que la mediana de mercado, y eso tiene una
+explicación.} El Informe Público 2020 del propio programa reporta la tasa que los
+intermediarios cobran a la empresa beneficiaria. Según cuáles intermediarios se
+agreguen, esa tasa va de 18,68\% a 31,63\% anual. La mediana de mercado que la
+ELE-7 reporta para los tramos Micro y Pequeña~1, en cambio, va de 12,68\% a
+14,03\%. Con esas cifras el subsidio observado resulta negativo, entre $-4{,}65$ y
+$-18{,}95$ puntos porcentuales, según la Sección~\ref{c3:supuesto-w23}.
 
-Ese hecho no desacredita al programa, no obstante sí corrige cómo leerlo. Una
-empresa con acceso al crédito de la mediana no tomaría uno de estos créditos, por
-lo tanto la que sí lo toma es una empresa racionada, cuya alternativa no es
+Esa comparación se lee con tres cautelas. La primera es que compara años
+distintos, ya que el informe del programa es de 2020, un año atípico por la
+pandemia en que el programa amplió su alcance de forma transitoria, mientras que
+la encuesta es de 2022. La segunda es que compara productos distintos, puesto que
+el programa coloca microcrédito de monto pequeño y plazo corto, cuya tasa refleja
+el costo de originar y cobrar operaciones pequeñas, mientras que la mediana de la
+encuesta corresponde al crédito más grande de cada empresa. La tercera es que
+DIPRES reporta que el programa cobra entre 7 y 10 puntos por debajo de una
+referencia de factoring, es decir en la dirección contraria, aunque contra un
+mercado distinto.
+
+Por lo tanto la lectura defendible no es que el programa encarezca el crédito,
+sino que atiende a empresas para las que el crédito de la mediana no está
+disponible. Una empresa con acceso a ese crédito no tomaría uno de estos, por lo
+tanto la que sí lo toma es una empresa racionada, cuya alternativa no es
 financiarse más caro sino no financiarse. El programa opera entonces como un
 mecanismo de acceso y no como un subsidio de tasa, distinción que importa para
 evaluarlo, ya que la métrica pertinente deja de ser cuánto ahorra la empresa
 frente al mercado y pasa a ser cuántas empresas se financian que de otro modo no
-lo harían. El margen entre lo que el intermediario
-cobra y lo que paga por su fondeo recorre entre 13,95 y 27,40 puntos
-porcentuales. Ese margen es exactamente lo que el escenario contrafactual del
-Capítulo~\ref{c4} transfiere a la empresa.
+lo harían. El margen entre lo que el intermediario cobra y lo que paga por su
+fondeo recorre entre 13,95 y 27,40 puntos porcentuales, y ese margen es
+exactamente lo que el escenario contrafactual del Capítulo~\ref{c4} transfiere a
+la empresa.
 
 \paragraph{El mandato de segundo piso es operativo y no estatutario.} El artículo
 20 del Decreto con Fuerza de Ley 211 de 1960 faculta a CORFO para conceder
@@ -387,13 +402,13 @@ de CORFO. Una infraestructura de crédito verificable remueve el primero y deja
 intacto el segundo, por lo tanto los resultados de este trabajo no sostienen una
 recomendación de levantar el mandato.
 
-\paragraph{El programa no publica lo que su propio reglamento le obliga a
-recibir.} CORFO recibe mes a mes y por operación individual tanto la tasa de
+\paragraph{La información que resolvería el vacío existe, aunque no es
+pública.} CORFO recibe mes a mes y por operación individual tanto la tasa de
 interés como el saldo vigente de cada crédito, según el reglamento operativo del
-programa. Esa información resolvería el vacío de $W_{23}$ y convertiría en medida
-la única entrada de la matriz de covarianzas que la estructura permite
-identificar. No es pública, y la solicitud cursada en el marco de este trabajo no
-obtuvo respuesta dentro del plazo de la memoria.
+programa. Esa información resolvería el vacío de $W_{23}$ y permitiría estimar la
+única entrada de la matriz de covarianzas que la estructura permite determinar.
+No es pública, y la solicitud cursada en el marco de este trabajo no obtuvo
+respuesta dentro del plazo de la memoria.
 
 \section{Recomendaciones}
 \label{c5:recomendaciones}
@@ -416,7 +431,7 @@ obtuvo respuesta dentro del plazo de la memoria.
     intermediario coloca con aquello de lo que se fondea, de modo que nada lo
     obliga a tomar el fondeo mayorista y el tamaño de esa arista puede resultar
     negativo como residuo de cobertura. La Sección~\ref{c3:supuestos-modulo}
-    documenta el paliativo adoptado y señala la vía estructural.
+    documenta el problema y señala esa vía de corrección.
     \item Extender el modelo a agentes heterogéneos, que es la primera de las
     líneas que la Sección~\ref{c1:alcances} deja fuera y la que más acercaría el
     marco a un caso de fomento real, donde una agencia pública y una
@@ -430,16 +445,17 @@ obtuvo respuesta dentro del plazo de la memoria.
     \item Insistir por la vía formal en el acceso a los registros por operación
     del programa. Con registros mensuales e intermediarios distinguidos uno a
     uno, el panel pasa de una diferencia utilizable a 107, y la covarianza entre
-    CORFO y la MiPyME, que es la que gobierna el resultado principal, dejaría de
-    recorrerse como rango. La solicitud informal no prosperó,
+    CORFO y la MiPyME, que es la que más mueve el resultado principal, podría
+    estimarse en lugar de recorrerse como rango. La solicitud informal no prosperó,
     de modo que una solicitud por transparencia es la alternativa que queda.
     \item Verificar contra el cuestionario de la Séptima Encuesta Longitudinal de
     Empresas si la fuente estatal corresponde a crédito o incluye subsidios,
     puesto que de ello depende si esa columna pertenece al canal del programa.
     \item Resolver la diferencia de unidades del contraste con esa encuesta. La
     comparación entre incidencia de uso por empresa y participación de volumen
-    exige el monto por fuente, cuya disponibilidad en los microdatos completos no
-    se verificó.
+    exige el monto por fuente, y los microdatos lo traen para el crédito más
+    grande del año de 1.252 empresas, que no es la deuda total pero permitiría
+    una primera comparación por monto.
 \end{enumerate}
 
 \subsection{Para la discusión de política}
@@ -475,11 +491,13 @@ El trabajo partió preguntando si el resultado de
 respuesta es que una parte se sostiene y otra no, y la frontera entre ambas
 resultó más informativa que cualquiera de las dos por separado.
 
-Se sostiene el costo que el modelo atribuye a la prohibición, que la calibración
-reproduce dentro de un punto porcentual. No se sostiene la recuperación completa,
-que resultó ser una identidad del supuesto de portafolio fijo antes que una
-propiedad de la red Alternativa, y que al introducir una fricción anclada en
-evidencia cae a dos tercios y cae más justamente donde la prohibición más cuesta.
+El costo que el modelo atribuye a la prohibición resulta del mismo orden que en
+la fuente, aunque esa cifra la deciden los supuestos de riesgo y no las tasas
+medidas. La recuperación completa no se sostiene, ya que resultó ser una
+identidad del supuesto de portafolio fijo antes que una propiedad de la red
+Alternativa, y con una fricción acotada por la adopción digital de las
+microempresas cae a cerca de dos tercios, y cae más justamente donde la
+prohibición más cuesta.
 
 Queda además una lección sobre el método que excede a este caso. El mecanismo del
 modelo exige habilitar un contrato prohibido, y un contrato prohibido no se
