@@ -578,6 +578,25 @@ Una formulación anterior de este trabajo modelaba la red Alternativa como el \e
 \label{fig:redes}
 \end{figure}
 
+\section{Por qué la red de tres agentes y no una de cuatro}
+\label{c3:eleccion-red}
+
+Una versión anterior representó al programa con cuatro agentes, agregando un banco de mercado como contraparte de la MiPyME y situándolo en la red Alternativa. Se descartó por fidelidad al modelo que el trabajo aplica, y no por conveniencia expositiva.
+
+El criterio no es cuál red describe mejor al sistema financiero chileno, dimensión en la que la red con banco es la más realista, puesto que las MiPyMEs efectivamente se endeudan con bancos según documenta la Sección~\ref{c4:prediccion-ele7}. El criterio es si la topología \emph{instancia} el mecanismo de \citeA{venegas_dual_network_2024}, es decir si reproduce la estructura de la que ese mecanismo depende. Una red que no lo instancia admite sus ecuaciones y produce cifras, no obstante esas cifras no ponen a prueba el resultado de la fuente. Es otro modelo con el mismo formalismo, y presentarlo como una aplicación de aquel sería un error de atribución.
+
+Las tres razones por las que la red de cuatro agentes no lo instancia son de naturaleza distinta.
+
+\paragraph{De dimensión.} La capa de acoplamiento de la Sección~\ref{c3:venegas-dual} supone que la red Alternativa no tiene restricción alguna, de modo que con cuatro agentes habilita los seis pares posibles. La red Alternativa de aquella especificación tenía un solo par, el que une al banco con la MiPyME. Aplicarla sin ajuste habría asignado contrato a cinco pares inexistentes, por lo tanto mantenerla obligaba a modificar la capa, es decir a dejar de aplicar el modelo de la fuente.
+
+\paragraph{De incentivos.} El supuesto de exposición total fija establece que lo que un agente no ejecuta en una red lo ejecuta en la otra, lo que presupone que puede elegir dónde. Sin embargo las dos contrapartes de la MiPyME eran distintas entre redes, el intermediario en la Tradicional y el banco en la Alternativa, de manera que ambas posiciones quedaban determinadas sin que mediara optimización alguna. Ni la fricción de acceso ni el beneficio de transparencia podían entonces mover el reparto, de modo que los dos parámetros propios del modelo dual quedaban inertes y el reparto dejaba de ser una decisión.
+
+\paragraph{La decisiva.} La red Alternativa de aquella especificación no volvía a conectar al par que la restricción separa. En el ejercicio de la fuente el contrato prohibido migra íntegro a la red Alternativa, con una posición de 1,033 que la Sección~\ref{c3:venegas-ejercicio} reproduce exacta, y de esa migración proviene toda la recuperación. Con el banco como cuarto agente este es una contraparte distinta y no una vía alternativa hacia CORFO, de modo que el contrato entre CORFO y la MiPyME permanecía ausente en ambas redes. Lo que impedía el traslado era la forma de la red y no la escasez de observaciones, por lo tanto ningún dato lo habría restituido.
+
+\paragraph{Qué gana la partición adoptada.} La red de tres agentes corrige las tres a la vez. Su mapeo con el ejercicio de la fuente es uno a uno, según la Tabla~\ref{tab:mapeo-venegas}, y la arista prohibida es la misma que la red Alternativa reconecta, de manera que el mecanismo sí se traslada. Agrega además un resultado propio, puesto que la red del programa es bipartita y su matriz de covarianzas no queda identificada, según cuantifica la Sección~\ref{c3:identificabilidad}, mientras que habilitar el par CORFO con MiPyME lleva el déficit de rango a cero. La misma arista que transporta la recuperación de bienestar es la única que vuelve estimable la matriz.
+
+\paragraph{Qué cuesta.} La red de tres agentes no admite contraste con evidencia observada, ya que el crédito bancario a las MiPyMEs se observa mientras que el préstamo directo de CORFO no existe. La especificación descartada sí lo admitía, contra el 82,6 por ciento de MiPyMEs que declaran usar banco en la Séptima Encuesta Longitudinal de Empresas. Dos consideraciones lo acotan. La especificación no se eliminó sino que se reclasificó, y el Capítulo~\ref{c4} la conserva con su contraste como resultado sobre los límites del modelo. Y ese contraste nunca validó el mecanismo dual, puesto que medía una cuota generada por una especificación que no lo instancia, de modo que un contraste favorable al modelo equivocado no es evidencia sobre el correcto.
+
 \section{Datos disponibles y método de obtención}
 \label{c3:datos}
 
