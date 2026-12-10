@@ -24,6 +24,12 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-10. Simplificación del documento (T-31). Las secciones 2.1 a 2.3 se reescriben
+  alrededor de la red que habilita el contrato prohibido; 2.4.3 y 2.4.4 exponen los teoremas
+  sin defenderlos; la revisión del código de Venegas, la especificación con banco y la
+  distribución de r_m pasan al anexo; el experimento de sensibilidad sale del capítulo 3 al 4.
+  Ver [`chapters/`](docs/MemoriasTesis/Caballero/chapters/) y
+  [`anexo_a.tex`](docs/MemoriasTesis/Caballero/attachments/anexo_a.tex).
 - 2026-12-09. Revisión completa del documento tras la lectura crítica (T-29). Se corrigen los
   pasajes que aún describían la especificación con banco y las cifras que no cuadraban, se
   ajusta el encuadre de «validación» a «aplicación bajo supuestos declarados», se retira la

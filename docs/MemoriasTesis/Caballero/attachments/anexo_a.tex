@@ -117,18 +117,64 @@ Total                                    & 6 & 1 & 15 & 4 \\
 \end{tabular}
 \end{table}
 
+\section{La distribución de la tasa de mercado en la ELE-7}
+\label{anexo:rm}
+
+Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \cite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_ele7_distribucion_tasas.png}
+\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
+\label{fig:ele7-distribucion}
+\end{figure}
+
+El panel (a) de la Figura~\ref{fig:ele7-distribucion} muestra que la distribución es asimétrica a la derecha en los cinco tramos, con coeficientes de asimetría que van de $0{,}47$ en Pequeña~1 a $9{,}77$ en Grande. En una distribución con esta forma la media deja de representar al caso típico, porque las observaciones de la cola larga la desplazan hacia arriba sin que exista una cola equivalente que compense hacia abajo. El tramo Grande concentra el problema, ya que registra $41$ observaciones atípicas superiores según el criterio de rango intercuartílico y una tasa máxima de $289{,}6\%$ anual.
+
+El panel (b) hace explícita la consecuencia para el supuesto que aquí interesa. Medida por la mediana, la tasa del tramo Grande ($10{,}43\%$) es menor que la del tramo Mediana ($12{,}28\%$), lo que concuerda con la relación esperada entre tamaño de empresa y costo del crédito. Medida por la media, en cambio, el tramo Grande ($12{,}87\%$) aparece por sobre el tramo Mediana ($12{,}75\%$), es decir, el orden se invierte. Esa inversión no refleja un fenómeno económico sino la influencia de unas pocas observaciones extremas, ya que basta con excluir la observación máxima de las $574$ del tramo Grande para que su media caiga de $12{,}87\%$ a $12{,}16\%$ y la inversión desaparezca. La media recortada al $10\%$ confirma el diagnóstico, puesto que restituye el orden esperado con $10{,}07\%$ en Grande frente a $11{,}83\%$ en Mediana.
+
+Por lo tanto, la mediana es el estimador adecuado en este caso. Es insensible a las observaciones extremas que distorsionan la media, preserva el ordenamiento económico entre tramos y no depende de una decisión arbitraria sobre qué observaciones recortar.
+
+Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
+
 \section{Diagnóstico de la especificación dual}
 \label{anexo:dual}
 
-Este anexo desarrolla los tres puntos que la Sección~\ref{c3:venegas-dual}
-resume, a saber la tensión entre las dos contabilidades del riesgo, la brecha
+Este anexo reúne el detalle de la revisión del código publicado y desarrolla
+los tres puntos que la Sección~\ref{c3:venegas-dual} resume, a saber la tensión entre las dos contabilidades del riesgo, la brecha
 que produce fragmentar una exposición en dos redes y la incompatibilidad del
 supuesto de precio único con la presencia de una arista prohibida. Todos se
 obtuvieron al implementar la parte del modelo que une ambas redes que la tesis de
 \citeA{venegas_dual_network_2024} no acompaña con código.
 
+\subsection{La revisión del código publicado}
+\label{anexo:dual-revision}
+
+De las 32 unidades de resultado inventariadas en la tesis de
+\citeA{venegas_dual_network_2024}, 7 son reproducibles con el código versionado,
+16 requieren código que no acompaña al documento, 5 no tienen ni código ni
+derivación asociados y 4 no admiten reproducción por su naturaleza. El núcleo de
+red única reproduce el Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, y su
+solución cerrada coincide con la negociación iterada a precisión de máquina. Se
+verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT que
+declara la tesis, sin detectar ningún error que invalide un resultado publicado.
+Las derivaciones del modelo dual tienen el término lineal y el Hessiano del
+problema del agente bien obtenidos, mientras que la expresión impresa para la
+matriz que resuelve el problema restringido tiene el error de transcripción que
+la Sección~\ref{anexo:dual-transcripcion} describe.
+
+La reproducción dejó ver además un detalle de implementación que la fuente no
+menciona. La configuración de cuatro agentes necesita del orden de ochocientas
+rondas de negociación para converger, mientras que con tres agentes bastan unas
+pocas decenas, ya que la correlación de $0,99$ entre los dos intermediarios deja
+la matriz de covarianzas casi singular, con un valor propio menor de $0,01$. Con
+menos rondas las cifras se aproximan a las publicadas sin coincidir en el cuarto
+decimal, de modo que quien quiera repetir el ejercicio debe fijar un criterio de
+convergencia y no un número de rondas.
+
 \subsection{Las dos contabilidades del riesgo}
 \label{anexo:dual-contabilidades}
+\label{c3:venegas-dual-tension}
 
 En el modelo dual cada agente reparte un portafolio total $w_i^{*}$, dado de
 antemano, entre la red Tradicional y la Alternativa, de manera que
@@ -187,6 +233,7 @@ portafolio.
 
 \subsection{El supuesto de precio único bajo restricción}
 \label{anexo:dual-precio}
+\label{c3:venegas-dual-precio}
 
 La definición de asignación factible del modelo dual exige que una misma arista
 tenga el mismo precio en ambas redes. Bajo ese supuesto el término lineal del
@@ -239,3 +286,93 @@ propio enunciado declara dos líneas después. La forma que sí resuelve el prob
 es análoga a la del artículo base. El punto no afecta ninguna cifra, puesto que
 la implementación publicada emplea la forma correcta, de modo que se trata de un
 error de redacción y no de cálculo.
+
+\section{La especificación exploratoria con un banco}
+\label{anexo:banco}
+
+Este anexo documenta la especificación que la Sección~\ref{c4:especificacion-descartada} resume, en que la red Alternativa es el crédito bancario de mercado y un banco entra como cuarto agente conectado solo a la MiPyME. Se conserva por dos razones. La primera es que el diagnóstico de por qué no funciona delimita qué topologías reproducen el mecanismo de \citeA{venegas_dual_network_2024}. La segunda es que admite un contraste con evidencia observada, puesto que el crédito bancario a las MiPyMEs se observa.
+
+\subsection{Por qué esa especificación no reproduce el mecanismo de la fuente}
+\label{c4:prediccion-topologia}
+
+El diagnóstico apareció antes de correr el modelo y es lo que obligó a reformular la partición. La Sección~\ref{c3:eleccion-red} lo expone completo. La razón decisiva es que su red Alternativa no vuelve a conectar al par que la restricción separa, de modo que no existe un mismo contrato que pueda firmarse en una red o en la otra. Lo que sigue aquí no repite ese argumento sino que reporta su consecuencia medible, que es un resultado de la corrida y no del diagnóstico.
+
+Mantener esa especificación obligaba a unir ambas redes por otra vía. Si el reparto no puede provenir de una restricción de portafolio, proviene del riesgo, y el canal concreto es el término cruzado que aparece en el riesgo de la MiPyME al mantener posiciones simultáneas con sus dos contrapartes, es decir la covarianza entre el intermediario y el banco. Es una formulación que sigue uniendo ambas redes, aunque por un mecanismo distinto del de la fuente, de modo que corresponde declararla como tal y no presentarla como la misma capa.
+
+El cambio de mecanismo tiene una consecuencia medible y desfavorable. Recorrer la covarianza entre CORFO y la MiPyME mueve la cuota de la red Alternativa en 6,3 puntos porcentuales, mientras que recorrer la que vincula al intermediario con el banco la mueve en 23,2 puntos. La comparación usa un criterio de descarte que conviene declarar, puesto que de los siete puntos de cada barrido se retienen los siete del primero y solo cinco del segundo, por quedar los dos restantes con una posición negativa que no admite lectura como uso del canal. Sin ese descarte la segunda amplitud sube a 29,0 puntos, de manera que la cifra reportada es la conservadora. En cualquiera de las dos versiones la conclusión es la misma, y es que la única entrada de la matriz de covarianzas que la estructura bipartita permite identificar, según la Tabla~\ref{tab:comparacion-ocde-corfo}, no es la que gobierna el resultado.
+
+Antes de leer las cifras que siguen conviene tener presente la Sección~\ref{c3:supuestos-modulo}, que separa los parámetros de entrada con fuente de los que quedan fijados por supuesto y defiende cada uno de estos últimos.
+
+\subsection{El reparto de actividad que predice esa especificación}
+\label{c4:prediccion-reparto}
+
+Bajo esa especificación el barrido recorre 192 combinaciones de los intervalos declarados, puesto que la creencia de retorno del banco agrega una dimensión que la partición de tres agentes no tiene. De ellas resultan admisibles 180. Lo que aquí descarta combinaciones no es el margen del intermediario, que es positivo en todas, sino la posición negativa en la arista de la red Alternativa, que impide leer la cuota como uso del canal.
+
+La cuota de la red Alternativa tiene mediana de 28,3 por ciento con la matriz equicorrelada y de 22,4 por ciento con la de ciclo, con rangos intercuartiles de 23,5 a 32,1 y de 16,7 a 27,6 puntos respectivamente, y un rango completo que va de 6,9 a 38,5 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
+
+\input{fig_escenarios_admisibles}
+
+Dos parámetros mueven esa predicción, y sus barridos no tienen la misma amplitud, puesto que el beneficio de transparencia recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 29,0 puntos porcentuales con la matriz equicorrelada y 45,7 con la de ciclo, mientras que el segundo la mueve 27,9 y 23,9 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre ambos tienen efectos del mismo orden con la matriz equicorrelada, mientras que con la de ciclo el beneficio de transparencia domina. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al margen de intermediación completo que la Sección~\ref{c3:supuesto-w23} establece, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
+
+Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 28,3 por ciento.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Escenario cuya cuota iguala la mediana]{Tamaño de contrato y
+    precio de equilibrio en el escenario admisible cuya cuota de la red
+    Alternativa coincide con la mediana bajo la matriz equicorrelada. El precio
+    es antisimétrico, de manera que una entrada por arista basta, y el signo
+    sigue la convención de la entrada correspondiente de la matriz.}
+    \label{tab:escenario-mediano}
+    \begin{tabular}{lrr}
+        \toprule
+        Arista & Tamaño de contrato & Precio \\
+        \midrule
+        CORFO--IFNB & $-$0,0097 & 0,0247 \\
+        IFNB--MiPyME & 0,0837 & 0,1484 \\
+        MiPyME--Banco & 0,0370 & 0,0923 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Dos precisiones acompañan a esta tabla. La primera es que el escenario toma valores extremos en varios de sus intervalos, lo que no es una peculiaridad suya sino una propiedad de la grilla, puesto que el barrido recorre los extremos de cada intervalo declarado y por lo tanto ninguno de los 192 escenarios es central. La segunda es que el tamaño negativo en la arista mayorista es el residuo de cobertura que la Sección~\ref{c3:supuestos-modulo} documenta y no una predicción sobre el programa.
+
+Sobre las 180 combinaciones admisibles, el contrato entre el intermediario y la MiPyME recorre de 0,0498 a 0,1557, el de la MiPyME con el banco de 0,0041 a 0,1059 y el del tramo mayorista de $-$0,0180 a 0,0102. Los precios recorren de 0,0096 a 0,0667 en la arista mayorista, de $-$0,0313 a 0,1503 en la del programa y de 0,0138 a 0,3229 en la de mercado.
+
+Queda una limitación del ejercicio que conviene dejar anotada. Con los supuestos declarados, el ingreso de CORFO y el costo del intermediario en el tramo mayorista son exactamente opuestos, de modo que el excedente conjunto de esa arista es nulo y nada en el modelo obliga al intermediario a tomar ese fondeo. La causa es que el modelo heredado no incorpora una restricción de balance que ate lo que el intermediario coloca con aquello de lo que se fondea. De las 180 combinaciones admisibles, 96 conservan una posición negativa en ese tramo, es decir algo más de la mitad, lo que confirma que no se trata de un caso de borde sino de una propiedad de la especificación. Una versión anterior de este trabajo atenuaba ese hecho agregando a CORFO una valoración de política por unidad colocada, parámetro que se eliminó por carecer de fuente, de manera que la limitación queda ahora declarada en lugar de compensada.
+
+\subsection{El reparto observado en la Séptima Encuesta Longitudinal de Empresas}
+\label{c4:prediccion-ele7}
+
+Esa predicción admite un contraste con evidencia observada, que es lo que distingue a esta especificación del escenario de la Sección~\ref{c4:prediccion-contrafactual}, puesto que el crédito bancario a las MiPyMEs sí se observa. El contraste no proviene de los registros de CORFO sino de la Séptima Encuesta Longitudinal de Empresas. Sus microdatos permiten establecer qué fuentes de financiamiento declara cada empresa, de modo que entregan la contraparte observada del reparto entre canales. El cálculo cubre 4.796 MiPyMEs que representan 395.852 empresas una vez aplicado el factor de expansión transversal, y la Tabla~\ref{tab:ele7-canales} lo resume por tramo de tamaño.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Uso de canales de financiamiento por las MiPyMEs]{Uso declarado de
+    canales de financiamiento por las MiPyMEs, en porcentaje de empresas
+    ponderado por el factor de expansión transversal de la Séptima Encuesta
+    Longitudinal de Empresas.}
+    \label{tab:ele7-canales}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        Tramo & Usa banco & Canal del programa & Usa ambos & Solo banco & Ninguno \\
+        \midrule
+        Micro & 75,0 & 5,0 & 4,2 & 70,8 & 24,2 \\
+        Pequeña 1 & 85,8 & 5,2 & 5,0 & 80,8 & 14,1 \\
+        Pequeña 2 & 89,3 & 7,1 & 7,0 & 82,3 & 10,5 \\
+        Mediana & 93,5 & 10,5 & 10,4 & 83,1 & 6,4 \\
+        \midrule
+        MiPyME total & 82,6 & 6,0 & 5,6 & 77,0 & 17,0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+De esa tabla se desprenden tres lecturas. La primera es que el canal de mercado es la norma y el del programa la excepción, puesto que el 82,6 por ciento de las MiPyMEs usa banco mientras que solo el 6,0 por ciento usa un canal del tipo que el programa provee. Eso invierte el sentido que los nombres sugieren, dado que la red denominada Alternativa es la que concentra la actividad observada.
+
+La segunda es que ambos canales coexisten casi siempre que el del programa está presente. De las empresas que usan un canal del tipo del programa, el 93,0 por ciento mantiene además un banco, y solo un 0,4 por ciento del total prescinde del banco. Entre las empresas con alguna deuda formal, el 99,5 por ciento usa banco. Por lo tanto la situación empírica no es la de una empresa que elige entre dos canales, sino la de una que mantiene el bancario y agrega el del programa, y esa coexistencia crece con el tamaño, desde el 4,2 por ciento en la microempresa hasta el 10,4 por ciento en la mediana.
+
+La tercera es una advertencia sobre la última columna. El 17,0 por ciento corresponde a las empresas que no usan ninguno de los tres canales de deuda formal considerados, a saber el bancario, el de instituciones no bancarias y el estatal, y no debe confundirse con la declaración de no usar fuente de financiamiento alguna, que alcanza al 7,34 por ciento. Son dos cantidades distintas y la primera incluye a empresas que se financian por vías que el modelo no representa.
+
+Este contraste tiene un límite que conviene declarar con precisión. La encuesta mide incidencia de uso de cada canal por empresa, mientras que la cuota que el modelo predice es una participación de volumen. Son unidades distintas y reconciliarlas exige el monto por fuente. Los microdatos traen el monto, la tasa y la fuente del crédito más grande del año para 1.252 empresas, lo que permitiría una comparación por monto, con la cautela de que ese crédito no es la deuda total de la empresa. Ese cálculo no se hizo en este trabajo. Por lo tanto el contraste sostiene la dirección del reparto, es decir que la red Alternativa es mayoritaria en incidencia mientras el modelo la predice minoritaria en volumen, pero no permite todavía una comparación de magnitudes. Queda pendiente además verificar contra el cuestionario si la fuente estatal corresponde a crédito o incluye subsidios, puesto que de ello depende si esa columna pertenece al canal del programa.

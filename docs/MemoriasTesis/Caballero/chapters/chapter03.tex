@@ -183,77 +183,32 @@ Interesa registrar qué clase de validación admite ese procedimiento, porque es
 \section{Verificación de la implementación de referencia}
 \label{c3:auditoria}
 
-Antes de aplicar el modelo a datos reales se auditó la implementación numérica
-publicada junto con la tesis de \citeA{venegas_dual_network_2024}. El
-propósito fue descartar que una discrepancia posterior con los datos
-proviniera de la implementación y no del modelo. La auditoría no modificó
-ningún archivo original, sino que se desarrolló en paralelo a ellos, y sus
-resultados se resumen íntegramente en esta sección. El código que la sustenta
-queda versionado aparte como respaldo de lo que aquí se reporta, sin que su
-consulta sea necesaria para seguir el argumento.
-
-La verificación se apoyó en una batería de 30 pruebas automatizadas, todas las
-cuales se superan. El núcleo numérico reproduce el Ejemplo 5 de
-\citeA{jalan_incentive-aware_2024}, que es la red de tres agentes con una arista
-prohibida sobre la que se construye el escenario de referencia, y su solución
-cerrada coincide con la negociación iterada a precisión de máquina. Se
-verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT
-declarados en la tesis. Dentro de ese motor de red única no se detectó ningún
-error que invalide un resultado publicado.
-
-El hallazgo relevante no fue de corrección sino de cobertura. De las 32 unidades
-de resultado inventariadas en la tesis de referencia, 7 son reproducibles con el
-código versionado, 16 requieren código que no acompaña al documento, 5 no tienen
-ni código ni derivación asociados y 4 no admiten reproducción por su naturaleza.
-Las derivaciones simbólicas del modelo dual sí existen, aunque su revisión
-arrojó un resultado mixto. El término lineal y el Hessiano del problema del
-agente están bien obtenidos en la demostración que acompaña a su proposición
-dual. En cambio, la expresión impresa para la matriz que resuelve el problema
-restringido no satisface la condición de estacionariedad, punto que no altera
-ninguna cifra porque la implementación publicada emplea la forma correcta. Más
-relevante es que la contabilidad del bienestar que emplea dicha tesis no resulta
-compatible con la condición de primer orden de la que ella misma obtiene el
-reparto entre ambas redes. Por lo tanto, lo que faltaba no era únicamente la
-implementación numérica de esa capa, sino también una parte del álgebra que la
-sustenta.
-
-En consecuencia, el motor de red única puede emplearse con confianza para el
-caso de aplicación, mientras que la parte del modelo que une las redes Tradicional y
-Alternativa debía implementarse como parte de este trabajo. Esa implementación
-ya se realizó y se apoya en una batería propia de 74 pruebas automatizadas, todas
-las cuales se superan, repartidas en 25 de la parte que une ambas redes, 21 del núcleo
-numérico corregido en los puntos que esta misma auditoría marcó como bloqueantes
-para calibrar con datos externos, 19 de la corrida de tres agentes que declara la
-Sección~\ref{c3:estructura} y 9 de las figuras que el documento genera desde código. La Sección~\ref{c3:venegas-dual} reporta lo que se obtuvo con ella.
-Las utilidades totales de los escenarios duales se reproducen al cuarto decimal,
-mientras que las cifras de reparto no se reproducen con los parámetros que la
-fuente declara, es decir la adopción de la red Alternativa, el volumen de cada
-red y el diferencial de precio promedio. El Anexo~\ref{anexo:dual} desarrolla el
-diagnóstico de esa diferencia, que señala tres problemas de especificación, a
-saber la necesidad de dos contabilidades del riesgo incompatibles entre sí, la
-ganancia de bienestar artificial que aparece al fragmentar una exposición en dos
-redes y cobrar el riesgo de cada parte por separado, y la incompatibilidad del
-supuesto de precio único con la presencia de una arista prohibida.
-
-Nada de esto refuta dicha tesis, cuyas cifras son correctas
-dentro de su propia contabilidad, según se explica en la
-Sección~\ref{c3:venegas-dual-tension}.
+Antes de aplicar el modelo a datos reales se revisó la implementación numérica
+publicada junto con la tesis de \citeA{venegas_dual_network_2024}, para descartar
+que una diferencia posterior proviniera del código y no del modelo. La revisión
+se apoyó en 30 pruebas automatizadas y concluyó que el motor de red única es
+confiable, ya que reproduce el Ejemplo~5 de \citeA{jalan_incentive-aware_2024} y
+los cuatro escenarios de red única de la fuente. La parte del modelo que une
+ambas redes, en cambio, no tiene código publicado, de modo que hubo que
+implementarla en este trabajo. Esa implementación se apoya en 74 pruebas
+automatizadas, todas las cuales se superan, repartidas en 25 de la parte que une
+ambas redes, 21 del núcleo numérico, 19 de la corrida de tres agentes que declara
+la Sección~\ref{c3:estructura} y 9 de las figuras que el documento genera desde
+código. El detalle de la revisión, incluido el inventario de qué resultados de la
+fuente pueden reproducirse con su código, está en el
+Anexo~\ref{anexo:dual-revision}.
 
 \subsection{La reproducción de los escenarios de red única}
 \label{c3:venegas-reproduccion}
 
-Antes de contrastar estos resultados con datos corresponde verificar que la
-implementación los reproduce, puesto que de otro modo una discrepancia posterior
-entre el modelo y la evidencia no podría atribuirse al modelo en vez de a un
-error de código. La Tabla~\ref{tab:reproduccion-escenarios} compara las cifras publicadas
-con las que entrega la implementación auditada en la Sección~\ref{c3:auditoria},
-para los cuatro escenarios de referencia que el objetivo específico~2 del
-Capítulo~\ref{c1} pide reproducir. Las cuatro utilidades totales coinciden en sus
-cuatro decimales y la mayor diferencia de toda la tabla es de $0,0005$, magnitud
-atribuible al redondeo con que la fuente reporta sus cifras. El contrato directo
-entre el primer y el tercer agente se reproduce además como exactamente nulo en
-los dos escenarios con restricción y del orden de $1,03$ en los dos escenarios
-sin ella, lo que confirma que las matrices de acceso operan como corresponde.
+La Tabla~\ref{tab:reproduccion-escenarios} compara las cifras publicadas con las
+que entrega la implementación, para los cuatro escenarios de referencia que el
+objetivo específico~2 del Capítulo~\ref{c1} pide reproducir. Las cuatro
+utilidades totales coinciden en sus cuatro decimales y la mayor diferencia de
+toda la tabla es de $0,0005$, atribuible al redondeo con que la fuente reporta sus
+cifras. El contrato directo entre el primer y el tercer agente se reproduce además
+como exactamente nulo en los dos escenarios con restricción, lo que confirma que
+la restricción opera como corresponde.
 
 \begin{table}[H]
     \centering
@@ -277,43 +232,18 @@ sin ella, lo que confirma que las matrices de acceso operan como corresponde.
     \end{tabular}
 \end{table}
 
-La reproducción dejó ver además un detalle de implementación que la fuente no
-menciona. La configuración de cuatro agentes necesita del orden de ochocientas
-rondas de negociación bilateral para converger, mientras que con tres agentes
-bastan unas pocas decenas, y la razón es que la correlación de $0,99$ entre los
-dos intermediarios deja la matriz de covarianzas casi singular, con un valor
-propio menor de $0,01$. Con menos rondas las cifras se aproximan a las
-publicadas sin coincidir en el cuarto decimal, de modo que quien quiera repetir
-el ejercicio debe fijar un criterio de convergencia y no un número de rondas
-heredado del caso de tres agentes.
-
-
 \subsection{La reproducción de los escenarios duales}
 \label{c3:venegas-dual}
 
-Los escenarios duales merecen un tratamiento aparte, porque son los que sostienen
-el resultado central de dicha tesis y a la vez los únicos que su código publicado
-no permite reproducir. Para examinarlos hubo que implementar la parte del modelo que une
-ambas redes, tarea que la Sección~\ref{c3:auditoria} ya había identificado como
-propia de este trabajo. Esa parte resultó más simple de lo
-esperado, puesto que el reparto entre ambas redes se reduce a una
-corrida del mismo punto estable ya auditado, mediante un cambio de variable que
-absorbe la fricción dentro de la matriz de riesgo, sin necesidad de un algoritmo
-de negociación nuevo.
-
-Corresponde registrar, no obstante, un punto sobre el alcance de esa
-simplificación. Bajo el encuadre de tres agentes que este trabajo adopta, la red
-Alternativa va sin restricciones, de modo que el reparto alcanza a los tres
-agentes y no solo a la MiPyME. Una formulación anterior, con un banco de mercado
-como cuarto agente, dejaba a la MiPyME como único agente que repartía su
-portafolio, ya que CORFO y el intermediario participaban solo en la red
-Tradicional y el banco solo en la Alternativa. Esa simplificación ya no aplica, y
-la Sección~\ref{c4:prediccion-reparto} documenta por qué se abandonó aquella
-partición.
-
-La Tabla~\ref{tab:reproduccion-dual} contrasta las cifras duales publicadas con
-las que entrega esa implementación, bajo los mismos valores de transparencia nula
-y fricción nula que la fuente declara para estos escenarios.
+Para los escenarios duales hubo que implementar la parte del modelo que une ambas
+redes. El reparto entre ambas redes se reduce a una corrida del mismo punto
+estable, mediante un cambio de variable que absorbe la fricción dentro de la
+matriz de riesgo, sin necesidad de un algoritmo de negociación nuevo. En la red de
+tres agentes que este trabajo adopta los tres agentes reparten su portafolio entre
+ambas redes, ya que la red Alternativa no tiene restricciones. La
+Tabla~\ref{tab:reproduccion-dual} contrasta las cifras duales publicadas con las
+que entrega esa implementación, con transparencia y fricción nulas, igual que en
+la fuente.
 
 \begin{table}[H]
     \centering
@@ -337,109 +267,43 @@ y fricción nula que la fuente declara para estos escenarios.
     \end{tabular}
 \end{table}
 
-El patrón que muestra esa tabla es el hallazgo de esta sección y conviene
-enunciarlo con cuidado. Las tres utilidades totales se reproducen al cuarto
-decimal, mientras que la adopción se reproduce únicamente en el escenario
-simétrico y falla en los dos escenarios con restricción. Esa división no es
-casual, ya que en el escenario simétrico ambas redes son indistinguibles y el
-reparto por mitades está forzado por la simetría, sin que intervenga nada
-propio del modelo dual. Los dos escenarios donde la adopción sí tiene contenido,
-que son aquellos en que la restricción hace que las redes dejen de ser
-equivalentes, son exactamente los que no se reproducen. Lo mismo ocurre con las
-demás magnitudes que miden el reparto, dado que el volumen de la red Tradicional
-se publica como $0,568$ y se reproduce como $0,411$, el de la red Alternativa se
-publica como $1,486$ y se reproduce como $1,826$, y el diferencial de precio
-promedio se publica como $0,059$ y se reproduce como $0,082$.
+Las tres utilidades totales se reproducen al cuarto decimal, mientras que la
+adopción de la red Alternativa se reproduce solo en el escenario simétrico, donde
+el reparto por mitades lo fuerza la simetría. En los dos escenarios con
+restricción, que son los únicos en que el reparto tiene contenido, no se
+reproduce, y lo mismo ocurre con el volumen de cada red y con el diferencial de
+precio.
 
 \subsubsection{Por qué las utilidades se reproducen y el reparto no}
 \label{c3:venegas-dual-causa}
 
-La explicación de esa asimetría está en la propia construcción del modelo dual y
-puede enunciarse sin recurrir al álgebra, cuyo desarrollo queda en el
-Anexo~\ref{anexo:dual}.
-
 El modelo dual supone que el portafolio total de cada agente está dado de
 antemano, y lo toma del óptimo de red única sin restricciones. Lo que el agente
 decide no es cuánto contratar, sino cómo repartir entre ambas redes lo que ya
-tiene decidido contratar. Ahora bien, cuando el bienestar se evalúa sobre la
-exposición combinada del agente, es decir sobre la suma de lo que lleva a cada
-red, el resultado depende solo de ese portafolio total y no del reparto. Como el
+tiene decidido contratar. Cuando el bienestar se evalúa sobre la exposición
+combinada del agente, es decir sobre la suma de lo que lleva a cada red, el
+resultado depende solo de ese portafolio total y no del reparto. Como el
 portafolio total es el mismo en todos los escenarios, la utilidad total también
 lo es, y por eso vale $1,434$ con tres agentes tanto en el caso simétrico como en
-el restringido, y $1,741$ con cuatro agentes. Esas cifras se reproducen porque no
-contienen información sobre la parte dual del modelo.
+el restringido. Esas cifras se reproducen porque no contienen información sobre
+la parte dual del modelo.
 
-De ahí se sigue una consecuencia que conviene declarar con precisión. La
-igualdad entre el bienestar del escenario dual restringido y el de la red única
-sin restricción, que dicha tesis presenta como recuperación completa del
-bienestar perdido, no es una predicción que el modelo genere sino una
-consecuencia aritmética de haber fijado el portafolio total en el valor que toma
-cuando no hay restricción. Dicho de otro modo, el resultado está contenido en el
-supuesto de partida. Esto no es una refutación del trabajo que se continúa,
-puesto que sus cifras son correctas dentro de su propia contabilidad y el
-ejercicio es internamente coherente si se acepta ese supuesto. Lo que establece
-el diagnóstico es algo más preciso, a saber que la recuperación completa es una
-propiedad del supuesto y no una predicción contrastable, de modo que determinar
-si el mecanismo opera en un sistema real exige un contraste con datos, que es lo
-que esta memoria intentó y cuyo alcance establece la
-Sección~\ref{c3:identificabilidad}.
+De ahí se sigue que la igualdad entre el bienestar del escenario dual restringido
+y el de la red sin restricción, que dicha tesis presenta como recuperación
+completa, es una consecuencia aritmética de haber fijado el portafolio total en
+el valor que toma sin restricción. Las cifras de la fuente son correctas dentro de
+su propia contabilidad, y el ejercicio es coherente si se acepta ese supuesto.
 
-\subsubsection{Una tensión en la contabilidad del riesgo}
-\label{c3:venegas-dual-tension}
-
-La reproducción dejó al descubierto, además, una tensión en la especificación del
-modelo dual que explica por qué el reparto no se reproduce. El problema está en
-cómo se contabiliza el riesgo cuando un agente divide su exposición entre dos
-redes, ya que la tesis necesita hacerlo de dos maneras distintas a la vez.
-
-Por una parte necesita evaluar el riesgo por separado en cada red, porque solo
-así el agente tiene un reparto óptimo interior del que pueda salir una cifra de
-adopción. Si en cambio el riesgo se evalúa sobre la exposición combinada, el
-término de riesgo queda fijo, dado que depende solo del portafolio total, y con
-fricción nula el problema del agente pasa a ser lineal en la fracción que lleva a
-cada red, de manera que el agente queda indiferente entre todos los repartos
-posibles y el reparto por mitades deja de poder derivarse.
-
-Por otra parte necesita evaluar el riesgo sobre la exposición combinada, porque
-es la única contabilidad bajo la cual el bienestar total iguala el valor de
-referencia de red única. Evaluándolo por separado el bienestar del escenario
-simétrico sube a $2,1507$ en vez de $1,4339$, y deja de ser invariante a la
-restricción, ya que cae a $1,7869$ cuando esta se activa.
-
-El origen de esa diferencia es intuitivo. Al partir una misma exposición en dos
-mitades y cobrarle riesgo a cada una por separado, se omite que ambas mitades
-están expuestas al mismo riesgo subyacente, de modo que parte del riesgo
-desaparece de la cuenta. La magnitud de esa omisión es máxima justamente cuando
-el reparto es por mitades, que es el reparto que el propio modelo elige, y vale
-$0,7169$ en el escenario simétrico. El Anexo~\ref{anexo:dual} entrega la
-expresión cerrada de esa brecha y muestra que su máximo está en el reparto
-parejo.
-
-La consecuencia práctica es que ninguna de las dos contabilidades produce por sí
-sola los dos resultados que la tesis reporta de manera conjunta, es decir el
-reparto entre redes y la igualdad del bienestar con la referencia de red única.
-
-\subsubsection{Una objeción al supuesto de precio único}
-\label{c3:venegas-dual-precio}
-
-Un tercer punto surgió al revisar la definición de asignación factible del modelo
-dual, que exige un mismo precio para una arista en ambas redes. Con la
-restricción inactiva ese supuesto no causa problemas. Con la restricción activa,
-en cambio, la implementación entrega para una misma arista dos cantidades
-distintas según desde qué extremo se la mire, con una discrepancia de $2,3$ por
-$10^{-1}$ frente a una tolerancia de convergencia de $7,7$ por $10^{-4}$, lo que
-no es un contrato sino dos. Dado que el punto estable del modelo exige que ambas
-partes acuerden la misma cantidad, el supuesto de precio único resulta
-incompatible con la presencia de una arista prohibida. Permitir que el precio
-difiera entre redes restaura la simetría y reduce la discrepancia a $2,5$ por
-$10^{-4}$, es decir al nivel de la tolerancia numérica.
-
-Conviene cerrar precisando el alcance de estos tres puntos. Ninguno altera las
-cifras de bienestar que dicha tesis publica, que se reproducen como muestra la
-Tabla~\ref{tab:reproduccion-dual}. Lo que afectan es qué puede concluirse de
-ellas, y en particular establecen que las cifras de reparto entre redes no son
-reproducibles con los parámetros declarados, de modo que este trabajo no puede
-apoyarse en ellas como referencia al calibrar el caso chileno.
+El reparto, en cambio, no se reproduce por un problema de especificación que el
+Anexo~\ref{anexo:dual} desarrolla. Para que exista un reparto entre redes el
+riesgo debe evaluarse por separado en cada red, y para que el bienestar iguale la
+referencia de red única debe evaluarse sobre la exposición combinada, de modo que
+ninguna de las dos contabilidades produce por sí sola los dos resultados que la
+fuente reporta. A eso se suma que exigir un mismo precio para una arista en ambas
+redes es incompatible con una arista prohibida. Ninguno de estos puntos altera
+las cifras de bienestar publicadas, aunque impiden usar las de reparto como
+referencia. Este trabajo evalúa el riesgo sobre la exposición combinada, que es
+la contabilidad que reproduce las utilidades de la fuente.
 
 
 \section{Caso de aplicación. El programa Crédito Corfo Mipyme}
@@ -534,8 +398,7 @@ Corresponde ser explícito en este punto, ya que condiciona cómo leer todo el C
 
 Ese carácter de escenario no es una debilidad respecto de la fuente, sino la misma condición en que \citeA{venegas_dual_network_2024} plantea su red Alternativa, que tampoco corresponde a una infraestructura en operación. La diferencia está en los datos, ya que él trabaja con valores ilustrativos, según documenta la Sección~\ref{c24:ilustrativo}, mientras que este trabajo calibra la red Tradicional con tasas medidas de fuente oficial.
 
-\paragraph{Una especificación alternativa que se descartó.}
-Una formulación anterior de este trabajo modelaba la red Alternativa como el \emph{crédito bancario de mercado}, agregando un cuarto agente, el banco, conectado solo a la MiPyME. Esa formulación se descarta por la razón que establece el párrafo anterior, ya que en ella la red Alternativa no reconecta a CORFO con la MiPyME, sino que une a la MiPyME con un prestamista distinto. El par que el mandato separa sigue entonces separado en ambas redes, de modo que el mecanismo de recuperación de \citeA{venegas_dual_network_2024} no tiene por dónde operar. No obstante, el Capítulo~\ref{c4} documenta las consecuencias cuantitativas de esa especificación, que se conservan como resultado sobre los límites del modelo y no como calibración del programa.
+Durante el trabajo se exploró también una red Alternativa formada por el crédito bancario de mercado, con un banco como cuarto agente. La Sección~\ref{c3:eleccion-red} explica por qué no se adoptó, y la Sección~\ref{c4:especificacion-descartada} resume lo que produjo.
 
 \begin{figure}[htbp]
 \centering
@@ -757,20 +620,7 @@ La segunda es que el margen del intermediario deja de ser el problema que era. E
 
 La tasa de mercado $r_m$ es lo que la MiPyME pagaría por financiarse fuera del programa. En la corrida de tres agentes no entra al modelo, ya que el contrato directo entre CORFO y la MiPyME se fija con $r_w$ y $r_s$, según la Sección~\ref{c3:cierre}. Su papel es otro, a saber comparar lo que cobra el programa con lo que cobra el mercado, comparación que la Sección~\ref{c3:supuesto-w23} usa para establecer qué tipo de empresa atiende el programa. En la especificación con banco que la Sección~\ref{c3:eleccion-red} descarta, $r_m$ sí entraba al modelo, como la tasa de la red Alternativa.
 
-Ninguna fuente mide esa opción externa a nivel de la relación bilateral, por lo tanto se la aproxima mediante la tasa de interés efectivamente pagada por empresas de tamaño comparable, bajo el supuesto de que dicha tasa refleja razonablemente el costo que la MiPyME anticiparía fuera del programa. Para ello se utiliza la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada directamente de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable B066 segmentada por TAMANO, con anualización explícita de los casos reportados en base mensual). Se reporta la mediana en preferencia a la media, dado que esta última se ve distorsionada por un pequeño número de casos atípicos en el segmento de empresas grandes. La Figura~\ref{fig:ele7-distribucion} documenta esa elección a partir de la distribución completa de las tasas y no solo de sus resúmenes.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{fig_ele7_distribucion_tasas.png}
-\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
-\label{fig:ele7-distribucion}
-\end{figure}
-
-El panel (a) de la Figura~\ref{fig:ele7-distribucion} muestra que la distribución es asimétrica a la derecha en los cinco tramos, con coeficientes de asimetría que van de $0{,}47$ en Pequeña~1 a $9{,}77$ en Grande. En una distribución con esta forma la media deja de representar al caso típico, porque las observaciones de la cola larga la desplazan hacia arriba sin que exista una cola equivalente que compense hacia abajo. El tramo Grande concentra el problema, ya que registra $41$ observaciones atípicas superiores según el criterio de rango intercuartílico y una tasa máxima de $289{,}6\%$ anual.
-
-El panel (b) hace explícita la consecuencia para el supuesto que aquí interesa. Medida por la mediana, la tasa del tramo Grande ($10{,}43\%$) es menor que la del tramo Mediana ($12{,}28\%$), lo que concuerda con la relación esperada entre tamaño de empresa y costo del crédito. Medida por la media, en cambio, el tramo Grande ($12{,}87\%$) aparece por sobre el tramo Mediana ($12{,}75\%$), es decir, el orden se invierte. Esa inversión no refleja un fenómeno económico sino la influencia de unas pocas observaciones extremas, ya que basta con excluir la observación máxima de las $574$ del tramo Grande para que su media caiga de $12{,}87\%$ a $12{,}16\%$ y la inversión desaparezca. La media recortada al $10\%$ confirma el diagnóstico, puesto que restituye el orden esperado con $10{,}07\%$ en Grande frente a $11{,}83\%$ en Mediana.
-
-Por lo tanto, la mediana es el estimador adecuado en este caso. Es insensible a las observaciones extremas que distorsionan la media, preserva el ordenamiento económico entre tramos y no depende de una decisión arbitraria sobre qué observaciones recortar.
+Se la aproxima con la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada desde los microdatos de la ELE-7 \cite{ele7_microdatos_2024}, por tramo de tamaño. Se usa la mediana y no la media, ya que en el tramo Grande unas pocas tasas extremas desplazan la media. La Tabla~\ref{tab:ele7-tasas} recoge las medianas, y para la MiPyME se adopta el rango de 12,68\% a 14,03\% anual de los tramos Micro y Pequeña~1. El Anexo~\ref{anexo:rm} documenta la distribución completa y la elección de la mediana.
 
 \begin{table}[htbp]
 \centering
@@ -788,10 +638,6 @@ Micro       & 12,68\% & 152 \\
 \hline
 \end{tabular}
 \end{table}
-
-Se adopta, por lo tanto, el rango 12,68\%--14,03\% (segmentos Micro y Pequeña~1) como supuesto de $r_m$ para la MiPyME. La Tabla~\ref{tab:ele7-tasas} muestra una tendencia general de mayor tasa a menor tamaño, ya que Grande registra 10,43\% frente al 14,03\% de Pequeña~1. Sin embargo, esa relación no es estrictamente monotónica, puesto que Micro, que es el tramo de menor tamaño, registra 12,68\% y queda 1,35 puntos por debajo de Pequeña~1, de modo que el orden se rompe justamente en el extremo inferior. A ello se agrega que Micro y Pequeña~2 coinciden de forma exacta en 12,68\%, coincidencia que no es casual y que el último párrafo de esta sección explica. Por lo tanto el intervalo debe reportarse sin forzar una lectura estrictamente monotónica.
-
-Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
 
 \subsection{Supuesto para el contrato directo entre CORFO y la MiPyME}
 \label{c3:cierre}
@@ -927,7 +773,7 @@ No obstante, corresponde ser preciso sobre el alcance de este resultado, puesto 
 \subsection{Relación con el algoritmo de negociaciones y el Teorema 4}
 \label{c3:algoritmo1-aplicado}
 
-El Teorema 1, recogido en la Ecuación~\eqref{eq:teorema1}, resuelve el punto estable de forma exacta mediante un sistema lineal, y para el caso de estudio ese sistema es de baja dimensión, por lo que se resuelve sin necesidad de iterar. En consecuencia, para calcular los tamaños de contrato que predice la red Tradicional sola basta el Teorema 1.
+El Teorema 1, recogido en la Ecuación~\eqref{eq:teorema1}, asegura que el punto estable de la red Tradicional y el de la red sin restricción existen y son únicos, y el Algoritmo~\ref{alg:negociaciones} es el que los calcula en la implementación.
 
 El Algoritmo~\ref{alg:negociaciones}, en cambio, es el que la implementación usa para el modelo dual, donde el reparto entre ambas redes se resuelve como una corrida del mismo punto estable, según la Sección~\ref{c3:venegas-dual}. Ahí el factor de amortiguación $\eta$ importa, y su cota de convergencia, dada por la Ecuación~\eqref{eq:eta}, fija el paso admisible. La corrida usa $\eta = 0{,}5$, igual que el ejemplo de la fuente.
 
@@ -1047,63 +893,9 @@ trabajo.
     \end{tabular}
 \end{table}
 
-Esa tabla deja abierta una pregunta que conviene responder antes de pasar al levantamiento, a saber, cuál de los parámetros de entrada estipulados carga efectivamente con el resultado titular. Si fueran todos igualmente determinantes, reemplazarlos por datos exigiría identificar la matriz completa, cosa que la Sección~\ref{c3:identificabilidad} descarta. Un ejercicio propio sobre el escenario base permite acotarlo.
+Esa tabla deja abierta una pregunta, a saber cuál de los parámetros de entrada estipulados carga efectivamente con el resultado. La Sección~\ref{c4:venegas-sigma} la responde con un ejercicio sobre la configuración de dicha tesis, y su respuesta orienta la elección de lo que este trabajo recorre como rango.
 
-El primer resultado de ese ejercicio es que la escala de $\Sigma$ no interviene. Al multiplicar la matriz por un factor positivo cualquiera, el tamaño de contrato del punto estable se divide exactamente por ese mismo factor, lo que concuerda con la propiedad de escalamiento que \citeA{jalan_incentive-aware_2024} establecen para este modelo, según la cual un aumento proporcional de la covarianza percibida contrae la red en la misma proporción. Las utilidades se comportan de igual modo, de manera que la pérdida de bienestar permanece en $50,75$~\% y la ganancia de volumen en $140,4$~\% para factores de $0,5$, de $2$ y de $10$. Los porcentajes que dicha tesis reporta son, por lo tanto, invariantes a la escala de las creencias de riesgo.
-
-El segundo resultado es que la forma sí interviene, y de manera concentrada. La Tabla~\ref{tab:sensibilidad-sigma13} muestra qué ocurre al variar únicamente la covarianza entre los dos agentes que la restricción separa, manteniendo el resto de la matriz fija y verificando en cada caso que siga siendo definida positiva. La pérdida de bienestar cae de $50,8$~\% a $20,0$~\% cuando esa covarianza baja de $0,75$ a $0,45$, y queda en $2,4$~\% cuando se anula. Dicho de otro modo, el costo que la restricción impone descansa casi por completo en una sola entrada de $\Sigma$, puesto que la restricción solo destruye bienestar en la medida en que impide un contrato que habría sido valioso para cubrir riesgo. Conviene no confundir este resultado con el de la Sección~\ref{c3:venegas-dual}, ya que aquél se refiere a cómo se recupera el bienestar mediante la red Alternativa, mientras que éste se refiere a cuánto bienestar destruye la restricción en primer lugar. Ambos apuntan en la misma dirección, puesto que uno muestra que la magnitud del daño depende de una sola covarianza y el otro que la magnitud de la reparación depende de un supuesto.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption[Sensibilidad del costo de la restricción]{Pérdida de bienestar que
-    provoca la restricción en el escenario base de tres agentes, al variar solo
-    la covarianza entre los dos agentes separados por ella. La última columna
-    recoge la adopción de la red Alternativa en la configuración dual, bajo
-    transparencia y fricción nulas. Elaboración propia con la implementación
-    auditada en la Sección~\ref{c3:auditoria} y con la parte del modelo que une ambas redes de
-    la Sección~\ref{c3:venegas-dual}. Las seis matrices son definidas positivas.}
-    \label{tab:sensibilidad-sigma13}
-    \begin{tabular}{ccccc}
-        \toprule
-        $\Sigma_{13}$ & Utilidad con & Utilidad sin & Pérdida & Adopción de \\
-         & restricción & restricción & de bienestar & la red A \\
-        \midrule
-        0,75 & 0,7061 & 1,4338 & 50,8~\% & 81,6~\% \\
-        0,60 & 0,7541 & 1,1025 & 31,6~\% & 68,5~\% \\
-        0,45 & 0,8111 & 1,0142 & 20,0~\% & 62,1~\% \\
-        0,30 & 0,8792 & 1,0008 & 12,2~\% & 57,8~\% \\
-        0,15 & 0,9611 & 1,0278 & 6,5~\% & 54,5~\% \\
-        0,00 & 1,0613 & 1,0879 & 2,4~\% & 52,1~\% \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-El mismo barrido, repetido en la configuración dual de dicha tesis, agrega dos
-cosas. La primera es que el bienestar del escenario dual
-coincide con la columna sin restricción en las seis filas, con una diferencia
-máxima de $1,2$ por $10^{-4}$ que es ruido de convergencia. Esa coincidencia es
-la identidad de la Sección~\ref{c3:venegas-dual} hecha visible a lo largo de todo
-el rango, puesto que la recuperación que el modelo dual exhibe no es otra cosa
-que el costo de la restricción leído al revés. La segunda, y es la que aporta
-información nueva, es que la adopción de la red Alternativa también se gobierna
-por esa misma entrada, ya que cae de $81,6$~\% a $52,1$~\% cuando la covarianza
-se anula, es decir que con creencias no correlacionadas entre los agentes
-separados por la restricción el reparto se acerca al que impondría la pura
-simetría y la red Alternativa deja de tener un papel propio.
-
-Conviene ser cuidadoso con el alcance de este resultado, puesto que todo lo
-anterior se calcula sobre la configuración de dicha tesis, con sus valores de
-ejemplo. El caso chileno comparte la topología, ya que su red Alternativa
-también vuelve a conectar al par que la restricción separa, de modo que se
-espera el mismo papel para esa covarianza, y el Capítulo~\ref{c4} lo confirma en
-la Tabla~\ref{tab:contrafactual-sigma}. Lo que cambia son las demás entradas de la
-matriz, que en el caso chileno son supuestas, y ese mismo capítulo muestra que
-también pesan en el resultado.
-
-Conviene entonces cruzar este hallazgo con el diagnóstico de identificabilidad, y el resultado es de doble filo. El resultado lo gobierna sobre todo la covarianza entre los dos agentes que no contratan entre sí, y esa entrada es justamente la única que una red bipartita permite determinar de forma individual, según la Sección~\ref{c3:identificabilidad}, ya que interviene en el residuo del estimador a través de las aristas vecinas aunque el contrato directo sea nulo. Esa es la parte favorable. La desfavorable es que determinarla en principio no basta, puesto que el panel tiene una sola diferencia utilizable y las demás entradas, que la red no determina, también mueven el resultado, según muestra el Capítulo~\ref{c4}.
-
-La contrapartida es una limitación sobre los niveles que conviene declarar aquí. Como la normalización de la Ecuación~\eqref{eq:prop1} fija la traza de $\Sigma$ en uno, la escala de la matriz no queda determinada por los datos, y por la invariancia recién verificada el nivel del tamaño de contrato hereda esa indeterminación. Por eso todos los resultados de este trabajo se expresan como proporciones, es decir brechas de bienestar y fracciones recuperadas, y ninguno como el monto en pesos de un contrato.
+La contrapartida es una limitación sobre los niveles que conviene declarar aquí. Como la normalización de la Ecuación~\eqref{eq:prop1} fija la traza de $\Sigma$ en uno, la escala de la matriz no queda determinada por los datos, y por la propiedad de escalamiento que la Sección~\ref{c4:venegas-sigma} verifica, el nivel del tamaño de contrato hereda esa indeterminación. Por eso todos los resultados de este trabajo se expresan como proporciones, es decir brechas de bienestar y fracciones recuperadas, y ninguno como el monto en pesos de un contrato.
 
 
 \subsection{Comparación del panel con el ejercicio empírico de referencia}
