@@ -436,23 +436,68 @@ Durante el trabajo se exploró también una red Alternativa formada por el créd
 \section{Por qué la red de tres agentes}
 \label{c3:eleccion-red}
 
-La red que este trabajo adopta no se escogió por conveniencia, sino que es la misma que usa el trabajo que se continúa. En su configuración de tres agentes, \citeA{venegas_dual_network_2024} hereda íntegra la red del Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, formada por un banco nacional, un banco local y una empresa local, con la arista entre el primero y la tercera prohibida. Esa es, agente por agente y arista por arista, la estructura del programa Crédito Corfo Mipyme, donde CORFO no puede prestarle de forma directa a la MiPyME y debe hacerlo a través de un intermediario habilitado. Lo que este trabajo aporta en ese punto no es una red nueva, sino el reconocimiento de la red de la fuente en un programa real con tasas medibles.
+La red que este trabajo adopta no se escogió por conveniencia, sino que es la misma que usa el trabajo que se continúa. En su configuración de tres agentes, \citeA{venegas_dual_network_2024} hereda íntegra la red del Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, formada por un banco nacional, un banco local y una empresa local, con la arista entre el primero y la tercera prohibida. Esa es, agente por agente y arista por arista, la estructura del programa Crédito Corfo Mipyme, donde CORFO no le presta de forma directa a la MiPyME, sino a través de un intermediario habilitado. Lo que este trabajo aporta en ese punto no es una red nueva, sino el reconocimiento de la red de la fuente en un programa real con tasas medibles.
 
 \label{c3:eleccion-criterio}
 Sobre esa red, el resultado de la fuente descansa en una idea simple. Hay un contrato que la regulación prohíbe. Existe una segunda red donde ese mismo contrato sí se puede celebrar. Los agentes trasladan el contrato a esa segunda red, y de ese traslado sale todo el bienestar que se recupera.
 
 De ahí se sigue la condición que una red debe cumplir para servir como caso de aplicación, y es una sola. La red Alternativa tiene que habilitar el mismo par que la red Tradicional prohíbe. Si habilita otra cosa, el traslado no ocurre y el resultado no aparece, por más que las ecuaciones del modelo se puedan escribir igual.
 
-\paragraph{Por qué la red de tres agentes lo cumple.} En la red adoptada la red Alternativa habilita exactamente el par que el mandato prohíbe, es decir CORFO con la MiPyME, y no agrega ningún agente. La condición se cumple de forma literal, y el mapeo con el ejercicio de la fuente queda uno a uno según la Tabla~\ref{tab:mapeo-venegas}, por lo que la comparación del Capítulo~\ref{c4} compara lo mismo con lo mismo.
+\paragraph{La condición en el caso de la fuente.} La condición se verifica comparando las matrices de acceso $\Psi_i^T$ y $\Psi_i^A$ de la Sección~\ref{c24:venegas}. Cada una tiene una fila por cada agente con que $i$ puede contratar, incluido él mismo, con un uno en la columna de ese agente, de modo que basta mirar las del agente que carga la prohibición. En el ejercicio de \citeA{venegas_dual_network_2024}, con el banco nacional como agente 1, el banco local como 2 y la empresa local como 3, la red Tradicional prohíbe el par del primero con el tercero, mientras que la Alternativa permite todos los pares, es decir $\Psi_i^A = I_3$. Para el agente 1,
+\begin{equation}
+\label{eq:psi-venegas}
+\Psi_1^{T} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix},
+\qquad
+\Psi_1^{A} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3 .
+\end{equation}
+La primera matriz no tiene fila para el agente 3, lo que dice que en la red Tradicional el agente 1 no puede contratar con él. La segunda sí la tiene, por lo tanto en la red Alternativa ese contrato está permitido. Una fila que falta en $\Psi_1^T$ y que está en $\Psi_1^A$ es la condición de esta sección escrita en ecuaciones.
 
-\paragraph{Por qué una red con un banco no lo cumple.} Una versión anterior de este trabajo representó al programa con cuatro agentes, agregando un banco de mercado como contraparte de la MiPyME y situándolo en la red Alternativa. Esa red no habilitaba el par que el mandato prohíbe, es decir CORFO con la MiPyME. El banco es otra contraparte, no un camino alternativo hacia CORFO, por lo tanto el contrato entre CORFO y la MiPyME seguía sin existir en ninguna de las dos redes y el traslado del que depende todo el resultado no tenía dónde ocurrir. Eso no se arregla con más datos, puesto que lo impide la forma de la red.
+Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. El vector $w_1^T$ describe el portafolio del agente 1 en la red Tradicional, con una entrada por cada agente, y lo mismo $w_1^A$ en la red Alternativa,
+\begin{equation}
+\label{eq:vector-portafolio}
+w_1^T = \begin{pmatrix} (w_1^T)_1 \\ (w_1^T)_2 \\ (w_1^T)_3 \end{pmatrix},
+\qquad
+w_1^A = \begin{pmatrix} (w_1^A)_1 \\ (w_1^A)_2 \\ (w_1^A)_3 \end{pmatrix}.
+\end{equation}
+La entrada 2 es cuánto contrata el agente 1 con el agente 2, y la entrada 3 es cuánto contrata con el agente 3, que es justamente el contrato prohibido. Así, $(w_1^T)_3$ es lo que el agente 1 contrata con el agente 3 en la red Tradicional y $(w_1^A)_3$ lo que contrata con él en la red Alternativa, mientras que $(w_1^*)_3$ es la exposición total que quiere tener con el agente 3, es decir la que tendría si no existiera la prohibición. Como $\Psi_1^T$ no tiene la fila del agente 3, en la red Tradicional ese contrato tiene que ser cero, de modo que
+\begin{equation}
+\label{eq:traslado}
+(w_1^*)_3 \;=\; \underbrace{(w_1^T)_3}_{=\,0} \;+\; (w_1^A)_3
+\qquad \Longrightarrow \qquad
+(w_1^A)_3 = (w_1^*)_3 .
+\end{equation}
+Es decir que todo lo que el agente 1 quiere contratar con el agente 3 se firma en la red Alternativa, y ese es el traslado del que sale el bienestar recuperado. Las demás entradas, que ambas matrices permiten, se reparten entre las dos redes según lo que el agente elige, y sobre ese reparto actúan la fricción $\lambda_A$ y la transparencia $\tau$.
 
-Hay además una razón de fondo por la que el banco no sirve. El modelo de Venegas trata de un mismo contrato que se puede firmar en cualquiera de las dos redes, y cada agente, en este caso la MiPyME, decide cuánto firma en cada una. La fricción de acceso y la transparencia existen justamente para inclinar esa decisión, la primera haciendo más caro firmar en la red Alternativa y la segunda haciéndolo más atractivo. En la red con banco, en cambio, la MiPyME tenía un contrato con el intermediario en una red y otro contrato, distinto, con el banco en la otra. No había un mismo contrato que pudiera firmarse en dos lugares, por lo tanto no había nada que decidir, y la fricción y la transparencia no tenían qué inclinar.
+\paragraph{Por qué la red de tres agentes lo cumple.} En la red adoptada, con CORFO como agente 1, el intermediario como 2 y la MiPyME como 3, el mandato de segundo piso prohíbe el par de CORFO con la MiPyME en la red Tradicional, que la Sección~\ref{c3:estructura} escribe como $\Psi_1^T e_3 = 0$, y la red Alternativa permite todos los pares. Las matrices de CORFO son entonces
+\begin{equation}
+\label{eq:psi-adoptada}
+\Psi_1^{T} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix},
+\qquad
+\Psi_1^{A} = I_3 ,
+\end{equation}
+que son exactamente las de la Ecuación~\eqref{eq:psi-venegas}, y lo mismo vale para las del intermediario y la MiPyME. Es decir que las restricciones de ambas redes son idénticas a las de la fuente, y lo único que cambia es quiénes son los agentes. La condición se cumple de forma literal y sin agregar ningún agente, y la Ecuación~\eqref{eq:traslado} se aplica tal cual al préstamo de CORFO a la MiPyME. El mapeo con el ejercicio de la fuente queda uno a uno según la Tabla~\ref{tab:mapeo-venegas}, por lo que la comparación del Capítulo~\ref{c4} compara lo mismo con lo mismo.
 
-\paragraph{Si la segunda red fuera una fintech.} Esto depende del rol qué cumpla la fintech. Si su tecnología le permite a CORFO prestarle directamente a la MiPyME, verificándola y cobrándole sin un intermediario de por medio, entonces habilita justo el par que el mandato prohíbe y es exactamente la red Alternativa de este trabajo. Si en cambio la fintech presta con recursos propios, es un prestamista más, es decir un cuarto agente como el banco, y falla por la misma razón. La misma tecnología puede servir para cualquiera de los dos usos, por lo tanto lo que decide es si el contrato de CORFO con la MiPyME queda habilitado.
+\paragraph{Por qué una red con un banco no lo cumple.} Una versión anterior de este trabajo representó al programa con cuatro agentes, agregando un banco de mercado como agente 4 y situándolo en la red Alternativa, que tenía solo el par de la MiPyME con el banco. Las matrices de CORFO pasan a ser
+\begin{equation}
+\label{eq:psi-banco}
+\Psi_1^{T} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix},
+\qquad
+\Psi_1^{A} = \begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}.
+\end{equation}
+Ninguna de las dos tiene fila para la MiPyME, que es el agente 3. Por lo tanto la condición no se cumple, y el contrato entre CORFO y la MiPyME no existe en ninguna de las dos redes, de modo que en la Ecuación~\eqref{eq:traslado} no hay adónde trasladarlo. El banco es otra contraparte, no un camino alternativo hacia CORFO, y eso no se arregla con más datos, puesto que lo impide la forma de la red.
+
+Hay además una razón de fondo por la que el banco no sirve. El modelo de Venegas trata de un mismo contrato que se puede firmar en cualquiera de las dos redes, y cada agente decide cuánto firma en cada una. La fricción de acceso y la transparencia existen justamente para inclinar esa decisión, la primera haciendo más caro firmar en la red Alternativa y la segunda haciéndolo más atractivo. En la red con banco, en cambio, las matrices de la MiPyME son
+\begin{equation}
+\label{eq:psi-banco-mipyme}
+\Psi_3^{T} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{pmatrix},
+\qquad
+\Psi_3^{A} = \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+\end{equation}
+Fuera de la fila de la propia MiPyME, que no corresponde a ningún contrato, la primera solo permite al intermediario y la segunda solo al banco, de modo que no hay ninguna contraparte que ambas redes permitan. Lo mismo ocurre con los otros tres agentes. Entonces la partición fija cada posición sin dejar nada por elegir, y la fricción y la transparencia no tenían qué inclinar.
+
+\paragraph{Si la segunda red fuera una fintech.} Esto depende del rol que cumpla la fintech. Si su tecnología le permite a CORFO prestarle directamente a la MiPyME, verificándola y cobrándole sin un intermediario de por medio, entonces habilita justo el par que el mandato prohíbe y es exactamente la red Alternativa de este trabajo. Si en cambio la fintech presta con recursos propios, es un prestamista más, es decir un cuarto agente como el banco, y falla por la misma razón. En términos de las matrices, la primera fintech le agrega a $\Psi_1^A$ la fila de la MiPyME, como en la Ecuación~\eqref{eq:psi-adoptada}, mientras que la segunda agrega un agente sin dársela, como en la Ecuación~\eqref{eq:psi-banco}. La misma tecnología puede servir para cualquiera de los dos usos, por lo tanto lo que decide es si el contrato de CORFO con la MiPyME queda habilitado.
 
 \paragraph{Qué cuesta esta elección.} La idea central de este trabajo es aplicar el modelo de redes duales de \citeA{venegas_dual_network_2024} a un caso real, alimentándolo con datos reales del programa, para ver cómo funciona sobre una política que efectivamente opera en Chile. Para eso la red tiene que ser fiel al modelo, y la de tres agentes lo es. Esa elección tiene un costo, y es que sus resultados no se pueden comparar con lo que ocurre en la práctica, puesto que el préstamo directo de CORFO a la MiPyME no ocurre. La red con banco sí se podía comparar, pero eso no la vuelve fiel al modelo, ya que lo que se compararía es una red que no reproduce el mecanismo de Venegas. Por eso el Capítulo~\ref{c4} la conserva solo como especificación descartada. Por lo tanto la red Alternativa se lee como un escenario de qué pasaría si CORFO le prestara directamente a la MiPyME. CORFO puede hacerlo, puesto que el mandato de segundo piso es una regla que ella misma se impone y no una prohibición legal, pero hoy no lo hace. El escenario entonces describe lo que ocurriría si CORFO decidiera prestar directo.
-
 \section{Datos disponibles y método de obtención}
 \label{c3:datos}
 
