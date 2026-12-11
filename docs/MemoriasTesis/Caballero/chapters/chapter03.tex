@@ -452,19 +452,19 @@ De ahí se sigue la condición que una red debe cumplir para servir como caso de
 \end{equation}
 La primera matriz no tiene fila para el agente 3, lo que dice que en la red Tradicional el agente 1 no puede contratar con él. La segunda sí la tiene, por lo tanto en la red Alternativa ese contrato está permitido. Una fila que falta en $\Psi_1^T$ y que está en $\Psi_1^A$ es la condición de esta sección escrita en ecuaciones.
 
-Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. Siguiendo la notación de \citeA{venegas_dual_network_2024}, los contratos de cada red se reúnen en las matrices simétricas $W^T$ y $W^A$, cuya entrada $W_{ij}$ es el tamaño del contrato entre los agentes $i$ y $j$, y $w_i^T$ y $w_i^A$ son las columnas del agente $i$ en cada una. Para el agente 1,
+Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. Siguiendo la notación de \citeA{venegas_dual_network_2024}, $w_{ij}^T$ es el tamaño del contrato que el agente $i$ quiere tener con el agente $j$ en la red Tradicional, $w_{ij}^A$ el que quiere tener en la red Alternativa y $w_{ij}^*$ su tamaño total. En el punto estable ambas partes coinciden, de modo que $w_{ij}^T = w_{ji}^T = W_{ij}^T$, donde $W^T$ es la matriz de contratos de la red Tradicional, y lo mismo ocurre en la Alternativa. Para el agente 1,
 \begin{equation}
 \label{eq:vector-portafolio}
-w_1^T = \begin{pmatrix} W_{11}^T \\ W_{12}^T \\ W_{13}^T \end{pmatrix},
+w_1^T = \begin{pmatrix} w_{11}^T \\ w_{12}^T \\ w_{13}^T \end{pmatrix},
 \qquad
-w_1^A = \begin{pmatrix} W_{11}^A \\ W_{12}^A \\ W_{13}^A \end{pmatrix}.
+w_1^A = \begin{pmatrix} w_{11}^A \\ w_{12}^A \\ w_{13}^A \end{pmatrix}.
 \end{equation}
-La entrada 2 es el tamaño del contrato del agente 1 con el agente 2, y la entrada 3 el de su contrato con el agente 3, que es justamente el contrato prohibido. Así, $W_{13}^T$ es el tamaño de ese contrato en la red Tradicional y $W_{13}^A$ su tamaño en la red Alternativa, mientras que $(w_1^*)_3$ es el tamaño total que el agente 1 quiere darle, es decir el que tendría si no existiera la prohibición. Como $\Psi_1^T$ no tiene la fila del agente 3, en la red Tradicional ese contrato tiene que ser cero, de modo que
+La entrada 2 es el tamaño del contrato del agente 1 con el agente 2, y la entrada 3 el de su contrato con el agente 3, que es justamente el contrato prohibido. Así, $w_{13}^T$ es el tamaño de ese contrato en la red Tradicional y $w_{13}^A$ su tamaño en la red Alternativa, mientras que $w_{13}^*$ es el tamaño total que el agente 1 quiere darle, es decir el que tendría si no existiera la prohibición. Como $\Psi_1^T$ no tiene la fila del agente 3, en la red Tradicional ese contrato tiene que ser cero, de modo que
 \begin{equation}
 \label{eq:traslado}
-(w_1^*)_3 \;=\; \underbrace{W_{13}^T}_{=\,0} \;+\; W_{13}^A
+w_{13}^* \;=\; \underbrace{w_{13}^T}_{=\,0} \;+\; w_{13}^A
 \qquad \Longrightarrow \qquad
-W_{13}^A = (w_1^*)_3 .
+w_{13}^A = w_{13}^* .
 \end{equation}
 Es decir que todo el contrato que el agente 1 quiere tener con el agente 3 se firma en la red Alternativa, y ese es el traslado del que sale el bienestar recuperado. Los demás contratos, que $\Psi_1^T$ y $\Psi_1^A$ permiten, se reparten entre las dos redes según lo que el agente elige, y sobre ese reparto actúan la fricción $\lambda_A$ y la transparencia $\tau$.
 
