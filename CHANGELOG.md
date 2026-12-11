@@ -24,6 +24,10 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-11. Correcciones del autor al capítulo 2 (T-34): registro formal, sin punto y coma
+  en la prosa, párrafos de Ψ, autovalores e identificabilidad reescritos, y cifra de brecha de
+  financiamiento MiPyME con fuente (IFC 2026). Ver
+  [`chapter02.tex`](docs/MemoriasTesis/Caballero/chapters/chapter02.tex).
 - 2026-12-10. Simplificación del documento (T-31). Las secciones 2.1 a 2.3 se reescriben
   alrededor de la red que habilita el contrato prohibido; 2.4.3 y 2.4.4 exponen los teoremas
   sin defenderlos; la revisión del código de Venegas, la especificación con banco y la
