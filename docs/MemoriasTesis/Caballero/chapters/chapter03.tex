@@ -452,21 +452,21 @@ De ahí se sigue la condición que una red debe cumplir para servir como caso de
 \end{equation}
 La primera matriz no tiene fila para el agente 3, lo que dice que en la red Tradicional el agente 1 no puede contratar con él. La segunda sí la tiene, por lo tanto en la red Alternativa ese contrato está permitido. Una fila que falta en $\Psi_1^T$ y que está en $\Psi_1^A$ es la condición de esta sección escrita en ecuaciones.
 
-Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. El vector $w_1^T$ describe el portafolio del agente 1 en la red Tradicional, con una entrada por cada agente, y lo mismo $w_1^A$ en la red Alternativa,
+Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. Siguiendo la notación de \citeA{venegas_dual_network_2024}, los contratos de cada red se reúnen en las matrices simétricas $W^T$ y $W^A$, cuya entrada $W_{ij}$ es el tamaño del contrato entre los agentes $i$ y $j$, y $w_i^T$ y $w_i^A$ son las columnas del agente $i$ en cada una. Para el agente 1,
 \begin{equation}
 \label{eq:vector-portafolio}
-w_1^T = \begin{pmatrix} (w_1^T)_1 \\ (w_1^T)_2 \\ (w_1^T)_3 \end{pmatrix},
+w_1^T = \begin{pmatrix} W_{11}^T \\ W_{12}^T \\ W_{13}^T \end{pmatrix},
 \qquad
-w_1^A = \begin{pmatrix} (w_1^A)_1 \\ (w_1^A)_2 \\ (w_1^A)_3 \end{pmatrix}.
+w_1^A = \begin{pmatrix} W_{11}^A \\ W_{12}^A \\ W_{13}^A \end{pmatrix}.
 \end{equation}
-La entrada 2 es cuánto contrata el agente 1 con el agente 2, y la entrada 3 es cuánto contrata con el agente 3, que es justamente el contrato prohibido. Así, $(w_1^T)_3$ es lo que el agente 1 contrata con el agente 3 en la red Tradicional y $(w_1^A)_3$ lo que contrata con él en la red Alternativa, mientras que $(w_1^*)_3$ es la exposición total que quiere tener con el agente 3, es decir la que tendría si no existiera la prohibición. Como $\Psi_1^T$ no tiene la fila del agente 3, en la red Tradicional ese contrato tiene que ser cero, de modo que
+La entrada 2 es el tamaño del contrato del agente 1 con el agente 2, y la entrada 3 el de su contrato con el agente 3, que es justamente el contrato prohibido. Así, $W_{13}^T$ es el tamaño de ese contrato en la red Tradicional y $W_{13}^A$ su tamaño en la red Alternativa, mientras que $(w_1^*)_3$ es el tamaño total que el agente 1 quiere darle, es decir el que tendría si no existiera la prohibición. Como $\Psi_1^T$ no tiene la fila del agente 3, en la red Tradicional ese contrato tiene que ser cero, de modo que
 \begin{equation}
 \label{eq:traslado}
-(w_1^*)_3 \;=\; \underbrace{(w_1^T)_3}_{=\,0} \;+\; (w_1^A)_3
+(w_1^*)_3 \;=\; \underbrace{W_{13}^T}_{=\,0} \;+\; W_{13}^A
 \qquad \Longrightarrow \qquad
-(w_1^A)_3 = (w_1^*)_3 .
+W_{13}^A = (w_1^*)_3 .
 \end{equation}
-Es decir que todo lo que el agente 1 quiere contratar con el agente 3 se firma en la red Alternativa, y ese es el traslado del que sale el bienestar recuperado. Las demás entradas, que ambas matrices permiten, se reparten entre las dos redes según lo que el agente elige, y sobre ese reparto actúan la fricción $\lambda_A$ y la transparencia $\tau$.
+Es decir que todo el contrato que el agente 1 quiere tener con el agente 3 se firma en la red Alternativa, y ese es el traslado del que sale el bienestar recuperado. Los demás contratos, que $\Psi_1^T$ y $\Psi_1^A$ permiten, se reparten entre las dos redes según lo que el agente elige, y sobre ese reparto actúan la fricción $\lambda_A$ y la transparencia $\tau$.
 
 \paragraph{Por qué la red de tres agentes lo cumple.} En la red adoptada, con CORFO como agente 1, el intermediario como 2 y la MiPyME como 3, el mandato de segundo piso prohíbe el par de CORFO con la MiPyME en la red Tradicional, que la Sección~\ref{c3:estructura} escribe como $\Psi_1^T e_3 = 0$, y la red Alternativa permite todos los pares. Las matrices de CORFO son entonces
 \begin{equation}
@@ -498,6 +498,7 @@ Fuera de la fila de la propia MiPyME, que no corresponde a ningún contrato, la 
 \paragraph{Si la segunda red fuera una fintech.} Esto depende del rol que cumpla la fintech. Si su tecnología le permite a CORFO prestarle directamente a la MiPyME, verificándola y cobrándole sin un intermediario de por medio, entonces habilita justo el par que el mandato prohíbe y es exactamente la red Alternativa de este trabajo. Si en cambio la fintech presta con recursos propios, es un prestamista más, es decir un cuarto agente como el banco, y falla por la misma razón. En términos de las matrices, la primera fintech le agrega a $\Psi_1^A$ la fila de la MiPyME, como en la Ecuación~\eqref{eq:psi-adoptada}, mientras que la segunda agrega un agente sin dársela, como en la Ecuación~\eqref{eq:psi-banco}. La misma tecnología puede servir para cualquiera de los dos usos, por lo tanto lo que decide es si el contrato de CORFO con la MiPyME queda habilitado.
 
 \paragraph{Qué cuesta esta elección.} La idea central de este trabajo es aplicar el modelo de redes duales de \citeA{venegas_dual_network_2024} a un caso real, alimentándolo con datos reales del programa, para ver cómo funciona sobre una política que efectivamente opera en Chile. Para eso la red tiene que ser fiel al modelo, y la de tres agentes lo es. Esa elección tiene un costo, y es que sus resultados no se pueden comparar con lo que ocurre en la práctica, puesto que el préstamo directo de CORFO a la MiPyME no ocurre. La red con banco sí se podía comparar, pero eso no la vuelve fiel al modelo, ya que lo que se compararía es una red que no reproduce el mecanismo de Venegas. Por eso el Capítulo~\ref{c4} la conserva solo como especificación descartada. Por lo tanto la red Alternativa se lee como un escenario de qué pasaría si CORFO le prestara directamente a la MiPyME. CORFO puede hacerlo, puesto que el mandato de segundo piso es una regla que ella misma se impone y no una prohibición legal, pero hoy no lo hace. El escenario entonces describe lo que ocurriría si CORFO decidiera prestar directo.
+
 \section{Datos disponibles y método de obtención}
 \label{c3:datos}
 
