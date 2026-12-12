@@ -261,16 +261,15 @@ precio.
 \subsubsection{Por qué las utilidades se reproducen y el reparto no}
 \label{c3:venegas-dual-causa}
 
-El modelo dual supone que el portafolio total de cada agente está dado de
-antemano, y lo toma del óptimo de red única sin restricciones. Lo que el agente
-decide no es cuánto contratar, sino cómo repartir entre ambas redes lo que ya
-tiene decidido contratar. Cuando el bienestar se evalúa sobre la exposición
-combinada del agente, es decir sobre la suma de lo que lleva a cada red, el
-resultado depende solo de ese portafolio total y no del reparto. Como el
-portafolio total es el mismo en todos los escenarios, la utilidad total también
-lo es, y por eso vale $1,434$ con tres agentes tanto en el caso simétrico como en
-el restringido. Esas cifras se reproducen porque no contienen información sobre
-la parte dual del modelo.
+El modelo dual supone que el tamaño total de los contratos de cada agente está
+dado de antemano, y lo toma del punto estable de la red única sin restricciones.
+Lo que el agente decide no es cuánto contratar, sino cómo repartir entre ambas
+redes lo que ya tiene decidido contratar. Cuando el bienestar se calcula sobre
+ese tamaño total, es decir sobre la suma de lo que el agente firma en cada red,
+el resultado no depende del reparto. Como el tamaño total es el mismo en todos
+los escenarios, la utilidad total también lo es, y por eso vale $1,434$ con tres
+agentes tanto en el caso simétrico como en el restringido. Esas cifras se
+reproducen porque no dependen de la parte dual del modelo.
 
 De ahí se sigue que la igualdad entre el bienestar del escenario dual restringido
 y el de la red sin restricción, que la tesis de Venegas presenta como recuperación
@@ -278,16 +277,22 @@ completa, es una consecuencia aritmética de haber fijado el portafolio total en
 el valor que toma sin restricción. Las cifras de la fuente son correctas dentro de
 su propia contabilidad, y el ejercicio es coherente si se acepta ese supuesto.
 
-El reparto, en cambio, no se reproduce por un problema de especificación que el
-Anexo~\ref{anexo:dual} desarrolla. Para que exista un reparto entre redes el
-riesgo debe evaluarse por separado en cada red, y para que el bienestar iguale la
-referencia de red única debe evaluarse sobre la exposición combinada, de modo que
-ninguna de las dos contabilidades produce por sí sola los dos resultados que la
-fuente reporta. A eso se suma que exigir un mismo precio para una arista en ambas
-redes es incompatible con una arista prohibida. Ninguno de estos puntos altera
-las cifras de bienestar publicadas, aunque impiden usar las de reparto como
-referencia. Este trabajo evalúa el riesgo sobre la exposición combinada, que es
-la contabilidad que reproduce las utilidades de la fuente.
+Las cifras de reparto no se reproducen por dos razones, que el
+Anexo~\ref{anexo:dual} desarrolla. La primera tiene que ver con cómo se calcula
+el riesgo. Si se calcula por separado en cada red, el modelo entrega un reparto
+entre redes, pero el bienestar ya no coincide con el de la red única. Si se
+calcula sobre el tamaño total, el bienestar sí coincide, pero entonces, con
+fricción y transparencia nulas, al agente le da lo mismo en qué red firma y el
+reparto queda sin determinar. La fuente reporta los dos resultados a la vez, y
+ninguna de las dos formas de calcular el riesgo los entrega juntos. La segunda
+razón tiene que ver con el precio. La fuente exige que un mismo contrato tenga el
+mismo precio en ambas redes, y eso no se puede cumplir con el contrato prohibido,
+que en la red Tradicional no existe y por lo tanto no tiene precio. Ninguno de
+los dos puntos cambia las cifras de bienestar publicadas, aunque impiden usar las
+de reparto como referencia. Este trabajo calcula el riesgo sobre el tamaño total,
+que es la forma que reproduce las utilidades de la fuente. Como en este trabajo
+la fricción de acceso es positiva, es ella la que determina el reparto, de modo
+que el problema no afecta las cifras del Capítulo~\ref{c4}.
 
 
 \section{Caso de aplicación. El programa Crédito Corfo Mipyme}
@@ -614,13 +619,13 @@ rotativa. Elaboración propia a partir de las Cuentas Públicas de CORFO.}
 
 El dato decisivo para el método no es sin embargo el número de celdas, sino el número de diferencias utilizables, ya que el estimador de la Proposición~1 opera sobre $W(t+1)-W(t)$ y una sola celda faltante elimina el período completo. Bajo ese criterio el recuento depende de qué red se considere. Tomando las dos redes en conjunto, que es el sistema sobre el que está definida $\Sigma$, no hay ninguna diferencia utilizable, ni en la especificación de tres aristas ni en la extensión de cinco, porque ningún año tiene completas todas sus aristas. Restringiendo la mirada a la red Tradicional por separado, que involucra únicamente a CORFO, al intermediario y a la MiPyME, hay exactamente una diferencia utilizable, que es la que va de 2019 a 2020, frente a los seis parámetros libres de la $\Sigma$ de tres agentes. Esa única diferencia tampoco alcanzaría aunque se dispusiera de muchas más, ya que el rango de la información en esa cadena es de 3 sobre 6, según se deriva en la Sección~\ref{c3:identificabilidad}.
 
-Los cuatro problemas de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
+Los tres problemas de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
 
 
 \subsection{Obstáculos de comparabilidad detectados}
 \label{c3:obstaculos}
 
-El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al descubierto cuatro problemas que afectan la comparabilidad de las cifras entre sí.
+El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al descubierto tres problemas que afectan la comparabilidad de las cifras entre sí.
 
 \begin{enumerate}
     \item Ambigüedad entre flujo y saldo. Las Cuentas Públicas reportan
@@ -628,12 +633,6 @@ El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al
     saldos de cartera vigente, y el modelo trata la arista como una posición
     única, por lo que mezclar ambas naturalezas entre aristas rompe la
     comparabilidad.
-    \item Multiplicidad de bases de pesos reales. Las fichas de DIPRES reexpresan
-    cada año en la base del año de publicación, de modo que un mismo ejercicio
-    aparece con cifras distintas según la ficha que se consulte. El gasto de 2018
-    figura como 12.517,5 millones de pesos de 2020 y como 12.459,3 millones de
-    pesos de 2021, mientras que el de 2019 figura como 7.519,0 y como 7.658,4 en
-    esas mismas dos bases.
     \item Períodos parciales. La cifra de 2018 cubre entre enero y noviembre, y
     la de 2021 también, de manera que ninguna de las dos es comparable con un año
     completo sin un ajuste declarado.
@@ -641,7 +640,7 @@ El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al
     para 2017 corresponde a líneas de crédito aprobadas y no a montos girados.
 \end{enumerate}
 
-A estos cuatro se suma un problema de agregación. Las fuentes públicas reportan a los intermediarios como un único agregado, de modo que la red observable tiene un solo nodo intermediario, cuando en realidad el programa opera con varias instituciones distinguibles entre sí.
+A estos tres se suma un problema de agregación. Las fuentes públicas reportan a los intermediarios como un único agregado, de modo que la red observable tiene un solo nodo intermediario, cuando en realidad el programa opera con varias instituciones distinguibles entre sí.
 
 \section{Supuestos del modelo para las variables no observadas}
 \label{c3:supuestos}
@@ -747,15 +746,21 @@ Tasa cobrada a la MiPyME $r_s$ & 18,68\% y 31,63\% & medido & Ingreso del interm
 Tasa de mercado $r_m$ & 12,68\% y 14,03\% & medido & No entra como parámetro en la corrida de tres agentes, dado que el banco no está en ella. Establece que el subsidio $s = r_m - r_s$ es negativo \\
 Ganancia de la MiPyME $g$ & $0$ y $r_s - r_w$ & estipulado & Nivel de la columna de creencias de la MiPyME \\
 Beneficio de transparencia $\tau$ & $0$, fijo & estipulado & Se sumaría a las coordenadas de la red Alternativa. No se recorre \\
-Fricción de acceso $\lambda_A$ & $0{,}128$, $0{,}2655$ y $0{,}403$, tramo Micro & estipulado & Penaliza la posición en la red Alternativa \\
+Fricción de acceso $\lambda_A$ & $0{,}128$, $0{,}2655$ y $0{,}403$, tramo Micro & medido$^{*}$ & Penaliza el tamaño de los contratos en la red Alternativa \\
 Matriz $\Sigma$ & equicorrelada y de ciclo & estipulado & Riesgo percibido de cada par de agentes \\
 \hline
 \end{tabular}
+
+    \vspace{0.4em}
+    \parbox{\linewidth}{\footnotesize $^{*}$ Los dos extremos son proporciones
+    medidas en la ELE-5. Usarlas como valor de $\lambda_A$ sin multiplicarlas por
+    ningún factor es una convención de este trabajo, según la
+    Sección~\ref{c3:supuesto-lambda}.}
 \end{table}
 
 Tres supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con dos versiones, de modo que la rejilla tiene $2^{3}\times 3\times 2 = 48$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-contrafactual}. Las 48 resultan admisibles, dado que el margen del intermediario es positivo en todo el rectángulo según establece la Sección~\ref{c3:supuesto-w23}. No hay que confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
 
-Los supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. La ganancia de la MiPyME recorre desde cero hasta el margen de intermediación completo. El piso corresponde a la empresa marginal, aquella que apenas empata con el crédito del programa, y es borde inferior y no valor central. El techo equivale a suponer que el proyecto que la empresa financia rinde tanto como lo que hoy se reparten CORFO y el intermediario, y opera como cota superior porque por sobre ella la empresa estaría dejando sobre la mesa más de lo que el programa entero mueve. La ganancia no se mide contra la tasa de mercado porque, según la Sección~\ref{c3:tasa-mercado}, la alternativa de la MiPyME del programa no es el crédito de mercado sino quedarse sin crédito. La fricción de acceso recorre los dos extremos del rango que la Sección~\ref{c3:supuesto-lambda} acota y su punto central.
+Los supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. La ganancia de la MiPyME recorre desde cero hasta el margen de intermediación completo. El piso corresponde a la empresa marginal, aquella que apenas empata con el crédito del programa, y es borde inferior y no valor central. El techo equivale a suponer que el proyecto que la empresa financia rinde tanto como lo que hoy se reparten CORFO y el intermediario, y opera como cota superior porque por sobre ella la empresa estaría dejando sobre la mesa más de lo que el programa entero mueve. La ganancia no se mide contra la tasa de mercado porque, según la Sección~\ref{c3:tasa-mercado}, la alternativa de la MiPyME del programa no es el crédito de mercado sino quedarse sin crédito.
 
 Queda un punto abierto que conviene declarar, porque de él depende cómo leer el tamaño del contrato entre CORFO y el intermediario. El ingreso de CORFO y el costo del intermediario en esa arista son exactamente opuestos, de modo que su excedente conjunto es cero y no existe ganancia de intercambio que la sostenga. El contrato no se anula por ello, dado que el modelo resuelve un problema de cartera y no uno de excedente arista por arista. Lo que queda en ese contrato es un tamaño que solo sirve para cubrir riesgo, cuyo signo lo fija la matriz de covarianzas y no la economía del programa. Por eso puede resultar negativo. Por lo tanto el modelo no representa la arista mayorista, y ni esta corrida ni la del Capítulo~\ref{c4} deben citarse como predicción sobre ella. La causa es estructural y está identificada, a saber que el modelo no impone una restricción de balance que ate lo que el intermediario coloca a lo que se fondea, de manera que nada lo obliga a tomar el fondeo mayorista. El punto queda entonces abierto y declarado. Imponer la restricción de balance es la vía de corrección y queda anotada como tal.
 
