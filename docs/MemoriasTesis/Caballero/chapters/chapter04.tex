@@ -35,6 +35,29 @@ Existe además una fricción de equilibrio, por sobre la cual sostener la red Al
 
 Por sobre ese umbral la fracción recuperada se vuelve negativa, y corresponde precisar qué significa. No significa que la red Alternativa destruya bienestar por sí misma, sino que el contrato prohibido está forzado a ejecutarse en ella por factibilidad y no por conveniencia, de modo que a fricciones altas sostenerlo cuesta más de lo que aporta. Un agente con libertad para abstenerse simplemente no tomaría ese contrato, de manera que la región negativa describe el límite del supuesto de portafolio fijo y no una predicción de comportamiento.
 
+\paragraph{El beneficio de transparencia que compensaría la fricción.} El beneficio de transparencia $\tau$ queda fijo en cero en todas las corridas, según la Sección~\ref{c3:supuestos-modulo}. Para saber cuánto pesa esa decisión, la Tabla~\ref{tab:tau-compensacion} entrega el valor de $\tau$ con el que la red Alternativa devuelve todo el bienestar que el mandato destruye, es decir con el que la fracción recuperada llega al cien por ciento. En el modelo, $\tau$ se suma a la rentabilidad esperada de ambas partes en cada contrato de la red Alternativa, de modo que se mide en las mismas unidades que las tasas. En el valor central de la fricción basta un beneficio de 2,8 puntos porcentuales de rentabilidad anual con la matriz equicorrelada y de 2,3 con la de ciclo.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption[Beneficio de transparencia que compensa la fricción]{Valor de
+    $\tau$, en puntos porcentuales de rentabilidad anual, con el que la fracción
+    recuperada llega al cien por ciento, según la fricción de acceso y la
+    variante de covarianza, en el punto central de los intervalos de tasas.
+    Elaboración propia.}
+    \label{tab:tau-compensacion}
+    \begin{tabular}{lccc}
+        \toprule
+        & $\lambda_A = 0{,}128$ & $\lambda_A = 0{,}2655$ & $\lambda_A = 0{,}403$ \\
+        \midrule
+        Equicorrelada & 1,5 & 2,8 & 3,9 \\
+        Por ciclo     & 1,2 & 2,3 & 3,3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Para saber si existe un beneficio de ese tamaño se usaron los microdatos de la ELE-5 \cite{ele5_microdatos_2019}, que es la misma fuente de la fricción de acceso. Se comparó la tasa de interés del crédito de mayor monto obtenido en 2017 entre las MiPyMEs que hacen trámites bancarios por internet y las que no, ponderando por el factor de expansión y controlando por monto, plazo, tipo de institución, sector y tamaño. Sobre 814 créditos la diferencia es de $-0{,}11$ puntos porcentuales, con un intervalo de confianza del 95 por ciento que va de $-2{,}38$ a $+2{,}17$ puntos. En las microempresas, con 165 créditos, es de $+0{,}28$ puntos, con un intervalo de $-3{,}45$ a $+4{,}01$. La diferencia no se distingue de cero, pero eso no muestra que el beneficio sea nulo, ya que con esa muestra solo se podría detectar una diferencia mayor a unos 3,3 puntos, que supera los valores de la Tabla~\ref{tab:tau-compensacion}. Hay además dos razones por las que esa comparación no mide $\tau$ de forma directa. La primera es que una tasa más baja es lo que gana la MiPyME y deja de ganar quien presta, mientras que $\tau$ mejora a las dos partes del contrato. La segunda es que las empresas con banca en línea pueden diferir de las demás en características que la encuesta no registra. Por lo tanto el trabajo mantiene $\tau$ en cero, que es el supuesto conservador, y la Tabla~\ref{tab:tau-compensacion} indica cuánto beneficio haría falta para que la red Alternativa compense por completo la fricción.
+
 \paragraph{La fricción por tramo de tamaño.} Las cifras anteriores usan las cotas del tramo Micro, que es el caso base según la Sección~\ref{c3:supuesto-lambda}. La Tabla~\ref{tab:lambda-tramo} repite el cálculo con las cotas que el mismo boletín entrega para los otros tres tramos. La tasa cobrada a la MiPyME no se ajusta por tramo, puesto que en el Informe Público 2020 la tasa depende del intermediario y no del tamaño de la empresa, ya que la misma institución cobra lo mismo en Micro y en Pequeña. Por la invariancia descrita antes, el cambio de tramo mueve entonces solo la fricción.
 
 \begin{table}[H]
