@@ -180,7 +180,7 @@ def test_cifras_costo_del_mandato(M, sigmas):
 
 def test_cifras_fraccion_recuperada_al_lambda_propuesto(M, sigmas):
     """Punto central de los intervalos, que es lo que alimenta la figura."""
-    esperado = {"equicorrelada": 0.6534, "por ciclo": 0.6652}
+    esperado = {"equicorrelada": 0.6233, "por ciclo": 0.6360}  # lambda_A = 0,2655
     for nom, S in sigmas.items():
         r = cm.fraccion_recuperada(S, M, cc.LAMBDA_A_PROPUESTO, 0.0)
         assert r["fraccion"] == pytest.approx(esperado[nom], abs=2e-3)
@@ -205,8 +205,8 @@ def test_cifras_cuartiles_de_la_fraccion_sobre_la_rejilla(sigmas):
     estructura contable del programa, de modo que la cifra pasó a depender sólo
     de $\\Sigma$ y de la topología. Ver ``test_el_costo_no_depende_de_las_tasas``.
     """
-    esperado = {"equicorrelada": (0.6536, 0.6536, 0.6536),
-                "por ciclo": (0.6651, 0.6652, 0.6652)}
+    esperado = {"equicorrelada": (0.6235, 0.6235, 0.6235),  # lambda_A = 0,2655
+                "por ciclo": (0.6360, 0.6360, 0.6361)}
     for nom, S in sigmas.items():
         fracs = []
         for r_w in cm.REJILLA["r_w"]:

@@ -80,7 +80,7 @@ DESCUENTO_PP = (7.0, 10.0)         # puntos porcentuales, DIPRES
 #: ``caballero_caso_chileno``. El rango viene ahora del boletín TIC de la ELE-5.
 RECHAZO_MIPYME = 0.15
 LAMBDA_A_RANGO = (0.128, 0.403)
-LAMBDA_A_DECLARADO = 0.243
+LAMBDA_A_DECLARADO = (LAMBDA_A_RANGO[0] + LAMBDA_A_RANGO[1]) / 2   # 0,2655
 
 
 def mediana_ponderada(valores, pesos, conv="corte"):

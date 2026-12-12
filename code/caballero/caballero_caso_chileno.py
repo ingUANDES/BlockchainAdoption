@@ -508,8 +508,10 @@ def utilidades(W, P, Sigma, M, Gamma, lambda_A, tau):
 #: adopción digital por tamaño de empresa: 12,8 por ciento de microempresas sin
 #: acceso a internet como extremo inferior, y 40,3 por ciento que no realiza
 #: trámites en instituciones financieras por esa vía como extremo superior.
-#: Dentro de ese rango se conserva 0,243 como valor central ilustrativo, que es
-#: el que recorren las corridas y las tablas publicadas del trabajo.
+#: Dentro de ese rango se usa como valor central el punto medio,
+#: (0,128 + 0,403) / 2 = 0,2655, que es el que recorren las corridas y las
+#: tablas del trabajo. Hasta el 12-dic-2026 el valor central era 0,243, que
+#: venía de la derivación retirada y que ya no tenía ecuación que lo sostuviera.
 #:
 #: La fragilidad de fondo no cambia: traducir una proporción a una penalización
 #: cuadrática exige un factor de escala que queda fijado en uno por convención,
@@ -535,9 +537,9 @@ LAMBDA_A_POR_TRAMO = {
     "Grande":  (0.006, 0.081),
 }
 
-#: Valor central ilustrativo, dentro del rango. Se conserva el de las corridas
-#: anteriores para no invalidar las tablas ya publicadas; no es una medición.
-LAMBDA_A_PROPUESTO = 0.243
+#: Valor central, el punto medio del rango del tramo Micro (decisión del autor
+#: del 12-dic-2026). No es una medición sino el centro de las dos cotas.
+LAMBDA_A_PROPUESTO = (LAMBDA_A_RANGO[0] + LAMBDA_A_RANGO[1]) / 2
 
 
 # ------------------------------------------------- diagnóstico de la topología

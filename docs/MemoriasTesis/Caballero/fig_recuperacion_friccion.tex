@@ -18,10 +18,10 @@
   {(0.128,-32) (0.403,-32) (0.403,112) (0.128,112)} \closedcycle;
 \addplot[black!45, line width=0.6pt, dashed] coordinates {(-0.03,0) (1.02,0)};
 \addplot[green!35!black, line width=1.1pt, mark=*, mark size=1.5pt]
-  coordinates {(0.000,100.0) (0.050,92.5) (0.100,85.2) (0.128,81.2) (0.150,78.1) (0.200,71.2) (0.243,65.3) (0.300,57.8) (0.350,51.2) (0.403,44.4) (0.450,38.5) (0.500,32.2) (0.600,19.9) (0.700,7.8) (0.800,-4.1) (0.900,-15.9) (1.000,-27.5) };
+  coordinates {(0.000,100.0) (0.050,92.5) (0.100,85.2) (0.128,81.2) (0.150,78.1) (0.200,71.2) (0.266,62.3) (0.300,57.8) (0.350,51.2) (0.403,44.4) (0.450,38.5) (0.500,32.2) (0.600,19.9) (0.700,7.8) (0.800,-4.1) (0.900,-15.9) (1.000,-27.5) };
 \addlegendentry{equicorrelada}
 \addplot[teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed]
-  coordinates {(0.000,100.0) (0.050,92.7) (0.100,85.7) (0.128,81.8) (0.150,78.9) (0.200,72.2) (0.243,66.5) (0.300,59.2) (0.350,52.9) (0.403,46.3) (0.450,40.5) (0.500,34.4) (0.600,22.5) (0.700,10.8) (0.800,-0.7) (0.900,-12.1) (1.000,-23.4) };
+  coordinates {(0.000,100.0) (0.050,92.7) (0.100,85.7) (0.128,81.8) (0.150,78.9) (0.200,72.2) (0.266,63.6) (0.300,59.2) (0.350,52.9) (0.403,46.3) (0.450,40.5) (0.500,34.4) (0.600,22.5) (0.700,10.8) (0.800,-0.7) (0.900,-12.1) (1.000,-23.4) };
 \addlegendentry{por ciclo}
 \addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {(0,100)};
 \node[font=\small, anchor=west, red!75!black] at (axis cs:0.055,104)
@@ -29,9 +29,9 @@
 \node[font=\small, anchor=north] at (axis cs:0.266,-6)
   {intervalo ELE-5};
 \addplot[only marks, mark=*, mark size=2.2pt, black] coordinates
-  {(0.243,65.3)};
-\node[font=\small, anchor=south west] at (axis cs:0.243,68.3)
-  {valor central, 65,3\%};
+  {(0.2655,62.3)};
+\node[font=\small, anchor=south west] at (axis cs:0.2655,65.3)
+  {valor central, 62,3\%};
 \end{axis}
 \end{tikzpicture}
 \caption[Recuperación frente a la fricción de acceso]{Fracción del costo del
@@ -45,10 +45,10 @@ Sección~\ref{c3:supuesto-lambda} ancla en la ELE-5. La curva cruza cero en la
 fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
 que el propio mandato. Las dos variantes de covarianza casi
 coinciden aquí, con una separación menor a cuatro puntos porcentuales, y esa
-cercanía no debe leerse como independencia respecto de la covarianza. Lo
+cercanía \emph{no} debe leerse como independencia respecto de la covarianza. Lo
 que muestra es que la forma de la matriz importa poco sobre este eje, mientras
 que el nivel de la entrada $\Sigma_{\text{CORFO,MiPyME}}$ importa mucho, dado
-que recorrerla sobre su rango admisible mueve la recuperación 167 puntos
+que recorrerla sobre su rango admisible mueve la recuperación 180 puntos
 porcentuales en este mismo valor de fricción. Esa otra dimensión es la que
 recorre la Figura~\ref{fig:contrafactual-curvas}, y ambas variantes coinciden
 porque las dos caen en la misma región de esa figura. Elaboración propia.}

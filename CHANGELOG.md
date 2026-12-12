@@ -24,6 +24,15 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-12. Correcciones del autor al capítulo 3 hasta la 3.9.5 (T-35). Introducción, 3.1,
+  3.2 y 3.3.3 reescritas, repetición del argumento de la red sacada de la 3.3.2, la 3.4.2 y la
+  3.6.3, ELE-7, ELE-5 y DIPRES presentadas en su primer uso, citas textuales con página en
+  formato de autor y año, 3.8.4 y 3.9.4 reescritas, menciones a versiones anteriores y a la
+  valoración de política retiradas, y celda de 2018 agregada al panel (Cuenta Pública 2018,
+  p. 53). El valor central de `lambda_A` pasa de 0,243 a 0,2655, punto medio del rango, y la
+  recuperación central pasa de 65,4 % y 66,5 % a 62,3 % y 63,6 %. Ver
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y
+  [`caballero_caso_chileno.py`](code/caballero/caballero_caso_chileno.py).
 - 2026-12-11. Correcciones del autor al capítulo 2 (T-34): registro formal, sin punto y coma
   en la prosa, párrafos de Ψ, autovalores e identificabilidad reescritos, y cifra de brecha de
   financiamiento MiPyME con fuente (IFC 2026). Ver
