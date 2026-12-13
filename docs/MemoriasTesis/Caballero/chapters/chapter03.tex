@@ -585,7 +585,9 @@ El Anexo~\ref{anexo:fuentes} resume las fuentes consultadas y el insumo que apor
 
 El panel resultante se muestra en la Figura~\ref{fig:panel-comparado}. Antes de leerlo conviene fijar sobre qué conjunto de aristas se mide la cobertura, porque no es único. La estructura de la Sección~\ref{c3:estructura} tiene tres pares posibles entre sus tres agentes. Dos de ellos están activos en ambas redes, a saber CORFO con el intermediario y el intermediario con la MiPyME, mientras que el tercero, el que une a CORFO con la MiPyME, solo existe en la red Alternativa, dado que el mandato de segundo piso lo prohíbe en la Tradicional.
 
-Sobre la grilla de nueve años y tres aristas hay diecisiete celdas observadas de veintisiete, ocho en la arista entre CORFO y el intermediario y nueve en la arista entre el intermediario y la MiPyME. La arista que une a CORFO con la MiPyME está vacía por completo, y no por una omisión de registro sino porque el contrato está prohibido, de manera que esa fila no describe un dato faltante sino una ausencia estructural. Las dos aristas de la red Tradicional tienen dato en todos los años entre 2017 y 2024, de modo que hay ocho años seguidos con dato en ambas, aunque el de 2017 cubre solo de octubre a diciembre, ya que el programa partió en octubre de ese año. La comparación con el caso de la OCDE es directa, ya que allí cada trimestre tiene dato para prácticamente todos los pares, según la Sección~\ref{c3:ocde-datos}, mientras que aquí ningún año tiene dato para los tres pares, ya que el tercero es el contrato prohibido.
+El panel mide cada arista como el saldo vigente al 31 de diciembre, es decir lo que los intermediarios le deben a CORFO y lo que las MiPyMEs les deben a los intermediarios al cierre del año. Se usa el saldo y no lo colocado durante el año porque el modelo trata cada arista como el tamaño de un contrato vigente, y eso es un saldo. Lo colocado durante el año, que es un flujo, se reúne aparte en la Tabla~\ref{tab:panel-flujos}.
+
+Sobre la grilla de ocho años y tres aristas hay quince celdas observadas de veinticuatro, ocho en la arista entre CORFO y el intermediario y siete en la arista entre el intermediario y la MiPyME. La arista que une a CORFO con la MiPyME está vacía por completo, y no por una omisión de registro sino porque el contrato está prohibido, de manera que esa fila no describe un dato faltante sino una ausencia estructural. El saldo entre el intermediario y la MiPyME no se publica para 2017, de modo que las dos aristas de la red Tradicional tienen dato a la vez en los siete años entre 2018 y 2024. En 2020 el saldo que los intermediarios le deben a CORFO supera al que las MiPyMEs les deben a ellos, con 122,3 contra 45,8 miles de millones de pesos. La comparación con el caso de la OCDE es directa, ya que allí cada trimestre tiene dato para prácticamente todos los pares, según la Sección~\ref{c3:ocde-datos}, mientras que aquí ningún año tiene dato para los tres pares, ya que el tercero es el contrato prohibido.
 
 \begin{figure}[H]
 \centering
@@ -599,79 +601,69 @@ Sobre la grilla de nueve años y tres aristas hay diecisiete celdas observadas d
                  minimum width=1.25cm, minimum height=0.8cm},
     fila/.style={font=\small, anchor=east},
   }
-  \foreach \a [count=\i] in {2016,...,2024}
+  \foreach \a [count=\i] in {2017,...,2024}
     \node[font=\small] at (\i,-0.75) {\a};
   \node[fila] at (0.35,2) {CORFO--IFNB};
   \node[fila] at (0.35,1) {IFNB--MiPyME};
   \node[fila] at (0.35,0) {CORFO--MiPyME};
-  \foreach \i in {1,...,9} {
+  \foreach \i in {1,...,8} {
     \node[vac] at (\i,2) {};
     \node[vac] at (\i,1) {};
     \node[proh] at (\i,0) {};
   }
-  \node[obs] at (2,2) {10,3};  \node[obs] at (3,2) {11,5};  \node[obs] at (4,2) {7,3};
-  \node[obs] at (5,2) {112,5}; \node[obs] at (6,2) {11,2};  \node[obs] at (7,2) {6,6};
-  \node[obs] at (8,2) {83,3};  \node[obs] at (9,2) {10,2};
-  \node[obs] at (1,1) {9,4};   \node[obs] at (2,1) {6,5};   \node[obs] at (3,1) {38,1};
-  \node[obs] at (4,1) {34,1};  \node[obs] at (5,1) {83,6};  \node[obs] at (6,1) {467,9};
-  \node[obs] at (7,1) {218,8}; \node[obs] at (8,1) {257,6}; \node[obs] at (9,1) {487,4};
+  \node[obs] at (1,2) {9,4};   \node[obs] at (2,2) {14,2};  \node[obs] at (3,2) {14,3};
+  \node[obs] at (4,2) {122,3}; \node[obs] at (5,2) {114,6}; \node[obs] at (6,2) {50,2};
+  \node[obs] at (7,2) {112,1}; \node[obs] at (8,2) {91,6};
+  \node[obs] at (2,1) {15,2};  \node[obs] at (3,1) {16,4};  \node[obs] at (4,1) {45,8};
+  \node[obs] at (5,1) {117,6}; \node[obs] at (6,1) {57,3};  \node[obs] at (7,1) {86,9};
+  \node[obs] at (8,1) {122,5};
 \end{tikzpicture}
 \caption[Celdas observadas del panel del programa]{Celdas observadas del panel
-del programa Crédito Corfo Mipyme, en miles de millones de pesos, como flujo de
-cada año, para las tres aristas de la especificación vigente. La arista entre
-CORFO y el intermediario es el monto desembolsado por CORFO, y la arista entre el
-intermediario y la MiPyME es el monto colocado en crédito, leasing y factoring.
-Las celdas de borde punteado corresponden a la arista prohibida por el mandato de
-segundo piso, que no puede observarse. La cifra de 2016 corresponde al programa
-antecesor de Microcrédito, y las de 2017 cubren solo de octubre a diciembre.
-Elaboración propia a partir de los Informes Públicos del programa de 2018 a 2024 y,
-para 2016, de la Cuenta Pública de CORFO.}
+del programa Crédito Corfo Mipyme, como saldo vigente al 31 de diciembre de cada
+año, en miles de millones de pesos, para las tres aristas de la especificación
+vigente. La arista entre CORFO y el intermediario es el capital adeudado a CORFO, y
+la arista entre el intermediario y la MiPyME es el saldo de crédito, leasing y
+factoring. Las celdas de borde punteado corresponden a la arista prohibida por el
+mandato de segundo piso, que no puede observarse. Elaboración propia a partir de los
+Informes Públicos del programa de 2018 a 2024.}
 \label{fig:panel-comparado}
 \end{figure}
 
-Los mismos informes publican también el saldo de cada arista al 31 de diciembre, es decir lo que los intermediarios le deben a CORFO y lo que las MiPyMEs les deben a los intermediarios al cierre del año. Esa medida corresponde mejor a lo que el modelo llama tamaño de contrato, que es un contrato vigente y no lo prestado durante el año. La Tabla~\ref{tab:panel-saldos} la reúne.
+Los mismos informes publican también lo colocado durante cada año, es decir lo que CORFO desembolsó a los intermediarios y lo que estos financiaron a las MiPyMEs. La Tabla~\ref{tab:panel-flujos} reúne esos flujos, que no entran en la estimación pero sirven para ver la actividad del programa en cada año.
 
 \begin{table}[H]
 \centering
 \small
-\caption[Saldos del programa al cierre de cada año]{Saldo vigente al 31 de
-diciembre de cada arista del programa Crédito Corfo Mipyme, en miles de millones de
-pesos. Elaboración propia a partir de los Informes Públicos del programa de 2018 a
-2024.}
-\label{tab:panel-saldos}
-\begin{tabular}{lcccccccc}
+\caption[Flujos del programa en cada año]{Monto colocado durante cada año en cada
+arista del programa Crédito Corfo Mipyme, en miles de millones de pesos. La fila
+CORFO--IFNB es lo desembolsado por CORFO y la fila IFNB--MiPyME lo financiado en
+crédito, leasing y factoring. La cifra de 2016 corresponde al programa antecesor de
+Microcrédito, y las de 2017 cubren solo de octubre a diciembre, ya que el programa
+partió en octubre de ese año. Elaboración propia a partir de los Informes Públicos
+del programa de 2018 a 2024 y, para 2016, de la Cuenta Pública de CORFO.}
+\label{tab:panel-flujos}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccc}
 \hline
-Arista & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+Arista & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
 \hline
-CORFO--IFNB  & 9,4 & 14,2 & 14,3 & 122,3 & 114,6 & 50,2 & 112,1 & 91,6 \\
-IFNB--MiPyME & --  & 15,2 & 16,4 & 45,8  & 117,6 & 57,3 & 86,9  & 122,5 \\
+CORFO--IFNB  & --  & 10,3 & 11,5 & 7,3  & 112,5 & 11,2  & 6,6   & 83,3  & 10,2 \\
+IFNB--MiPyME & 9,4 & 6,5  & 38,1 & 34,1 & 83,6  & 467,9 & 218,8 & 257,6 & 487,4 \\
 \hline
 \end{tabular}
 \end{table}
 
-El dato decisivo para el método no es sin embargo el número de celdas, sino el número de diferencias utilizables, ya que el estimador de la Proposición~1 opera sobre $W(t+1)-W(t)$ y una sola celda faltante elimina el período completo. Tomando las dos redes en conjunto, que es el sistema sobre el que está definida $\Sigma$, no hay ninguna diferencia utilizable, porque el contrato entre CORFO y la MiPyME no se observa en ningún año. Restringiendo la mirada a la red Tradicional, hay siete diferencias entre 2017 y 2024, o seis si se deja fuera 2017, frente a los seis parámetros libres de la $\Sigma$ de tres agentes. Aun así esas diferencias no alcanzan para estimar $\Sigma$ completa, ya que el rango de la información en esa red es de 3 sobre 6 cualquiera sea el número de períodos, según se deriva en la Sección~\ref{c3:identificabilidad}.
+El dato decisivo para el método no es sin embargo el número de celdas, sino el número de diferencias utilizables, ya que el estimador de la Proposición~1 opera sobre $W(t+1)-W(t)$ y una sola celda faltante elimina el período completo. Tomando las dos redes en conjunto, que es el sistema sobre el que está definida $\Sigma$, no hay ninguna diferencia utilizable, porque el contrato entre CORFO y la MiPyME no se observa en ningún año. Restringiendo la mirada a la red Tradicional, hay seis diferencias entre 2018 y 2024, frente a los seis parámetros libres de la $\Sigma$ de tres agentes. Aun así esas diferencias no alcanzan para estimar $\Sigma$ completa, ya que el rango de la información en esa red es de 3 sobre 6 cualquiera sea el número de períodos, según se deriva en la Sección~\ref{c3:identificabilidad}.
 
-Los dos problemas de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
+El problema de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
 
 
 \subsection{Obstáculos de comparabilidad detectados}
 \label{c3:obstaculos}
 
-El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al descubierto dos problemas que afectan la comparabilidad de las cifras entre sí.
+El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al descubierto un problema que afecta la comparabilidad de las cifras entre sí, que es la diferencia entre flujo y saldo. Las fuentes reportan para cada año tanto lo colocado durante el año, que es un flujo y mezcla créditos nuevos con créditos renovados, como lo adeudado al cierre, que es un saldo. El modelo trata cada arista como el tamaño de un contrato vigente, es decir como un saldo, por lo tanto el panel de la Figura~\ref{fig:panel-comparado} usa el saldo y los flujos quedan en la Tabla~\ref{tab:panel-flujos}. Las dos medidas no se mueven igual, ya que en 2021 lo financiado a las MiPyMEs fue de 467,9 miles de millones de pesos mientras que el saldo al cierre fue de 117,6.
 
-\begin{enumerate}
-    \item Flujo contra saldo. El modelo trata cada arista como el tamaño de un
-    contrato vigente, es decir como un saldo, mientras que la Figura~\ref{fig:panel-comparado}
-    reporta lo que se colocó durante el año, es decir un flujo, que mezcla
-    créditos nuevos con créditos renovados. Por eso la
-    Tabla~\ref{tab:panel-saldos} agrega el saldo, que es la medida que
-    corresponde al modelo.
-    \item Períodos parciales. La cifra de 2017 cubre solo de octubre a
-    diciembre, ya que el programa partió en octubre de ese año, de modo que no es
-    comparable con un año completo.
-\end{enumerate}
-
-A estos dos se suma un problema de agregación. Las fuentes públicas reportan a los intermediarios como un único agregado, de modo que la red observable tiene un solo nodo intermediario, cuando en realidad el programa opera con varias instituciones distinguibles entre sí.
+A este se suma un problema de agregación. Las fuentes públicas reportan a los intermediarios como un único agregado, de modo que la red observable tiene un solo nodo intermediario, cuando en realidad el programa opera con varias instituciones distinguibles entre sí.
 
 \section{Supuestos del modelo para las variables no observadas}
 \label{c3:supuestos}
@@ -805,19 +797,21 @@ La matriz de covarianzas se reporta en dos versiones, puesto que no es estimable
 
 El panel levantado no alcanza para estimar $\Sigma$ completa, y conviene exponer desde el inicio el fundamento correcto de esa insuficiencia, que es el déficit de rango de la red y no la cantidad de años observados.
 
-El estimador de la Proposición~1 opera sobre las diferencias $\Delta W(t) = W(t+1)-W(t)$, de modo que una sola celda faltante elimina el período completo. Según la Sección~\ref{c3:levantamiento-panel}, $W_{12}$ y $W_{23}$ tienen dato en todos los años entre 2017 y 2024, lo que da siete diferencias utilizables en la red Tradicional, o seis si se deja fuera 2017, frente a los seis parámetros libres que tiene $\Sigma$ sobre los tres agentes del caso. Tomando las dos redes en conjunto no hay ninguna diferencia utilizable, ya que la arista que distingue a la red Alternativa es la que une a CORFO con la MiPyME, que el mandato prohíbe y que por esa razón no se observa en ningún año.
+El estimador de la Proposición~1 opera sobre las diferencias $\Delta W(t) = W(t+1)-W(t)$, de modo que una sola celda faltante elimina el período completo. Según la Sección~\ref{c3:levantamiento-panel}, $W_{12}$ y $W_{23}$ tienen saldo a la vez en todos los años entre 2018 y 2024, lo que da seis diferencias utilizables en la red Tradicional, frente a los seis parámetros libres que tiene $\Sigma$ sobre los tres agentes del caso. Tomando las dos redes en conjunto no hay ninguna diferencia utilizable, ya que la arista que distingue a la red Alternativa es la que une a CORFO con la MiPyME, que el mandato prohíbe y que por esa razón no se observa en ningún año.
 
 El límite que importa es otro y ningún volumen de datos lo levanta, dado que la red del programa es bipartita y por esa vía una parte de $\Sigma$ no queda determinada, según se cuantifica en la Sección~\ref{c3:identificabilidad}.
 
-El Teorema 5, recogido en la Ecuación~\eqref{eq:teorema5}, sirve aquí como referencia de orden de magnitud y no como criterio, salvedad que corresponde declarar. Con $n=3$ agentes su cota pide $m \geq \lceil 3\ln 3\rceil = 4$ observaciones independientes, cifra que el panel alcanza con sus seis diferencias de años completos. Sin embargo, esa cota no decide la suficiencia del panel, por dos razones. La primera es que su $m$ cuenta muestras de retornos con que cada agente estima su propia covarianza, y no períodos de la red observada. La segunda es que el teorema supone que no hay aristas prohibidas, condición que la red del programa no cumple.
+El Teorema 5, recogido en la Ecuación~\eqref{eq:teorema5}, sirve aquí como referencia de orden de magnitud y no como criterio, salvedad que corresponde declarar. Con $n=3$ agentes su cota pide $m \geq \lceil 3\ln 3\rceil = 4$ observaciones independientes, cifra que el panel alcanza con sus seis diferencias. Sin embargo, esa cota no decide la suficiencia del panel, por dos razones. La primera es que su $m$ cuenta muestras de retornos con que cada agente estima su propia covarianza, y no períodos de la red observada. La segunda es que el teorema supone que no hay aristas prohibidas, condición que la red del programa no cumple.
 
 \subsection[Identificabilidad de Sigma en la red del programa]{Identificabilidad de $\Sigma$ en la red del programa}
 \label{c3:identificabilidad}
 
 La cota del Teorema 5 responde cuántos periodos se necesitan, pero presupone que $\Sigma$ puede recuperarse en principio. Esa condición se evaluó de forma independiente para la red del programa, mediante el rango de la información del estimador de la Proposición~1 de \citeA{jalan_incentive-aware_2024}. El estimador de la Ecuación~\eqref{eq:prop1} actúa sobre el residuo $\Sigma\,\Delta W + \Delta W\,\Sigma$ evaluado en las aristas permitidas, de modo que el rango del mapa lineal que lleva $\Sigma$ a ese residuo indica cuántas de sus $n(n+1)/2$ entradas libres quedan determinadas. La matriz $\Sigma$ es identificable cuando el rango iguala ese número, o cuando falta una sola dirección y su traza no es nula, ya que la normalización $\operatorname{tr}(\Sigma)=1$ solo puede fijar una.
 
+El residuo es la cuenta con la que el estimador compara la matriz $\Sigma$ con los datos. La cantidad $\Sigma\,\Delta W + \Delta W\,\Sigma$ recoge el cambio en las creencias de retorno que explicaría el cambio observado en los contratos entre un periodo y el siguiente. Como el Supuesto~1 dice que esos cambios de creencias son puramente al azar, el estimador elige la $\Sigma$ que los deja lo más pequeños posible en todos los periodos. Entonces una entrada de $\Sigma$ que no aparece en esa cuenta no cambia lo que el estimador elige, y los datos no dicen nada sobre ella.
+
 \paragraph{Caso de tres agentes.}
-Sea la cadena CORFO (1), Intermediario (2) y MiPyME (3), con la arista 1--3 prohibida. Si $a=\Delta W_{12}$ y $b=\Delta W_{23}$ denotan los cambios de los dos contratos entre un periodo y el siguiente, el residuo en las dos aristas permitidas es
+Sea la cadena CORFO (1), IFNB (2) y MiPyME (3), con la arista 1--3 prohibida. Si $a=\Delta W_{12}$ y $b=\Delta W_{23}$ denotan los cambios de los dos contratos entre un periodo y el siguiente, el residuo en las dos aristas permitidas es
 \begin{equation}
 \label{eq:residuo-cadena}
 \begin{aligned}
@@ -830,7 +824,7 @@ Solo intervienen cuatro de las seis entradas de $\Sigma$. Las covarianzas $\Sigm
 \paragraph{Estructura bipartita de la red de registros de CORFO.}
 La red que entregan los registros de CORFO, formada por CORFO, los $k$ intermediarios y la MiPyME, es bipartita. Un lado lo integran CORFO y la MiPyME, y el otro lado los intermediarios, de modo que toda arista une agentes de lados distintos y ninguna une agentes del mismo lado. Como consecuencia, el residuo de cada arista involucra solo covarianzas entre agentes del mismo lado, y las covarianzas entre lados, que son las de las propias aristas, no intervienen en ninguna ecuación. Este resultado se limita a la red Tradicional y no se traslada al sistema completo de las dos redes, puesto que la red Alternativa agrega la arista entre CORFO y la MiPyME, que une a dos agentes del mismo lado y rompe por lo tanto la bipartición.
 
-La Tabla~\ref{tab:rango-bipartita} muestra que, en la red Tradicional, el déficit de rango crece como $2k+1$ con el número de intermediarios. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}, de manera que el rango satura en dos periodos y no vuelve a crecer. La limitación es, por lo tanto, estructural y no muestral.
+La Tabla~\ref{tab:rango-bipartita}, calculada en este trabajo para uno a seis intermediarios, muestra que en la red Tradicional el déficit de rango es 3, 5, 7, 9, 11 y 13, es decir que crece como $2k+1$. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}, de manera que el rango satura en dos periodos y no vuelve a crecer. La limitación es, por lo tanto, estructural y no muestral.
 
 \begin{table}[htbp]
 \centering
@@ -857,7 +851,7 @@ $k$ & Agentes $n$ & Grados de libertad & Rango & Déficit & Rango & Déficit \\
 En la red Tradicional, para las topologías con uno y con tres intermediarios, las únicas entradas determinadas son las covarianzas entre agentes que no contratan entre sí, esto es, $\Sigma_{13}$ entre CORFO y la MiPyME y las covarianzas entre pares de intermediarios. No quedan determinadas, de manera individual, las varianzas propias ni las covarianzas a lo largo de las aristas observadas. El detalle por tipo de entrada se presenta en la Sección~\ref{anexo:entradas} del Anexo.
 
 \paragraph{La arista prohibida es la que completa la identificación.}
-Las dos últimas columnas de la Tabla~\ref{tab:rango-bipartita} entregan el resultado que esta sección considera principal. La red Alternativa se diferencia de la Tradicional en una sola arista, la que une a CORFO con la MiPyME, y basta esa arista para que el rango alcance los $n(n+1)/2$ grados de libertad y el déficit caiga a cero, cualquiera sea el número de intermediarios. La razón es la bipartición descrita más arriba, ya que ese par es el único que une dos agentes del mismo lado, por lo tanto es el único cuyo residuo aporta ecuaciones sobre las covarianzas que ninguna arista observada toca.
+Las dos últimas columnas de la Tabla~\ref{tab:rango-bipartita} entregan el resultado que esta sección considera principal. La red Alternativa se diferencia de la Tradicional en una sola arista, la que une a CORFO con la MiPyME, y basta esa arista para que el rango alcance los $n(n+1)/2$ grados de libertad y el déficit caiga a cero, cualquiera sea el número de intermediarios. La razón es que la red del programa es bipartita, ya que ese par es el único que une a dos agentes del mismo grupo, por lo tanto es el único cuyo residuo aporta ecuaciones sobre las covarianzas que ninguna arista observada toca.
 
 El resultado se lee junto al mecanismo de la Sección~\ref{c3:estructura} y refuerza la elección de partición que allí se hizo. La misma arista que transporta la recuperación de bienestar es la que vuelve estimable la matriz de covarianzas. No se trata de dos propiedades que coincidan por casualidad, ya que ambas provienen de que el mandato de segundo piso separa justamente al par que cierra la estructura, de modo que prohibirlo cuesta bienestar y cuesta identificación a la vez.
 
@@ -877,16 +871,44 @@ Establecido el diagnóstico anterior, la calibración y la aplicación del model
 sobre el caso seleccionado comprenden las tareas siguientes.
 
 \begin{enumerate}
-    \item Construcción de los parámetros de entrada $(M,\Gamma,\Sigma)$ a partir de las
-    series levantadas y de los supuestos declarados en la
-    Sección~\ref{c3:supuestos}, respetando las restricciones de acceso
-    $\Psi_i$ que impone la estructura del caso.
+    \item Construcción de los parámetros de entrada, matriz por matriz, respetando
+    las restricciones de acceso $\Psi_i$ que impone la estructura del caso.
+    La matriz de creencias de retorno $M$ indica en su fila $i$ lo que el
+    agente $i$ espera ganar con cada contraparte, con filas y columnas en el
+    orden CORFO, IFNB y MiPyME,
+    \begin{equation}
+    \label{eq:M-caso}
+    M = \begin{pmatrix}
+    0 & r_w & r_w \\
+    -r_w & 0 & r_s \\
+    g + (r_s - r_w) & g & 0
+    \end{pmatrix}.
+    \end{equation}
+    Las tasas $r_w$ y $r_s$ son las medidas de 2021 según la
+    Sección~\ref{c3:supuestos}, la ganancia $g$ es estipulada, y la primera
+    columna de la fila de la MiPyME y la tercera de la fila de CORFO son el
+    cierre de la Ecuación~\eqref{eq:cierre}. La aversión al riesgo es la misma
+    en todos los agentes, $\Gamma = I$, igual que en \citeA{venegas_dual_network_2024}
+    y en el Supuesto~1 de \citeA{jalan_incentive-aware_2024}. La matriz de
+    covarianzas entra en las dos versiones de la Sección~\ref{c3:supuestos-modulo},
+    \begin{equation}
+    \label{eq:sigma-caso}
+    \Sigma^{\text{eq}} = \begin{pmatrix}
+    1 & 0{,}3 & 0{,}3 \\
+    0{,}3 & 1 & 0{,}3 \\
+    0{,}3 & 0{,}3 & 1
+    \end{pmatrix},
+    \qquad
+    \Sigma^{\text{ciclo}} = \begin{pmatrix}
+    1 & -0{,}2 & -0{,}2 \\
+    -0{,}2 & 1 & 0{,}35 \\
+    -0{,}2 & 0{,}35 & 1
+    \end{pmatrix}.
+    \end{equation}
     \item Cálculo del punto estable mediante el sistema lineal de la
     Ecuación~\eqref{eq:teorema1}, del que se obtiene el tamaño de contrato
     predicho para cada par de agentes, en particular $W_{23}$, y el vector de
     precios asociado.
-    \item Contraste de las predicciones del modelo con la evidencia observada
-    del caso, en la medida en que esa evidencia exista.
     \item Análisis de sensibilidad de los resultados ante variaciones en los
     parámetros del modelo dual, en particular el beneficio de transparencia
     $\tau$ y la fricción de acceso $\lambda_A$ de la
@@ -903,18 +925,16 @@ covarianza $\Sigma_{13}$ entre CORFO y la MiPyME, en cambio, queda determinada e
 principio con los datos del panel.
 
 Conviene cerrar con un balance de lo que este procedimiento alcanzó a ejecutar,
-puesto que las cuatro tareas anteriores describen el plan completo y no todas
+puesto que las tres tareas anteriores describen el plan completo y no todas
 pudieron completarse con la información pública disponible. Las dos primeras se
 ejecutaron con supuestos declarados en lugar de valores calculados desde las
-series, ya que varias entradas de $(M,\Gamma,\Sigma)$ no provienen de ninguna
-fuente. La cuarta se ejecutó sobre la fricción de acceso, mientras que el
+series, ya que varias entradas de $M$ y $\Sigma$ no provienen de ninguna
+fuente. La tercera se ejecutó sobre la fricción de acceso, mientras que el
 beneficio de transparencia quedó fijo en cero por la razón que da la
-Sección~\ref{c3:supuestos-modulo}. La tercera, en cambio, no
-pudo ejecutarse, dado que la arista directa entre CORFO y la MiPyME no tiene
-ninguna observación, y no la tiene porque el mandato de segundo piso la
-prohíbe, mientras que los registros de CORFO cubren únicamente el canal del
-programa. Por lo tanto no existe evidencia observada contra la cual contrastar
-lo que el modelo predice. El alcance con que quedan respondidas las preguntas de
+Sección~\ref{c3:supuestos-modulo}. Lo que el procedimiento no incluye es un
+contraste de las predicciones con lo observado, dado que la arista directa entre
+CORFO y la MiPyME no tiene ninguna observación, y no la tiene porque el mandato de
+segundo piso la prohíbe. El alcance con que quedan respondidas las preguntas de
 investigación se trata en la Sección~\ref{c4:alcance}, que las revisa una por una
 contra lo que la información disponible permite afirmar. Lo que sí se ejecutó se
 reporta en la Sección~\ref{c4:prediccion}, incluida la sensibilidad a la
@@ -936,9 +956,9 @@ El método descrito hasta aquí desciende de dos ejercicios previos y conviene d
 Dimensión & Jalan sobre la OCDE & Venegas & Este trabajo \\
 \hline
 Redes y agentes & una red, 46 agentes & dos redes, 3 agentes & dos redes, 3 agentes \\
-Origen de los parámetros de entrada & $\Sigma$ estimada desde la red observada & todos estipulados & tres tasas de fuente oficial y el resto declarado \\
+Origen de los parámetros de entrada & $\Sigma$ estimada desde la red observada & todos estipulados & tres tasas y la fricción de acceso medidas, y el resto estipulado \\
 Aristas prohibidas & ninguna, salvo el lazo propio & una, entre las firmas 1 y 3 & una, el mandato de segundo piso \\
-Diferencias utilizables & 49 & no aplica & 7 en la red Tradicional y 0 en ambas redes \\
+Diferencias utilizables & 49 & no aplica & 6 en la red Tradicional y 0 en ambas redes \\
 Identificación de $\Sigma$ & completa & no se plantea & 3 de 6 grados de libertad \\
 Control de calidad & ajuste sobre la red observada & consistencia interna & consistencia interna y reproducción de la fuente, sin contraste externo \\
 \hline
@@ -947,11 +967,11 @@ Control de calidad & ajuste sobre la red observada & consistencia interna & cons
 
 Tres diferencias merecen comentario porque no son de grado sino de naturaleza.
 
-La primera es de régimen de datos. El ejercicio de la OCDE dispone de cerca de cuarenta y siete observaciones por cada parámetro de $\Sigma$, mientras que aquí hay unas dos, ya que siete diferencias en dos aristas dan catorce ecuaciones para seis parámetros. Esa distancia no se cierra reuniendo más documentos, puesto que el panel está limitado por lo que CORFO publica, que son cifras anuales y agregadas sobre todos los intermediarios, según constata la Sección~\ref{c3:ausencia-w23}.
+La primera es de régimen de datos. El ejercicio de la OCDE dispone de cerca de cuarenta y siete observaciones por cada parámetro de $\Sigma$, mientras que aquí hay dos, ya que seis diferencias en dos aristas dan doce ecuaciones para seis parámetros. Esa distancia no se cierra reuniendo más documentos, puesto que el panel está limitado por lo que CORFO publica, que son cifras anuales y agregadas sobre todos los intermediarios, según constata la Sección~\ref{c3:ausencia-w23}.
 
 La segunda es de topología, y es la más consecuente. La red de comercio no tiene aristas prohibidas, de modo que el estimador recupera $\Sigma$ por completo. La red del programa sí las tiene y además es bipartita, por lo tanto su límite de identificación es estructural y permanece aunque el panel crezca, según cuantifica la Sección~\ref{c3:identificabilidad}. Venegas no enfrenta este problema, no porque su topología lo evite sino porque su ejercicio no estima nada.
 
-La tercera es de procedencia de los supuestos. Venegas fija sus parámetros de entrada por completo, mientras que este trabajo ancla tres tasas en fuentes oficiales y declara el resto como supuesto con su rango. No obstante, conviene no exagerar esa ventaja, ya que las entradas más determinantes del resultado siguen siendo estipuladas, a saber la matriz de covarianzas, la fricción de acceso y el cierre del par directo. Entonces la diferencia con la referencia es de grado en este punto y no de naturaleza, mientras que en las dos anteriores sí lo es.
+La tercera es de procedencia de los supuestos. Venegas fija sus parámetros de entrada por completo, mientras que este trabajo mide tres tasas y la fricción de acceso en fuentes oficiales y declara el resto como supuesto con su rango, según la Tabla~\ref{tab:rejilla-supuestos}. No obstante, conviene no exagerar esa ventaja, ya que dos de las entradas que más mueven el resultado siguen siendo estipuladas, que son la matriz de covarianzas y el cierre del par directo. Entonces la diferencia con la referencia es de grado en este punto y no de naturaleza, mientras que en las dos anteriores sí lo es.
 
 \subsection{Qué cambia al reemplazar los parámetros por datos}
 \label{c3:venegas-contraste}
@@ -971,17 +991,16 @@ trabajo.
         \toprule
         Parámetro o decisión & Tesis de referencia inmediata & Este trabajo \\
         \midrule
-        Dirección de uso del modelo & directa, de creencias hacia red & directa, igual que la fuente, una vez comprobado que la inversa no es practicable \\
-        Covarianza $\Sigma$ & matriz del Ejemplo~5, estipulada & estipulada en dos variantes; la red solo permitiría determinar $\Sigma_{13}$, y con el panel disponible no se estima \\
-        Retornos esperados $M$ & matriz estipulada & anclada en las tasas $r_w$ y $r_s$ medidas, según las Secciones~\ref{c3:supuesto-w23} y \ref{c3:cierre} \\
+        Dirección de uso del modelo & directa, de creencias hacia red & directa, igual que la fuente \\
+        Covarianza $\Sigma$ & matriz del Ejemplo~5, estipulada & estipulada en dos variantes, ya que la red solo permitiría determinar $\Sigma_{13}$ y con el panel disponible no se estima \\
+        Retornos esperados $M$ & matriz estipulada & tasas $r_w$ y $r_s$ medidas, ganancia $g$ estipulada y cierre del par directo, según la Ecuación~\eqref{eq:M-caso} \\
         Aversión al riesgo $\gamma_i$ & igual a uno en todo agente & igual a uno en todo agente \\
         Fricción de acceso $\lambda_A$ & exógena, barrida entre cero y $0,5$ & acotada por la adopción digital del tramo Micro, según la Sección~\ref{c3:supuesto-lambda} \\
-        Transparencia $\tau$ & exógena, barrida entre cero y $0,5$ & fija en cero en la corrida principal \\
-        Cuarto agente & entrante sintético, sustituto cercano del intermediario por construcción & no hay, ya que la especificación con banco se descartó \\
-        Restricción de acceso & estipulada sobre el par uno y tres & institucional, derivada de la operación de segundo piso \\
+        Transparencia $\tau$ & exógena, barrida entre cero y $0,5$ & fija en cero en la corrida principal, y se calcula el valor que compensaría la fricción de acceso \\
+        Restricción de acceso & estipulada sobre el par uno y tres & institucional, derivada de la operación de segundo piso, que impide el contrato entre CORFO y la MiPyME en la red Tradicional \\
         Unidad del tamaño de contrato & adimensional & adimensional, de modo que los resultados se reportan como porcentajes \\
         Control de calidad & consistencia interna del marco dual & consistencia interna y reproducción de las cifras de la fuente \\
-        Datos requeridos & ninguno & tasas de fuente oficial, mientras que el panel por operación se solicitó y no llegó \\
+        Datos requeridos & ninguno & tasas de fuente oficial, Cuentas Públicas, Informes Públicos del programa y reportes técnicos del repositorio de CORFO, mientras que el panel por operación se solicitó y no llegó \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -1010,16 +1029,16 @@ La subsección anterior resuelve la comparación con el trabajo que se continúa
         Agentes $n$ & 46, en una sola red & 3, los mismos en ambas redes \\
         Pares posibles & 1.035 & 3 \\
         Aristas admisibles & 1.035, solo se prohíbe el lazo propio & 2 en la red Tradicional y 3 en la Alternativa \\
-        Períodos & 50 trimestres entre 2010 y 2022 & 9 años entre 2016 y 2024 \\
-        Diferencias utilizables & 49 & 7 en la red Tradicional y 0 en ambas redes en conjunto \\
-        Celdas observadas & 50.715 de 50.715 & 17 de 27 \\
+        Períodos & 50 trimestres entre 2010 y 2022 & 8 años entre 2017 y 2024 \\
+        Diferencias utilizables & 49 & 6 en la red Tradicional y 0 en ambas redes en conjunto \\
+        Celdas observadas & 50.715 de 50.715 & 15 de 24 \\
         Entradas no nulas & 98,50 \% & no evaluable \\
         Parámetros de $\Sigma$ & 1.081 & 6 \\
-        Ecuaciones por parámetro & 46,9 & 2,3 \\
+        Ecuaciones por parámetro & 46,9 & 2,0 \\
         Rango de la información & completo & 3 de 6 en la red Tradicional y 6 de 6 en la Alternativa \\
         Identificación de $\Sigma$ & sí & parcial, solo la covarianza entre CORFO y la MiPyME \\
-        Peso de la arista & suma de los flujos en ambos sentidos & desembolso en un solo sentido \\
-        Medición & flujo comercial en una sola base & flujo y saldo anuales, en pesos de cada año \\
+        Peso de la arista & suma de los flujos en ambos sentidos & saldo adeudado, en un solo sentido \\
+        Medición & flujo comercial en una sola base & saldo anual, en pesos de cada año \\
         Obtención & descarga única desde un repositorio estadístico & un informe del programa por año \\
         \bottomrule
     \end{tabular}
@@ -1027,15 +1046,15 @@ La subsección anterior resuelve la comparación con el trabajo que se continúa
 
 De esa comparación se desprenden cuatro diferencias, y conviene distinguirlas porque no son todas igualmente reparables.
 
-\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. Con registros mensuales entre enero de 2016 y diciembre de 2024, que son los que CORFO levanta internamente según la Sección~\ref{c3:ausencia-w23}, el panel pasaría de nueve observaciones anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa. Esos registros se solicitaron y la solicitud no obtuvo respuesta, por lo tanto esta diferencia es reparable en principio aunque no lo fue en la práctica.
+\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. Con registros mensuales entre enero de 2016 y diciembre de 2024, que son los que CORFO levanta internamente según la Sección~\ref{c3:ausencia-w23}, el panel pasaría de ocho saldos anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa. Esos registros se solicitaron y la solicitud no obtuvo respuesta, por lo tanto esta diferencia es reparable en principio aunque no lo fue en la práctica.
 
 \paragraph{Diferencia de topología.} Es la decisiva y no se repara con más datos del mismo tipo. La red que entregan los registros de CORFO está formada por CORFO, por los intermediarios y por las MiPyMEs, y es bipartita, puesto que CORFO y las MiPyMEs quedan de un lado y los intermediarios del otro, sin ninguna arista dentro de cada lado, mientras que la red de la OCDE es prácticamente completa. En una red bipartita el residuo del estimador solo toca entradas de $\Sigma$ dentro de cada lado, de modo que ninguna cantidad de meses ni de intermediarios adicionales informa sobre el resto.
 
 Esa misma lectura explica cuál sería la vía de reparación, y es la que la Sección~\ref{c3:identificabilidad} cuantifica. Basta una arista que una a dos agentes del mismo lado para que la bipartición se rompa, y en esta topología hay exactamente una, a saber la que une a CORFO con la MiPyME. Agregarla lleva el rango de 3 a 6 sobre 6, y lo hace cualquiera sea el número de intermediarios. Es decir que la arista que repararía la identificación es la misma que el mandato de segundo piso prohíbe, de modo que el obstáculo de topología y el obstáculo institucional son el mismo obstáculo visto dos veces. El carácter bipartito de la red del programa es un aporte propio del presente trabajo y no una consecuencia enunciada en la fuente, dado que los resultados de identificación de dicho artículo se formulan para redes sin aristas prohibidas.
 
-\paragraph{Diferencia de homogeneidad de la medición.} El Supuesto~1 exige que la volatilidad de las creencias sea la misma en todas las aristas. En la red de la OCDE todas las aristas son comercio entre pares del mismo tipo, mientras que en el programa el tramo que va de CORFO hacia los intermediarios es administrado, porque las tasas las fija un comité y la asignación se hace por licitación, y por lo tanto no es un proceso de creencias de mercado. Este es el supuesto más frágil del traslado y debe declararse como tal.
+\paragraph{Diferencia en cómo cambian los contratos.} El Supuesto~1 pide que las creencias de retorno de todos los pares cambien de un periodo a otro de la misma forma, como si siguieran el mismo proceso al azar. En la red de la OCDE eso es razonable, ya que todas las aristas son comercio entre países. En el programa no lo es, puesto que el tramo entre CORFO y los intermediarios lo decide CORFO, que fija las tasas en un comité y asigna los fondos por licitación, mientras que el tramo entre los intermediarios y las MiPyMEs sí responde a decisiones de mercado. Por lo tanto los cambios del primer tramo no reflejan cambios de creencias como supone el método, y este es el supuesto más débil del traslado.
 
-\paragraph{Diferencia en la ruta de estimación.} El Teorema~5 y la Proposición~1 son rutas alternativas entre sí, según la Sección~\ref{c24:identificacion}, y el traslado usa la segunda. La cantidad $m$ del Teorema~5 cuenta muestras de retornos con que cada agente estima su propia covarianza, mientras que el largo del panel $W(t)$ es el insumo de la Proposición~1, que estima una $\Sigma$ común a partir de los incrementos de la red observada. El caso de la OCDE dispone de ambas, en tanto que el del programa solo admite la segunda, con siete diferencias anuales, según la Sección~\ref{c3:teorema5-aplicado}.
+\paragraph{Diferencia en la ruta de estimación.} El Teorema~5 y la Proposición~1 son rutas alternativas entre sí, según la Sección~\ref{c24:identificacion}, y el traslado usa la segunda. La cantidad $m$ del Teorema~5 cuenta muestras de retornos con que cada agente estima su propia covarianza, mientras que el largo del panel $W(t)$ es el insumo de la Proposición~1, que estima una $\Sigma$ común a partir de los incrementos de la red observada. El caso de la OCDE dispone de ambas, en tanto que el del programa solo admite la segunda, con seis diferencias anuales, según la Sección~\ref{c3:teorema5-aplicado}.
 
 
 \section{Limitaciones}

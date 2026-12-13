@@ -8,6 +8,16 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-12. Panel del programa medido como saldo al 31 de diciembre en la Figura 3.3
+  ([chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex#L583)), con los flujos
+  en la nueva Tabla `tab:panel-flujos`. Quedan 15 de 24 celdas y seis diferencias 2018–2024,
+  cifras actualizadas en 3.8.5, 3.8.6, 3.10.1, 3.12, el Capítulo 4 y el Capítulo 5.
+- 2026-12-12. Cambios aprobados en 3.10 a 3.12 de
+  [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex): explicación del residuo,
+  numeración CORFO (1), IFNB (2) y MiPyME (3), origen de la Tabla 3.7, matrices $M$ y $\Sigma$
+  como ecuaciones en la 3.11 (`eq:M-caso`, `eq:sigma-caso`), procedimiento con tres tareas,
+  filas de las Tablas 3.8 a 3.10 y párrafo "Diferencia en cómo cambian los contratos".
+  Definición de red bipartita en [chapter02.tex](docs/MemoriasTesis/Caballero/chapters/chapter02.tex#L369).
 - Parámetros de la corrida fijados en lo que el documento defiende, con tres
   consecuencias. (a) `r_s` pasa de 3–6 % derivado a 18,68 % y 31,63 % medidos del Informe
   Público CORFO 2020, lo que vuelve negativo el subsidio observado, vuelve positivo el
