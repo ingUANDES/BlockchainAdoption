@@ -154,7 +154,7 @@ Puesto que la fracción cambia de signo dentro del rango recorrido, corresponde 
 
 Dos lecturas se siguen de esos umbrales. La primera es que las dos variantes que este trabajo usa quedan holgadamente dentro de la región positiva, dado que la equicorrelada asigna $0{,}30$ a ese par y la de ciclo asigna $-0{,}20$, de modo que la conclusión del párrafo anterior se sostiene sobre los supuestos efectivamente adoptados. La segunda es que el extremo superior del rango admisible no queda dentro de esa región bajo ninguna de las dos variantes, por lo tanto la recuperación del valor central no puede enunciarse para todo el rango sino para covarianzas por debajo del umbral que la tabla entrega.
 
-Ese rango no es íntegramente admisible. La matriz por ciclo deja de ser definida positiva sobre $\Sigma_{\text{CORFO,MiPyME}} = 0{,}848$, mientras que las demás entradas permanecen fijas, de manera que el tramo entre ese valor y el extremo declarado de $0{,}90$ no corresponde a una matriz de covarianzas válida y queda fuera del barrido.
+Ese rango no es íntegramente admisible. La matriz por ciclo deja de ser definida positiva cuando la covarianza entre CORFO y la MiPyME supera $0{,}848$, mientras que las demás entradas permanecen fijas, de manera que el tramo entre ese valor y el extremo declarado de $0{,}90$ no corresponde a una matriz de covarianzas válida y queda fuera del barrido.
 
 Este resultado es el que conviene retener de toda la sección, por dos motivos. El primero es que recorre la única entrada de la matriz que la estructura de la red permitiría determinar con datos, según establece la Sección~\ref{c3:identificabilidad}, de modo que es la parte del resultado más cercana a poder contrastarse. No queda libre de supuestos, ya que las demás entradas siguen fijadas por cada variante, y la Tabla~\ref{tab:contrafactual-sigma} muestra que pesan, puesto que con $\Sigma_{\text{CORFO,MiPyME}} = 0{,}75$ la recuperación es de 8,0 por ciento con una variante y negativa con la otra. El segundo es que matiza la lectura de política del mecanismo de la fuente, puesto que sugiere que un canal alternativo con fricciones de acceso no compensa la prohibición precisamente allí donde la prohibición más cuesta.
 
@@ -223,7 +223,7 @@ La Tabla~\ref{tab:venegas-escenarios} recoge los seis escenarios con sus magnitu
     debería alcanzar, y se indica como no aplicable en los escenarios que la
     superan por contar con un agente adicional.}
     \label{tab:venegas-escenarios}
-    \begin{tabular}{p{5.2cm}cccc}
+    \begin{tabular}{L{5.2cm}cccc}
         \toprule
         Escenario & Utilidad & Mejora sobre & Brecha & Adopción de \\
          & total & el caso base & & la red A \\

@@ -8,6 +8,11 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-12. Errores de compilación en Overleaf corregidos. Se carga `\usetikzlibrary{babel}` para que
+  babel spanish no rompa las flechas de tikz en el Capítulo 2, y la nueva columna `L` alinea a la
+  izquierda el texto de las tablas ([preambulo.tex](docs/MemoriasTesis/Caballero/core/preambulo.tex)).
+  Tabla 3.7 sin espacios estirados y con su nota dentro de la tabla, y tres cajas desbordadas
+  corregidas en el Capítulo 4 y el Anexo A, donde además $w_i^*$ pasa a "tamaño total".
 - 2026-12-12. Panel del programa medido como saldo al 31 de diciembre en la Figura 3.3
   ([chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex#L583)), con los flujos
   en la nueva Tabla `tab:panel-flujos`. Quedan 15 de 24 celdas y seis diferencias 2018–2024,

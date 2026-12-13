@@ -202,7 +202,7 @@ la restricción opera como corresponde.
     ejecutar la implementación auditada, para los cuatro escenarios de
     referencia. Las magnitudes son adimensionales. Elaboración propia.}
     \label{tab:reproduccion-escenarios}
-    \begin{tabular}{p{4.6cm}cccc}
+    \begin{tabular}{L{4.6cm}cccc}
         \toprule
          & \multicolumn{2}{c}{Utilidad total} & \multicolumn{2}{c}{Volumen bilateral} \\
         \cmidrule(lr){2-3} \cmidrule(lr){4-5}
@@ -238,7 +238,7 @@ la fuente.
     fricción nulas. La adopción es la fracción del volumen bilateral que se canaliza
     por la red Alternativa. Elaboración propia.}
     \label{tab:reproduccion-dual}
-    \begin{tabular}{p{4.6cm}cccc}
+    \begin{tabular}{L{4.6cm}cccc}
         \toprule
          & \multicolumn{2}{c}{Utilidad total} & \multicolumn{2}{c}{Adopción de la red A} \\
         \cmidrule(lr){2-3} \cmidrule(lr){4-5}
@@ -755,12 +755,12 @@ La Tabla~\ref{tab:rejilla-supuestos} reúne los supuestos que la corrida recorre
 
 La rejilla recorre solo los valores que este capítulo defiende. Por eso el beneficio de transparencia $\tau$ queda fijo en cero, ya que con un valor positivo la fracción recuperada deja de tener una lectura clara, según documenta la Sección~\ref{c4:prediccion-contrafactual}, y la fricción de acceso se mueve solo dentro del rango que acota la Sección~\ref{c3:supuesto-lambda}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \caption[Rejilla de supuestos de la corrida]{Supuestos que recorre la corrida del Capítulo~\ref{c4}, con sus valores, su procedencia y la vía por la que entran al modelo. Las tasas se expresan en términos anuales. Elaboración propia a partir del módulo de parámetros versionado junto con este trabajo (\texttt{caballero\_caso\_chileno.py}).}
 \label{tab:rejilla-supuestos}
-\begin{tabular}{p{3.0cm}p{2.7cm}p{1.9cm}p{5.0cm}}
+\begin{tabular}{L{3.0cm}L{2.7cm}L{1.9cm}L{5.0cm}}
 \hline
 Supuesto & Valores & Procedencia & Entrada al modelo \\
 \hline
@@ -772,13 +772,8 @@ Beneficio de transparencia $\tau$ & $0$, fijo & estipulado & Se sumaría a las c
 Fricción de acceso $\lambda_A$ & $0{,}128$, $0{,}2655$ y $0{,}403$, tramo Micro & medido$^{*}$ & Penaliza el tamaño de los contratos en la red Alternativa \\
 Matriz $\Sigma$ & equicorrelada y de ciclo & estipulado & Riesgo percibido de cada par de agentes \\
 \hline
+\multicolumn{4}{L{13.8cm}}{\footnotesize $^{*}$ Los dos extremos son proporciones medidas en la ELE-5. Usarlas como valor de $\lambda_A$ sin multiplicarlas por ningún factor es una convención de este trabajo, según la Sección~\ref{c3:supuesto-lambda}.} \\
 \end{tabular}
-
-    \vspace{0.4em}
-    \parbox{\linewidth}{\footnotesize $^{*}$ Los dos extremos son proporciones
-    medidas en la ELE-5. Usarlas como valor de $\lambda_A$ sin multiplicarlas por
-    ningún factor es una convención de este trabajo, según la
-    Sección~\ref{c3:supuesto-lambda}.}
 \end{table}
 
 Tres supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con dos versiones, de modo que la rejilla tiene $2^{3}\times 3\times 2 = 48$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-contrafactual}. Las 48 resultan admisibles, dado que el margen del intermediario es positivo en todo el rectángulo según establece la Sección~\ref{c3:supuesto-w23}. No hay que confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
@@ -951,7 +946,7 @@ El método descrito hasta aquí desciende de dos ejercicios previos y conviene d
 \small
 \caption[Comparación metodológica con las dos referencias]{Contraste metodológico entre la aplicación empírica de \citeA{jalan_incentive-aware_2024}, el ejercicio numérico de \citeA{venegas_dual_network_2024} y el método de este trabajo. Elaboración propia.}
 \label{tab:comparacion-metodo}
-\begin{tabular}{p{3.0cm}p{3.4cm}p{3.0cm}p{3.7cm}}
+\begin{tabular}{L{3.0cm}L{3.4cm}L{3.0cm}L{3.7cm}}
 \hline
 Dimensión & Jalan sobre la OCDE & Venegas & Este trabajo \\
 \hline
@@ -987,7 +982,7 @@ trabajo.
     trabajo]{Tratamiento de cada parámetro y de cada decisión de diseño en
     \citeA{venegas_dual_network_2024} y en el presente trabajo.}
     \label{tab:comparacion-venegas}
-    \begin{tabular}{p{3.2cm}p{4.4cm}p{5.6cm}}
+    \begin{tabular}{L{3.2cm}L{4.4cm}L{5.6cm}}
         \toprule
         Parámetro o decisión & Tesis de referencia inmediata & Este trabajo \\
         \midrule
@@ -1022,7 +1017,7 @@ La subsección anterior resuelve la comparación con el trabajo que se continúa
     el ejercicio empírico de \citeA{jalan_incentive-aware_2024} y el panel
     levantado para el programa Crédito Corfo Mipyme.}
     \label{tab:comparacion-ocde-corfo}
-    \begin{tabular}{p{3.2cm}p{4.6cm}p{5.4cm}}
+    \begin{tabular}{L{3.2cm}L{4.6cm}L{5.4cm}}
         \toprule
         Dimensión & Caso OCDE & Crédito Corfo Mipyme \\
         \midrule
