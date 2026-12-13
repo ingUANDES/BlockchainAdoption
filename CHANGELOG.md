@@ -24,6 +24,10 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-12. Panel de la Figura 3.3 completado con los Informes Públicos del programa 2018-2024:
+  17 de 27 celdas, siete diferencias utilizables en la red Tradicional, y tabla nueva de saldos
+  (`tab:panel-saldos`). La conclusión de identificabilidad no cambia (rango 3 de 6). Ver
+  [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 - 2026-12-12. `r_s` pasa del Informe Público CORFO 2020 al de 2021 (18,36 % y 28,34 %), para
   que las dos tasas del modelo sean del mismo año que `r_w`. Costo del mandato y recuperación no
   cambian; sí el margen del intermediario (13,63 a 24,11 pp), el subsidio `s` (−4,33 a
