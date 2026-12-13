@@ -82,9 +82,9 @@ VERIFICADO, con fuente en el capítulo 3
   r_w   tasa mayorista CORFO hacia IFNB, 4,23 a 4,73 por ciento anual.
   r_m   tasa de mercado que enfrenta la MiPyME, 12,68 a 14,03 por ciento anual,
         mediana ponderada por factor de expansion de Micro y Pequena 1.
-  r_s   tasa que el IFNB cobra a la MiPyME, 18,68 a 31,63 por ciento anual,
+  r_s   tasa que el IFNB cobra a la MiPyME, 18,36 a 28,34 por ciento anual,
         promedio ponderado por monto de las tasas que publica el Informe
-        Público CORFO 2020. Ver ``R_S``, y ``DERIVACION_R_S_DESCARTADA`` para
+        Público CORFO del año 2021. Ver ``R_S``, y ``DERIVACION_R_S_DESCARTADA`` para
         la derivación indirecta que este valor reemplaza.
   gamma aversión al riesgo igual a uno para todos, por alcance del capítulo 1.
 
@@ -133,17 +133,23 @@ R_W = (0.0423, 0.0473)      # mayorista CORFO -> IFNB        [DIPRES, verificado
 #: ponderada y el tratamiento de los 44 casos de periodicidad ambigua.
 R_M = (0.126825, 0.140286)
 
-#: Tasa que el IFNB cobra a la MiPyME bajo el programa. Es la ÚNICA de las tres
-#: tasas que proviene de una fuente que la reporta directamente, a saber el
-#: Informe Público CORFO 2020, que publica la tasa cobrada por intermediario.
+#: Tasa que el IFNB cobra a la MiPyME bajo el programa, del Informe Público
+#: Crédito CORFO Mipyme del año 2021, que publica la tasa de interés cobrada por
+#: cada intermediario (p. 11, crédito en pesos) y el monto colocado (p. 10).
+#: Es del mismo año que r_w, la tasa vigente en 2021 según DIPRES (12-dic-2026).
 #: Los dos extremos son las dos agregaciones posibles de esa misma tabla,
 #: ambas ponderadas por monto colocado.
 #:
-#:   18,68 %  los cuatro IFNB no microfinancieros. Son el 14 por ciento del
-#:            monto colocado del programa.
-#:   31,63 %  los siete intermediarios con tasa publicada, que agregan a los
-#:            anteriores los microfinancieros, cuyas operaciones son de monto
-#:            mucho menor y tasa mucho más alta.
+#:   18,36 %  los seis IFNB no microfinancieros (Incofin, Primus Capital, Nuevo
+#:            Capital, Autofin, Global Soluciones Financieras y Logros). Son el
+#:            25 por ciento del monto colocado en crédito.
+#:   28,34 %  los nueve intermediarios con tasa publicada, que agregan a los
+#:            anteriores los tres microfinancieros, cuyas operaciones son de
+#:            monto mucho menor y tasa mucho más alta.
+#:
+#: Antes del 12-dic-2026 se usaba el Informe Público 2020, que daba 18,68 % y
+#: 31,63 % con el mismo método. Las cifras de resultados no cambian, por la
+#: invariancia a las tasas (test_el_costo_no_depende_de_las_tasas).
 #:
 #: Se adoptan ambos extremos como intervalo y no un punto, dado que la distancia
 #: entre las dos agregaciones no es error de medición sino composición de
@@ -152,13 +158,13 @@ R_M = (0.126825, 0.140286)
 #:
 #: CONSECUENCIA QUE HAY QUE DECLARAR. Con estos valores r_s > r_m en todo el
 #: rectángulo, de modo que el subsidio observado ``subsidio(r_s, r_m)`` es
-#: NEGATIVO, entre -6,0 y -18,9 puntos porcentuales. El programa no abarata el
+#: NEGATIVO, entre -4,3 y -15,7 puntos porcentuales. El programa no abarata el
 #: crédito respecto de la mediana de mercado de la ELE-7. Eso no lo invalida,
 #: pero sí fija cuál es la opción externa pertinente: la MiPyME del programa es
 #: una empresa racionada, que no accede al crédito de la mediana, por lo tanto
 #: su alternativa no es financiarse a r_m sino no financiarse. Ver
 #: ``construir_M`` para cómo entra esto en la columna de la MiPyME.
-R_S = (0.186757, 0.3163)
+R_S = (0.18360, 0.28339)
 
 DESCUENTO_PP = (0.07, 0.10)   # puntos bajo el benchmark, según DIPRES
 

@@ -67,11 +67,14 @@ Monto de préstamos de CORFO a los IFNB ($W_{12}$) para 2019, 2020 y 2024, y
 cifra de colocaciones del programa antecesor Microcrédito para 2016 \\
 DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 & Público &
 Tasa de interés mayorista CORFO$\to$IFNB ($r_w$), de 4,23\% a 4,73\% anual \\
-Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
+Informe Público 2021 del programa Crédito Corfo Mipyme & Público &
 Tasa que cada intermediario cobra a la empresa beneficiaria, de la que salen las
-dos agregaciones ponderadas por monto que fijan $r_s$, a saber 18,68\% con los
-cuatro intermediarios no microfinancieros y 31,63\% con los siete que publican
+dos agregaciones ponderadas por monto que fijan $r_s$, a saber 18,36\% con los
+seis intermediarios no microfinancieros y 28,34\% con los nueve que publican
 tasa \\
+Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
+Composición del monto colocado por tamaño de empresa en 2019 y 2020, y ajustes
+transitorios por la pandemia \\
 DIPRES, ficha de Monitoreo 2021 del programa & Público &
 Spread de la tasa a cliente final respecto del benchmark de mercado ACHEF/EFA.
 Sustentaba la derivación indirecta de $r_s$ que la Sección~\ref{c3:supuesto-w23}
@@ -308,13 +311,13 @@ Antes de leer las cifras que siguen conviene tener presente la Sección~\ref{c3:
 
 Bajo esa especificación el barrido recorre 192 combinaciones de los intervalos declarados, puesto que la creencia de retorno del banco agrega una dimensión que la partición de tres agentes no tiene. De ellas resultan admisibles 180. Lo que aquí descarta combinaciones no es el margen del intermediario, que es positivo en todas, sino la posición negativa en la arista de la red Alternativa, que impide leer la cuota como uso del canal.
 
-La cuota de la red Alternativa tiene mediana de 28,3 por ciento con la matriz equicorrelada y de 22,2 por ciento con la de ciclo, con rangos intercuartiles de 23,1 a 32,1 y de 16,4 a 27,3 puntos respectivamente, y un rango completo que va de 6,9 a 38,5 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
+La cuota de la red Alternativa tiene mediana de 27,2 por ciento con la matriz equicorrelada y de 20,6 por ciento con la de ciclo, con rangos intercuartiles de 22,6 a 31,2 y de 14,2 a 25,7 puntos respectivamente, y un rango completo que va de 6,3 a 37,8 por ciento. Reportar un valor puntual sería engañoso, porque varios supuestos entran como intervalo y no como cifra, de modo que el resultado defendible es que esa especificación predice una participación minoritaria del canal bancario, del orden de un quinto a un tercio de la actividad. La Figura~\ref{fig:escenarios-admisibles} muestra la dispersión completa, que es lo que una cifra puntual escondería.
 
 \input{fig_escenarios_admisibles}
 
 Dos parámetros mueven esa predicción, y sus barridos no tienen la misma amplitud, puesto que el beneficio de transparencia recorre el intervalo de cero a 0,20 mientras que la fricción de acceso recorre el de cero a cinco. Dentro de sus respectivos rangos, el primero mueve la cuota 29,0 puntos porcentuales con la matriz equicorrelada y 45,7 con la de ciclo, mientras que el segundo la mueve 27,9 y 23,9 puntos. El enunciado correcto no es que un parámetro sea más elástico que el otro, sino que dentro del rango que cada uno recorre ambos tienen efectos del mismo orden con la matriz equicorrelada, mientras que con la de ciclo el beneficio de transparencia domina. Llevar la cuota de la red Alternativa por sobre la mitad exige un beneficio del orden de diez puntos de tasa, magnitud comparable al margen de intermediación completo que la Sección~\ref{c3:supuesto-w23} establece, lo que constituye en sí mismo un hallazgo sobre cuán exigente resulta esa predicción.
 
-Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 28,3 por ciento.
+Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar también un escenario concreto para que los tamaños de contrato y los precios queden a la vista. La Tabla~\ref{tab:escenario-mediano} recoge el escenario admisible cuya cuota coincide con la mediana de la matriz equicorrelada, que es 27,2 por ciento.
 
 \begin{table}[H]
     \centering
@@ -329,9 +332,9 @@ Las cifras anteriores son agregados sobre la grilla, de modo que conviene fijar 
         \toprule
         Arista & Tamaño de contrato & Precio \\
         \midrule
-        CORFO--IFNB & $-$0,0097 & 0,0247 \\
-        IFNB--MiPyME & 0,0837 & 0,1484 \\
-        MiPyME--Banco & 0,0370 & 0,0923 \\
+        CORFO--IFNB & $-$0,0087 & 0,0265 \\
+        IFNB--MiPyME & 0,0752 & 0,1333 \\
+        MiPyME--Banco & 0,0314 & 0,0741 \\
         \bottomrule
     \end{tabular}
 \end{table}

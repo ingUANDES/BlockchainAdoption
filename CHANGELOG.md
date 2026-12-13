@@ -24,6 +24,12 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-12. `r_s` pasa del Informe Público CORFO 2020 al de 2021 (18,36 % y 28,34 %), para
+  que las dos tasas del modelo sean del mismo año que `r_w`. Costo del mandato y recuperación no
+  cambian; sí el margen del intermediario (13,63 a 24,11 pp), el subsidio `s` (−4,33 a
+  −15,66 pp), el τ de compensación y la especificación con banco (medianas 27,2 % y 20,6 %).
+  Ver [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y
+  [`caballero_caso_chileno.py`](code/caballero/caballero_caso_chileno.py).
 - 2026-12-12. Correcciones del autor al capítulo 3 hasta la 3.9.5 (T-35). Introducción, 3.1,
   3.2 y 3.3.3 reescritas, repetición del argumento de la red sacada de la 3.3.2, la 3.4.2 y la
   3.6.3, ELE-7, ELE-5 y DIPRES presentadas en su primer uso, citas textuales con página en

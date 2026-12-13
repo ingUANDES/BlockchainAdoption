@@ -243,7 +243,7 @@ def _rejilla(filas, SIG):
     print(f"  Combinaciones evaluadas .......................... {len(df)}")
     print(f"  Admisibles, margen del IFNB positivo ............. {len(adm)}")
     print("  El margen del IFNB es ahora positivo en toda la rejilla, puesto que")
-    print("  r_s se mide directamente y supera a r_w por entre 14,0 y 27,4 puntos.")
+    print("  r_s se mide directamente y supera a r_w por entre 13,6 y 24,1 puntos.")
     print("  La versión anterior descartaba la mitad de las combinaciones, que es")
     print("  lo que ocurría al derivar r_s de un descuento contra otro mercado.")
 

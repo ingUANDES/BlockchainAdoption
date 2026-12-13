@@ -130,7 +130,7 @@ def main():
     bloque("2. Primitivos y región admisible")
     print(f"  r_w = {cc.R_W}   mayorista CORFO->IFNB        [verificado, DIPRES]")
     print(f"  r_m = {cc.R_M}   mercado Banco->MiPyME        [verificado, ELE-7]")
-    print(f"  r_s = {cc.R_S}   IFNB->MiPyME   [Informe Público CORFO 2020]")
+    print(f"  r_s = {cc.R_S}   IFNB->MiPyME   [Informe Público CORFO 2021]")
     print(f"        {tuple(round(x, 4) for x in cc.r_s_derivado())}   "
           f"ruta DESCARTADA, mediana agrupada menos 7-10 pp")
     print("  La ruta anterior inferia r_s desde un descuento contra un benchmark de")
