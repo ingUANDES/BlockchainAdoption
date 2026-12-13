@@ -349,7 +349,7 @@ Grande     & Más de 100.000                   & Gran empresa \\
 \end{tabular}
 \end{table}
 
-La Ley N.º 20.416 divide a la MiPyME en tres tamaños según sus ventas anuales, a saber microempresa hasta 2.400 UF, pequeña empresa desde 2.400 hasta 25.000 UF y mediana empresa desde 25.000 hasta 100.000 UF. La ELE-7 sigue esos mismos cortes, al igual que la Quinta Encuesta Longitudinal de Empresas, en adelante ELE-5, que es la versión anterior de la misma encuesta y que este trabajo usa en la Sección~\ref{c3:supuesto-lambda}. Ambas encuestas difieren de la ley en dos puntos. El primero es que dividen a la pequeña empresa en dos tramos, con un corte en 5.000 UF. El segundo es que no encuestan a las empresas de menos ventas, ya que su tramo Micro parte en 800 UF en la ELE-7 \cite[p.~12]{ele7_metodologia_2024} y en 500 UF en la ELE-5 \cite[p.~21]{ele5_tic_2019}.
+La Ley N.º 20.416 divide a la MiPyME en tres tamaños según sus ventas anuales, a saber microempresa hasta 2.400 UF, pequeña empresa desde 2.400 hasta 25.000 UF y mediana empresa desde 25.000 hasta 100.000 UF. La ELE-7 sigue esos mismos cortes, al igual que la Quinta Encuesta Longitudinal de Empresas, en adelante ELE-5, que es la versión anterior de la misma encuesta y que este trabajo usa en la Sección~\ref{c3:supuesto-lambda}. Ambas encuestas difieren de la ley en dos puntos. El primero es que dividen a la pequeña empresa en dos tramos, con un corte en 5.000 UF. El segundo es que no encuestan a las empresas de menos ventas, ya que en ambas el tramo Micro parte en 800 UF, salvo para las microempresas que siguen en la encuesta desde una versión anterior, para las que parte en 500 UF \cite[p.~12]{ele7_metodologia_2024}\cite[pp.~20--21]{ele5_tic_2019}.
 
 \subsection{Estructura de las dos redes}
 \label{c3:estructura}
@@ -630,11 +630,12 @@ Los tres problemas de comparabilidad que este levantamiento dejó al descubierto
 El levantamiento descrito en la Sección~\ref{c3:levantamiento-fuentes} dejó al descubierto tres problemas que afectan la comparabilidad de las cifras entre sí.
 
 \begin{enumerate}
-    \item Ambigüedad entre flujo y saldo. Las Cuentas Públicas reportan
-    desembolsos, mientras que la serie bancaria más cercana de la Comisión para el Mercado Financiero (CMF) reporta
-    saldos de cartera vigente, y el modelo trata la arista como una posición
-    única, por lo que mezclar ambas naturalezas entre aristas rompe la
-    comparabilidad.
+    \item Flujo contra saldo. El modelo trata cada arista como el tamaño de un
+    contrato vigente, es decir como un saldo. Las Cuentas Públicas, en cambio,
+    reportan lo que se colocó durante el año, es decir un flujo, y en la arista
+    entre el intermediario y la MiPyME esa cifra mezcla créditos nuevos con
+    créditos renovados. Por lo tanto las cifras del panel no miden exactamente lo
+    que el modelo llama tamaño de contrato.
     \item Períodos parciales. La cifra de 2018 cubre entre enero y noviembre, y
     la de 2021 también, de manera que ninguna de las dos es comparable con un año
     completo sin un ajuste declarado.
@@ -723,7 +724,7 @@ y los resultados se reportan además en los dos extremos.
 
 La ELE-7 apunta en la misma dirección. Según su informe de resultados, a las MiPyMEs que piden crédito se lo rechazan en el 15\% de los casos, y a las empresas grandes en el 3\% \cite[pp.~11--12]{ele7_informe_2024}. Es decir que las empresas más pequeñas enfrentan más barreras para acceder al crédito, lo que es consistente con una fricción mayor para la MiPyME.
 
-Hay dos precisiones sobre cómo se usan estas cifras. La primera es que cada porcentaje se usa tal cual como valor de $\lambda_A$, de modo que el 12,8\% pasa a ser $\lambda_A = 0{,}128$ sin multiplicarlo ni ajustarlo. \citeA{venegas_dual_network_2024} hace lo mismo con su fricción de referencia, que fija en 0,15 sin sacarla de ningún dato. Como esa no es la única forma posible de pasar de un porcentaje al parámetro, los resultados se reportan para todo el rango y no solo para el valor central. La segunda precisión es que el boletín no dice si el 40,3\% está calculado sobre todas las microempresas o solo sobre las que usan internet. Si fuera solo sobre las que usan internet, la fracción de todas las microempresas que no hace trámites financieros en línea sería mayor. El 87,2\% de las microempresas usa internet y, de ellas, el 59,7\% sí hace esos trámites, de modo que la fracción sería $1 - 0{,}872 \times 0{,}597 = 0{,}479$, y el extremo superior del rango quedaría algo corto.
+Hay dos precisiones sobre cómo se usan estas cifras. La primera es que cada porcentaje se usa tal cual como valor de $\lambda_A$, de modo que el 12,8\% pasa a ser $\lambda_A = 0{,}128$ sin multiplicarlo ni ajustarlo. \citeA{venegas_dual_network_2024} hace lo mismo con su fricción de referencia, que fija en 0,15 sin sacarla de ningún dato. Como esa no es la única forma posible de pasar de un porcentaje al parámetro, los resultados se reportan para todo el rango y no solo para el valor central. La segunda precisión es que el 40,3\% se calcula sobre las microempresas que usan internet y no sobre todas, ya que la tabla del boletín recoge las actividades de las empresas conectadas \cite[p.~9]{ele5_tic_2019}, y así se reproduce en los microdatos de la encuesta \cite{ele5_microdatos_2019}. Sobre todas las microempresas, la fracción que no hace trámites financieros por internet es de 48,0\%. Este trabajo usa la cifra que el boletín publica, de modo que el extremo superior del rango podría ser algo mayor.
 
 \subsection{Los supuestos que hubo que agregar y sus límites}
 \label{c3:supuestos-modulo}

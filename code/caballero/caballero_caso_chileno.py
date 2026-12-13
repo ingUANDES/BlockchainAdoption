@@ -534,8 +534,9 @@ LAMBDA_A_RANGO = (0.128, 0.403)
 #: Las mismas dos cotas para cada tramo, de la misma tabla del boletín, a saber
 #: la fracción sin acceso a internet y la que no realiza trámites en
 #: instituciones financieras por esa vía. Se usan sólo como sensibilidad
-#: (tarea T-24). Sin verificar si el denominador de la segunda es el total de
-#: empresas o sólo las conectadas, ya que el boletín no lo dice.
+#: (tarea T-24). El denominador de la segunda son las empresas que usan
+#: internet, verificado en los microdatos de la ELE-5 el 12-dic-2026 (40,4 % en
+#: Micro); sobre todas las microempresas sería 48,0 %.
 LAMBDA_A_POR_TRAMO = {
     "Micro":   (0.128, 0.403),
     "Pequeña": (0.042, 0.266),
