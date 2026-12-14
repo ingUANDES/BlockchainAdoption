@@ -8,18 +8,10 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
-- 2026-12-14. Identificabilidad con la normalización de la traza (observación A1, aceptada solo en
-  parte): la fila de la traza sube el rango formal de 3 a 4, pero lo hace fijando la dirección del
-  núcleo $\operatorname{diag}(1,-1,1)$, que anula el residuo con cualquier dato; con $\Sigma$
-  semidefinida positiva el estimador deja la varianza del intermediario en cero en todas las
-  submuestras. Las varianzas siguen sin identificarse. Funciones `nucleo` y
-  `direccion_de_traza_en_el_nucleo` en
-  [caballero_identificabilidad.py](code/caballero/caballero_identificabilidad.py), `via_b_traza_uno`
-  en [caballero_calibracion_sigma.py](code/caballero/caballero_calibracion_sigma.py) y prueba en
-  [test_caballero_calibracion_sigma.py](code/caballero/test_caballero_calibracion_sigma.py). Criterio
-  de identificación y razonamiento corregidos en la Sección `c3:identificabilidad` y la vía de los
-  contratos de [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex), y nota en la
-  tabla `tab:entradas-sigma` del [anexo A](docs/MemoriasTesis/Caballero/attachments/anexo_a.tex).
+- 2026-12-14. Observación A1 (identificabilidad con la traza): se mantiene la conclusión de que las
+  varianzas no se identifican; solo se corrige el criterio de identificación y la razón de por
+  qué la traza no cierra la brecha, en la Sección `c3:identificabilidad` de
+  [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 - 2026-12-14. El 50 % del costo del mandato como identidad del cierre (observación C1): derivación
   en forma cerrada con $\Sigma = \sigma^2 I$ (ecuaciones `eq:costo-cerrado` y `eq:costo-mitad`) al
   inicio del 4.1.1 de [chapter04.tex](docs/MemoriasTesis/Caballero/chapters/chapter04.tex), la

@@ -307,39 +307,3 @@ def main():
 if __name__ == "__main__":
     serie_corfo().to_csv(CSV_CORFO)
     sys.exit(0 if main() else 0)
-
-
-# ================================ vía B sin imponer varianzas iguales (A1)
-def via_b_traza_uno(idx=None, n_inicios=40, semilla=0):
-    """Estimador de la Proposición 1 con traza uno y Sigma semidefinida
-    positiva, sin imponer varianzas iguales, en la cadena de tres agentes.
-
-    Incógnitas $(\\Sigma_{11}, \\Sigma_{22}, \\Sigma_{33}, \\Sigma_{13})$;
-    $\\Sigma_{12}$ y $\\Sigma_{23}$ no entran al residuo y se fijan en cero, que
-    es el valor que más holgura deja a la restricción semidefinida. Existe para
-    mostrar que la normalización de la traza no identifica las varianzas: la
-    dirección $\\operatorname{diag}(1,-1,1)$ anula el residuo con cualquier
-    dato, de modo que el estimador empuja la varianza del intermediario al
-    borde, $\\Sigma_{22} = 0$, en vez de estimarla.
-    """
-    from scipy.optimize import minimize
-    a, b = np.diff(W12), np.diff(W23)
-    if idx is not None:
-        a, b = a[list(idx)], b[list(idx)]
-    A = np.vstack([np.column_stack([a, a, 0 * a, b]),
-                   np.column_stack([0 * b, b, b, a])])
-    obj = lambda x: float(np.sum((A @ x) ** 2))
-    cons = [{"type": "eq", "fun": lambda x: x[0] + x[1] + x[2] - 1},
-            {"type": "ineq", "fun": lambda x: x[0]},
-            {"type": "ineq", "fun": lambda x: x[1]},
-            {"type": "ineq", "fun": lambda x: x[2]},
-            {"type": "ineq", "fun": lambda x: x[0] * x[2] - x[3] ** 2}]
-    mejor = None
-    for s in np.random.default_rng(semilla).dirichlet([1, 1, 1], n_inicios):
-        r = minimize(obj, np.r_[s, 0.0], constraints=cons, method="SLSQP",
-                     options={"ftol": 1e-14, "maxiter": 500})
-        if r.success and (mejor is None or r.fun < mejor.fun):
-            mejor = r
-    S11, S22, S33, S13 = mejor.x
-    return dict(S11=S11, S22=S22, S33=S33, S13=S13,
-                rho13=S13 / np.sqrt(S11 * S33))
