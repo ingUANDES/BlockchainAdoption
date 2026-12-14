@@ -244,9 +244,10 @@ la fuente.
         Escenario & publicada & reproducida & publicada & reproducida \\
         \midrule
         Dual simétrico, tres agentes & 1,434 & 1,4339 & 50,0~\% & 50,0~\% \\
-        Dual con restricción, tres agentes & 1,434 & 1,4339 & 72,4~\% & 81,6~\% \\
-        Dual con restricción, cuatro agentes & 1,741 & 1,7417 & 47,9~\% & 75,0~\% \\
+        Dual con restricción, tres agentes & 1,434 & 1,4339 & 72,4~\% & 81,6~\%$^{*}$ \\
+        Dual con restricción, cuatro agentes & 1,741 & 1,7417 & 47,9~\% & 75,0~\%$^{*}$ \\
         \bottomrule
+        \multicolumn{5}{L{11cm}}{\footnotesize $^{*}$ Reparto obtenido con la condición de primer orden de la fuente, que cobra el riesgo por separado en cada red. Con el riesgo cobrado sobre el tamaño total, que es la contabilidad que reproduce las utilidades, el reparto con transparencia y fricción nulas queda indeterminado, según el Anexo~\ref{anexo:dual-contabilidades}.} \\
     \end{tabular}
 \end{table}
 
@@ -289,9 +290,15 @@ mismo precio en ambas redes, y eso no se puede cumplir con el contrato prohibido
 que en la red Tradicional no existe y por lo tanto no tiene precio. Ninguno de
 los dos puntos cambia las cifras de bienestar publicadas, aunque impiden usar las
 de reparto como referencia. Este trabajo calcula el riesgo sobre el tamaño total,
-que es la forma que reproduce las utilidades de la fuente. Como en este trabajo
-la fricción de acceso es positiva, es ella la que determina el reparto, de modo
-que el problema no afecta las cifras del Capítulo~\ref{c4}.
+que es la forma que reproduce las utilidades de la fuente, y lo hace tanto en el
+bienestar como en la condición de primer orden que fija el reparto. Con esa
+contabilidad el término de riesgo no depende del reparto, de modo que el
+problema del agente se reduce a $H_i = \lambda_A I$ y es la fricción de acceso
+la que determina el reparto. Como en el caso chileno la fricción es positiva, el
+problema de indeterminación no afecta las cifras del Capítulo~\ref{c4}. Las
+cifras de reparto de la Tabla~\ref{tab:reproduccion-dual} marcadas con asterisco
+se obtienen, en cambio, con la condición de primer orden de la fuente, y se
+conservan solo para mostrar que ni siquiera con ella se reproducen las publicadas.
 
 
 \section{Caso de aplicación. El programa Crédito Corfo Mipyme}
@@ -723,7 +730,7 @@ Hay además un antecedente histórico que muestra que ese costo no es cero. Hast
 
 Conviene sin embargo precisar qué sobrevive a esa objeción, ya que no la invalida por completo. La pérdida de 1990 ocurrió en un entorno sin supervisión bancaria sobre CORFO y sin la infraestructura de información que la red Alternativa postula, de manera que no mide el costo de originar crédito hoy con historial de pago verificable. Lo que sí establece es que ese costo no es cero y que una parte de él, la que corresponde al riesgo y no a la información, permanece aunque la infraestructura exista. Por esa razón el Capítulo~\ref{c4} reporta la recuperación recorriendo la fricción de acceso en lugar de fijarla, puesto que ese barrido es el único instrumento con que el modelo puede representar un costo que no observa.
 
-Un cierre alternativo, en que CORFO presta directo a la tasa $r_s$ que hoy cobra el intermediario, queda implementado para que la comparación sea reproducible. Con los parámetros medidos entrega exactamente las mismas cifras que el cierre adoptado, a saber 50,0 por ciento de costo del mandato y 68,3 por ciento de recuperación con la identidad, y las mismas cifras con las dos matrices de sensibilidad, lo que es consecuencia de la invariancia que la Sección~\ref{c4:prediccion-contrafactual} documenta. Entonces la elección entre ambos cierres no decide el resultado, mientras que el supuesto de costo de originación nulo sí lo hace.
+Un cierre alternativo, en que CORFO presta directo a la tasa $r_s$ que hoy cobra el intermediario, queda implementado para que la comparación sea reproducible. Con los parámetros medidos entrega exactamente las mismas cifras que el cierre adoptado, a saber 50,0 por ciento de costo del mandato y 73,5 por ciento de recuperación con la identidad, y las mismas cifras con las dos matrices de sensibilidad, lo que es consecuencia de la invariancia que la Sección~\ref{c4:prediccion-contrafactual} documenta. Entonces la elección entre ambos cierres no decide el resultado, mientras que el supuesto de costo de originación nulo sí lo hace.
 
 \subsection[Supuesto para la fricción de acceso lambda A]{Supuesto para la fricción de acceso $\lambda_A$}
 \label{c3:supuesto-lambda}

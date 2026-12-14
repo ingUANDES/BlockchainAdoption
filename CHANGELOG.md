@@ -8,6 +8,19 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. Corregido el reparto entre redes (observaciones A2 y A3 de la revisión de
+  diciembre): `resolver_acoplamiento` reparte ahora con el riesgo cobrado sobre el tamaño total,
+  la misma contabilidad con que se mide el bienestar, y la versión anterior queda como
+  `resolver_acoplamiento_riesgo_separado`, solo para el diagnóstico de la fuente
+  ([caballero_dual.py](code/caballero/caballero_dual.py)). Con eso solo migra el contrato
+  prohibido y la recuperación central pasa de 68,3 a 73,5 % (87,2 y 59,7 % en los extremos del
+  tramo Micro); la fricción de equilibrio pasa a 1,000 con la identidad. Regenerados
+  [caballero_contrafactual_resultados.csv](code/caballero/caballero_contrafactual_resultados.csv)
+  y las figuras TikZ; pruebas actualizadas en
+  [test_caballero_contrafactual.py](code/caballero/test_caballero_contrafactual.py) y
+  [test_caballero_dual.py](code/caballero/test_caballero_dual.py). Cifras y explicación del
+  reparto actualizadas en el resumen y los capítulos 3, 4 y 5; la columna de adopción de la
+  tabla `tab:sensibilidad-sigma13` se retira y la de `tab:reproduccion-dual` declara su criterio.
 - 2026-12-14. La Sección 2.4.11 enumera ahora las cinco limitaciones que Venegas declara en su
   capítulo 5, y el Alcance y el 3.2 quedan alineados con eso y con la calibración de $\Sigma$
   ([chapter01.tex](docs/MemoriasTesis/Caballero/chapters/chapter01.tex),

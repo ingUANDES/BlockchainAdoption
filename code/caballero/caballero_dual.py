@@ -194,7 +194,36 @@ def tolerancia_simetria(W_star):
 
 def resolver_acoplamiento(W_star, Sigma, Gamma, tau, lambda_A, prohibidas_T,
                           eta=0.5, num_iterations=500):
-    """Resuelve el reparto T/A reduciéndolo a una corrida del motor auditado.
+    """Reparto T/A con el riesgo evaluado sobre el tamaño total (contabilidad
+    combinada), que es la contabilidad con que esta memoria mide el bienestar.
+
+    Corrección del 14-dic-2026 (observaciones A2 y A3). Hasta esa fecha esta
+    función repartía con el Hessiano del riesgo separado,
+    $H_i = 2\\gamma\\Sigma + \\lambda_A I$, mientras ``bienestar_riesgo_combinado``
+    medía el bienestar con el riesgo combinado. Esa mezcla es la misma
+    incoherencia que el Anexo de la memoria le objeta a la fuente, y hacía
+    migrar a la red Alternativa contratos permitidos en la Tradicional por la
+    sola ganancia ficticia de fragmentarlos. Esa versión se conserva como
+    ``resolver_acoplamiento_riesgo_separado``, sólo para el diagnóstico de la
+    fuente.
+
+    Con riesgo combinado el término cuadrático $\\gamma w_i^{*\\top}\\Sigma w_i^*$
+    no depende del reparto, de modo que en la forma
+    $g_i(w) = C_i + w^\\top a_i - w^\\top H_i w$ queda
+
+        H_i = lambda_A * I
+        a_i = (P^A - P^T) e_i - tau * 1 + 2 * lambda_A * w_i^*
+
+    y se resuelve con el mismo motor auditado y el mismo cambio de variable
+    que la versión separada. ``Sigma`` no interviene en el reparto; se recibe
+    sólo para mantener la firma.
+
+    Con $\\lambda_A = 0$ el problema es lineal. Si además $\\tau = 0$ se
+    entrega el límite $\\lambda_A \\to 0^+$, que existe porque con $\\tau = 0$
+    la solución no depende de $\\lambda_A$ (precios y $a_i$ escalan con él);
+    el bienestar combinado vale lo mismo para cualquier reparto, de modo que
+    ese límite sólo elige un representante. Con $\\lambda_A = 0$ y $\\tau > 0$
+    no hay óptimo y se lanza ``ValueError``.
 
     Parameters
     ----------
@@ -218,6 +247,41 @@ def resolver_acoplamiento(W_star, Sigma, Gamma, tau, lambda_A, prohibidas_T,
         valor inicial sin reflejar el diferencial verdadero. Recuperar el
         nivel de $P^T$ requiere información que las ecuaciones publicadas no
         determinan, lo que impide reproducir las utilidades por agente.
+    """
+    _verificar_gamma_homogenea(Gamma)
+    if tau < 0 or lambda_A < 0:
+        raise ValueError(f"tau y lambda_A deben ser no negativos; se recibio tau={tau}, lambda_A={lambda_A}")
+    if lambda_A == 0:
+        if tau > 0:
+            raise ValueError(
+                "Con riesgo combinado, lambda_A = 0 y tau > 0 el problema del agente "
+                "es lineal y no tiene optimo: todo el contrato iria a la red Alternativa.")
+        lam = 1.0  # limite lambda_A -> 0+, independiente de lambda_A cuando tau = 0
+    else:
+        lam = float(lambda_A)
+
+    n = W_star.shape[0]
+    H = lam * np.eye(n)
+    M_eff = np.column_stack([2 * lam * W_star[:, i] - tau * np.ones(n) for i in range(n)])
+
+    W_list, P_list = run_price_dynamics(H, M_eff, prohibidas_T,
+                                        num_iterations=num_iterations, eta=eta,
+                                        Gamma=np.eye(n))
+    W_T = W_list[-1]
+    return W_T, W_star - W_T, P_list[-1]
+
+
+def resolver_acoplamiento_riesgo_separado(W_star, Sigma, Gamma, tau, lambda_A,
+                                          prohibidas_T, eta=0.5, num_iterations=500):
+    """Reparto T/A con el riesgo cobrado por separado en cada red.
+
+    Es la condición de primer orden de la Ecuación (2.11) de la fuente, con
+    $H_i = 2\\gamma\\Sigma + \\lambda_A I$, y la única que entrega el reparto
+    por mitades que la fuente publica. NO es coherente con
+    ``bienestar_riesgo_combinado``; se conserva sólo para el diagnóstico de la
+    especificación dual (reproducción de la fuente y bloques de
+    ``caballero_verificacion_objeciones.py``), y ninguna cifra del caso
+    chileno sale de aquí desde el 14-dic-2026.
     """
     _verificar_gamma_homogenea(Gamma)
     if tau < 0 or lambda_A < 0:

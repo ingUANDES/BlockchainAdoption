@@ -21,7 +21,9 @@ import pytest
 import sympy as sp
 
 from caballero_dual import (
-    calcular_w_estrella, tolerancia_simetria, resolver_acoplamiento,
+    calcular_w_estrella, tolerancia_simetria,
+    resolver_acoplamiento_riesgo_separado as resolver_acoplamiento,
+    resolver_acoplamiento as resolver_acoplamiento_combinado,
     resolver_acoplamiento_precio_unico, bienestar_riesgo_combinado,
     bienestar_riesgo_separado, brecha_fragmentacion, cuota_red_alternativa,
 )
@@ -287,3 +289,33 @@ def test_guarda_rechaza_parametros_negativos(w_star):
         resolver_acoplamiento(w_star[0], SIGMA, GAMMA, -0.1, 0.0, [])
     with pytest.raises(ValueError, match="no negativos"):
         resolver_acoplamiento(w_star[0], SIGMA, GAMMA, 0.0, -0.1, [])
+
+
+# ================================================ contabilidad combinada
+# Desde el 14-dic-2026 el caso chileno reparte con riesgo combinado, la misma
+# contabilidad con que mide el bienestar (observaciones A2 y A3). Las pruebas
+# de arriba usan la versión separada porque reproducen la fuente.
+
+def test_combinado_con_friccion_solo_migra_el_contrato_prohibido(w_star):
+    """Con tau = 0 un contrato permitido no tiene motivo para migrar."""
+    W_T, W_A, _ = resolver_acoplamiento_combinado(w_star[0], SIGMA, GAMMA, 0.0, 0.3, RESTRICCION)
+    permitidas = [(i, j) for i in range(3) for j in range(3)
+                  if i != j and (i, j) not in RESTRICCION and (j, i) not in RESTRICCION]
+    assert max(abs(W_A[i, j]) for i, j in permitidas) < 1e-3
+    for (i, j) in RESTRICCION:
+        assert abs(W_T[i, j]) < 1e-9
+        assert W_A[i, j] == pytest.approx(w_star[0][i, j], abs=1e-3)
+
+
+def test_combinado_no_depende_de_lambda_con_tau_nulo(w_star):
+    """Con tau = 0 el reparto es el mismo para toda friccion positiva, y
+    lambda_A = 0 entrega ese mismo limite."""
+    a = resolver_acoplamiento_combinado(w_star[0], SIGMA, GAMMA, 0.0, 0.1, RESTRICCION)[1]
+    b = resolver_acoplamiento_combinado(w_star[0], SIGMA, GAMMA, 0.0, 2.0, RESTRICCION)[1]
+    c = resolver_acoplamiento_combinado(w_star[0], SIGMA, GAMMA, 0.0, 0.0, RESTRICCION)[1]
+    assert np.allclose(a, b, atol=1e-6) and np.allclose(a, c, atol=1e-6)
+
+
+def test_combinado_sin_friccion_con_transparencia_no_tiene_optimo(w_star):
+    with pytest.raises(ValueError):
+        resolver_acoplamiento_combinado(w_star[0], SIGMA, GAMMA, 0.05, 0.0, RESTRICCION)

@@ -41,8 +41,9 @@ puede originar crédito minorista al mismo costo que mayorista, es decir sin
 costo de evaluación ni de cobranza, que es parte de lo que justifica el
 mandato**, y esa es la principal limitación del ejercicio. El cierre
 alternativo, a tasa subsidiada, queda implementado en ``construir_M3`` para que
-la comparación sea reproducible; mueve la fracción recuperada entre 67,0 y
-67,1 por ciento y deja la descomposición por par idéntica, porque es un
+la comparación sea reproducible; con los parámetros medidos entrega la misma
+fracción recuperada, 73,5 por ciento con la identidad desde el 14-dic-2026, y
+deja la descomposición por par idéntica, porque es un
 cociente donde el nivel se cancela.
 
 SEGUNDO, cómo medir el bienestar recuperado. La fracción de la brecha no se

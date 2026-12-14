@@ -46,7 +46,7 @@ import _ruta_audit  # noqa: F401,E402  deja code/audit importable, ver ese modul
 import venegas_model as orig  # noqa: E402
 from venegas_model_corregido import (construct_prohibition_matrices, run_price_dynamics,
                                      EJEMPLO5_COV, EJEMPLO5_MEAN, EJEMPLO5_GAMMA)
-from caballero_dual import (calcular_w_estrella, resolver_acoplamiento,
+from caballero_dual import (calcular_w_estrella, resolver_acoplamiento_riesgo_separado as resolver_acoplamiento,
                             bienestar_riesgo_combinado, bienestar_riesgo_separado)
 from metricas_tesis import bilateral_volume, COV4, MEAN4, GAMMA4
 
