@@ -8,6 +8,24 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-13. Caso base de $\Sigma$ pasa a la identidad, con la equicorrelada y la de ciclo como
+  sensibilidad. Nueva calibración por la vía de los retornos y la de los contratos en
+  [caballero_calibracion_sigma.py](code/caballero/caballero_calibracion_sigma.py), con datos en
+  [caballero_sigma_cmf_mensual.csv](code/caballero/caballero_sigma_cmf_mensual.csv) y
+  [caballero_sigma_corfo_anual.csv](code/caballero/caballero_sigma_corfo_anual.csv), y texto en
+  la nueva Sección `c3:sigma-calibracion` de
+  [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex). Rejilla de 72
+  combinaciones, umbrales de signo a ambos lados, tramo Grande eliminado, $\tau$ compensador por
+  tramo en % anual y nueva Sección `c4:sensibilidad-sigma` en
+  [chapter04.tex](docs/MemoriasTesis/Caballero/chapters/chapter04.tex). Limitaciones (3.13)
+  reescritas con tres puntos. Cifras actualizadas en
+  [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex) y el resumen de
+  [Caballero.tex](docs/MemoriasTesis/Caballero/Caballero.tex). Código en
+  [caballero_contrafactual_mandato.py](code/caballero/caballero_contrafactual_mandato.py),
+  [caballero_corrida_contrafactual.py](code/caballero/caballero_corrida_contrafactual.py),
+  [caballero_tau.py](code/caballero/caballero_tau.py) y
+  [caballero_figuras_tikz.py](code/caballero/caballero_figuras_tikz.py). Se corrige además la
+  referencia rota `c3:venegas-dual-tension`, que pasa a `c3:venegas-dual-causa`.
 - 2026-12-12. Errores de compilación en Overleaf corregidos. Se carga `\usetikzlibrary{babel}` para que
   babel spanish no rompa las flechas de tikz en el Capítulo 2, y la nueva columna `L` alinea a la
   izquierda el texto de las tablas ([preambulo.tex](docs/MemoriasTesis/Caballero/core/preambulo.tex)).

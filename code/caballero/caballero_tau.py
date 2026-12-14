@@ -47,6 +47,16 @@ def tabla_tau():
             for nom, S in cm.sigmas3().items()}
 
 
+def tabla_tau_tramos(Sigma=None):
+    """tau de compensación por tramo, en las dos cotas de lambda_A y su punto
+    medio, con el caso base de la matriz de covarianzas. Es la que reporta
+    tab:tau-compensacion desde el 13-dic-2026."""
+    M = cm.construir_M3(RW, RS, G)
+    S = cm.sigma_identidad() if Sigma is None else Sigma
+    return {tramo: [tau_compensacion(S, M, lam) for lam in (lo, (lo + hi) / 2, hi)]
+            for tramo, (lo, hi) in cc.LAMBDA_A_POR_TRAMO.items()}
+
+
 def _wls_hc1(d, y, xs, efectos):
     d = d.dropna(subset=[y] + xs + ["w"])
     X = d[xs].astype(float)
@@ -95,8 +105,11 @@ def regresion_ele5(ruta):
 
 if __name__ == "__main__":
     for nom, fila in tabla_tau().items():
-        print(f"{nom:13s} tau de compensación (pp):",
-              "  ".join(f"{100 * t:.1f}" for t in fila))
+        print(f"{nom:13s} tau de compensación (% anual):",
+              "  ".join(f"{100 * t:.2f}" for t in fila))
+    print("Caso base, identidad, por tramo (cota inferior, punto medio, superior):")
+    for tramo, fila in tabla_tau_tramos().items():
+        print(f"  {tramo:8s}", "  ".join(f"{100 * t:.2f} %" for t in fila))
     if len(sys.argv) > 1:
         for nom, (n, b, se) in regresion_ele5(sys.argv[1]).items():
             print(f"{nom:7s} n={n}  diferencia {b:+.2f} pp  IC95 "

@@ -537,11 +537,16 @@ LAMBDA_A_RANGO = (0.128, 0.403)
 #: (tarea T-24). El denominador de la segunda son las empresas que usan
 #: internet, verificado en los microdatos de la ELE-5 el 12-dic-2026 (40,4 % en
 #: Micro); sobre todas las microempresas sería 48,0 %.
+#:
+#: El tramo Grande se retiró el 13-dic-2026, por decisión del autor. El
+#: programa financia empresas con ventas de hasta UF 100.000, que es la
+#: definición de MiPyME, y las grandes solo entraron por los ajustes
+#: transitorios de la pandemia, vigentes hasta el 31-dic-2021. Sus cotas en el
+#: boletín eran 0,006 y 0,081.
 LAMBDA_A_POR_TRAMO = {
     "Micro":   (0.128, 0.403),
     "Pequeña": (0.042, 0.266),
     "Mediana": (0.013, 0.122),
-    "Grande":  (0.006, 0.081),
 }
 
 #: Valor central, el punto medio del rango del tramo Micro (decisión del autor

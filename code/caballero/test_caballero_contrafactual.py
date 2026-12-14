@@ -172,7 +172,7 @@ def test_topologia_el_par_del_mandato_carga_el_volumen(M, sigmas):
 
 def test_cifras_costo_del_mandato(M, sigmas):
     """El costo del mandato en los valores centrales de cada intervalo."""
-    esperado = {"equicorrelada": 0.4482, "por ciclo": 0.5141}
+    esperado = {"identidad": 0.5000, "equicorrelada": 0.4482, "por ciclo": 0.5141}
     for nom, S in sigmas.items():
         c = cm.costo_del_mandato(S, M)
         assert c["brecha_relativa"] == pytest.approx(esperado[nom], abs=2e-3)
@@ -180,7 +180,8 @@ def test_cifras_costo_del_mandato(M, sigmas):
 
 def test_cifras_fraccion_recuperada_al_lambda_propuesto(M, sigmas):
     """Punto central de los intervalos, que es lo que alimenta la figura."""
-    esperado = {"equicorrelada": 0.6233, "por ciclo": 0.6360}  # lambda_A = 0,2655
+    esperado = {"identidad": 0.6829, "equicorrelada": 0.6233,
+                "por ciclo": 0.6360}  # lambda_A = 0,2655
     for nom, S in sigmas.items():
         r = cm.fraccion_recuperada(S, M, cc.LAMBDA_A_PROPUESTO, 0.0)
         assert r["fraccion"] == pytest.approx(esperado[nom], abs=2e-3)
@@ -205,7 +206,8 @@ def test_cifras_cuartiles_de_la_fraccion_sobre_la_rejilla(sigmas):
     estructura contable del programa, de modo que la cifra pasó a depender sólo
     de $\\Sigma$ y de la topología. Ver ``test_el_costo_no_depende_de_las_tasas``.
     """
-    esperado = {"equicorrelada": (0.6235, 0.6235, 0.6235),  # lambda_A = 0,2655
+    esperado = {"identidad": (0.6829, 0.6829, 0.6829),  # lambda_A = 0,2655
+                "equicorrelada": (0.6235, 0.6235, 0.6235),
                 "por ciclo": (0.6360, 0.6360, 0.6361)}
     for nom, S in sigmas.items():
         fracs = []
@@ -273,7 +275,7 @@ def test_cifras_friccion_de_equilibrio(M, sigmas):
     El informe las reportaba como un único valor aproximado de 0,79, que es sólo
     el de la matriz equicorrelada.
     """
-    esperado = {"equicorrelada": 0.7654, "por ciclo": 0.7936}
+    esperado = {"identidad": 0.8941, "equicorrelada": 0.7654, "por ciclo": 0.7936}
     for nom, S in sigmas.items():
         lam = cm.friccion_de_equilibrio(S, M)
         assert lam == pytest.approx(esperado[nom], abs=1e-3)
@@ -298,22 +300,59 @@ def test_cifras_mayor_covarianza_cuesta_mas_y_recupera_menos(M):
 
 
 def test_cifras_lambda_por_tramo(M, sigmas):
-    """Tabla tab:lambda-tramo del capítulo 4 (T-24), en el punto central.
+    """Tabla tab:lambda-tramo del capítulo 4, en el punto central.
 
-    Micro es el caso base y su rango coincide con LAMBDA_A_RANGO. En todos los
-    tramos la recuperación es positiva y mayor que en Micro, puesto que la
-    fricción de cada otro tramo es menor.
+    Micro es el tramo de mayor fricción y su rango coincide con LAMBDA_A_RANGO.
+    El tramo Grande se retiró el 13-dic-2026. En todos los tramos la
+    recuperación es positiva y mayor que en Micro, puesto que la fricción de
+    cada otro tramo es menor.
     """
     assert cc.LAMBDA_A_POR_TRAMO["Micro"] == cc.LAMBDA_A_RANGO
-    esperado = {  # (equicorrelada, por ciclo) en la cota inferior y la superior
-        "Micro":   ((0.8119, 0.8185), (0.4442, 0.4626)),
-        "Pequeña": ((0.9367, 0.9389), (0.6226, 0.6354)),
-        "Mediana": ((0.9802, 0.9809), (0.8205, 0.8267)),
-        "Grande":  ((0.9908, 0.9912), (0.8794, 0.8836)),
+    assert set(cc.LAMBDA_A_POR_TRAMO) == {"Micro", "Pequeña", "Mediana"}
+    esperado = {  # (identidad, equicorrelada, por ciclo) en la cota inferior y la superior
+        "Micro":   ((0.8438, 0.8119, 0.8185), (0.5275, 0.4442, 0.4626)),
+        "Pequeña": ((0.9480, 0.9367, 0.9389), (0.6824, 0.6226, 0.6354)),
+        "Mediana": ((0.9838, 0.9802, 0.9809), (0.8510, 0.8205, 0.8267)),
     }
+    nombres = ("identidad", "equicorrelada", "por ciclo")
     for tramo, cotas in cc.LAMBDA_A_POR_TRAMO.items():
         for lam, esp in zip(cotas, esperado[tramo]):
-            for nom, e in zip(("equicorrelada", "por ciclo"), esp):
+            for k, (nom, e) in enumerate(zip(nombres, esp)):
                 f = cm.fraccion_recuperada(sigmas[nom], M, lam, 0.0)["fraccion"]
                 assert f == pytest.approx(e, abs=2e-3)
-                assert f >= esperado["Micro"][1][0 if nom == "equicorrelada" else 1] - 2e-3
+                assert f >= esperado["Micro"][1][k] - 2e-3
+
+
+def test_caso_base_es_la_identidad():
+    """Decisión del autor del 13-dic-2026, ver ``sigma_identidad``."""
+    assert cm.SIGMA_BASE == "identidad"
+    assert list(cm.sigmas3())[0] == "identidad"
+    np.testing.assert_array_equal(cm.sigmas3()["identidad"], np.eye(3))
+
+
+def test_umbrales_de_la_identidad_son_simetricos(M):
+    """Con la identidad la banda de Sigma13 con recuperación positiva es
+    simétrica, y sus bordes son los de tab:umbral-sigma."""
+    for lam, u in ((cc.LAMBDA_A_RANGO[0], 0.884), (cc.LAMBDA_A_PROPUESTO, 0.774),
+                   (cc.LAMBDA_A_RANGO[1], 0.668)):
+        d = cm.umbrales_de_signo("identidad", M, lam, n_nodos=80)
+        assert d["superior"] == pytest.approx(u, abs=2e-3)
+        assert d["inferior"] == pytest.approx(-u, abs=2e-3)
+
+
+def test_umbral_inferior_de_las_variantes(M):
+    """El lado negativo, que el barrido desde -0,45 no mostraba."""
+    esperado = {"equicorrelada": (-0.638, 0.770), "por ciclo": (-0.772, 0.603)}
+    for nom, (lo, hi) in esperado.items():
+        d = cm.umbrales_de_signo(nom, M, cc.LAMBDA_A_PROPUESTO, n_nodos=80)
+        assert d["inferior"] == pytest.approx(lo, abs=2e-3)
+        assert d["superior"] == pytest.approx(hi, abs=2e-3)
+        assert cm.umbral_de_signo(nom, M, cc.LAMBDA_A_PROPUESTO, 80) == pytest.approx(hi, abs=2e-3)
+
+
+def test_sensibilidad_de_la_identidad(M):
+    """Esquina más exigente de la sensibilidad a Sigma12 y Sigma23."""
+    d = cm.sensibilidad_identidad(M, cc.LAMBDA_A_PROPUESTO, s12=-0.3, s23=-0.31)
+    assert d["fraccion"] == pytest.approx(0.6233, abs=2e-3)
+    assert d["umbral_inferior"] == pytest.approx(-0.570, abs=3e-3)
+    assert d["umbral_superior"] == pytest.approx(0.776, abs=3e-3)

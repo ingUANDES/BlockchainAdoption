@@ -60,10 +60,15 @@ def test_genera_los_180_escenarios_repartidos_96_y_84(grupos):
     assert sum(len(g["y"]) for g in grupos) == 180
 
 
-def test_genera_nueve_puntos_por_serie_del_contrafactual(series):
+def test_genera_los_puntos_de_cada_serie_del_contrafactual(series):
+    """Desde el 13-dic-2026 el barrido recorre -0,90 a 0,90 en pasos de 0,15,
+    trece nodos, y cada matriz entra solo donde es definida positiva. La
+    identidad los admite todos y cada variante de sensibilidad pierde uno."""
+    esperado = {"identidad": 13, "equicorrelada": 12, "por ciclo": 12}
     for etiqueta, s in series.items():
-        assert len(s["x"]) == 9, etiqueta
-        assert len(s["costo"]) == 9 and len(s["fraccion"]) == 9
+        n = esperado[etiqueta]
+        assert len(s["x"]) == n, etiqueta
+        assert len(s["costo"]) == n and len(s["fraccion"]) == n
         assert list(s["x"]) == sorted(s["x"]), f"{etiqueta}: no viene ordenada"
 
 
@@ -105,12 +110,15 @@ def test_deriva_la_nube_del_tex_coincide_con_el_csv(grupos):
 
 def test_deriva_las_curvas_del_tex_coinciden_con_el_csv(series):
     bloques = _coordenadas(_tex_en_el_repo("fig_contrafactual_curvas.tex"))
-    esperado = [("equicorrelada", "costo"), ("por ciclo", "costo"),
-                ("equicorrelada", "fraccion"), ("por ciclo", "fraccion")]
-    assert len(bloques) == 4
+    esperado = [("identidad", "costo"), ("equicorrelada", "costo"), ("por ciclo", "costo"),
+                ("identidad", "fraccion"), ("equicorrelada", "fraccion"),
+                ("por ciclo", "fraccion")]
+    assert len(bloques) == 6
     for (etiqueta, campo), bloque in zip(esperado, bloques):
         s = series[etiqueta]
-        assert len(bloque) == 9, f"{etiqueta}/{campo}"
+        # Cada matriz se recorre solo donde es definida positiva, de modo que
+        # el número de nodos depende de la variante.
+        assert len(bloque) == len(s["x"]) >= 9, f"{etiqueta}/{campo}"
         assert [x for x, _ in bloque] == [round(float(v), 2) for v in s["x"]]
         assert [y for _, y in bloque] == [round(float(v), 1) for v in s[campo]]
 

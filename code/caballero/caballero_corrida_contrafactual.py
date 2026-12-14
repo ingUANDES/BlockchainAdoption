@@ -13,7 +13,7 @@ que se ejecuta. **No produce la figura**: los cuatro paneles de
 ``caballero_contrafactual_sensibilidad.png`` se construyeron fuera de este
 script y por lo tanto no son reproducibles desde el repositorio, igual que las
 demás figuras del documento. Las cifras que la figura muestra sí salen del CSV,
-salvo las dos fricciones de equilibrio, que vienen de
+salvo las fricciones de equilibrio de las tres matrices, que vienen de
 ``caballero_contrafactual_mandato.friccion_de_equilibrio``.
 
 Versionar este archivo no compromete al autor con sus cifras. Siguen abiertas la
@@ -116,16 +116,18 @@ def main():
         print(f"  {tau:7.3f} " + " ".join(cel))
 
     # ================================ 1c. lambda_A por tramo de tamaño (T-24)
-    bloque("1c. Fracción recuperada con las cotas de lambda_A de cada tramo")
-    print("  Las cotas del rango declarado son del tramo Micro, que es el caso base.")
-    print("  Los otros tres tramos van como sensibilidad. r_s no se mueve por tramo")
-    print("  y, por la invariancia a las tasas, la fracción depende sólo de lambda_A")
-    print("  y de Sigma. Se reporta la mediana sobre las combinaciones de tasas, cuyo")
-    print("  recorrido no supera 0,1 puntos, para que coincida con tab:lambda-tramo.")
-    print(f"\n  {'tramo':9s} {'cota':5s} {'lambda_A':>9s} " +
-          " ".join(f"{n+' med%':>18s} {n+' umbral':>18s}" for n in SIG))
-    for tramo, cotas in cc.LAMBDA_A_POR_TRAMO.items():
-        for cota, lam in zip(("inf", "sup"), cotas):
+    bloque("1c. Fracción recuperada en las tres cotas de lambda_A de cada tramo")
+    print("  Micro, Pequeña y Mediana se evalúan por separado, cada una con sus")
+    print("  cotas del boletín TIC de la ELE-5 y su punto medio. El tramo Grande")
+    print("  se retiró por no ser población del programa. r_s no se mueve por")
+    print("  tramo y, por la invariancia a las tasas, la fracción depende sólo de")
+    print("  lambda_A y de Sigma. Se reporta la mediana sobre las combinaciones de")
+    print("  tasas, cuyo recorrido no supera 0,1 puntos, junto con los dos umbrales")
+    print("  de Sigma[CORFO,MiPyME] en que la fracción cambia de signo.")
+    print(f"\n  {'tramo':9s} {'cota':8s} {'lambda_A':>9s} " +
+          " ".join(f"{n+' med%':>18s} {'umbrales':>16s}" for n in SIG))
+    for tramo, (lo_, hi_) in cc.LAMBDA_A_POR_TRAMO.items():
+        for cota, lam in (("inf", lo_), ("central", (lo_ + hi_) / 2), ("sup", hi_)):
             cel = []
             for nom, S in SIG.items():
                 r = cm.fraccion_recuperada(S, _M_central(), lam, 0.0)
@@ -133,34 +135,72 @@ def main():
                     cm.fraccion_recuperada(S, cm.construir_M3(a, b, g), lam, 0.0)["fraccion"]
                     for a in cm.REJILLA["r_w"] for b in cm.REJILLA["r_s"]
                     for g in (0.0, cc.margen_ifnb(b, a))]))
-                u = cm.umbral_de_signo(nom, _M_central(), lam)
+                u = cm.umbrales_de_signo(nom, _M_central(), lam)
                 filas.append(dict(bloque="lambda_A_tramo", sigma=nom, tramo=tramo,
-                                  cota=cota, umbral_sigma_cm=u,
+                                  cota=cota, umbral_sigma_cm=u["superior"],
+                                  umbral_sigma_cm_inferior=u["inferior"],
                                   fraccion_mediana_rejilla=med, **_plano(r)))
-                u_txt = f"{u:18.3f}" if u is not None else f"{'sin cruce':>18s}"
-                cel.append(f"{100*med:17.1f}% {u_txt}")
-            print(f"  {tramo:9s} {cota:5s} {lam:9.3f} " + " ".join(cel))
+                txt = " ".join("n.c." if x is None else f"{x:+.3f}"
+                               for x in (u["inferior"], u["superior"]))
+                cel.append(f"{100*med:17.1f}% {txt:>16s}")
+            print(f"  {tramo:9s} {cota:8s} {lam:9.4f} " + " ".join(cel))
 
     # ======================================= 2. barrido de Sigma[CORFO,MiPyME]
     bloque("2. Variación con Sigma[CORFO,MiPyME] (entrega 2)")
-    print("  Es la única entrada que la estructura bipartita identifica, de modo que")
-    print("  es el único resultado del proyecto que no descansa sobre un supuesto.")
-    print(f"  Rango recorrido {cm.RANGO_SIGMA_CM}, verificando definición positiva.")
-    print(f"\n  {'Sigma_CM':>9s} {'def.pos.':>9s} " +
+    print("  Es la entrada del contrato prohibido. Se recorre cada variante por")
+    print("  separado dentro del tramo en que es definida positiva, puesto que las")
+    print("  tres no admiten el mismo tramo.")
+    print(f"  Rango recorrido {cm.RANGO_SIGMA_CM}.")
+    nodos = np.round(np.arange(-0.90, 0.9001, 0.15), 2)
+    print(f"\n  {'Sigma_CM':>9s} " +
           " ".join(f"{n+' brecha%':>18s} {n+' frac%':>16s}" for n in SIG))
-    for v in np.linspace(*cm.RANGO_SIGMA_CM, 10):
+    for v in nodos:
         S3 = cm.sigmas3(sigma_corfo_mipyme=v)
-        ok = all(cc.es_definida_positiva(S) for S in S3.values())
-        if not ok:
-            print(f"  {v:9.3f} {'no':>9s}")
-            continue
         cel = []
         for nom, S in S3.items():
+            if not cc.es_definida_positiva(S):
+                cel.append(f"{'no def. pos.':>18s} {'':>16s}")
+                continue
             r = cm.fraccion_recuperada(S, _M_central(), cc.LAMBDA_A_PROPUESTO, 0.0)
             filas.append(dict(bloque="sigma_corfo_mipyme", sigma=nom,
                               sigma_cm=float(v), **_plano(r)))
             cel.append(f"{100*r['brecha_relativa']:17.1f}% {100*r['fraccion']:15.1f}%")
-        print(f"  {v:9.3f} {'si':>9s} " + " ".join(cel))
+        print(f"  {v:9.2f} " + " ".join(cel))
+    for nom in SIG:
+        print(f"  {nom:14s} definida positiva entre "
+              f"{cm.sigma_minima_definida_positiva(nom):+.3f} y "
+              f"{cm.sigma_maxima_definida_positiva(nom):+.3f}")
+
+    # ==================================== 2b. umbrales en las tres fricciones
+    bloque("2b. Umbrales de Sigma[CORFO,MiPyME] en las tres fricciones del Micro")
+    print(f"\n  {'Sigma':16s} " + " ".join(f"{'lambda '+format(l, '.4f'):>22s}"
+                                         for l in cm.REJILLA['lambda_A']))
+    for nom in SIG:
+        cel = []
+        for lam in cm.REJILLA["lambda_A"]:
+            u = cm.umbrales_de_signo(nom, _M_central(), lam)
+            filas.append(dict(bloque="umbrales_sigma", sigma=nom, lambda_A=lam,
+                              umbral_inferior=u["inferior"],
+                              umbral_superior=u["superior"]))
+            cel.append(" ".join("n.c." if x is None else f"{x:+.3f}"
+                                for x in (u["inferior"], u["superior"])))
+        print(f"  {nom:16s} " + " ".join(f"{c:>22s}" for c in cel))
+
+    # ================================ 2c. sensibilidad del caso base
+    bloque("2c. Sensibilidad de la identidad a Sigma12 y Sigma23, lambda central")
+    print("  Sigma23 recorre el margen de error de la medición con la CMF, de")
+    print("  -0,31 a 0,29; Sigma12 se mueve en +-0,3 porque ningún dato fija su")
+    print("  signo. Se reportan también las cuatro esquinas combinadas.")
+    casos = [(0.0, 0.0), (0.0, -0.31), (0.0, 0.29), (-0.3, 0.0), (0.3, 0.0),
+             (-0.3, -0.31), (-0.3, 0.29), (0.3, -0.31), (0.3, 0.29)]
+    print(f"\n  {'Sigma12':>8s} {'Sigma23':>8s} {'costo%':>8s} {'frac%':>8s} "
+          f"{'umbral inf':>11s} {'umbral sup':>11s}")
+    for s12, s23 in casos:
+        d = cm.sensibilidad_identidad(_M_central(), cc.LAMBDA_A_PROPUESTO, s12, s23)
+        filas.append(dict(bloque="sensibilidad_identidad", sigma="identidad",
+                          lambda_A=cc.LAMBDA_A_PROPUESTO, **d))
+        print(f"  {s12:8.2f} {s23:8.2f} {100*d['costo']:7.1f}% {100*d['fraccion']:7.1f}% "
+              f"{d['umbral_inferior']:11.3f} {d['umbral_superior']:11.3f}")
 
     # =========================================== 3. descomposición por par
     bloque("3. Descomposición por par (entrega 3)")

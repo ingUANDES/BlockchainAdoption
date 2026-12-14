@@ -128,18 +128,53 @@ def construir_M3(r_w, r_s, g_mipyme, cierre=CIERRE):
     return M
 
 
-def sigmas3(sigma_corfo_mipyme=None):
-    """Las dos variantes de covarianza del caso principal, restringidas a tres.
+#: Nombre del caso base de la matriz de covarianzas (decisión del autor del
+#: 13-dic-2026). Las otras dos variantes quedan como sensibilidad.
+SIGMA_BASE = "identidad"
 
-    ``sigma_corfo_mipyme`` sobreescribe esa entrada en ambas, que es la del
-    barrido pedido por ser la única que la estructura bipartita identifica.
+
+def sigma_identidad(s12=0.0, s13=0.0, s23=0.0):
+    """Caso base de la matriz de covarianzas, con unos en la diagonal.
+
+    Cada entrada tiene un respaldo distinto, que documenta
+    ``caballero_calibracion_sigma`` y la Sección c3:sigma-calibracion.
+
+      diagonal  uno, por la escala que el Supuesto 1 de Jalan deja libre.
+      s23       IFNB--MiPyME, medida por la vía de retornos de Jalan con los
+                índices de provisiones de la CMF, 2009 a 2026. El margen de
+                error incluye el cero.
+      s12       CORFO--IFNB, que la Proposición 1 no ve. Por la vía de
+                retornos, con los estados financieros de CORFO 2016 a 2023, su
+                margen de error incluye el cero.
+      s13       CORFO--MiPyME, el contrato prohibido. Por la vía de retornos su
+                margen de error incluye el cero, y se recorre con sus dos
+                umbrales de signo.
+
+    Los argumentos permiten mover una entrada a la vez para la sensibilidad.
     """
+    S = np.eye(N)
+    S[CORFO, IFNB] = S[IFNB, CORFO] = float(s12)
+    S[CORFO, MIPYME] = S[MIPYME, CORFO] = float(s13)
+    S[IFNB, MIPYME] = S[MIPYME, IFNB] = float(s23)
+    return S
+
+
+def sigmas3(sigma_corfo_mipyme=None):
+    """Caso base y las dos variantes de covarianza anteriores, para tres agentes.
+
+    El caso base es la identidad (``SIGMA_BASE``). La equicorrelada y la de
+    ciclo, restringidas desde la construcción de cuatro agentes, quedan como
+    sensibilidad, de modo que las cifras de versiones anteriores siguen
+    disponibles. ``sigma_corfo_mipyme`` sobreescribe esa entrada en las tres,
+    que es la del barrido principal.
+    """
+    base = sigma_identidad()
     neutra = cc.sigma_neutra()[np.ix_(IDX, IDX)].copy()
     ciclo = cc.sigma_economica()[np.ix_(IDX, IDX)].copy()
     if sigma_corfo_mipyme is not None:
-        for S in (neutra, ciclo):
+        for S in (base, neutra, ciclo):
             S[CORFO, MIPYME] = S[MIPYME, CORFO] = float(sigma_corfo_mipyme)
-    return {"equicorrelada": neutra, "por ciclo": ciclo}
+    return {"identidad": base, "equicorrelada": neutra, "por ciclo": ciclo}
 
 
 def _bienestar_red_unica(Sigma, M, prohibidas):
@@ -278,9 +313,11 @@ REJILLA = dict(
 INTERVALO_LAMBDA = (0.0, 5.0)
 INTERVALO_TAU = (0.0, 0.20)
 
-#: Rango admisible de Sigma[CORFO,MiPyME] bajo la construcción chilena. Se
-#: verifica en la corrida que cada valor deje la matriz definida positiva.
-RANGO_SIGMA_CM = (-0.45, 0.90)
+#: Rango recorrido de Sigma[CORFO,MiPyME]. Se verifica en la corrida que cada
+#: valor deje la matriz definida positiva. Hasta el 13-dic-2026 el rango partía
+#: en -0,45, y por eso el umbral inferior, donde la recuperación también se
+#: vuelve negativa, no aparecía.
+RANGO_SIGMA_CM = (-0.95, 0.95)
 
 
 def friccion_de_equilibrio(Sigma, M, lo=0.01, hi=5.0):
@@ -307,7 +344,7 @@ def sigma_maxima_definida_positiva(nombre, hi=0.95, tol=1e-10):
     """Mayor $\\Sigma_{\\text{CORFO,MiPyME}}$ con que la variante sigue siendo
     definida positiva.
 
-    El rango declarado en ``RANGO_SIGMA_CM`` llega a 0,90, pero no todas las
+    El rango declarado en ``RANGO_SIGMA_CM`` llega a 0,95, pero no todas las
     variantes lo admiten entero, puesto que subir esa entrada puede sacar a la
     matriz del cono definido positivo mientras las demás permanecen fijas.
     Conviene medirlo y no suponerlo, ya que el informe recorre ese rango.
@@ -315,35 +352,89 @@ def sigma_maxima_definida_positiva(nombre, hi=0.95, tol=1e-10):
     from scipy.optimize import brentq
     f = lambda x: float(
         np.linalg.eigvalsh(sigmas3(sigma_corfo_mipyme=x)[nombre]).min()) - tol
-    lo = RANGO_SIGMA_CM[0]
     if f(hi) > 0:
         return float(hi)
-    return float(brentq(f, lo, hi, xtol=1e-9))
+    # Las tres variantes son definidas positivas con la entrada en cero, de
+    # modo que el borde queda entre cero y ``hi``.
+    return float(brentq(f, 0.0, hi, xtol=1e-9))
 
 
-def umbral_de_signo(nombre, M, lambda_A, n_nodos=200):
-    """Valor de $\\Sigma_{\\text{CORFO,MiPyME}}$ en que la fracción recuperada
-    cambia de signo.
-
-    Por sobre ese umbral sostener la red Alternativa cuesta más que el propio
-    mandato. El informe cita estos valores al tercer decimal, por lo tanto tienen
-    que salir de un archivo y no de un barrido suelto.
-
-    La búsqueda se hace dentro del tramo en que la variante es definida
-    positiva, ya que más arriba la matriz deja de admitir inversión y la
-    pregunta pierde sentido. Se localiza el cruce con un barrido grueso antes de
-    refinarlo, dado que la fracción no es monótona en esta variable y arrancar
-    de los extremos puede saltarse la raíz. Entrega ``None`` cuando no hay cruce
-    en el tramo admisible.
+def sigma_minima_definida_positiva(nombre, lo=-0.95, tol=1e-10):
+    """Menor $\\Sigma_{\\text{CORFO,MiPyME}}$ con que la variante sigue siendo
+    definida positiva. Es la contraparte de ``sigma_maxima_definida_positiva``,
+    necesaria desde que el barrido recorre también el lado negativo.
     """
     from scipy.optimize import brentq
+    f = lambda x: float(
+        np.linalg.eigvalsh(sigmas3(sigma_corfo_mipyme=x)[nombre]).min()) - tol
+    if f(lo) > 0:
+        return float(lo)
+    return float(brentq(f, lo, 0.0, xtol=1e-9))
+
+
+def umbrales_de_signo(nombre, M, lambda_A, n_nodos=200):
+    """Los dos valores de $\\Sigma_{\\text{CORFO,MiPyME}}$ en que la fracción
+    recuperada cambia de signo, uno a cada lado del cero.
+
+    La recuperación es positiva en una banda que contiene la covarianza nula y
+    se vuelve negativa hacia ambos extremos, por el mismo mecanismo, ya que el
+    contrato directo crece con el valor absoluto de la covarianza y la fricción,
+    cuadrática en la posición, lo castiga más que proporcionalmente. El informe
+    cita estos valores al tercer decimal, por lo tanto tienen que salir de un
+    archivo y no de un barrido suelto.
+
+    La búsqueda se hace dentro del tramo en que la variante es definida
+    positiva. Se localiza cada cruce con un barrido grueso antes de refinarlo,
+    dado que la fracción no es monótona en esta variable. Entrega un diccionario
+    con ``inferior`` y ``superior``, cada uno ``None`` cuando no hay cruce de ese
+    lado dentro del tramo admisible.
+    """
+    from scipy.optimize import brentq
+    lo = sigma_minima_definida_positiva(nombre) + 1e-4
     hi = sigma_maxima_definida_positiva(nombre) - 1e-4
-    lo = RANGO_SIGMA_CM[0]
     f = lambda x: fraccion_recuperada(
         sigmas3(sigma_corfo_mipyme=x)[nombre], M, lambda_A, 0.0)["fraccion"]
     xs = np.linspace(lo, hi, n_nodos)
     ys = [f(x) for x in xs]
-    for i in range(len(xs) - 1):
-        if np.sign(ys[i]) != np.sign(ys[i + 1]):
-            return float(brentq(f, xs[i], xs[i + 1], xtol=1e-9))
-    return None
+    raices = [float(brentq(f, xs[i], xs[i + 1], xtol=1e-9))
+              for i in range(len(xs) - 1) if np.sign(ys[i]) != np.sign(ys[i + 1])]
+    inferiores = [r for r in raices if r < 0]
+    superiores = [r for r in raices if r > 0]
+    return dict(inferior=max(inferiores) if inferiores else None,
+                superior=min(superiores) if superiores else None)
+
+
+def umbral_de_signo(nombre, M, lambda_A, n_nodos=200):
+    """Umbral superior de ``umbrales_de_signo``, que es el que el informe
+    reportaba antes de recorrer el lado negativo. Se conserva para no romper las
+    llamadas existentes."""
+    return umbrales_de_signo(nombre, M, lambda_A, n_nodos)["superior"]
+
+
+def sensibilidad_identidad(M, lambda_A, s12=0.0, s23=0.0):
+    """Costo, recuperación y umbrales con la identidad movida en Σ12 y Σ23.
+
+    Es la sensibilidad del caso base a las dos entradas que no son el contrato
+    prohibido. Los umbrales se buscan recorriendo Σ13 con las otras dos fijas.
+    """
+    from scipy.optimize import brentq
+    S = sigma_identidad(s12=s12, s23=s23)
+    r = fraccion_recuperada(S, M, lambda_A, 0.0)
+
+    def f(x):
+        return fraccion_recuperada(sigma_identidad(s12, x, s23), M, lambda_A,
+                                   0.0)["fraccion"]
+
+    def dp(x):
+        return np.linalg.eigvalsh(sigma_identidad(s12, x, s23)).min() > 1e-8
+
+    xs = [x for x in np.linspace(-0.99, 0.99, 120) if dp(x)]
+    ys = [f(x) for x in xs]
+    raices = [float(brentq(f, xs[i], xs[i + 1], xtol=1e-9))
+              for i in range(len(xs) - 1) if np.sign(ys[i]) != np.sign(ys[i + 1])]
+    inf_ = [x for x in raices if x < 0]
+    sup_ = [x for x in raices if x > 0]
+    return dict(s12=s12, s23=s23, costo=r["brecha_relativa"],
+                fraccion=r["fraccion"],
+                umbral_inferior=max(inf_) if inf_ else None,
+                umbral_superior=min(sup_) if sup_ else None)

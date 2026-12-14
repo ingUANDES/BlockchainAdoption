@@ -138,7 +138,7 @@ def curvas(ruta=CSV_CONTRA):
     d = pd.read_csv(ruta)
     sg = d[d["bloque"] == "sigma_corfo_mipyme"].sort_values("sigma_cm")
     salida = {}
-    for etiqueta in ("equicorrelada", "por ciclo"):
+    for etiqueta in ("identidad", "equicorrelada", "por ciclo"):
         s = sg[sg["sigma"] == etiqueta]
         salida[etiqueta] = dict(
             x=s["sigma_cm"].values,
@@ -155,14 +155,17 @@ def tex_contrafactual(series):
                 f"\\addlegendentry{{{etiqueta}}}")
 
     sup = "\n".join([
-        serie("equicorrelada", "costo", "red!75!black, line width=1pt, mark=*, mark size=1.7pt"),
+        serie("identidad", "costo", "black, line width=1.3pt, mark=*, mark size=1.7pt"),
+        serie("equicorrelada", "costo", "red!75!black, line width=0.8pt, mark=square*, mark size=1.4pt, densely dotted"),
         serie("por ciclo", "costo", "orange!85!black, line width=1pt, mark=triangle*, mark size=2pt, dashed"),
     ])
     inf = "\n".join([
-        serie("equicorrelada", "fraccion", "green!35!black, line width=1pt, mark=square*, mark size=1.7pt"),
+        serie("identidad", "fraccion", "black, line width=1.3pt, mark=*, mark size=1.7pt"),
+        serie("equicorrelada", "fraccion", "green!35!black, line width=0.8pt, mark=square*, mark size=1.4pt, densely dotted"),
         serie("por ciclo", "fraccion", "teal!70!black, line width=1pt, mark=diamond*, mark size=2pt, dashed"),
     ])
-    return f"""%% Costo del mandato y fracción recuperada, ambas matrices. Generada desde
+    return f"""%% Costo del mandato y fracción recuperada, caso base y dos matrices de
+%% sensibilidad. Generada desde
 %% code/caballero/caballero_contrafactual_resultados.csv.
 \\begin{{figure}}[H]
 \\centering
@@ -171,7 +174,7 @@ def tex_contrafactual(series):
     group style={{group size=1 by 2, vertical sep=1.4cm}},
     width=0.78\\textwidth,
     height=0.30\\textwidth,
-    xmin=-0.55, xmax=0.95,
+    xmin=-0.97, xmax=0.97,
     tick label style={{font=\\small}},
     label style={{font=\\small}},
     legend style={{font=\\small, draw=none, fill=none}},
@@ -179,13 +182,14 @@ def tex_contrafactual(series):
 \\nextgroupplot[
     ymin=30, ymax=95, ytick={{40,60,80}},
     xlabel={{}}, ylabel={{\\% del bienestar sin restricción}},
-    legend pos=north west]
+    legend style={{at={{(0.5,0.97)}}, anchor=north}}]
 {sup}
 \\nextgroupplot[
-    ymin=-135, ymax=90, ytick={{-120,-60,0,60}},
+    ymin=-160, ymax=90, ytick={{-150,-100,-50,0,50}},
+    extra y ticks={{0}}, extra y tick style={{grid=major, grid style={{black!40, dashed}}}},
     xlabel={{Covarianza supuesta entre CORFO y la MiPyME}},
     ylabel={{\\% de ese costo}},
-    legend pos=south west]
+    legend style={{at={{(0.5,0.04)}}, anchor=south}}]
 {inf}
 \\end{{groupplot}}
 \\end{{tikzpicture}}
@@ -193,7 +197,9 @@ def tex_contrafactual(series):
 piso, en el panel superior, y fracción de ese costo que recupera la red
 Alternativa, en el inferior, según la covarianza entre CORFO y la MiPyME, en el
 punto central de los intervalos de tasas y con beneficio de transparencia nulo.
-Los dos paneles no comparten denominador, puesto que el superior es porcentaje
+La línea continua es el caso base, la matriz identidad, y las punteadas son las
+dos matrices de sensibilidad, que se recorren solo donde son definidas
+positivas. Los dos paneles no comparten denominador, puesto que el superior es porcentaje
 del bienestar sin restricción y el inferior es porcentaje de ese costo. Los
 valores exactos están en la Tabla~\\ref{{tab:contrafactual-sigma}}. Elaboración
 propia.}}
@@ -213,19 +219,19 @@ def friccion(ruta=CSV_CONTRA):
     d = pd.read_csv(ruta)
     f = d[d["bloque"] == "lambda_A_fino"].sort_values("lambda_A")
     salida = {}
-    for etiqueta in ("equicorrelada", "por ciclo"):
+    for etiqueta in ("identidad", "equicorrelada", "por ciclo"):
         s = f[f["sigma"] == etiqueta]
         salida[etiqueta] = dict(x=s["lambda_A"].values,
                                 y=100 * s["fraccion"].values)
     # Extremos del rango admisible de Sigma(CORFO,MiPyME). Sin ellos la figura
-    # invita a leer la cercanía de las dos variantes como robustez frente a la
-    # covarianza, y no lo es, puesto que ambas caen en la misma región benigna.
+    # invita a leer la cercanía de las tres matrices como robustez frente a la
+    # covarianza, y no lo es, puesto que las tres caen en la misma región benigna.
     import caballero_contrafactual_mandato as _cm
     import caballero_corrida_contrafactual as _crc
     M = _crc._M_central()
-    xs = salida["equicorrelada"]["x"]
-    for v in _cm.RANGO_SIGMA_CM:
-        S = _cm.sigmas3(sigma_corfo_mipyme=v)["equicorrelada"]
+    xs = salida["identidad"]["x"]
+    for v in EXTREMOS_FIG:
+        S = _cm.sigmas3(sigma_corfo_mipyme=v)["identidad"]
         salida[f"sigma={v}"] = dict(
             x=xs,
             y=np.array([100 * _cm.fraccion_recuperada(S, M, float(L), 0.0)["fraccion"]
@@ -233,9 +239,14 @@ def friccion(ruta=CSV_CONTRA):
     return salida
 
 
+#: Valores de Sigma(CORFO,MiPyME) con que el pie de la figura de fricción mide
+#: cuánto importa esa entrada. Con la identidad la respuesta es simétrica, de
+#: modo que basta un valor a cada lado del cero.
+EXTREMOS_FIG = (-0.75, 0.75)
+
+
 def cm_rango():
-    import caballero_contrafactual_mandato as _cm
-    return _cm.RANGO_SIGMA_CM
+    return EXTREMOS_FIG
 
 
 def tex_friccion(series, rango, central, rango_sigma=None):
@@ -257,10 +268,10 @@ def tex_friccion(series, rango, central, rango_sigma=None):
                 + _pts(etiqueta) + " };")
 
     lo, hi = rango
-    eq = series["equicorrelada"]
+    eq = series["identidad"]
     ext = [series[f"sigma={v}"] for v in rango_sigma]
     j = int(np.argmin(np.abs(eq["x"] - central)))
-    amp = abs(ext[0]["y"][j] - ext[1]["y"][j])
+    amp = max(abs(eq["y"][j] - e["y"][j]) for e in ext)
     y_central = float(np.interp(central, eq["x"], eq["y"]))
     return f"""%% Fracción recuperada frente a la fricción de acceso. Generada desde
 %% code/caballero/caballero_contrafactual_resultados.csv, bloque lambda_A_fino.
@@ -281,8 +292,9 @@ def tex_friccion(series, rango, central, rango_sigma=None):
 \\addplot[draw=none, fill=blue!7] coordinates
   {{({lo},-32) ({hi},-32) ({hi},112) ({lo},112)}} \\closedcycle;
 \\addplot[black!45, line width=0.6pt, dashed] coordinates {{(-0.03,0) (1.02,0)}};
-{serie("equicorrelada", "green!35!black, line width=1.1pt, mark=*, mark size=1.5pt")}
-{serie("por ciclo", "teal!70!black, line width=1.1pt, mark=diamond*, mark size=2pt, dashed")}
+{serie("identidad", "black, line width=1.3pt, mark=*, mark size=1.5pt")}
+{serie("equicorrelada", "green!35!black, line width=0.8pt, mark=square*, mark size=1.3pt, densely dotted")}
+{serie("por ciclo", "teal!70!black, line width=0.8pt, mark=diamond*, mark size=1.8pt, dashed")}
 \\addplot[only marks, mark=*, mark size=3pt, red!75!black] coordinates {{(0,100)}};
 \\node[font=\\small, anchor=west, red!75!black] at (axis cs:0.055,104)
   {{Venegas, sin fricción}};
@@ -303,15 +315,16 @@ recuperación vale cien por ciento por la identidad que documenta la
 Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
 Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
 fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
-que el propio mandato. Las dos variantes de covarianza casi
-coinciden aquí, con una separación menor a cuatro puntos porcentuales, y esa
-cercanía \\emph{{no}} debe leerse como independencia respecto de la covarianza. Lo
-que muestra es que la forma de la matriz importa poco sobre este eje, mientras
-que el nivel de la entrada $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$ importa mucho, dado
-que recorrerla sobre su rango admisible mueve la recuperación {amp:.0f} puntos
-porcentuales en este mismo valor de fricción. Esa otra dimensión es la que
-recorre la Figura~\\ref{{fig:contrafactual-curvas}}, y ambas variantes coinciden
-porque las dos caen en la misma región de esa figura. Elaboración propia.}}
+que el propio mandato. La línea continua es el caso base, la matriz identidad,
+y las otras dos son las matrices de sensibilidad. Las tres quedan cerca sobre
+este eje, y esa cercanía no debe leerse como independencia respecto de la
+covarianza. Lo que muestra es que la forma de la matriz importa poco sobre este
+eje, mientras que el nivel de la entrada $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$
+importa mucho, dado que llevarla de cero a $\\pm 0{{,}}75$ con la identidad
+baja la recuperación {amp:.0f} puntos porcentuales en este mismo valor de
+fricción. Esa
+otra dimensión es la que recorre la Figura~\\ref{{fig:contrafactual-curvas}}.
+Elaboración propia.}}
 \\label{{fig:recuperacion-friccion}}
 \\end{{figure}}
 """
@@ -326,7 +339,7 @@ def main(destino=DESTINO):
                           ("fig_contrafactual_curvas.tex", tex_contrafactual(series)),
                           ("fig_recuperacion_friccion.tex",
                            tex_friccion(fr, cc.LAMBDA_A_RANGO, cc.LAMBDA_A_PROPUESTO,
-                                        _cm2.RANGO_SIGMA_CM))]:
+                                        EXTREMOS_FIG))]:
         (Path(destino) / nombre).write_text(texto, encoding="utf-8")
         escritos.append(nombre)
     print(f"  escenarios admisibles: {sum(len(g['y']) for g in grupos)} puntos "
