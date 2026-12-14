@@ -8,6 +8,12 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. Observaciones A8 y A6. La identidad de $\Sigma$ se presenta como supuesto que las
+  series no contradicen ni confirman (resumen, tabla de supuestos y 3.9.4). Se retira la
+  especificación con banco y su contraste con la ELE-7 (Sección 4.4, anexo A.6 y menciones en los
+  capítulos 1, 3, 4 y 5); el 3.7 conserva el argumento estructural de por qué esa red no reproduce
+  el mecanismo. Alcances ajustado a lo que el trabajo contrasta
+  ([chapter01.tex](docs/MemoriasTesis/Caballero/chapters/chapter01.tex)).
 - 2026-12-14. Observación A1 (identificabilidad con la traza): se mantiene la conclusión de que las
   varianzas no se identifican; solo se corrige el criterio de identificación y la razón de por
   qué la traza no cierra la brecha, en la Sección `c3:identificabilidad` de
