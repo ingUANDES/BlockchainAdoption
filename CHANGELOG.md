@@ -8,6 +8,9 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. Observación A7: el margen de intermediación se declara transferencia y no fuente del
+  bienestar, en el 3.9.3 de [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y el
+  5.3 de [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex).
 - 2026-12-14. Observaciones A8 y A6. La identidad de $\Sigma$ se presenta como supuesto que las
   series no contradicen ni confirman (resumen, tabla de supuestos y 3.9.4). Se retira la
   especificación con banco y su contraste con la ELE-7 (Sección 4.4, anexo A.6 y menciones en los
