@@ -356,3 +356,30 @@ def test_sensibilidad_de_la_identidad(M):
     assert d["fraccion"] == pytest.approx(0.7195, abs=2e-3)
     assert d["umbral_inferior"] == pytest.approx(-0.690, abs=3e-3)
     assert d["umbral_superior"] == pytest.approx(0.857, abs=3e-3)
+
+
+def test_escala_de_sigma_mueve_la_recuperacion_pero_no_el_costo(M):
+    """Observación C2. La escala de Sigma es una convención: con la identidad
+    (traza 3) y con traza uno el costo del mandato es el mismo, pero la fracción
+    recuperada no, porque depende de lambda_A relativa a la varianza. Con la
+    identidad y riesgo combinado vale exactamente 1 - lambda_A / sigma^2."""
+    I3 = cm.sigma_identidad()
+    for lam, (e_id, e_t1) in ((0.128, (0.8721, 0.6162)),
+                              (cc.LAMBDA_A_PROPUESTO, (0.7346, 0.2035)),
+                              (0.403, (0.5972, -0.2084))):
+        a = cm.fraccion_recuperada(I3, M, lam, 0.0)
+        b = cm.fraccion_recuperada(I3 / 3.0, M, lam, 0.0)
+        assert a["brecha_relativa"] == pytest.approx(b["brecha_relativa"], abs=1e-3)
+        assert a["fraccion"] == pytest.approx(e_id, abs=2e-3)
+        assert b["fraccion"] == pytest.approx(e_t1, abs=2e-3)
+        assert a["fraccion"] == pytest.approx(1 - lam, abs=2e-3)
+        assert b["fraccion"] == pytest.approx(1 - 3 * lam, abs=2e-3)
+
+
+def test_orden_entre_tramos_no_depende_de_la_escala(M):
+    """Lo robusto a la escala: Mediana > Pequeña > Micro en cada cota."""
+    for S in (cm.sigma_identidad(), cm.sigma_identidad() / 3.0):
+        for k in range(2):
+            f = {t: cm.fraccion_recuperada(S, M, cc.LAMBDA_A_POR_TRAMO[t][k], 0.0)["fraccion"]
+                 for t in ("Micro", "Pequeña", "Mediana")}
+            assert f["Mediana"] > f["Pequeña"] > f["Micro"]

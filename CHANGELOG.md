@@ -8,6 +8,18 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. Escala de $\Sigma$ frente a la fricción (observación C2): la fracción recuperada
+  depende de $\lambda_A$ relativa a la varianza, y la escala de $\Sigma$ es una convención. Nuevo
+  bloque 1d en [caballero_corrida_contrafactual.py](code/caballero/caballero_corrida_contrafactual.py)
+  con la identidad y su versión de traza uno, y dos pruebas en
+  [test_caballero_contrafactual.py](code/caballero/test_caballero_contrafactual.py). Nueva tabla
+  `tab:escala-sigma` y párrafo `c4:escala-sigma` en
+  [chapter04.tex](docs/MemoriasTesis/Caballero/chapters/chapter04.tex): lo robusto es la dirección
+  del efecto y el orden entre tramos, no el nivel (73,5 % con la identidad, 20,4 % con traza uno).
+  Corregidas las frases sobre la traza en
+  [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex), nueva limitación en 3.13, y
+  resumen y [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex) reescritos en ese
+  sentido.
 - 2026-12-14. Corregido el reparto entre redes (observaciones A2 y A3 de la revisión de
   diciembre): `resolver_acoplamiento` reparte ahora con el riesgo cobrado sobre el tamaño total,
   la misma contabilidad con que se mide el bienestar, y la versión anterior queda como

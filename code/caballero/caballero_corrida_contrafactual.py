@@ -145,6 +145,35 @@ def main():
                 cel.append(f"{100*med:17.1f}% {txt:>16s}")
             print(f"  {tramo:9s} {cota:8s} {lam:9.4f} " + " ".join(cel))
 
+    # ======================== 1d. la misma tabla con las dos normalizaciones
+    bloque("1d. Fracción recuperada por tramo con las dos escalas de Sigma")
+    print("  La escala de Sigma es una convención que los datos no fijan. El caso")
+    print("  base usa la identidad (varianzas unitarias, traza 3), la convención de")
+    print("  Venegas; el estimador de Jalan normaliza la traza a uno. El costo del")
+    print("  mandato no depende de la escala, pero la fracción recuperada sí, ya")
+    print("  que compara la fricción con el riesgo: lo que importa es lambda_A")
+    print("  relativa a la varianza. Se reporta con las dos escalas, en el punto")
+    print("  central de las tasas, para la identidad y su versión de traza uno.")
+    ESCALAS = {"identidad (traza 3)": cm.sigma_identidad(),
+               "traza 1": cm.sigma_identidad() / 3.0}
+    print(f"\n  {'tramo':9s} {'cota':8s} {'lambda_A':>9s} " +
+          " ".join(f"{n:>22s}" for n in ESCALAS) + f" {'costo id/t1':>14s}")
+    for tramo, (lo_, hi_) in cc.LAMBDA_A_POR_TRAMO.items():
+        for cota, lam in (("inf", lo_), ("central", (lo_ + hi_) / 2), ("sup", hi_)):
+            cel, costos = [], []
+            for nom, S in ESCALAS.items():
+                r = cm.fraccion_recuperada(S, _M_central(), lam, 0.0)
+                sigma2 = float(np.trace(S)) / S.shape[0]
+                filas.append(dict(bloque="normalizacion", sigma=nom, tramo=tramo,
+                                  cota=cota, friccion_relativa=lam / sigma2,
+                                  **_plano(r)))
+                cel.append(f"{100*r['fraccion']:21.1f}%")
+                costos.append(f"{100*r['brecha_relativa']:.1f}")
+            print(f"  {tramo:9s} {cota:8s} {lam:9.4f} " + " ".join(cel) +
+                  f" {'/'.join(costos):>14s}")
+    print("\n  Con cualquier escala la fracción cae con la fricción y el orden entre")
+    print("  tramos se mantiene (Mediana > Pequeña > Micro); el nivel no.")
+
     # ======================================= 2. barrido de Sigma[CORFO,MiPyME]
     bloque("2. Variación con Sigma[CORFO,MiPyME] (entrega 2)")
     print("  Es la entrada del contrato prohibido. Se recorre cada variante por")
