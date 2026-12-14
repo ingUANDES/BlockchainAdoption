@@ -8,6 +8,13 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. La Sección 2.4.11 enumera ahora las cinco limitaciones que Venegas declara en su
+  capítulo 5, y el Alcance y el 3.2 quedan alineados con eso y con la calibración de $\Sigma$
+  ([chapter01.tex](docs/MemoriasTesis/Caballero/chapters/chapter01.tex),
+  [chapter02.tex](docs/MemoriasTesis/Caballero/chapters/chapter02.tex),
+  [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex)). Sale «exposición» del
+  [anexo A](docs/MemoriasTesis/Caballero/attachments/anexo_a.tex). URL y título oficial del Informe
+  Público 2020 en [referencias.bib](docs/MemoriasTesis/Caballero/referencias.bib).
 - 2026-12-13. Caso base de $\Sigma$ pasa a la identidad, con la equicorrelada y la de ciclo como
   sensibilidad. Nueva calibración por la vía de los retornos y la de los contratos en
   [caballero_calibracion_sigma.py](code/caballero/caballero_calibracion_sigma.py), con datos en
@@ -24,8 +31,7 @@ repositorio.
   [caballero_contrafactual_mandato.py](code/caballero/caballero_contrafactual_mandato.py),
   [caballero_corrida_contrafactual.py](code/caballero/caballero_corrida_contrafactual.py),
   [caballero_tau.py](code/caballero/caballero_tau.py) y
-  [caballero_figuras_tikz.py](code/caballero/caballero_figuras_tikz.py). Se corrige además la
-  referencia rota `c3:venegas-dual-tension`, que pasa a `c3:venegas-dual-causa`.
+  [caballero_figuras_tikz.py](code/caballero/caballero_figuras_tikz.py).
 - 2026-12-12. Errores de compilación en Overleaf corregidos. Se carga `\usetikzlibrary{babel}` para que
   babel spanish no rompa las flechas de tikz en el Capítulo 2, y la nueva columna `L` alinea a la
   izquierda el texto de las tablas ([preambulo.tex](docs/MemoriasTesis/Caballero/core/preambulo.tex)).

@@ -146,7 +146,7 @@ Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La ta
 
 Este anexo reúne el detalle de la revisión del código publicado y desarrolla
 los tres puntos que la Sección~\ref{c3:venegas-dual} resume, a saber la tensión entre las dos contabilidades del riesgo, la brecha
-que produce fragmentar una exposición en dos redes y la incompatibilidad del
+que produce repartir un mismo contrato entre dos redes y la incompatibilidad del
 supuesto de precio único con la presencia de una arista prohibida. Todos se
 obtuvieron al implementar la parte del modelo que une ambas redes que la tesis de
 \citeA{venegas_dual_network_2024} no acompaña con código.
@@ -178,7 +178,7 @@ convergencia y no un número de rondas.
 
 \subsection{Las dos contabilidades del riesgo}
 \label{anexo:dual-contabilidades}
-\label{c3:venegas-dual-causa}
+\label{c3:venegas-dual-tension}
 
 En el modelo dual cada agente reparte un portafolio total $w_i^{*}$, dado de
 antemano, entre la red Tradicional y la Alternativa, de manera que
@@ -192,7 +192,7 @@ Hessiano es $H_i = 4\gamma_i\Sigma_i + 2\lambda_A I$ y existe un óptimo interio
 que con transparencia y fricción nulas entrega $w_i^{T} = \tfrac{1}{2}w_i^{*}$,
 es decir el reparto por mitades que la fuente publica.
 
-Si en cambio el riesgo se evalúa sobre la exposición combinada, el término
+Si en cambio el riesgo se evalúa sobre el tamaño total de los contratos, el término
 cuadrático es $w_i^{*\top}\Sigma_i w_i^{*}$, que no depende del reparto porque
 $w_i^{*}$ está fijo por supuesto. El Hessiano colapsa entonces a
 $H_i = 2\lambda_A I$, sin intervención de $\Sigma_i$, y con $\lambda_A = 0$, que
@@ -215,7 +215,7 @@ que ninguna de las dos produzca ambos resultados.
 La diferencia entre ambas contabilidades admite forma cerrada. Escribiendo el
 reparto como $w_i^{T} = f\,w_i^{*}$ con $f\in[0,1]$, de modo que
 $w_i^{A} = (1-f)\,w_i^{*}$, la diferencia entre evaluar el riesgo por separado y
-evaluarlo sobre la exposición combinada es
+evaluarlo sobre el tamaño total es
 \begin{equation}
 \label{eq:brecha-fragmentacion}
     \text{brecha}(f) = 2f(1-f)\sum_i \gamma_i\, w_i^{*\top}\Sigma_i\, w_i^{*}.
@@ -229,9 +229,9 @@ de tres agentes la expresión entrega $0,7169$, cifra que coincide con la
 diferencia observada entre $2,1507$ y $1,4339$.
 
 La lectura económica de la Ecuación~\eqref{eq:brecha-fragmentacion} es directa.
-Al partir una exposición en dos y cobrarle riesgo a cada parte por separado se
-omite el término cruzado, que es el que recoge que ambas partes están expuestas
-al mismo riesgo subyacente. Esa omisión aparece como una ganancia de bienestar
+Al partir un contrato en dos y cobrarle riesgo a cada parte por separado se
+omite el término cruzado, que es el que recoge que ambas partes dependen del
+mismo riesgo subyacente. Esa omisión aparece como una ganancia de bienestar
 que no proviene de ninguna mejora en la asignación sino de la mera división del
 portafolio.
 
