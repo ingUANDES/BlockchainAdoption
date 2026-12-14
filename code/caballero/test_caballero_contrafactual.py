@@ -383,3 +383,20 @@ def test_orden_entre_tramos_no_depende_de_la_escala(M):
             f = {t: cm.fraccion_recuperada(S, M, cc.LAMBDA_A_POR_TRAMO[t][k], 0.0)["fraccion"]
                  for t in ("Micro", "Pequeña", "Mediana")}
             assert f["Mediana"] > f["Pequeña"] > f["Micro"]
+
+
+def test_costo_con_identidad_es_la_forma_cerrada():
+    """Observación C1. Con Sigma = sigma^2 I el punto estable se separa por arista,
+    W_ij = s_ij / (4 gamma sigma^2), y el costo es s13^2 / (s12^2 + s13^2 + s23^2).
+    El cierre fija s12 = 0 y s13 = s23 = g + r_s, de modo que vale 1/2."""
+    for r_w, r_s, g in ((0.0423, 0.1836, 0.0), (0.0473, 0.2834, 0.1), (0.01, 0.5, 2.0)):
+        Mx = cm.construir_M3(r_w, r_s, g)
+        s = Mx + Mx.T
+        assert s[cm.CORFO, cm.IFNB] == pytest.approx(0.0)
+        assert s[cm.CORFO, cm.MIPYME] == pytest.approx(s[cm.IFNB, cm.MIPYME])
+        for S in (cm.sigma_identidad(), cm.sigma_identidad() / 3.0):
+            c = cm.costo_del_mandato(S, Mx)
+            sig2 = S[0, 0]
+            assert c["W_ref"][cm.CORFO, cm.MIPYME] == pytest.approx(
+                s[cm.CORFO, cm.MIPYME] / (4 * sig2), rel=2e-3)
+            assert c["brecha_relativa"] == pytest.approx(0.5, abs=1e-3)

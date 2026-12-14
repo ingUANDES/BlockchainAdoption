@@ -8,6 +8,14 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. El 50 % del costo del mandato como identidad del cierre (observación C1): derivación
+  en forma cerrada con $\Sigma = \sigma^2 I$ (ecuaciones `eq:costo-cerrado` y `eq:costo-mitad`) al
+  inicio del 4.1.1 de [chapter04.tex](docs/MemoriasTesis/Caballero/chapters/chapter04.tex), la
+  sensibilidad a $\Sigma$ (39,3 a 57,5 %) como resultado, y la coincidencia con el 50,8 % de
+  Venegas declarada casual en el 4.3, el 5.1 de
+  [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex) y el resumen de
+  [Caballero.tex](docs/MemoriasTesis/Caballero/Caballero.tex). Prueba de la forma cerrada en
+  [test_caballero_contrafactual.py](code/caballero/test_caballero_contrafactual.py).
 - 2026-12-14. Escala de $\Sigma$ frente a la fricción (observación C2): la fracción recuperada
   depende de $\lambda_A$ relativa a la varianza, y la escala de $\Sigma$ es una convención. Nuevo
   bloque 1d en [caballero_corrida_contrafactual.py](code/caballero/caballero_corrida_contrafactual.py)
