@@ -138,3 +138,52 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------
+# La normalización de la traza no identifica (observación A1, 14-dic-2026)
+# ---------------------------------------------------------------------------
+def nucleo(n, aristas, n_periodos=N_PERIODOS, semilla=SEMILLA, tol=1e-9):
+    """Base del núcleo del mapa del residuo, como matrices simétricas.
+
+    El estimador minimiza un residuo homogéneo en $\\Sigma$, de modo que toda
+    dirección del núcleo lo anula con cualquier dato. Si alguna tiene traza no
+    nula, la normalización $\\operatorname{tr}(\\Sigma) = 1$ no la descarta:
+    la elige. Por eso agregar la fila de la traza sube el rango formal sin
+    agregar información sobre $\\Sigma$.
+    """
+    rng = np.random.default_rng(semilla)
+    pares = entradas_libres(n)
+    base = []
+    for (p, q) in pares:
+        E = np.zeros((n, n))
+        E[p, q] = E[q, p] = 1.0
+        base.append(E)
+    filas = []
+    for _ in range(n_periodos):
+        dW = np.zeros((n, n))
+        for (i, j) in aristas:
+            dW[i, j] = dW[j, i] = rng.normal()
+        for (i, j) in aristas:
+            filas.append([(E @ dW + dW @ E)[i, j] for E in base])
+    _, s, vt = np.linalg.svd(np.array(filas))
+    r = int((s > tol * s[0]).sum())
+    return [sum(c * E for c, E in zip(v, base)) for v in vt[r:]]
+
+
+def direccion_de_traza_en_el_nucleo(n, aristas):
+    """La dirección del núcleo con traza uno, si existe, o ``None``.
+
+    En la cadena de tres agentes es $\\operatorname{diag}(1, -1, 1)$ más
+    cualquier combinación de $\\Sigma_{12}$ y $\\Sigma_{23}$, que tampoco entran
+    al residuo. Tiene una varianza negativa, de modo que no es una matriz de
+    covarianzas válida.
+    """
+    N = nucleo(n, aristas)
+    trazas = np.array([np.trace(D) for D in N])
+    if np.abs(trazas).max() < 1e-9:
+        return None
+    k = int(np.argmax(np.abs(trazas)))
+    D = N[k] / trazas[k]
+    # se deja la parte diagonal, que es la que la traza fija
+    return np.diag(np.diag(D))
