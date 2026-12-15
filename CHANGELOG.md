@@ -8,6 +8,13 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-14. Observaciones A4 y A5. Título nuevo en [Caballero.tex](docs/MemoriasTesis/Caballero/Caballero.tex)
+  y portada ajustada al largo del título en
+  [primeras_paginas.tex](docs/MemoriasTesis/Caballero/core/primeras_paginas.tex). Una sola pregunta de
+  investigación, objetivo general y tres objetivos específicos en
+  [chapter01.tex](docs/MemoriasTesis/Caballero/chapters/chapter01.tex); la Sección 5.1 de
+  [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex) responde la pregunta por objetivo
+  con el texto existente reordenado; referencias a los objetivos corregidas en los capítulos 2, 3 y 4.
 - 2026-12-14. Observación A7: el margen de intermediación se declara transferencia y no fuente del
   bienestar, en el 3.9.3 de [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex) y el
   5.3 de [chapter05.tex](docs/MemoriasTesis/Caballero/chapters/chapter05.tex).

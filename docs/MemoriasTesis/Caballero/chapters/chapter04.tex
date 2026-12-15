@@ -12,7 +12,7 @@ La última sección establece hasta dónde alcanza el análisis con la informaci
 \section{La predicción del modelo bajo supuestos declarados}
 \label{c4:prediccion}
 
-El Capítulo~\ref{c3} establece qué exige el método y cuánto de eso cubre la información pública disponible. Resta ejecutar el modelo con esa información y reportar qué predice. Conviene advertir desde el principio que lo que sigue no es la calibración completa que pide el tercer objetivo específico, puesto que algunos parámetros de entrada, como la ganancia de la MiPyME, el cierre de la matriz de pagos y dos de las tres correlaciones de la matriz de covarianzas, no se pueden fijar con ninguna fuente. Es una predicción bajo supuestos declarados, y esa condición acompaña a cada cifra que esta sección reporta.
+El Capítulo~\ref{c3} establece qué exige el método y cuánto de eso cubre la información pública disponible. Resta ejecutar el modelo con esa información y reportar qué predice. Conviene advertir desde el principio que lo que sigue no es una calibración completa, puesto que algunos parámetros de entrada, como la ganancia de la MiPyME, el cierre de la matriz de pagos y dos de las tres correlaciones de la matriz de covarianzas, no se pueden fijar con ninguna fuente. Es una predicción bajo supuestos declarados, y esa condición acompaña a cada cifra que esta sección reporta.
 
 El modelo se corre sobre la estructura que la Sección~\ref{c3:estructura} define, es decir tres agentes repartidos en dos redes, donde la red Alternativa habilita el contrato directo entre CORFO y la MiPyME que el mandato de segundo piso prohíbe. Esa estructura es la que reproduce el mecanismo de \citeA{venegas_dual_network_2024}, por lo tanto el modelo dual se aplica con su misma forma, salvo la contabilidad del riesgo que declara la Sección~\ref{c3:venegas-dual-tension}. La pregunta que responde es cuánto bienestar deja sobre la mesa la prohibición y cuánto de eso recuperaría una infraestructura que permitiera el préstamo directo.
 
@@ -442,6 +442,6 @@ Hecha esa precisión, el contraste anterior permite ordenar el trabajo restante 
 
 \paragraph{Resultados que ninguna fuente puede entregar.} La identificación completa de $\Sigma$ sobre la topología de este trabajo exige observar la arista que une a CORFO con la MiPyME, según la Sección~\ref{c3:identificabilidad}. Ese contrato no se observa en ninguna fuente y no por una omisión de registro, sino porque el mandato de segundo piso lo prohíbe, de manera que este nivel no se desbloquea con datos sino solo con un cambio en la regla que define el caso.
 
-La respuesta a cada pregunta de investigación, a la luz de este ordenamiento, está en la Sección~\ref{c5:preguntas}.
+La respuesta a la pregunta de investigación, a la luz de este ordenamiento, está en la Sección~\ref{c5:preguntas}.
 
 El análisis que este capítulo entrega es, por lo tanto, de dos naturalezas. Una parte es cuantitativa bajo supuestos declarados, y corresponde al costo del mandato junto con la fracción que la red Alternativa recupera. La otra es estructural, y establece qué exige el método, cuánto de eso cubre la información pública chilena y qué faltaría para cerrar la brecha. Conviene retener que esa brecha no se cierra solo con más datos, dado que la arista que la cerraría es la que el propio caso prohíbe.

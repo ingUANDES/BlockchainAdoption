@@ -22,40 +22,30 @@ Se busca llevar el modelo de redes financieras duales de \citeA{venegas_dual_net
 
 \subsection{Objetivo general}
 
-Aplicar un modelo de redes financieras a datos reales para evaluar cambios en bienestar. El objetivo general se lleva a cabo a través de los siguientes objetivos específicos.
+Aplicar el modelo de redes financieras duales de \citeA{venegas_dual_network_2024} al programa Crédito Corfo Mipyme, para cuantificar el costo en bienestar del mandato de segundo piso y la parte que recuperaría una red alternativa, y determinar qué parte de ese resultado pueden respaldar los datos disponibles. El objetivo general se lleva a cabo a través de los siguientes objetivos específicos.
 
 \subsection{Objetivos específicos}
 
 \begin{enumerate}
-    \item Determinar si los parámetros de entrada del modelo de \citeA{venegas_dual_network_2024}, esto es, las creencias de retorno, las matrices de covarianza y los coeficientes de aversión al riesgo, pueden calibrarse con la información pública disponible sobre el programa Crédito Corfo Mipyme.
-    \item Reproducir numéricamente los resultados que \citeA{venegas_dual_network_2024} publica, de modo que una discrepancia posterior entre el modelo y los datos reales no pueda atribuirse a un error de implementación. Dichos resultados corresponden a cuatro escenarios de referencia, a saber, la red de tres agentes con y sin la restricción regulatoria, y la red de cuatro agentes de esa misma tesis, en que un segundo intermediario compite con el primero, también en sus dos variantes.
-    \item Calibrar el modelo con los datos levantados del programa, cuantificar sus predicciones de bienestar bajo los supuestos que las variables no observadas exigen, y establecer qué parte de esas predicciones admite contraste con evidencia observada y qué parte no.
+    \item Establecer que el modelo de \citeA{venegas_dual_network_2024} es aplicable al programa, verificando que su estructura cumple la condición bajo la cual opera el mecanismo de recuperación y que la implementación del modelo reproduce los resultados publicados.
+    \item Determinar qué parámetros de entrada del modelo, esto es, las creencias de retorno, las matrices de covarianza y los coeficientes de aversión al riesgo, pueden estimarse con la información pública del programa, cuáles no, y por qué.
+    \item Cuantificar, bajo supuestos declarados para lo que ninguna fuente observa, el costo del mandato y la fracción que recuperaría la red Alternativa, y establecer qué parte de esas cifras depende de esos supuestos.
 \end{enumerate}
 
-\section{Preguntas de investigación}
+\section{Pregunta de investigación}
 \label{c1:preguntas}
 
-Con base en el marco de \citeA{venegas_dual_network_2024} y bajo el enfoque empírico descrito en el Capítulo~\ref{c3}, este trabajo busca responder cuatro preguntas que el modelo original, calibrado solo con parámetros ilustrativos, no puede responder por sí mismo.
+Con base en el marco de \citeA{venegas_dual_network_2024} y bajo el enfoque empírico descrito en el Capítulo~\ref{c3}, este trabajo busca responder una pregunta que el modelo original, calibrado solo con parámetros ilustrativos, no puede responder por sí mismo.
 
-\begin{enumerate}
-    \item ?`Bajo qué condiciones estructurales opera el mecanismo de
-    recuperación de bienestar de la extensión dual de
-    \citeA{venegas_dual_network_2024} sobre un caso real, y las satisface el
-    programa Crédito Corfo Mipyme?
-    \item ?`Cuáles de las predicciones del modelo se sostienen al reemplazar
-    los parámetros ilustrativos por datos reales del programa, y cuáles no?
-    \item ?`Qué parte de los parámetros de entrada del modelo admite estimación con la
-    información que el programa genera, qué parte no, y de qué depende ese
-    límite?
-    \item ?`Cómo depende la recuperación de bienestar de los parámetros que
-    ninguna fuente observa, y qué lectura de política admite esa dependencia?
-\end{enumerate}
+\begin{quote}
+?`Qué predice el modelo de redes financieras duales de \citeA{venegas_dual_network_2024} sobre el costo en bienestar del mandato de segundo piso del programa Crédito Corfo Mipyme cuando se alimenta con datos reales, y qué parte de esa predicción pueden respaldar los datos disponibles?
+\end{quote}
 
-La primera pregunta antecede a las demás, ya que de su respuesta depende que las otras tengan sentido, puesto que calibrar un modelo sobre una topología que no reproduce su mecanismo produce cifras sin contenido. La segunda pone a prueba el resultado central de la fuente, que es la recuperación completa de bienestar mediante la red Alternativa, y admite que la respuesta distinga entre las predicciones que sobreviven a la calibración y las que no. La tercera desplaza el foco desde lo que el modelo predice hacia lo que los datos permiten afirmar, ya que un resultado obtenido bajo supuestos y uno estimado desde observaciones no tienen el mismo valor probatorio. La cuarta cierra con la sensibilidad, dado que los parámetros no observados son los que concentran la incertidumbre del ejercicio y de ellos depende qué lectura de política admite el resultado.
+Los tres objetivos específicos responden la pregunta en orden. El primero establece si tiene sentido aplicar el modelo al caso, puesto que calibrar un modelo sobre una estructura que no reproduce su mecanismo produce cifras sin contenido. El segundo establece qué parte de los parámetros pueden fijar los datos, y el tercero cuantifica lo que el modelo predice con esos datos y con los supuestos que faltan, separando lo que depende de unos y de otros.
 
-Estas preguntas guardan una relación directa con las que plantea el propio \citeA{venegas_dual_network_2024} al motivar, en su tesis, la extensión a redes duales. Dicha tesis pregunta qué ocurriría si una infraestructura alternativa permitiera ejecutar el contrato prohibido en la red tradicional y cómo responderían los agentes centrales a esa competencia entre infraestructuras. La diferencia sustantiva es que esas preguntas se formulan y se responden sobre una red de tres o cuatro agentes con parámetros ilustrativos elegidos para sostener el ejemplo, mientras que las preguntas de este trabajo se formulan para ser respondidas con parámetros de entrada calibrados contra datos reales del programa Crédito Corfo Mipyme. Por lo tanto, lo que en la tesis de \citeA{venegas_dual_network_2024} es un ejercicio exploratorio sobre un caso ilustrativo, en este trabajo se lleva a un caso real, con tasas medidas y con un diagnóstico de qué parte del modelo pueden respaldar los datos.
+Esta pregunta guarda una relación directa con las que plantea el propio \citeA{venegas_dual_network_2024} al motivar, en su tesis, la extensión a redes duales. Dicha tesis pregunta qué ocurriría si una infraestructura alternativa permitiera ejecutar el contrato prohibido en la red tradicional y cómo responderían los agentes centrales a esa competencia entre infraestructuras. La diferencia sustantiva es que esas preguntas se formulan y se responden sobre una red de tres o cuatro agentes con parámetros ilustrativos elegidos para sostener el ejemplo, mientras que la de este trabajo se formula para ser respondida con datos reales del programa Crédito Corfo Mipyme. Por lo tanto, lo que en la tesis de \citeA{venegas_dual_network_2024} es un ejercicio exploratorio sobre un caso ilustrativo, en este trabajo se lleva a un caso real, con tasas medidas y con un diagnóstico de qué parte del modelo pueden respaldar los datos.
 
-Las cuatro preguntas se formulan sobre la versión homogénea del modelo, con foco en su aplicación empírica, según el alcance que delimita la sección siguiente.
+La pregunta se formula sobre la versión homogénea del modelo, con foco en su aplicación empírica, según el alcance que delimita la sección siguiente.
 
 \section{Alcances}
 \label{c1:alcances}
@@ -74,4 +64,4 @@ El trabajo se desarrolla en cinco etapas. La primera consiste en el estudio del 
 \section{Estructura del documento}
 \label{c1:estructura}
 
-El documento se organiza en cinco capítulos. El presente capítulo introduce el problema, los objetivos, las preguntas de investigación y el alcance del trabajo. El Capítulo~\ref{c2} reúne el marco teórico, desde los modelos de referencia de redes financieras hasta el modelo de redes duales y los resultados formales sobre existencia del punto estable, convergencia de las negociaciones bilaterales e identificación de los parámetros a partir de datos. El Capítulo~\ref{c3} presenta el desarrollo metodológico, que comprende los dos ejercicios de los que el trabajo desciende, la verificación de la implementación publicada, el caso de aplicación, las fuentes de datos, los supuestos para las variables no observadas y el diagnóstico de qué permiten estimar los datos. El Capítulo~\ref{c4} reporta lo que el modelo predice para el programa bajo supuestos declarados, lo compara con los dos ejercicios de referencia y establece el alcance del análisis con la información disponible. El Capítulo~\ref{c5} recoge las conclusiones y recomendaciones. Los anexos reúnen la notación del modelo, el detalle de las fuentes de datos consultadas, las entradas de $\Sigma$ que el estimador puede determinar y el diagnóstico de la especificación dual.
+El documento se organiza en cinco capítulos. El presente capítulo introduce el problema, los objetivos, la pregunta de investigación y el alcance del trabajo. El Capítulo~\ref{c2} reúne el marco teórico, desde los modelos de referencia de redes financieras hasta el modelo de redes duales y los resultados formales sobre existencia del punto estable, convergencia de las negociaciones bilaterales e identificación de los parámetros a partir de datos. El Capítulo~\ref{c3} presenta el desarrollo metodológico, que comprende los dos ejercicios de los que el trabajo desciende, la verificación de la implementación publicada, el caso de aplicación, las fuentes de datos, los supuestos para las variables no observadas y el diagnóstico de qué permiten estimar los datos. El Capítulo~\ref{c4} reporta lo que el modelo predice para el programa bajo supuestos declarados, lo compara con los dos ejercicios de referencia y establece el alcance del análisis con la información disponible. El Capítulo~\ref{c5} recoge las conclusiones y recomendaciones. Los anexos reúnen la notación del modelo, el detalle de las fuentes de datos consultadas, las entradas de $\Sigma$ que el estimador puede determinar y el diagnóstico de la especificación dual.
