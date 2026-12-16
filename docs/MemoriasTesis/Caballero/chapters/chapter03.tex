@@ -812,12 +812,12 @@ La cota del Teorema 5 responde cuántos periodos se necesitan, pero presupone qu
 El residuo es la cuenta con la que el estimador compara la matriz $\Sigma$ con los datos. La cantidad $\Sigma\,\Delta W + \Delta W\,\Sigma$ recoge el cambio en las creencias de retorno que explicaría el cambio observado en los contratos entre un periodo y el siguiente. Como el Supuesto~1 dice que esos cambios de creencias son puramente al azar, el estimador elige la $\Sigma$ que los deja lo más pequeños posible en todos los periodos. Entonces una entrada de $\Sigma$ que no aparece en esa cuenta no cambia lo que el estimador elige, y los datos no dicen nada sobre ella.
 
 \paragraph{Caso de tres agentes.}
-Sea la cadena CORFO (1), IFNB (2) y MiPyME (3), con la arista 1--3 prohibida. Si $a=\Delta W_{12}$ y $b=\Delta W_{23}$ denotan los cambios de los dos contratos entre un periodo y el siguiente, el residuo en las dos aristas permitidas es
+Sea la cadena CORFO (1), IFNB (2) y MiPyME (3), con la arista 1--3 prohibida, de modo que $\Delta W_{13} = 0$ y los únicos cambios observados son $\Delta W_{12}$ y $\Delta W_{23}$, los de los dos contratos entre un periodo y el siguiente. El residuo en las dos aristas permitidas es
 \begin{equation}
 \label{eq:residuo-cadena}
 \begin{aligned}
-R_{12} &= a\,(\Sigma_{11}+\Sigma_{22}) + b\,\Sigma_{13},\\
-R_{23} &= b\,(\Sigma_{22}+\Sigma_{33}) + a\,\Sigma_{13}.
+(\Sigma\,\Delta W + \Delta W\,\Sigma)_{12} &= \Delta W_{12}\,(\Sigma_{11}+\Sigma_{22}) + \Delta W_{23}\,\Sigma_{13},\\
+(\Sigma\,\Delta W + \Delta W\,\Sigma)_{23} &= \Delta W_{23}\,(\Sigma_{22}+\Sigma_{33}) + \Delta W_{12}\,\Sigma_{13}.
 \end{aligned}
 \end{equation}
 Solo intervienen cuatro de las seis entradas de $\Sigma$. Las covarianzas $\Sigma_{12}$ y $\Sigma_{23}$ no figuran en ninguna ecuación y las varianzas aparecen únicamente a través de sumas. En cambio, $\Sigma_{13}$ aparece de forma aislada, por lo que queda determinada aunque el contrato directo 1--3 esté prohibido. En consecuencia, el rango es 3 de 6 grados de libertad. La normalización de la traza fija la escala de $\Sigma$, pero no aporta información sobre esas entradas, de modo que no cierra la brecha.
