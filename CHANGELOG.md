@@ -8,6 +8,8 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-15. Eliminada la subsección 3.10.4, «Relación con el algoritmo de negociaciones y el
+  Teorema 4» (observación B6), de [chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 - 2026-12-14. Observaciones A4 y A5. Título nuevo en [Caballero.tex](docs/MemoriasTesis/Caballero/Caballero.tex)
   y portada ajustada al largo del título en
   [primeras_paginas.tex](docs/MemoriasTesis/Caballero/core/primeras_paginas.tex). Una sola pregunta de
