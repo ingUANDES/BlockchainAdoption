@@ -124,7 +124,11 @@ ARISTAS_A = [(MIPYME, BANCO)]
 PROHIBIDAS = [(CORFO, MIPYME), (CORFO, BANCO), (IFNB, BANCO)]
 
 # ------------------------------------------------------------------ parámetros
-R_W = (0.0423, 0.0473)      # mayorista CORFO -> IFNB        [DIPRES, verificado]
+#: Mayorista CORFO -> IFNB [DIPRES, verificado]. DIPRES publica 4,23 % para
+#: crédito y leasing y 4,73 % para factoring (préstamos a IFNB en pesos a 5 años).
+#: Desde el 18-dic-2026 se usa sólo la de crédito, porque r_s es la tasa de los
+#: créditos en pesos; el intervalo queda degenerado para no cambiar la interfaz.
+R_W = (0.0423, 0.0423)
 #: Mercado Banco -> MiPyME. Medianas de los tramos Micro y Pequeña 1 de la ELE-7,
 #: PONDERADAS por el factor de expansión ``fe_transversal``, que es la convención
 #: única que esta memoria aplica a todo lo que provenga de esa encuesta. Sin

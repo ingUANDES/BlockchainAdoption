@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-18 · Caballero: $r_w$ pasa a ser sólo la tasa de crédito de DIPRES, 4,23 % (4,73 % es la de factoring y $r_s$ es de crédito). La rejilla baja de 72 a 36 combinaciones; costo y recuperación no cambian. Ver `code/caballero/caballero_caso_chileno.py` y la Sección 3 de la memoria.
 - 2026-12-16. Ecuación `eq:residuo-cadena` del 3.10.2 escrita con la notación ya definida
   ($\Delta W_{12}$, $\Delta W_{23}$ y las entradas de $\Sigma\,\Delta W + \Delta W\,\Sigma$) en lugar
   de las letras $a$, $b$ y $R$ ([chapter03.tex](docs/MemoriasTesis/Caballero/chapters/chapter03.tex)).

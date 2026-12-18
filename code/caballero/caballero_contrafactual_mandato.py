@@ -304,7 +304,7 @@ def descomponer_por_par(W_A, brecha, lambda_A, tau):
 #: ``g_mipyme`` no aparece aquí porque sus dos nodos, 0 y $r_s - r_w$, dependen
 #: de la combinación; la corrida los arma dentro del ciclo.
 REJILLA = dict(
-    r_w=list(cc.R_W), r_s=list(cc.R_S),
+    r_w=[cc.R_W[0]], r_s=list(cc.R_S),
     lambda_A=[cc.LAMBDA_A_RANGO[0], cc.LAMBDA_A_PROPUESTO, cc.LAMBDA_A_RANGO[1]],
     tau=[0.0],
 )

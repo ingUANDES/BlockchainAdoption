@@ -559,7 +559,9 @@ Las tasas y la fricción de acceso no salen del panel sino de cuatro documentos 
 \begin{itemize}
     \item La tasa mayorista $r_w$, que CORFO cobra al intermediario, sale del
     Informe de Detalle de Programas Sociales de DIPRES con cierre a 2021
-    \cite{dipres_detalle_2021}, que la reporta entre 4,23\% y 4,73\% anual.
+    \cite{dipres_detalle_2021}, que fija 4,23\% anual para los préstamos a los
+    intermediarios en pesos a cinco años en crédito y leasing, y 4,73\% en factoring.
+    Como $r_s$ es la tasa de los créditos en pesos, se usa la de crédito, 4,23\%.
     \item La tasa $r_s$, que el intermediario cobra a la MiPyME, sale del Informe
     Público del programa para el año 2021 \cite{corfo_informe_publico_2021}, que
     publica la tasa de cada intermediario. La Sección~\ref{c3:supuesto-w23} explica cómo se
@@ -683,7 +685,7 @@ Conviene declarar que 2021, igual que 2020, es un año atípico. Por la pandemia
 
 La agregación admite dos lecturas, ambas ponderadas por monto colocado, y este trabajo adopta las dos como extremos de un intervalo en lugar de elegir entre ellas. La primera reúne a los seis intermediarios no microfinancieros, que son Incofin, Primus Capital, Nuevo Capital, Autofin, Global Soluciones Financieras y Logros, y entrega 18,36\% anual. La segunda reúne a los nueve intermediarios con tasa publicada, que agregan a los anteriores los tres microfinancieros, a saber Emprende Microfinanzas, Fundación Banigualdad y Fondo Esperanza, y entrega 28,34\% anual. Ambas cifras se calculan con el monto colocado en crédito de la página 10 del informe y la tasa de interés de la página 11. La distancia entre ambas no es error de medición sino composición de cartera, dado que los intermediarios microfinancieros colocan operaciones de monto mucho menor y a tasa mucho más alta. Los seis de la primera agregación representan el 25\% del monto colocado en crédito, de modo que la cifra más baja es a la vez la menos representativa en volumen, mientras que la más alta incorpora a los intermediarios que atienden al segmento que el programa declara como prioritario.
 
-La consecuencia de la cifra medida es que el margen del intermediario, es decir la diferencia entre lo que cobra a la MiPyME y lo que paga a CORFO, va de $13{,}63$ a $24{,}11$ puntos porcentuales y es positivo en todas las combinaciones, de modo que en ninguna el modelo predice que el programa deja de operar. Ese margen es además lo que la MiPyME se ahorraría si CORFO le prestara directo.
+La consecuencia de la cifra medida es que el margen del intermediario, es decir la diferencia entre lo que cobra a la MiPyME y lo que paga a CORFO, va de $14{,}13$ a $24{,}11$ puntos porcentuales y es positivo en todas las combinaciones, de modo que en ninguna el modelo predice que el programa deja de operar. Ese margen es además lo que la MiPyME se ahorraría si CORFO le prestara directo.
 
 \subsection[Supuesto para la tasa de mercado rm]{Supuesto para la tasa de mercado $r_m$}
 \label{c3:tasa-mercado}
@@ -770,7 +772,7 @@ La rejilla recorre solo los valores que este capítulo defiende. Por eso el bene
 \hline
 Supuesto & Valores & Procedencia & Entrada al modelo \\
 \hline
-Tasa mayorista $r_w$ & 4,23\% y 4,73\% & medido & Ingreso de CORFO y costo de fondeo del intermediario en la arista mayorista \\
+Tasa mayorista $r_w$ & 4,23\% & medido & Ingreso de CORFO y costo de fondeo del intermediario en la arista mayorista \\
 Tasa cobrada a la MiPyME $r_s$ & 18,36\% y 28,34\% & medido & Ingreso del intermediario al colocar a la MiPyME \\
 Tasa de mercado $r_m$ & 12,68\% y 14,03\% & medido & No entra como parámetro en la corrida de tres agentes, dado que el banco no está en ella. Establece que el subsidio $s = r_m - r_s$ es negativo \\
 Ganancia de la MiPyME $g$ & $0$ y $r_s - r_w$ & estipulado & Nivel de la columna de creencias de la MiPyME \\
@@ -782,7 +784,7 @@ Matriz $\Sigma$ & identidad, y equicorrelada y de ciclo como sensibilidad & supu
 \end{tabular}
 \end{table}
 
-Tres supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con tres versiones, el caso base y dos de sensibilidad, de modo que la rejilla tiene $2^{3}\times 3\times 3 = 72$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-contrafactual}. Las 72 resultan admisibles, dado que el margen del intermediario es positivo en todo el rectángulo según establece la Sección~\ref{c3:supuesto-w23}. No hay que confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
+Dos supuestos entran con dos valores, la fricción de acceso con tres y la matriz de covarianzas con tres versiones, el caso base y dos de sensibilidad, de modo que la rejilla tiene $2^{2}\times 3\times 3 = 36$ combinaciones, que es el número que recorre el barrido de la Sección~\ref{c4:prediccion-contrafactual}. Las 36 resultan admisibles, dado que el margen del intermediario es positivo en todo el rectángulo según establece la Sección~\ref{c3:supuesto-w23}. No hay que confundir esa rejilla con los barridos de una sola dimensión que esa misma sección reporta, puesto que aquellos recorren un parámetro a la vez sobre un rango propio y más amplio, mientras que aquí cada supuesto entra solo con los valores de la tabla.
 
 Los supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. La ganancia de la MiPyME recorre desde cero hasta el margen de intermediación completo. El piso corresponde a la empresa marginal, aquella que apenas empata con el crédito del programa, y es borde inferior y no valor central. El techo equivale a suponer que el proyecto que la empresa financia rinde tanto como lo que hoy se reparten CORFO y el intermediario, y opera como cota superior porque por sobre ella la empresa estaría dejando sobre la mesa más de lo que el programa entero mueve. La ganancia no se mide contra la tasa de mercado porque, según la Sección~\ref{c3:tasa-mercado}, la alternativa de la MiPyME del programa no es el crédito de mercado sino quedarse sin crédito.
 

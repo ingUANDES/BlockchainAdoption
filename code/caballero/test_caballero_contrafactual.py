@@ -196,8 +196,9 @@ def test_cifras_cuartiles_de_la_fraccion_sobre_la_rejilla(sigmas):
     fila al copiar. Fijarlos aquí impide que vuelva a ocurrir.
 
     Se recorre la misma rejilla que la corrida pero sólo en las dimensiones que
-    la tabla agrega, es decir con lambda_A y tau fijos, de manera que son 8
-    combinaciones por matriz y no hace falta regenerar el barrido completo.
+    la tabla agrega, es decir con lambda_A y tau fijos, de manera que son 4
+    combinaciones por matriz (8 hasta el 18-dic-2026, cuando r_w pasó a ser
+    sólo la tasa de crédito) y no hace falta regenerar el barrido completo.
 
     El IQR pasó a ser de cinco diezmilésimas, cuando antes era de unos tres
     puntos. No es un error de este test sino la consecuencia del cambio de
@@ -219,7 +220,7 @@ def test_cifras_cuartiles_de_la_fraccion_sobre_la_rejilla(sigmas):
                     Mx = cm.construir_M3(r_w, r_s, g)
                     fracs.append(cm.fraccion_recuperada(
                         S, Mx, cc.LAMBDA_A_PROPUESTO, 0.0)["fraccion"])
-        assert len(fracs) == 8, f"{nom}: se esperaban 8 combinaciones admisibles"
+        assert len(fracs) == 4, f"{nom}: se esperaban 4 combinaciones admisibles"
         q1, med, q3 = np.percentile(fracs, [25, 50, 75])
         e1, emed, e3 = esperado[nom]
         assert q1 == pytest.approx(e1, abs=1e-3)
