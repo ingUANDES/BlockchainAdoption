@@ -8,7 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
-- 2026-12-18 · Caballero: la fricción de acceso se mide en unidades del costo de riesgo, $\lambda_A = p\,\kappa$ con $\kappa = \gamma\sigma^2$ calibrado con el saldo IFNB–MiPyME de 2021; la proporción $p$ de la ELE-5 se justifica con un conjunto de microempresas que recupera $1-p$. La escala de $\Sigma$ deja de afectar la recuperación. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (sección del supuesto de $\lambda_A$) y `chapter04.tex` (escala de $\Sigma$).
+- 2026-12-18 · Caballero: la fricción de acceso se mide en unidades del costo de riesgo, $\lambda_A = \varphi\,\kappa$ con $\kappa = \gamma\sigma^2$ calibrado con el saldo IFNB–MiPyME de 2021; la proporción $\varphi$ de la ELE-5 se justifica con un conjunto de microempresas que recupera $1-\varphi$. La escala de $\Sigma$ deja de afectar la recuperación. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (sección del supuesto de $\lambda_A$) y `chapter04.tex` (escala de $\Sigma$).
 - 2026-12-18 · Caballero: $r_w$ pasa a ser sólo la tasa de crédito de DIPRES, 4,23 % (4,73 % es la de factoring y $r_s$ es de crédito). La rejilla baja de 72 a 36 combinaciones; costo y recuperación no cambian. Ver `code/caballero/caballero_caso_chileno.py` y la Sección 3 de la memoria.
 - 2026-12-16. Ecuación `eq:residuo-cadena` del 3.10.2 escrita con la notación ya definida
   ($\Delta W_{12}$, $\Delta W_{23}$ y las entradas de $\Sigma\,\Delta W + \Delta W\,\Sigma$) en lugar
