@@ -67,101 +67,11 @@ marco estático. Este trabajo retoma la línea que el autor deja como trabajo
 futuro, que es llevar el modelo a condiciones reales, y mantiene esas cinco
 limitaciones, según la Sección~\ref{c1:alcances}.
 
-\section{El ejercicio empírico de referencia. El caso de la OCDE}
-\label{c3:ocde}
-
-\subsection{Qué pregunta responde el ejercicio}
-\label{c3:ocde-pregunta}
-
-La aplicación empírica del modelo invierte la relación habitual entre datos y teoría. Los datos no entran para alimentar un modelo que luego produce una red, sino que la red observada es el dato de entrada y lo que se infiere son las creencias de riesgo de los agentes, resumidas en la matriz de covarianzas $\Sigma$. Esa inversión es la razón de ser del ejercicio, ya que $\Sigma$ no es observable en ninguna fuente, mientras que la red de contratos sí lo es cuando existe un registro de transacciones bilaterales.
-
-El alcance de lo que puede inferirse está acotado de antemano. Según el resultado de no identificabilidad recogido en la Sección~\ref{c24:identificacion}, una red $W$ dada no permite separar la terna de creencias $(M,\Gamma,\Sigma)$, porque para cualquier par admisible de $\Gamma$ y $\Sigma$ existe un $M$ que reproduce exactamente la misma red, y esa ambigüedad persiste aunque se observen muchas redes generadas con los mismos $\Sigma$ y $\Gamma$. Por lo tanto el ejercicio no pretende recuperar las creencias completas, sino únicamente $\Sigma$ normalizada, bajo los supuestos de homogeneidad que se detallan más adelante.
-
-Esto explica por qué el conjunto de datos escogido es una red de comercio internacional y no, por ejemplo, una cartera de créditos. El método exige una magnitud bilateral que pueda leerse como el tamaño de un contrato entre dos partes, medida repetidamente en el tiempo sobre el mismo conjunto de agentes y disponible para prácticamente todos los pares posibles. El comercio bilateral cumple las tres condiciones de manera natural.
-
-\subsection{Los datos, su origen y su volumen}
-\label{c3:ocde-datos}
-
-Los datos provienen de las estadísticas de comercio internacional que publica la OCDE en su portal estadístico, y cubren el comercio bilateral entre 46 economías grandes, entre las que se incluyen las quince mayores del mundo por producto interno bruto. La medición es trimestral y abarca desde el primer trimestre de 2010 hasta el segundo trimestre de 2022, lo que equivale a 50 trimestres.
-
-La construcción del peso de cada arista merece atención porque es una decisión metodológica y no un detalle de formato. El peso del par $\{i,j\}$ se define como la suma de los flujos de $i$ hacia $j$ y de $j$ hacia $i$, de modo que la matriz $W$ resulta simétrica y hay una sola cifra por par, tal como exige el punto estable del modelo, en el que ambas partes acuerdan la misma cantidad. Dado que no existe registro de comercio de un país consigo mismo, la red no tiene lazos propios, y esa ausencia no se trata como dato faltante sino como arista prohibida, mediante la extensión de la Proposición~1 al caso de aristas prohibidas.
-
-El volumen resultante se puede precisar. Con 46 agentes hay 1.035 pares posibles, y con 50 trimestres se obtienen 49 matrices de diferencias $\Delta W(t)$, de manera que el estimador dispone de 50.715 observaciones de par en total frente a los 1.081 parámetros libres de $\Sigma$, es decir cerca de 47 observaciones por parámetro. Junto con el artículo, sus autores publican un material suplementario con las matrices de diferencias y el código del ejercicio. Su revisión en el marco de este trabajo confirma las propiedades estructurales que el modelo supone. Las 49 matrices son exactamente simétricas y de diagonal nula. El 98,50~\% de las entradas fuera de la diagonal es distinto de cero, 959 de los 1.035 pares son no nulos en los 49 períodos y un solo par permanece en cero durante todo el horizonte. La red es, en la práctica, completa.
-\subsection{El procedimiento aplicado a esos datos}
-\label{c3:ocde-procedimiento}
-
-El procedimiento, tal como está implementado en el material suplementario del artículo, se compone de cinco pasos encadenados.
-
-\begin{enumerate}
-    \item Construcción de la secuencia de redes $W(t)$ y de sus diferencias
-    $\Delta W(t)$ entre trimestres consecutivos.
-    \item Proyección de cada diferencia con las matrices $\Psi_i$ de la
-    topología, operación que anula las entradas correspondientes a aristas
-    prohibidas y que en este caso solo afecta a la diagonal.
-    \item Resolución del programa semidefinido de la Proposición~1, recogido en
-    la Ecuación~\eqref{eq:prop1}, sobre las 49 diferencias, usando el solver SCS
-    con cincuenta mil iteraciones, lo que según los propios autores toma del
-    orden de treinta minutos.
-    \item Regularización de la solución sumando $5\times 10^{-4}$ a la diagonal,
-    paso necesario porque el uso posterior de $\hat\Sigma$ requiere invertir una
-    matriz que el programa semidefinido tiende a devolver casi singular.
-    \item Uso de $\hat\Sigma$ en dos análisis, que son el estudio de su espectro
-    y el problema de detección de la fuente de un shock, este último resuelto a
-    partir de la inversa de $\Sigma\otimes I + I\otimes\Sigma$ y evaluado con 500
-    réplicas para cada tamaño de muestra.
-\end{enumerate}
-
-El artículo usa la estimación $\hat\Sigma$ para dos cosas. La primera es describir la forma general del riesgo entre los países, sin mirar cada entrada por separado, y la segunda es medir cuántas veces se acierta al buscar en qué país se originó un cambio en la red. Ninguna de las dos exige que cada entrada de $\hat\Sigma$ sea exacta. Calibrar el modelo con datos reales, en cambio, sí exige conocer cada entrada, y la Sección~\ref{c3:identificabilidad} explica qué parte de $\Sigma$ se puede estimar en la red del programa.
-
-
-\section{El ejercicio numérico del trabajo que se continúa}
-\label{c3:venegas-ejercicio}
-
-Entre el ejercicio de referencia y el levantamiento propio se sitúa la tesis de \citeA{venegas_dual_network_2024}, que es el antecedente inmediato de esta memoria y de la que proviene el modelo dual que aquí se aplica. Conviene examinarla con el mismo detalle, puesto que la distancia que separa a este trabajo de la tesis de Venegas no es de la misma naturaleza que la que lo separa del artículo base. Frente al caso de la OCDE la diferencia está en el tipo de datos, ya que allá hay un panel completo y acá uno incompleto, mientras que frente al trabajo que se continúa la diferencia es anterior, puesto que en él no intervienen datos de ningún tipo.
-
-\subsection{Qué pregunta responde el ejercicio numérico}
-\label{c3:venegas-pregunta}
-
-La pregunta de la tesis de Venegas es contrafactual y no descriptiva. Lo que se quiere establecer es cuánto bienestar destruye una restricción regulatoria de acceso y cuál de dos remedios lo restituye, es decir, si basta con introducir competencia dentro de la red restringida o si hace falta habilitar una red Alternativa que no cargue con dicha restricción.
-
-De esa formulación se sigue que el modelo se usa en la dirección opuesta a la del ejercicio de la OCDE. En aquel caso la red observada es el dato de entrada y las creencias de riesgo son la incógnita, mientras que aquí las creencias son el dato de entrada y la red es el resultado que se calcula. Ambos ejercicios descansan en el mismo punto estable del Teorema~1, recogido en la Ecuación~\eqref{eq:teorema1}, solo que lo recorren en sentidos contrarios. Por lo tanto el ejercicio de referencia inmediato no responde si el modelo describe una red real, sino qué predice el modelo cuando se lo alimenta con una configuración de creencias escogida de antemano.
-
-Esa distinción importa porque el plan inicial de este trabajo necesitaba las dos direcciones encadenadas, primero la inversa para obtener $\Sigma$ desde la red observada mediante la Proposición~1, y después la directa para calcular con esa $\Sigma$ el punto estable y el bienestar. La Sección~\ref{c3:identificabilidad} muestra que la dirección inversa no es practicable sobre la red del programa, de modo que el trabajo termina usando solo la dirección directa, igual que la tesis que se continúa, aunque con tasas medidas en lugar de valores de ejemplo.
-
-\subsection{El origen de los números}
-\label{c3:venegas-datos}
-
-En la tesis de Venegas no hay fuente de datos que describir, ya que los parámetros de entrada del modelo se fijan por estipulación. Para la configuración de tres agentes, la matriz de covarianzas y la de retornos esperados se heredan íntegras del Ejemplo~5 del artículo base, reproducidas en la Ecuación~\eqref{eq:ejemplo5-parametros}, y la aversión al riesgo se fija en la unidad para todos los agentes.
-
-Para la configuración de cuatro agentes, que incorpora un competidor del intermediario dentro de la misma red, ambas matrices se amplían agregando una fila y una columna casi idénticas a las del intermediario original, con una correlación de $0,99$ entre los dos. Esa cifra no proviene de ninguna medición, sino que es una decisión de diseño del experimento cuyo propósito es que los demás agentes perciban a ambos intermediarios como sustitutos cercanos, de manera que el escenario aísle el efecto de la competencia y nada más. Los dos parámetros propios del modelo dual, es decir la fricción de acceso a la red Alternativa y el beneficio de transparencia de la Ecuación~\eqref{eq:utilidad-dual}, también son exógenos y se recorren sobre el intervalo que va de cero a $0,5$, con el valor $0,15$ de fricción y transparencia nula como configuración de referencia.
-
-Dos consecuencias se siguen de ese origen. La primera es que los agentes son etiquetas genéricas, a saber, un banco nacional, un banco local, una empresa local y un entrante tecnológico, sin contraparte institucional identificable. La segunda es que el tamaño de contrato que el modelo devuelve carece de unidad monetaria, de modo que todos los resultados se enuncian como porcentajes y brechas relativas y ninguno como un nivel.
-
-Por lo tanto el ejercicio de la tesis de Venegas no tiene una etapa de recolección de datos, ya que sus parámetros no se obtuvieron de ninguna fuente sino que los fijó el propio autor para sostener el experimento numérico. No se trata de que sus datos sean de mala calidad o de cobertura incompleta, sino de que no son magnitudes medidas sobre agentes reales.
-
-\subsection{El procedimiento aplicado}
-\label{c3:venegas-procedimiento}
-
-El procedimiento de la tesis de Venegas se compone de cinco pasos.
-
-\begin{enumerate}
-    \item Fijación de los parámetros de entrada y de las matrices de acceso $\Psi_i$ que
-    definen cada escenario, en particular la prohibición del contrato directo
-    entre el primer y el tercer agente.
-    \item Ejecución de la negociación bilateral del Algoritmo~1, descrito en la
-    Sección~\ref{c24:algoritmo1}, hasta la convergencia del tamaño de contrato y
-    del vector de precios.
-    \item Evaluación de métricas sobre el punto estable alcanzado, que son el
-    volumen bilateral, las posiciones totales, la utilidad de cada agente, la
-    utilidad total del sistema y el reparto de rentas entre las partes.
-    \item Comparación de seis escenarios entre sí, que combinan tres o cuatro
-    agentes, presencia o ausencia de la restricción y red única o dual.
-    \item Barridos de sensibilidad sobre la fricción de acceso y sobre el
-    beneficio de transparencia.
-\end{enumerate}
-
-Interesa registrar qué clase de validación admite ese procedimiento, porque es el punto donde esta memoria interviene. En ningún momento se contrasta la red predicha con una red observada, dado que no hay ninguna red observada en el ejercicio. El control de calidad es de consistencia interna, ya que la configuración simétrica, en la que ambas redes operan con transparencia nula, fricción nula y sin restricciones, reproduce exactamente el resultado de red única, lo que verifica que la parte dual del modelo no introduce distorsiones por sí misma. Ese control es necesario pero no suficiente para sostener que el modelo describe un sistema financiero real. Esta memoria intentó agregar el contraste externo que falta, y la Sección~\ref{c3:identificabilidad} explica hasta dónde resultó posible. La reproducibilidad de la implementación que sustenta dichos pasos se examina en la Sección~\ref{c3:auditoria}, cuyo resultado fue que el motor de red única es confiable y que la parte del modelo que une ambas redes carece de implementación publicada. Esa ausencia obligó a implementarla en el marco de este trabajo, y lo que se obtuvo al hacerlo se expone en la Sección~\ref{c3:venegas-dual}.
-
+Los dos ejercicios de los que este trabajo desciende, la aplicación de
+\citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE y el ejercicio
+numérico de \citeA{venegas_dual_network_2024}, se describen en las
+Secciones~\ref{c24:ocde} y~\ref{c24:resultado}, y el Capítulo~\ref{c4} compara sus
+resultados con los de este trabajo.
 
 \section{Verificación de la implementación de referencia}
 \label{c3:auditoria}
@@ -601,7 +511,7 @@ El panel resultante se muestra en la Figura~\ref{fig:panel-comparado}. Antes de 
 
 El panel mide cada arista como el saldo vigente al 31 de diciembre, es decir lo que los intermediarios le deben a CORFO y lo que las MiPyMEs les deben a los intermediarios al cierre del año. Se usa el saldo y no lo colocado durante el año porque el modelo trata cada arista como el tamaño de un contrato vigente, y eso es un saldo. Lo colocado durante el año, que es un flujo, se reúne aparte en la Tabla~\ref{tab:panel-flujos}.
 
-Sobre la grilla de ocho años y tres aristas hay quince celdas observadas de veinticuatro, ocho en la arista entre CORFO y el intermediario y siete en la arista entre el intermediario y la MiPyME. La arista que une a CORFO con la MiPyME está vacía por completo, y no por una omisión de registro sino porque el contrato está prohibido, de manera que esa fila no describe un dato faltante sino una ausencia estructural. El saldo entre el intermediario y la MiPyME no se publica para 2017, de modo que las dos aristas de la red Tradicional tienen dato a la vez en los siete años entre 2018 y 2024. En 2020 el saldo que los intermediarios le deben a CORFO supera al que las MiPyMEs les deben a ellos, con 122,3 contra 45,8 miles de millones de pesos. La comparación con el caso de la OCDE es directa, ya que allí cada trimestre tiene dato para prácticamente todos los pares, según la Sección~\ref{c3:ocde-datos}, mientras que aquí ningún año tiene dato para los tres pares, ya que el tercero es el contrato prohibido.
+Sobre la grilla de ocho años y tres aristas hay quince celdas observadas de veinticuatro, ocho en la arista entre CORFO y el intermediario y siete en la arista entre el intermediario y la MiPyME. La arista que une a CORFO con la MiPyME está vacía por completo, y no por una omisión de registro sino porque el contrato está prohibido, de manera que esa fila no describe un dato faltante sino una ausencia estructural. El saldo entre el intermediario y la MiPyME no se publica para 2017, de modo que las dos aristas de la red Tradicional tienen dato a la vez en los siete años entre 2018 y 2024. En 2020 el saldo que los intermediarios le deben a CORFO supera al que las MiPyMEs les deben a ellos, con 122,3 contra 45,8 miles de millones de pesos. La comparación con el caso de la OCDE es directa, ya que allí cada trimestre tiene dato para prácticamente todos los pares, según la Sección~\ref{c24:ocde}, mientras que aquí ningún año tiene dato para los tres pares, ya que el tercero es el contrato prohibido.
 
 \begin{figure}[H]
 \centering
@@ -824,6 +734,8 @@ El límite que importa es otro y ningún volumen de datos lo levanta, dado que l
 
 El Teorema 5, recogido en la Ecuación~\eqref{eq:teorema5}, sirve aquí como referencia de orden de magnitud y no como criterio, salvedad que corresponde declarar. Con $n=3$ agentes su cota pide $m \geq \lceil 3\ln 3\rceil = 4$ observaciones independientes, cifra que el panel alcanza con sus seis diferencias. Sin embargo, esa cota no decide la suficiencia del panel, por dos razones. La primera es que su $m$ cuenta muestras de retornos con que cada agente estima su propia covarianza, y no períodos de la red observada. La segunda es que el teorema supone que no hay aristas prohibidas, condición que la red del programa no cumple.
 
+Hay además un supuesto del estimador que el programa cumple mal. El Supuesto~1 pide que las creencias de retorno de todos los pares cambien de un periodo a otro de la misma forma, como si siguieran el mismo proceso al azar. En la red de la OCDE eso es razonable, ya que todas las aristas son comercio entre países. En el programa no lo es, puesto que el tramo entre CORFO y los intermediarios lo decide CORFO, que fija las tasas en un comité y asigna los fondos por licitación, mientras que el tramo entre los intermediarios y las MiPyMEs sí responde a decisiones de mercado. Por lo tanto los cambios del primer tramo no reflejan cambios de creencias como supone el método.
+
 \subsection[Identificabilidad de Sigma en la red del programa]{Identificabilidad de $\Sigma$ en la red del programa}
 \label{c3:identificabilidad}
 
@@ -995,122 +907,6 @@ investigación se trata en la Sección~\ref{c4:alcance}, que la revisa contra lo
 que la información disponible permite afirmar. Lo que sí se ejecutó se
 reporta en la Sección~\ref{c4:prediccion}, incluida la sensibilidad a la
 fricción de acceso.
-
-\section{Cómo se diferencia esta metodología de sus dos referencias}
-\label{c3:comparacion-metodo}
-
-El método descrito hasta aquí desciende de dos ejercicios previos y conviene declarar en qué se aparta de cada uno, ya que esas diferencias explican por qué el Capítulo~\ref{c4} puede afirmar unas cosas y no otras. El primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE, cuyo método recoge la Sección~\ref{c3:ocde}. El segundo es el ejercicio numérico con que \citeA{venegas_dual_network_2024} ilustra su extensión dual, cuyo método recoge la Sección~\ref{c3:venegas-ejercicio} y cuyo carácter ilustrativo documenta la Sección~\ref{c24:ilustrativo}. La Tabla~\ref{tab:comparacion-metodo} reúne el contraste en sus términos generales, mientras que las dos subsecciones que siguen lo desarrollan dimensión por dimensión, la primera sobre los parámetros de entrada del modelo y la segunda sobre el panel de datos.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption[Comparación metodológica con las dos referencias]{Contraste metodológico entre la aplicación empírica de \citeA{jalan_incentive-aware_2024}, el ejercicio numérico de \citeA{venegas_dual_network_2024} y el método de este trabajo. Elaboración propia.}
-\label{tab:comparacion-metodo}
-\begin{tabular}{L{3.0cm}L{3.4cm}L{3.0cm}L{3.7cm}}
-\hline
-Dimensión & Jalan sobre la OCDE & Venegas & Este trabajo \\
-\hline
-Redes y agentes & una red, 46 agentes & dos redes, 3 agentes & dos redes, 3 agentes \\
-Origen de los parámetros de entrada & $\Sigma$ estimada desde la red observada & todos estipulados & tres tasas, la fricción de acceso y una correlación de $\Sigma$ medidas, y el resto estipulado \\
-Aristas prohibidas & ninguna, salvo el lazo propio & una, entre las firmas 1 y 3 & una, el mandato de segundo piso \\
-Diferencias utilizables & 49 & no aplica & 6 en la red Tradicional y 0 en ambas redes \\
-Identificación de $\Sigma$ & completa & no se plantea & 3 de 6 grados de libertad por la vía de los contratos, completada con la vía de los retornos \\
-Control de calidad & ajuste sobre la red observada & consistencia interna & consistencia interna y reproducción de la fuente, sin contraste externo \\
-\hline
-\end{tabular}
-\end{table}
-
-Tres diferencias merecen comentario porque no son de grado sino de naturaleza.
-
-La primera es de régimen de datos. El ejercicio de la OCDE dispone de cerca de cuarenta y siete observaciones por cada parámetro de $\Sigma$, mientras que aquí hay dos, ya que seis diferencias en dos aristas dan doce ecuaciones para seis parámetros. Esa distancia no se cierra reuniendo más documentos, puesto que el panel está limitado por lo que CORFO publica, que son cifras anuales y agregadas sobre todos los intermediarios, según constata la Sección~\ref{c3:ausencia-w23}.
-
-La segunda es de topología, y es la más consecuente. La red de comercio no tiene aristas prohibidas, de modo que el estimador recupera $\Sigma$ por completo. La red del programa sí las tiene y además es bipartita, por lo tanto su límite de identificación es estructural y permanece aunque el panel crezca, según cuantifica la Sección~\ref{c3:identificabilidad}. Venegas no enfrenta este problema, no porque su topología lo evite sino porque su ejercicio no estima nada.
-
-La tercera es de procedencia de los supuestos. Venegas fija sus parámetros de entrada por completo, mientras que este trabajo mide tres tasas y la fricción de acceso en fuentes oficiales y declara el resto como supuesto con su rango, según la Tabla~\ref{tab:rejilla-supuestos}. No obstante, conviene no exagerar esa ventaja, ya que dos de las entradas que más mueven el resultado siguen siendo estipuladas, que son la matriz de covarianzas y el cierre del par directo. Entonces la diferencia con la referencia es de grado en este punto y no de naturaleza, mientras que en las dos anteriores sí lo es.
-
-\subsection{Qué cambia al reemplazar los parámetros por datos}
-\label{c3:venegas-contraste}
-
-La Tabla~\ref{tab:comparacion-venegas} contrasta, parámetro por parámetro, el
-tratamiento que recibe cada uno en la tesis de Venegas y el que recibe en este
-trabajo.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption[Comparación entre la tesis de referencia inmediata y este
-    trabajo]{Tratamiento de cada parámetro y de cada decisión de diseño en
-    \citeA{venegas_dual_network_2024} y en el presente trabajo.}
-    \label{tab:comparacion-venegas}
-    \begin{tabular}{L{3.2cm}L{4.4cm}L{5.6cm}}
-        \toprule
-        Parámetro o decisión & Tesis de referencia inmediata & Este trabajo \\
-        \midrule
-        Dirección de uso del modelo & directa, de creencias hacia red & directa, igual que la fuente \\
-        Covarianza $\Sigma$ & matriz del Ejemplo~5, estipulada & identidad, ya que ninguna de las tres correlaciones medidas con series de la CMF y de CORFO se distingue de cero, según la Sección~\ref{c3:sigma-calibracion} \\
-        Retornos esperados $M$ & matriz estipulada & tasas $r_w$ y $r_s$ medidas, ganancia $g$ estipulada y cierre del par directo, según la Ecuación~\eqref{eq:M-caso} \\
-        Aversión al riesgo $\gamma_i$ & igual a uno en todo agente & igual a uno en todo agente \\
-        Fricción de acceso $\lambda_A$ & exógena, barrida entre cero y $0,5$ & acotada por la adopción digital del tramo Micro, según la Sección~\ref{c3:supuesto-lambda} \\
-        Transparencia $\tau$ & exógena, barrida entre cero y $0,5$ & fija en cero en la corrida principal, y se calcula el valor que compensaría la fricción de acceso \\
-        Restricción de acceso & estipulada sobre el par uno y tres & institucional, derivada de la operación de segundo piso, que impide el contrato entre CORFO y la MiPyME en la red Tradicional \\
-        Unidad del tamaño de contrato & adimensional & adimensional, de modo que los resultados se reportan como porcentajes \\
-        Control de calidad & consistencia interna del marco dual & consistencia interna y reproducción de las cifras de la fuente \\
-        Datos requeridos & ninguno & tasas de fuente oficial, Cuentas Públicas, Informes Públicos del programa y reportes técnicos del repositorio de CORFO, mientras que el panel por operación se solicitó y no llegó \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Esa tabla deja abierta una pregunta, a saber cuál de los parámetros de entrada estipulados carga efectivamente con el resultado. La Sección~\ref{c4:venegas-sigma} la responde con un ejercicio sobre la configuración de la tesis de Venegas, y su respuesta orienta la elección de lo que este trabajo recorre como rango.
-
-La contrapartida es una precisión sobre los niveles que conviene declarar aquí. La escala de $\Sigma$ no queda determinada por los datos, ya que el estimador de la Ecuación~\eqref{eq:prop1} la fija por convención en traza uno y el caso base de este trabajo usa la identidad, de traza tres. Por la propiedad de escalamiento que la Sección~\ref{c4:venegas-sigma} verifica, el nivel del tamaño de contrato hereda esa indeterminación, y por eso los resultados de este trabajo se expresan como proporciones. El costo del mandato es el mismo con cualquier escala. La fracción recuperada compara la fricción de acceso con el riesgo, y también es la misma con cualquier escala porque la fricción se mide en unidades del costo de riesgo, según la Ecuación~\eqref{eq:lambda-kappa}. La Sección~\ref{c4:escala-sigma} lo verifica.
-
-
-\subsection{Comparación del panel con el ejercicio empírico de referencia}
-\label{c3:comparacion-panel}
-
-La subsección anterior resuelve la comparación con el trabajo que se continúa, donde las dimensiones pertinentes son los parámetros de entrada del modelo, ya que allí no hay datos que comparar. Resta la comparación con el caso de la OCDE, cuyas dimensiones pertinentes son las del panel. La Tabla~\ref{tab:comparacion-ocde-corfo} resume ese contraste en los términos que el método vuelve relevantes.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption[Comparación entre el caso OCDE y el caso chileno]{Comparación entre
-    el ejercicio empírico de \citeA{jalan_incentive-aware_2024} y el panel
-    levantado para el programa Crédito Corfo Mipyme.}
-    \label{tab:comparacion-ocde-corfo}
-    \begin{tabular}{L{3.2cm}L{4.6cm}L{5.4cm}}
-        \toprule
-        Dimensión & Caso OCDE & Crédito Corfo Mipyme \\
-        \midrule
-        Agentes $n$ & 46, en una sola red & 3, los mismos en ambas redes \\
-        Pares posibles & 1.035 & 3 \\
-        Aristas admisibles & 1.035, solo se prohíbe el lazo propio & 2 en la red Tradicional y 3 en la Alternativa \\
-        Períodos & 50 trimestres entre 2010 y 2022 & 8 años entre 2017 y 2024 \\
-        Diferencias utilizables & 49 & 6 en la red Tradicional y 0 en ambas redes en conjunto \\
-        Celdas observadas & 50.715 de 50.715 & 15 de 24 \\
-        Entradas no nulas & 98,50 \% & no evaluable \\
-        Parámetros de $\Sigma$ & 1.081 & 6 \\
-        Ecuaciones por parámetro & 46,9 & 2,0 \\
-        Rango de la información & completo & 3 de 6 en la red Tradicional y 6 de 6 en la Alternativa \\
-        Identificación de $\Sigma$ & sí & parcial, solo la covarianza entre CORFO y la MiPyME \\
-        Peso de la arista & suma de los flujos en ambos sentidos & saldo adeudado, en un solo sentido \\
-        Medición & flujo comercial en una sola base & saldo anual, en pesos de cada año \\
-        Obtención & descarga única desde un repositorio estadístico & un informe del programa por año \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-De esa comparación se desprenden cuatro diferencias, y conviene distinguirlas porque no son todas igualmente reparables.
-
-\paragraph{Diferencia de volumen.} Es la más visible y a la vez la menos grave, ya que depende únicamente de la periodicidad y de la cobertura de la fuente. Con registros mensuales entre enero de 2016 y diciembre de 2024, que son los que CORFO levanta internamente según la Sección~\ref{c3:ausencia-w23}, el panel pasaría de ocho saldos anuales a 108 períodos y 107 diferencias, con lo que el volumen dejaría de ser la restricción activa. Esos registros se solicitaron y la solicitud no obtuvo respuesta, por lo tanto esta diferencia es reparable en principio aunque no lo fue en la práctica.
-
-\paragraph{Diferencia de topología.} Es la decisiva y no se repara con más datos del mismo tipo. La red que entregan los registros de CORFO está formada por CORFO, por los intermediarios y por las MiPyMEs, y es bipartita, puesto que CORFO y las MiPyMEs quedan de un lado y los intermediarios del otro, sin ninguna arista dentro de cada lado, mientras que la red de la OCDE es prácticamente completa. En una red bipartita el residuo del estimador solo toca entradas de $\Sigma$ dentro de cada lado, de modo que ninguna cantidad de meses ni de intermediarios adicionales informa sobre el resto.
-
-Esa misma lectura explica cuál sería la vía de reparación, y es la que la Sección~\ref{c3:identificabilidad} cuantifica. Basta una arista que una a dos agentes del mismo lado para que la bipartición se rompa, y en esta topología hay exactamente una, a saber la que une a CORFO con la MiPyME. Agregarla lleva el rango de 3 a 6 sobre 6, y lo hace cualquiera sea el número de intermediarios. Es decir que la arista que repararía la identificación es la misma que el mandato de segundo piso prohíbe, de modo que el obstáculo de topología y el obstáculo institucional son el mismo obstáculo visto dos veces. El carácter bipartito de la red del programa es un aporte propio del presente trabajo y no una consecuencia enunciada en la fuente, dado que los resultados de identificación de dicho artículo se formulan para redes sin aristas prohibidas.
-
-\paragraph{Diferencia en cómo cambian los contratos.} El Supuesto~1 pide que las creencias de retorno de todos los pares cambien de un periodo a otro de la misma forma, como si siguieran el mismo proceso al azar. En la red de la OCDE eso es razonable, ya que todas las aristas son comercio entre países. En el programa no lo es, puesto que el tramo entre CORFO y los intermediarios lo decide CORFO, que fija las tasas en un comité y asigna los fondos por licitación, mientras que el tramo entre los intermediarios y las MiPyMEs sí responde a decisiones de mercado. Por lo tanto los cambios del primer tramo no reflejan cambios de creencias como supone el método, y este es el supuesto más débil del traslado.
-
-\paragraph{Diferencia en la ruta de estimación.} El Teorema~5 y la Proposición~1 son rutas alternativas entre sí, según la Sección~\ref{c24:identificacion}, y el traslado usa la segunda. La cantidad $m$ del Teorema~5 cuenta muestras de retornos con que cada agente estima su propia covarianza, mientras que el largo del panel $W(t)$ es el insumo de la Proposición~1, que estima una $\Sigma$ común a partir de los incrementos de la red observada. El caso de la OCDE dispone de ambas, en tanto que el del programa solo admite la segunda, con seis diferencias anuales, según la Sección~\ref{c3:teorema5-aplicado}.
-
 
 \section{Limitaciones}
 \label{c3:limitaciones}

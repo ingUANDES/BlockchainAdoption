@@ -245,7 +245,7 @@ Las dos matrices que usaban versiones anteriores de este trabajo caen dentro de 
 \section{Comparación con los resultados del ejercicio de referencia}
 \label{c4:comparacion-jalan}
 
-La Sección~\ref{c4:prediccion-contrafactual} entrega lo que este trabajo obtiene. Corresponde ahora situarlo frente a los dos ejercicios de los que desciende, y el primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} sobre la red de comercio de la OCDE, cuyo método describe la Sección~\ref{c3:ocde}.
+La Sección~\ref{c4:prediccion-contrafactual} entrega lo que este trabajo obtiene. Corresponde ahora situarlo frente a los dos ejercicios de los que desciende, y el primero es la aplicación empírica de \citeA{jalan_incentive-aware_2024} sobre la red de comercio de la OCDE, cuyo método describe la Sección~\ref{c24:ocde}.
 
 La comparación no puede hacerse magnitud contra magnitud, y conviene decir por qué antes de hacerla. Ese ejercicio no calcula bienestar ni recuperación, sino que estima la matriz de covarianzas desde la red observada y mide después con qué precisión esa matriz sostiene una tarea de inferencia. Lo que entrega, por lo tanto, no es un resultado económico sino una medida de cuánto puede confiarse en lo estimado. La comparación pertinente es entre lo que cada ejercicio logra afirmar sobre $\Sigma$, puesto que de eso depende el estatus de todo lo demás.
 
@@ -288,7 +288,7 @@ Esa segunda lectura es una limitación y no un resultado, por lo tanto se recoge
 \section{Comparación con los resultados del trabajo que se continúa}
 \label{c4:comparacion-venegas}
 
-El segundo ejercicio del que este trabajo desciende es el numérico de \citeA{venegas_dual_network_2024}, cuyo método describe la Sección~\ref{c3:venegas-ejercicio}. Aquí la comparación sí es magnitud contra magnitud, dado que ambos ejercicios resuelven la misma estructura de tres agentes con el mismo par prohibido y reportan las mismas cantidades.
+El segundo ejercicio del que este trabajo desciende es el numérico de \citeA{venegas_dual_network_2024}, cuyo método describe la Sección~\ref{c24:ilustrativo}. Aquí la comparación sí es magnitud contra magnitud, dado que ambos ejercicios resuelven la misma estructura de tres agentes con el mismo par prohibido y reportan las mismas cantidades.
 
 Corresponde sin embargo acotar de entrada sobre qué cantidades puede hacerse. La Sección~\ref{c3:venegas-dual} establece que las utilidades totales de dicha tesis se reproducen al cuarto decimal, mientras que sus cifras de reparto, a saber la adopción de la red Alternativa, el volumen de cada red y el diferencial de precio promedio, no se reproducen. Por lo tanto la comparación se limita a las magnitudes de bienestar, que son las que ambos ejercicios calculan de la misma forma, y deja fuera las de reparto, puesto que comparar contra una cifra que este mismo trabajo no logra reproducir no establecería nada.
 
@@ -334,7 +334,7 @@ bloqueada por la restricción, cuya utilidad pasa de $0,202$ a $0,988$, mientras
 \subsection{Qué parte de la matriz de riesgo carga con el resultado}
 \label{c4:venegas-sigma}
 
-La Tabla~\ref{tab:comparacion-venegas} deja abierta una pregunta, a saber cuál de los parámetros de entrada estipulados por dicha tesis carga efectivamente con su resultado. Si fueran todos igualmente determinantes, reemplazarlos por datos exigiría identificar la matriz completa, cosa que la Sección~\ref{c3:identificabilidad} descarta. Un ejercicio propio sobre su escenario base permite acotarlo.
+Queda abierta una pregunta sobre esa tesis, a saber cuál de los parámetros de entrada que estipula carga efectivamente con su resultado. Si fueran todos igualmente determinantes, reemplazarlos por datos exigiría identificar la matriz completa, cosa que la Sección~\ref{c3:identificabilidad} descarta. Un ejercicio propio sobre su escenario base permite acotarlo.
 
 El primer resultado de ese ejercicio es que la escala de $\Sigma$ no interviene. Al multiplicar la matriz por un factor positivo cualquiera, el tamaño de contrato del punto estable se divide exactamente por ese mismo factor, lo que concuerda con la propiedad de escalamiento que \citeA{jalan_incentive-aware_2024} establecen para este modelo, según la cual un aumento proporcional de la covarianza percibida contrae la red en la misma proporción. Las utilidades se comportan de igual modo, de manera que la pérdida de bienestar permanece en $50,75$~\% y la ganancia de volumen en $140,4$~\% para factores de $0,5$, de $2$ y de $10$. Los porcentajes que dicha tesis reporta son, por lo tanto, invariantes a la escala de las creencias de riesgo.
 
