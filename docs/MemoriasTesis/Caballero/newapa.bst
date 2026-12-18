@@ -703,7 +703,7 @@ FUNCTION {format.thesis.type}
 
 FUNCTION {format.tr.number}
 { type empty$
-    { "Technical Report" }
+    { "Informe t{\'e}cnico" }
     'type
   if$
   number empty$

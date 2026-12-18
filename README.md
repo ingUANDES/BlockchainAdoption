@@ -29,7 +29,7 @@ code/
                                      # corregido, re-derivación de las objeciones a la
                                      # especificación dual, corrida del caso chileno,
                                      # rama contrafactual del mandato de segundo piso,
-                                     # procesamiento de la ELE-7 y sus 62 pruebas
+                                     # procesamiento de la ELE-7 y sus 88 pruebas
 ```
 
 La separación entre `audit/` y `caballero/` es deliberada. `audit/` documenta el código de
@@ -67,12 +67,12 @@ versionadas que el documento cita.
 | # | Script | Entrada | Escribe | Sustenta |
 |---|---|---|---|---|
 | 1 | [`caballero_verificacion_objeciones.py`](code/caballero/caballero_verificacion_objeciones.py) | ninguna | nada, sólo imprime | los hallazgos C1 a C4 sobre la especificación dual |
-| 2 | [`caballero_corrida_caso_chileno.py`](code/caballero/caballero_corrida_caso_chileno.py) | ninguna | `caballero_caso_chileno_resultados.csv` | Sección 4.5.3: las 768 combinaciones, las 312 admisibles, las medianas de adopción y las amplitudes de dominancia |
+| 2 | [`caballero_corrida_caso_chileno.py`](code/caballero/caballero_corrida_caso_chileno.py) | ninguna | `caballero_caso_chileno_resultados.csv` | la especificación con banco, que se retiró del documento en diciembre de 2026; queda sólo como registro |
 | 3 | [`caballero_corrida_contrafactual.py`](code/caballero/caballero_corrida_contrafactual.py) | ninguna | `caballero_contrafactual_resultados.csv` | `tab:contrafactual-sigma`, más el costo del mandato, la fracción recuperada y las dos fricciones de equilibrio |
 | 4 | [`caballero_ele7_canales.py`](code/caballero/caballero_ele7_canales.py) | `ele7_financiamiento_mipyme.csv`, **no distribuido** | `ele7_reparto_canales_mipyme.csv` | `tab:ele7-canales` y las tres cifras derivadas del texto |
 | 5 | [`caballero_verificacion_tasas.py`](code/caballero/caballero_verificacion_tasas.py) | `ele7_financiamiento_mipyme.csv`, **no distribuido** | nada, sólo imprime | el recálculo independiente de `tab:ele7-tasas`, la regla de anualización y la derivación del 3–6 % |
 | 6 | [`caballero_figura_ele7.py`](code/caballero/caballero_figura_ele7.py) | `ele7_financiamiento_mipyme.csv`, **no distribuido** | `fig_ele7_distribucion_tasas.png` | `fig:ele7-distribucion` y las medias, asimetrías y medias recortadas que cita el Capítulo 3 |
-| 7 | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) | los dos CSV de arriba, ya versionados | `fig_escenarios_admisibles.tex` y `fig_contrafactual_curvas.tex` | `fig:escenarios-admisibles` y `fig:contrafactual-curvas` |
+| 7 | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) | los dos CSV de arriba, ya versionados | `fig_contrafactual_curvas.tex`, `fig_recuperacion_friccion.tex` y `fig_escenarios_admisibles.tex`, esta última ya sin uso en el documento | `fig:contrafactual-curvas` y la figura de recuperación según la fricción |
 
 El séptimo corre después del segundo y el tercero, puesto que lee lo que ellos
 escriben. Es el único con esa dependencia.
@@ -99,7 +99,7 @@ con las de [`code/audit/entorno.txt`](code/audit/entorno.txt).
 
 #### Qué no tiene productor versionado
 
-Cuatro resultados del Capítulo 4 no se reproducen con lo que hay en el
+Algunos resultados del documento no se reproducen con lo que hay en el
 repositorio. Se declara aquí en vez de dejarlo implícito.
 
 - **`tab:sensibilidad-sigma13`**. Ningún archivo de `code/` menciona esa
@@ -116,27 +116,28 @@ repositorio. Se declara aquí en vez de dejarlo implícito.
   la sustenta, y sus cifras están fijadas en `test_caballero_dual.py`, pero el
   módulo no deja planilla, de modo que hoy se reproduce ejecutándolo a mano o
   leyendo la suite.
-- **Cuatro de las siete figuras del documento.** El documento tiene siete, a
-  saber cinco PNG que entran por `\includegraphics` y dos TikZ que entran por
-  `\input`. Tres tienen productor versionado y cuatro no.
+- **Dos de las cinco figuras de archivo del documento.** El documento usa cinco
+  figuras de archivo, tres PNG que entran por `\includegraphics` y dos TikZ que
+  entran por `\input`. Los diagramas dibujados directamente en TikZ dentro de los
+  capítulos no cuentan, porque su código está en el propio `.tex`. Tres tienen
+  productor versionado y dos no.
 
   | Figura | Productor |
   |---|---|
   | `fig_ele7_distribucion_tasas.png` | [`caballero_figura_ele7.py`](code/caballero/caballero_figura_ele7.py) |
-  | `fig_escenarios_admisibles.tex` | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) |
   | `fig_contrafactual_curvas.tex` | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) |
-  | `diagrama_redes.png` | **ninguno** |
-  | `fig_cadena_corfo.png` | **ninguno** |
+  | `fig_recuperacion_friccion.tex` | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) |
+  | `fig_cadena_corfo.png` | **ninguno**, es un diagrama hecho a mano |
   | `fig_jalan_ocde_resultados.png` | **ninguno** |
-  | `fig_panel_ocde_vs_corfo.png` | **ninguno** |
 
-  Las cuatro sin productor se construyeron fuera de los scripts: no hay ningún
-  `savefig` que las produzca y las cuatro apariciones en
-  `Financial_Networks_Stability.qmd` están comentadas. Las dos TikZ tenían
-  además sus coordenadas escritas a mano dentro del `.tex`, de modo que podían
-  quedar viejas sin aviso al rehacerse una corrida; desde que existe su
-  productor, `test_caballero_figuras_tikz.py` compara el `.tex` versionado
-  contra los CSV y falla si se separan.
+  `test_caballero_figuras_tikz.py` compara las dos TikZ versionadas contra los
+  CSV y falla si se separan.
+- **El extracto de la ELE-7.** `ele7_financiamiento_mipyme.csv`, que leen los
+  scripts 4 a 6, es un extracto de los microdatos públicos de la ELE-7 con una
+  fila por empresa, las columnas `fuente_*`, `tamano` y `fe_transversal`. Los
+  microdatos se descargan del sitio de la encuesta, pero el script que arma el
+  extracto no está en el repositorio, de modo que hoy esas tres salidas no se
+  reproducen desde cero.
 
 No proceden de código, por su naturaleza, `tab:venegas-escenarios`, que es de la
 fuente, ni `tab:comparacion-venegas` y `tab:comparacion-ocde-corfo`, que son del

@@ -13,8 +13,9 @@ sympy         1.14.0
 pytest        9.1.1
 plataforma    macOS-26.6.2-arm64-arm-64bit
 
-En este entorno pasan las 62 pruebas del directorio, repartidas en 21 del motor
-corregido, 25 de la capa de acoplamiento y 16 de la rama contrafactual, y las dos
+En este entorno pasan las 88 pruebas del directorio, repartidas en 21 del motor
+corregido, 28 de la capa de acoplamiento, 26 de la rama contrafactual, 9 de las
+figuras y 4 de la calibración de Sigma (verificado el 18-dic-2026), y las dos
 corridas se ejecutan desde la raíz del repositorio sin variables de entorno.
 
 ## Para qué se usa cada biblioteca
