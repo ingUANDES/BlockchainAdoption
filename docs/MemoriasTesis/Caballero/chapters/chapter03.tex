@@ -583,6 +583,110 @@ El dato decisivo para el método no es sin embargo el número de celdas, sino el
 El problema de comparabilidad que este levantamiento dejó al descubierto, junto con el de agregación de los intermediarios, se tratan en la Sección~\ref{c3:obstaculos}, puesto que condicionan el método y no solo la lectura de este panel.
 
 
+\subsection{El programa en cifras}
+\label{c3:cifras-programa}
+
+Esta subsección describe el programa en 2021, que es el año de las tasas y del saldo con que se calibra el modelo, a partir del Informe Público de ese año \cite{corfo_informe_publico_2021}. La evolución de los saldos entre 2016 y 2024 está en la Figura~\ref{fig:panel-comparado} y la de los flujos en la Tabla~\ref{tab:panel-flujos}, de modo que aquí no se repiten.
+
+\paragraph{Las empresas beneficiarias.} La Tabla~\ref{tab:cifras-tamano} muestra que la microempresa es casi la totalidad de las empresas que atiende el programa, el 95,6\% en 2021, y la mayoría de sus operaciones. Su peso en el monto, en cambio, cayó de 91,6\% en 2019 a 21,0\% en 2021, porque los ajustes por la pandemia que describe la Sección~\ref{c3:supuesto-w23} abrieron el programa a empresas más grandes, cuyo crédito promedio es entre seis y doce veces el de una microempresa.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Beneficiarios del programa por tamaño de empresa]{Empresas beneficiarias, operaciones y monto del programa por tamaño de empresa. Flujo de cada año, en miles de millones de pesos el monto, en pesos el monto promedio y en meses el plazo. Las cifras de 2019 se calculan con los valores del Informe Público 2020, que no las publica como porcentaje. Elaboración propia a partir de \citeA[p.~3]{corfo_informe_publico_2020} y \citeA[p.~3]{corfo_informe_publico_2021}.}
+\label{tab:cifras-tamano}
+\vspace{0.25cm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrccc}
+\toprule
+ & \multicolumn{5}{c}{2021} & \multicolumn{3}{c}{\% del monto} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+Tamaño & Empresas & Operaciones & Monto & Monto promedio & Plazo & 2019 & 2020 & 2021 \\
+\midrule
+Micro   & 81.762 & 136.049 & 107,8 & 792.158   & 5,5 & 91,6 & 50,0 & 21,0 \\
+Pequeña &  3.012 &  30.740 & 145,8 & 4.743.019 & 4,3 &  3,7 & 23,2 & 30,2 \\
+Mediana &  1.062 &  24.303 & 172,5 & 7.099.558 & 3,4 &  4,6 & 21,9 & 38,9 \\
+Grande  &    163 &   4.284 &  41,8 & 9.765.315 & 2,6 &  --- &  4,9 &  8,9 \\
+\midrule
+Total   & 85.565 & 195.376 & 467,9 & 2.395.114 & 4,1 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{El saldo al cierre de 2021.} La Tabla~\ref{tab:cifras-saldo} separa el saldo vigente por producto y por tamaño. El crédito es poco más de la mitad del saldo, el factoring casi la otra mitad y el leasing apenas el 1,3\%. El modelo representa la línea de crédito, y la celda que lo calibra es la del crédito a microempresas, de 25,0 miles de millones de pesos, según la Sección~\ref{c3:supuesto-lambda}.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Saldo del programa por producto y tamaño de empresa]{Saldo de capital vigente al 31 de diciembre de 2021, por producto y tamaño de empresa, en miles de millones de pesos. Elaboración propia a partir de \citeA[p.~23]{corfo_informe_publico_2021}.}
+\label{tab:cifras-saldo}
+\vspace{0.25cm}
+\begin{tabular}{lrrrr}
+\toprule
+Tamaño & Crédito & Leasing & Factoring & Total \\
+\midrule
+Micro   & 25,0 & 0,1 &  4,0 &  29,1 \\
+Pequeña & 18,2 & 0,8 & 20,3 &  39,3 \\
+Mediana & 15,0 & 0,6 & 26,2 &  41,8 \\
+Grande  &  2,5 & 0,1 &  4,9 &   7,4 \\
+\midrule
+Total   & 60,7 & 1,5 & 55,5 & 117,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Los intermediarios.} La Tabla~\ref{tab:cifras-ifnb} reúne el crédito de cada intermediario en 2021. El programa está concentrado, ya que Fondo Esperanza coloca el 39,3\% del monto y el 70,7\% de las operaciones, y los tres intermediarios más grandes suman el 70,0\% del monto. Conviven además dos formas de prestar. Las instituciones de microfinanzas hacen muchos créditos chicos y cortos, de entre 0,4 y 3,8 millones de pesos, mientras que las sociedades financieras hacen pocos créditos grandes, de entre 12 y 38 millones. La tasa de interés va de 17,6\% a 34,2\% y depende del intermediario, y ponderada por monto reproduce los dos valores de $r_s$ de la Sección~\ref{c3:supuesto-w23}, 18,36\% con los seis intermediarios que no son de microfinanzas y 28,34\% con los nueve que publican tasa.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Crédito del programa por intermediario]{Empresas, operaciones, monto, monto promedio, plazo y tasa de interés de las operaciones de crédito de cada intermediario en 2021. Monto en miles de millones de pesos, monto promedio en millones de pesos, plazo en meses y tasa anual en porcentaje, para las operaciones en pesos de los intermediarios con más de 30 de ellas. Elaboración propia a partir de \citeA[pp.~10--11]{corfo_informe_publico_2021}.}
+\label{tab:cifras-ifnb}
+\vspace{0.25cm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Intermediario & Tipo & Empresas & Operaciones & Monto & Monto prom. & Plazo & Tasa \\
+\midrule
+Fondo Esperanza        & microfinanzas & 64.819 & 109.526 & 62,7 &  0,6 &  4,3 & 34,2 \\
+Copeval                & agropecuaria  &    614 &  17.402 & 25,2 &  1,4 &  5,4 &  --- \\
+Primus Capital         & financiera    &    253 &     630 & 23,9 & 37,9 &  4,0 & 18,3 \\
+Empresas Tattersall    & agropecuaria  &    485 &   6.105 & 22,7 &  3,7 & 11,3 &  --- \\
+Fundación Banigualdad  & microfinanzas & 17.129 &  19.996 &  7,5 &  0,4 &  4,6 & 33,5 \\
+Incofin                & financiera    &    127 &     177 &  5,9 & 33,4 &  8,8 & 17,6 \\
+Autofin                & financiera    &    372 &     413 &  4,9 & 12,0 & 42,8 & 18,5 \\
+Global Soluciones F.   & financiera    &    138 &     144 &  2,0 & 14,1 & 37,1 & 19,9 \\
+Logros S.F.            & financiera    &    102 &     110 &  1,8 & 16,7 & 17,2 & 19,9 \\
+Nuevo Capital          & financiera    &    103 &     105 &  1,6 & 14,9 & 37,4 & 17,9 \\
+Emprende Microfinanzas & microfinanzas &    341 &     342 &  1,3 &  3,8 & 29,3 & 23,8 \\
+CAC Limarí             & cooperativa   &     11 &      14 &  0,1 &  8,1 & 17,1 &  --- \\
+\midrule
+Total                  &               & 83.620 & 154.964 & 159,7 & 1,0 & 7,9 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Los préstamos de CORFO a los intermediarios.} Entre 2017 y 2021 CORFO desembolsó 152,8 miles de millones de pesos a 26 intermediarios, según la Tabla~\ref{tab:cifras-corfo}. El 77,3\% fue a sociedades financieras, y el 73,6\% del total se desembolsó en 2020, con el aumento de presupuesto por la pandemia. Los cinco intermediarios que más recibieron, Tanner, Fondo Esperanza, Penta Financiero, Eurocapital y Nuevo Capital, suman el 59,2\%. El saldo que los intermediarios le deben a CORFO al cierre de cada año es la fila de la arista mayorista de la Figura~\ref{fig:panel-comparado}.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Préstamos de CORFO a los intermediarios]{Montos desembolsados por CORFO a los intermediarios entre 2017 y 2021, por tipo de institución, en miles de millones de pesos. Elaboración propia a partir de \citeA[pp.~28--29]{corfo_informe_publico_2021}.}
+\label{tab:cifras-corfo}
+\vspace{0.25cm}
+\begin{tabular}{lrrr}
+\toprule
+Tipo de institución & Intermediarios & Monto & \% del total \\
+\midrule
+Sociedades financieras                        & 19 & 118,2 &  77,3 \\
+Cooperativas e instituciones de microfinanzas &  5 &  20,6 &  13,5 \\
+Sociedades agropecuarias                      &  2 &  14,0 &   9,2 \\
+\midrule
+Total                                         & 26 & 152,8 & 100,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Obstáculos de comparabilidad detectados}
 \label{c3:obstaculos}
 
