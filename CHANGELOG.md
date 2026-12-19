@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-19 · Caballero: `fig_jalan_ocde_resultados.png` se reemplaza por la salida de [`caballero_figura_ocde.py`](code/caballero/caballero_figura_ocde.py) corrida sobre el material suplementario de Jalan et al. (2024). Mismos datos y cifras (valor propio mayor 0,2748, menor 6,5e-5, acierto 0,824 y 0,974 con m = 96); sólo cambia el tipo de letra.
 - 2026-12-19 · Caballero: el cap. 1 deja de decir que el modelo se calibra (objetivos, alcance y etapas) y dice que se corre con datos y supuestos. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-19 · Caballero: el cap. 3 explica por qué la Proposición 1 no se corre como estimador de $\Sigma$ completa (rango 3 de 6, Supuesto 1 y que los $\Delta W$ son diferencias de saldos) y para qué sí se usa; se corrige la frase que decía que la escala de $\Sigma$ mueve la recuperación. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (suficiencia del panel y `c3:sigma-calibracion`).
 - 2026-12-19 · Caballero: se versiona el productor de `fig_jalan_ocde_resultados.png`, recuperado del registro de código de Claude Science del 08-10-2026; lee el material suplementario de Jalan et al. (2024), que no se versiona. Ver [`caballero_figura_ocde.py`](code/caballero/caballero_figura_ocde.py) y el inventario de figuras del `README.md`.
