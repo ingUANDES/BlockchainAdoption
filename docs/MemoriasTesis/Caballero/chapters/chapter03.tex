@@ -800,6 +800,7 @@ La rejilla recorre solo los valores que este capítulo defiende. Por eso el bene
 \small
 \caption[Rejilla de supuestos de la corrida]{Supuestos que recorre la corrida del Capítulo~\ref{c4}, con sus valores, su procedencia y la vía por la que entran al modelo. Las tasas se expresan en términos anuales. Elaboración propia a partir del módulo de parámetros versionado junto con este trabajo (\texttt{caballero\_caso\_chileno.py}).}
 \label{tab:rejilla-supuestos}
+\vspace{0.25cm}
 \begin{tabular}{L{3.0cm}L{2.7cm}L{1.9cm}L{5.0cm}}
 \hline
 Supuesto & Valores & Procedencia & Entrada al modelo \\
@@ -809,10 +810,10 @@ Tasa cobrada a la MiPyME $r_s$ & 18,36\% y 28,34\% & medido & Ingreso del interm
 Tasa de mercado $r_m$ & 12,68\% y 14,03\% & medido & No entra como parámetro en la corrida de tres agentes, dado que el banco no está en ella. Establece que el subsidio $s = r_m - r_s$ es negativo \\
 Ganancia de la MiPyME $g$ & $0$ y $r_s - r_w$ & estipulado & Nivel de la columna de creencias de la MiPyME \\
 Beneficio de transparencia $\tau$ & $0$, fijo & estipulado & Se sumaría a las coordenadas de la red Alternativa. No se recorre \\
-Fricción de acceso $\lambda_A$ & $0{,}128$, $0{,}2655$ y $0{,}403$, tramo Micro & medido$^{*}$ & Penaliza el tamaño de los contratos en la red Alternativa \\
+Fricción de acceso $\lambda_A = d\,\kappa$ & $d$ de $0{,}128$, $0{,}2655$ y $0{,}403$, tramo Micro. $\lambda_A$ de $0{,}0421$, $0{,}0873$ y $0{,}1324$ & medido$^{*}$ & Penaliza el tamaño de los contratos en la red Alternativa \\
 Matriz $\Sigma$ & identidad, y equicorrelada y de ciclo como sensibilidad & supuesto; $\Sigma_{23}$ acotada con la CMF$^{\dagger}$ & Riesgo percibido de cada par de agentes \\
 \hline
-\multicolumn{4}{L{13.8cm}}{\footnotesize $^{*}$ Los dos extremos son proporciones medidas en la ELE-5. Se convierten en $\lambda_A$ con la Ecuación~\eqref{eq:lambda-kappa}, y la tabla las reporta en unidades de $\kappa$, según la Sección~\ref{c3:supuesto-lambda}. $^{\dagger}$ Las tres correlaciones se miden con series de la CMF y de los estados financieros de CORFO y ninguna se distingue de cero, según la Sección~\ref{c3:sigma-calibracion}.} \\
+\multicolumn{4}{L{13.8cm}}{\footnotesize $^{*}$ $d$ es la proporción de microempresas sin adopción digital medida en la ELE-5, y $\kappa = 0{,}329$ se calibra con el saldo de crédito a microempresas de 2021. Ambos se combinan con la Ecuación~\eqref{eq:lambda-kappa}, según la Sección~\ref{c3:supuesto-lambda}. Las corridas del Capítulo~\ref{c4} usan $\kappa = 1$, de modo que en ellas $\lambda_A$ es igual a $d$. $^{\dagger}$ Las tres correlaciones se miden con series de la CMF y de los estados financieros de CORFO y ninguna se distingue de cero, según la Sección~\ref{c3:sigma-calibracion}.} \\
 \end{tabular}
 \end{table}
 
