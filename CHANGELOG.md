@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-19 · Caballero: se borra un "3" suelto que quedó en el resumen tras una edición en Overleaf. Ver `docs/MemoriasTesis/Caballero/Caballero.tex`.
 - 2026-12-19 · Caballero: la rejilla de supuestos (antes Tabla 3.7, ahora 3.11) muestra $\lambda_A = d\,\kappa$ con $d$ y los valores de $\lambda_A$ (0,0421 a 0,1324), y su nota explica que el cap. 4 usa $\kappa = 1$. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (`tab:rejilla-supuestos`).
 - 2026-12-19 · Caballero: nueva subsección "El programa en cifras" en el cap. 3 con estadística descriptiva de 2021 del Informe Público 2021 (pp. 3, 10–11, 23, 28–29) y del Informe Público 2020 (p. 3). Cuatro tablas: empresas por tamaño, saldo por producto y tamaño, crédito por intermediario y préstamos de CORFO por tipo de institución. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (sección `c3:cifras-programa`).
 - 2026-12-18 · Caballero: $\kappa$ se calibra con el saldo de crédito al 31-12-2021 a microempresas (25,0 miles de millones, Informe Público 2021, p. 23) y no con el total de productos y tamaños (117,6). $\kappa = 0{,}329$ y $\lambda_A$ de 0,0421 a 0,1324; recuperación y costo sin cambios. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
