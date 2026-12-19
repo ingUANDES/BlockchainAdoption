@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-19 · Caballero: el cap. 2 sitúa a Jalan et al. frente a la literatura clásica de redes financieras (Eisenberg y Noe 2001, Elliott et al. 2014, Acemoglu et al. 2015, Glasserman y Young 2016) y de efectos de red (Katz y Shapiro 1985, Arthur 1989), como hace Venegas en su cap. 2; DOI verificados y entrada de Arthur corregida en `referencias.bib`. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex` (2.1 y 2.2).
 - 2026-12-19 · Caballero: párrafo sobre la ausencia de una medición publicada de $g$ (DIPRES 2019, PCR del BID 2022, Henríquez 2009), tras las cotas de $g$ en el cap. 3, con tres entradas nuevas en `referencias.bib`. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-19 · Caballero: `fig_jalan_ocde_resultados.png` se reemplaza por la salida de [`caballero_figura_ocde.py`](code/caballero/caballero_figura_ocde.py) corrida sobre el material suplementario de Jalan et al. (2024). Mismos datos y cifras (valor propio mayor 0,2748, menor 6,5e-5, acierto 0,824 y 0,974 con m = 96); sólo cambia el tipo de letra.
 - 2026-12-19 · Caballero: el cap. 1 deja de decir que el modelo se calibra (objetivos, alcance y etapas) y dice que se corre con datos y supuestos. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
