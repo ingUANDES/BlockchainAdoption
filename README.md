@@ -119,8 +119,8 @@ repositorio. Se declara aquí en vez de dejarlo implícito.
 - **Dos de las cinco figuras de archivo del documento.** El documento usa cinco
   figuras de archivo, tres PNG que entran por `\includegraphics` y dos TikZ que
   entran por `\input`. Los diagramas dibujados directamente en TikZ dentro de los
-  capítulos no cuentan, porque su código está en el propio `.tex`. Tres tienen
-  productor versionado y dos no.
+  capítulos no cuentan, porque su código está en el propio `.tex`. Cuatro tienen
+  productor versionado y una no.
 
   | Figura | Productor |
   |---|---|
@@ -128,7 +128,7 @@ repositorio. Se declara aquí en vez de dejarlo implícito.
   | `fig_contrafactual_curvas.tex` | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) |
   | `fig_recuperacion_friccion.tex` | [`caballero_figuras_tikz.py`](code/caballero/caballero_figuras_tikz.py) |
   | `fig_cadena_corfo.png` | **ninguno**, es un diagrama hecho a mano |
-  | `fig_jalan_ocde_resultados.png` | **ninguno** |
+  | `fig_jalan_ocde_resultados.png` | [`caballero_figura_ocde.py`](code/caballero/caballero_figura_ocde.py), con el material suplementario de Jalan et al. (2024), que no se versiona |
 
   `test_caballero_figuras_tikz.py` compara las dos TikZ versionadas contra los
   CSV y falla si se separan.

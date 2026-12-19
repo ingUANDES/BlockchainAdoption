@@ -8,6 +8,9 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-19 · Caballero: el cap. 1 deja de decir que el modelo se calibra (objetivos, alcance y etapas) y dice que se corre con datos y supuestos. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
+- 2026-12-19 · Caballero: el cap. 3 explica por qué la Proposición 1 no se corre como estimador de $\Sigma$ completa (rango 3 de 6, Supuesto 1 y que los $\Delta W$ son diferencias de saldos) y para qué sí se usa; se corrige la frase que decía que la escala de $\Sigma$ mueve la recuperación. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (suficiencia del panel y `c3:sigma-calibracion`).
+- 2026-12-19 · Caballero: se versiona el productor de `fig_jalan_ocde_resultados.png`, recuperado del registro de código de Claude Science del 08-10-2026; lee el material suplementario de Jalan et al. (2024), que no se versiona. Ver [`caballero_figura_ocde.py`](code/caballero/caballero_figura_ocde.py) y el inventario de figuras del `README.md`.
 - 2026-12-19 · Caballero: se borra un "3" suelto que quedó en el resumen tras una edición en Overleaf. Ver `docs/MemoriasTesis/Caballero/Caballero.tex`.
 - 2026-12-19 · Caballero: la rejilla de supuestos (antes Tabla 3.7, ahora 3.11) muestra $\lambda_A = d\,\kappa$ con $d$ y los valores de $\lambda_A$ (0,0421 a 0,1324), y su nota explica que el cap. 4 usa $\kappa = 1$. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (`tab:rejilla-supuestos`).
 - 2026-12-19 · Caballero: nueva subsección "El programa en cifras" en el cap. 3 con estadística descriptiva de 2021 del Informe Público 2021 (pp. 3, 10–11, 23, 28–29) y del Informe Público 2020 (p. 3). Cuatro tablas: empresas por tamaño, saldo por producto y tamaño, crédito por intermediario y préstamos de CORFO por tipo de institución. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` (sección `c3:cifras-programa`).
