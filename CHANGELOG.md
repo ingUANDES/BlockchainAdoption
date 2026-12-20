@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-20 · Caballero: cap. 2 en tono formal e impersonal (40 frases; sin «conviene», «a saber», «justamente», «precisamente», «benchmark»; títulos de párrafo como afirmaciones). Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-20 · Caballero: cap. 3 en tono formal e impersonal (unas 70 frases; sin «conviene», «corresponde ser explícito», «hubo que», «a saber», «justamente», «sobre la mesa»; títulos de párrafo como afirmaciones). La introducción deja de anunciar la comparación con las dos referencias, que salió del capítulo el 18-dic. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-20 · Caballero: cap. 4 en tono formal e impersonal (introducción reescrita, sin «conviene», «corresponde», «resta», «dicho de otro modo», «sobre la mesa»). Sale la Sección 4.4, cuyo contenido ya está en el cap. 3 y en las recomendaciones del cap. 5; la referencia del cap. 3 apunta ahora a `c5:preguntas`. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-20 · Caballero: 4.2 atribuye los dos hallazgos a Jalan et al. (2024); se corrigen las cuotas de los primeros valores propios (72,1 % y 89,0 %, antes 73,5 % y 90,7 %), recalculadas sobre su matriz y marcadas como cálculo propio; la segunda lectura queda en dos frases que remiten a las limitaciones del cap. 3. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
