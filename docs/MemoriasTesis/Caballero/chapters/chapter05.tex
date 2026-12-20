@@ -106,9 +106,7 @@ particiones posibles del caso y por qué ninguna permite responder por completo
 la pregunta de investigación. A la izquierda, la partición que reproduce el mecanismo de
 \textcite{venegas_dual_network_2024}, cuya arista azul es el contrato que el mandato
 prohíbe y que por esa misma razón no se observa. A la derecha, la partición
-descartada, cuya arista naranja sí se observa, aunque deja al par prohibido separado en ambas redes. La disyuntiva
-no es una limitación de este trabajo sino una propiedad de cualquier caso con una
-restricción vigente. Elaboración propia.}
+descartada, cuya arista naranja sí se observa, aunque deja al par prohibido separado en ambas redes.  Elaboración propia.}
 \label{fig:disyuntiva}
 \end{figure}
 
@@ -120,7 +118,7 @@ que el modelo predice con uno observado, y la razón no se resuelve con más dat
 \label{c5:pregunta3-identificacion}
 
 El segundo objetivo era determinar qué parámetros de entrada del modelo pueden
-estimarse con la información que el programa genera, cuáles no, y por qué. Esta respuesta es la que más se aleja de lo esperado al inicio del trabajo, y es también la más sólida del trabajo, dado que no descansa sobre
+estimarse con la información que el programa genera, cuáles no, y por qué. Esta respuesta es la que más se aleja de lo esperado al inicio del trabajo, y es también la más sólida, dado que no descansa sobre
 ningún supuesto de calibración.
 
 \paragraph{Parámetros que admiten estimación.} La información del programa permite estimar muy pocos parámetros. De las seis entradas libres que
@@ -194,11 +192,7 @@ tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
 mientras que este trabajo obtiene una recuperación incompleta en el valor
 central de la fricción del tramo Micro, de $73{,}5$ por ciento con la identidad,
 entre $71{,}9$ y $73{,}5$ por ciento al mover las correlaciones dentro de lo que
-los datos permiten, según la Sección~\ref{c4:sensibilidad-sigma}. Ese nivel no depende de la escala de $\Sigma$, porque la fricción se mide en unidades del costo de riesgo, según la Sección~\ref{c4:escala-sigma}. La diferencia no proviene de la calibración de
-las tasas sino de un solo parámetro, que es la fricción de acceso, que el
-escenario de recuperación completa de esa tesis fija en cero, aunque sus
-barridos sí la recorren, y que aquí queda acotada por la adopción digital del
-tramo Micro según la Sección~\ref{c3:supuesto-lambda}.
+los datos permiten, según la Sección~\ref{c4:sensibilidad-sigma}. Ese nivel no depende de la escala de $\Sigma$, porque la fricción se mide en unidades del costo de riesgo, según la Sección~\ref{c4:escala-sigma}. La diferencia no proviene de las tasas sino de un solo parámetro, la fricción de acceso. El escenario de recuperación completa de esa tesis la fija en cero, aunque sus barridos sí la recorren, mientras que en este trabajo queda acotada por la adopción digital del tramo Micro, según la Sección~\ref{c3:supuesto-lambda}.
 
 Esa divergencia admite una lectura más fuerte y es la conclusión principal del
 trabajo. Con fricción nula este trabajo también obtiene exactamente cien por
@@ -216,7 +210,7 @@ para el parámetro que la rompe.
 provienen de un escenario y no de una observación, dado que el contrato directo
 entre CORFO y la MiPyME no se ejecuta. Además descansan sobre el cierre de la
 Sección~\ref{c3:cierre}, que supone nulo el costo de originación minorista de
-CORFO, supuesto contra el cual la propia historia del programa advierte. Por esa
+CORFO, supuesto contra el cual advierte la propia historia de CORFO, según la Sección~\ref{c5:sobre-el-caso}. Por esa
 razón deben leerse como cota superior. A eso se suma que la cifra de recuperación depende de la regla con que la adopción digital se traduce en fricción, que es exacta con la identidad y aproximada con covarianzas, según la Sección~\ref{c3:supuesto-lambda}. Lo que no es una cota superior, sino un
 enunciado estructural, es la conclusión del párrafo anterior sobre la identidad.
 
@@ -258,12 +252,7 @@ observadas. El rango de la información del estimador alcanza tres de seis grado
 de libertad en la red Tradicional, y ese déficit crece como $2k+1$ con el número
 de intermediarios, de modo que no se repara reuniendo más datos del mismo tipo.
 
-Lo que sí puede afirmarse, y es un resultado del trabajo, es la dirección del
-reparto que el modelo predice bajo los supuestos adoptados. La ganancia se
-concentra en el agente que la restricción bloquea, mientras que el intermediario
-que lucra con la intermediación obligada ve caer su utilidad, según recoge la
-Sección~\ref{c4:comparacion-venegas} a partir del ejercicio de referencia. Ese
-patrón es cualitativo y no admite cuantificación identificada en este caso.
+La única referencia disponible sobre el reparto es la de \textcite{venegas_dual_network_2024}, en cuyo ejercicio ilustrativo la ganancia se concentra en la empresa que la restricción bloquea, mientras que el intermediario que se beneficiaba de la intermediación obligada ve caer su utilidad. Este trabajo no reproduce las cifras de reparto de esa tesis, según la Sección~\ref{c4:comparacion-venegas}, de modo que ese patrón se cita como resultado de la fuente y no como resultado propio.
 
 \section{Lo que el trabajo establece sobre el modelo}
 \label{c5:sobre-el-modelo}
@@ -314,20 +303,12 @@ sugiere, y lo que le da contenido empírico es incorporar una fricción positiva
 hallazgo no está en la fuente y surge de recorrer la covarianza entre los dos
 agentes que la restricción separa. El costo del mandato crece a medida que esa
 covarianza se aleja de cero, mientras que la fracción recuperada alcanza su
-máximo en cero y cae hacia ambos extremos, hasta cambiar de signo en los
-umbrales que recoge la
-Tabla~\ref{tab:umbral-sigma}. La causa es que la misma covarianza que vuelve
-valioso el contrato directo encarece sostenerlo bajo una fricción cuadrática en
-la posición. La lectura de política es que un canal alternativo con fricciones de
-acceso compensa menos la prohibición en los casos en que esta es más onerosa.
+máximo en cero y cae hacia ambos extremos, hasta cambiar de signo en los umbrales que recoge la Tabla~\ref{tab:umbral-sigma}. Su causa y su lectura de política se exponen en la Sección~\ref{c5:pregunta2}.
 
 \paragraph{La arista prohibida es también la que cierra la identificación.} Sobre
 una red bipartita como la del programa, el único par que une a dos agentes del
 mismo lado es el que la restricción prohíbe, y habilitarlo lleva el rango de la
-información al total para cualquier número de intermediarios, según la
-Tabla~\ref{tab:rango-bipartita}. En consecuencia, lo que cuesta bienestar y lo que impide medir tienen una sola causa común. Este resultado es propio y no una
-consecuencia enunciada en la fuente, cuyos resultados de identificación se
-formulan para redes sin aristas prohibidas.
+información al total para cualquier número de intermediarios, según la Tabla~\ref{tab:rango-bipartita}. La Sección~\ref{c5:pregunta3-identificacion} desarrolla este resultado, que no está enunciado en la fuente.
 
 \paragraph{La auditoría dejó dos hallazgos de forma.} La expresión impresa para
 la matriz que resuelve el problema restringido no satisface la condición de
@@ -360,8 +341,7 @@ mercado distinto.
 
 Por lo tanto, la lectura que estas cifras sostienen no es que el programa encarezca el crédito,
 sino que atiende a empresas para las que el crédito de la mediana no está
-disponible. Una empresa con acceso a ese crédito no tomaría uno de estos, por lo
-tanto la que sí lo toma es una empresa racionada, cuya alternativa no es
+disponible. Es razonable inferir que una empresa con acceso a ese crédito no tomaría uno de estos, por lo tanto la que sí lo toma sería una empresa racionada, cuya alternativa no es
 financiarse más caro sino no financiarse. El programa opera entonces como un
 mecanismo de acceso y no como un subsidio de tasa, distinción que importa para
 evaluarlo, ya que la métrica pertinente deja de ser cuánto ahorra la empresa
@@ -448,20 +428,14 @@ declarados y no de una evaluación del programa.
 
 \begin{enumerate}
     \item Tratar la cifra del costo del mandato como una cota superior y no como
-    una estimación de la ganancia de levantarlo. El ejercicio supone nulo el
-    costo de originación minorista de CORFO, que es parte de lo que el propio
-    mandato justifica y que el episodio anterior a 1990 sugiere que no lo es.
+    una estimación de la ganancia de levantarlo. El ejercicio supone nulo el costo de originación minorista de CORFO, costo que el mandato busca evitar y que el episodio anterior a 1990 muestra que no es nulo.
     \item Separar el motivo operativo del de riesgo al evaluar cualquier
     infraestructura de crédito verificable. Una infraestructura de ese tipo
     atiende el primero, por lo tanto la pregunta que queda abierta es quién
     carga las pérdidas, que es la que el mandato resolvió en 1990 trasladándolas
     al intermediario privado.
     \item Considerar que el valor de un canal alternativo no crece con el costo
-    de la restricción sino que cae, según el hallazgo de la
-    Sección~\ref{c5:sobre-el-modelo}. Esa relación inversa sugiere que las
-    fricciones de acceso merecen atención propia y no quedar supuestas en cero,
-    puesto que son las que determinan cuánto del remedio llega efectivamente al
-    agente restringido.
+    de la restricción sino que cae, según el hallazgo de la Sección~\ref{c5:pregunta2}. Esa relación inversa sugiere dar a las fricciones de acceso un tratamiento propio en cualquier evaluación de un canal alternativo.
 \end{enumerate}
 
 \section{Cierre}
@@ -477,7 +451,7 @@ la fuente, aunque esa cifra la deciden los supuestos de riesgo y no las tasas
 medidas. La recuperación completa no se sostiene, ya que resultó ser una
 identidad del supuesto de portafolio fijo antes que una propiedad de la red
 Alternativa, y con una fricción acotada por la adopción digital de las
-microempresas queda incompleta, menor que para las empresas más grandes, y cae más donde la prohibición más cuesta.
+microempresas queda incompleta, menor que para las empresas más grandes, y es más baja donde la prohibición más cuesta.
 
 Queda además una lección sobre el método que excede a este caso. El mecanismo del
 modelo exige habilitar un contrato prohibido, y un contrato prohibido no se
