@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-20 · Caballero: cap. 5 en tono formal e impersonal (35 frases; títulos de párrafo como afirmaciones; el cierre ya no dice que la recuperación depende de la escala del riesgo, en línea con la Sección 4.1; la recomendación sobre la métrica cita la Tabla de τ y no el código). Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-20 · Caballero: cap. 2, segunda revisión. Detección de la fuente alineada con la Sección 4.2 (ya no dice que «falla incluso en condiciones favorables»); segundo objetivo alineado con el cap. 1; «calibración» reemplazada por estimación o aplicación; Proposición 1 remite a la Sección 3 que explica por qué no se aplica; 20 frases más en tono impersonal. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-20 · Caballero: cap. 2 en tono formal e impersonal (40 frases; sin «conviene», «a saber», «justamente», «precisamente», «benchmark»; títulos de párrafo como afirmaciones). Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-20 · Caballero: cap. 3 en tono formal e impersonal (unas 70 frases; sin «conviene», «corresponde ser explícito», «hubo que», «a saber», «justamente», «sobre la mesa»; títulos de párrafo como afirmaciones). La introducción deja de anunciar la comparación con las dos referencias, que salió del capítulo el 18-dic. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
