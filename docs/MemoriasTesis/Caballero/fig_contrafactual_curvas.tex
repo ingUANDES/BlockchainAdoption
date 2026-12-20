@@ -5,17 +5,20 @@
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-    group style={group size=1 by 2, vertical sep=1.4cm},
-    width=0.78\textwidth,
-    height=0.30\textwidth,
+    group style={group size=2 by 1, horizontal sep=1.9cm},
+    width=0.48\textwidth,
+    height=0.42\textwidth,
     xmin=-0.97, xmax=0.97,
-    tick label style={font=\small},
-    label style={font=\small},
-    legend style={font=\small, draw=none, fill=none},
+    xlabel={Covarianza entre CORFO y la MiPyME},
+    title style={font=\small},
+    tick label style={font=\footnotesize},
+    label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=none, fill=none},
 ]
 \nextgroupplot[
+    title={Costo del mandato},
     ymin=30, ymax=95, ytick={40,60,80},
-    xlabel={}, ylabel={\% del bienestar sin restricción},
+    ylabel={\% del bienestar sin restricción},
     legend style={at={(0.5,0.97)}, anchor=north}]
 \addplot[black, line width=1.3pt, mark=*, mark size=1.7pt]
   coordinates {(-0.90,80.8) (-0.75,66.3) (-0.60,58.7) (-0.45,54.4) (-0.30,51.8) (-0.15,50.4) (0.00,50.0) (0.15,50.4) (0.30,51.8) (0.45,54.4) (0.60,58.7) (0.75,66.3) (0.90,80.8) };
@@ -27,10 +30,10 @@
   coordinates {(-0.90,75.5) (-0.75,59.9) (-0.60,54.0) (-0.45,51.6) (-0.30,51.0) (-0.15,51.8) (0.00,53.6) (0.15,56.5) (0.30,60.7) (0.45,66.7) (0.60,75.3) (0.75,88.0) };
 \addlegendentry{por ciclo}
 \nextgroupplot[
+    title={Fracción recuperada},
     ymin=-160, ymax=90, ytick={-150,-100,-50,0,50},
     extra y ticks={0}, extra y tick style={grid=major, grid style={black!40, dashed}},
-    xlabel={Covarianza supuesta entre CORFO y la MiPyME},
-    ylabel={\% de ese costo},
+    ylabel={\% del costo del mandato},
     legend style={at={(0.5,0.04)}, anchor=south}]
 \addplot[black, line width=1.3pt, mark=*, mark size=1.7pt]
   coordinates {(-0.90,-39.7) (-0.75,39.3) (-0.60,58.5) (-0.45,66.7) (-0.30,70.8) (-0.15,72.9) (0.00,73.5) (0.15,72.9) (0.30,70.8) (0.45,66.7) (0.60,58.5) (0.75,39.3) (0.90,-39.7) };
@@ -44,13 +47,13 @@
 \end{groupplot}
 \end{tikzpicture}
 \caption[Costo del mandato y fracción recuperada]{Costo del mandato de segundo
-piso, en el panel superior, y fracción de ese costo que recupera la red
-Alternativa, en el inferior, según la covarianza entre CORFO y la MiPyME, en el
+piso, en el panel izquierdo, y fracción de ese costo que recupera la red
+Alternativa, en el derecho, según la covarianza entre CORFO y la MiPyME, en el
 punto central de los intervalos de tasas y con beneficio de transparencia nulo.
 La línea continua es el caso base, la matriz identidad, y las punteadas son las
 dos matrices de sensibilidad, que se recorren solo donde son definidas
-positivas. Los dos paneles no comparten denominador, puesto que el superior es porcentaje
-del bienestar sin restricción y el inferior es porcentaje de ese costo. Los
+positivas. Los dos paneles no comparten denominador, puesto que el izquierdo es porcentaje
+del bienestar sin restricción y el derecho es porcentaje de ese costo. Los
 valores exactos están en la Tabla~\ref{tab:contrafactual-sigma}. Elaboración
 propia.}
 \label{fig:contrafactual-curvas}

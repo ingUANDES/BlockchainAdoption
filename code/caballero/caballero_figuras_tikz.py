@@ -171,36 +171,39 @@ def tex_contrafactual(series):
 \\centering
 \\begin{{tikzpicture}}
 \\begin{{groupplot}}[
-    group style={{group size=1 by 2, vertical sep=1.4cm}},
-    width=0.78\\textwidth,
-    height=0.30\\textwidth,
+    group style={{group size=2 by 1, horizontal sep=1.9cm}},
+    width=0.48\\textwidth,
+    height=0.42\\textwidth,
     xmin=-0.97, xmax=0.97,
-    tick label style={{font=\\small}},
-    label style={{font=\\small}},
-    legend style={{font=\\small, draw=none, fill=none}},
+    xlabel={{Covarianza entre CORFO y la MiPyME}},
+    title style={{font=\\small}},
+    tick label style={{font=\\footnotesize}},
+    label style={{font=\\footnotesize}},
+    legend style={{font=\\scriptsize, draw=none, fill=none}},
 ]
 \\nextgroupplot[
+    title={{Costo del mandato}},
     ymin=30, ymax=95, ytick={{40,60,80}},
-    xlabel={{}}, ylabel={{\\% del bienestar sin restricción}},
+    ylabel={{\\% del bienestar sin restricción}},
     legend style={{at={{(0.5,0.97)}}, anchor=north}}]
 {sup}
 \\nextgroupplot[
+    title={{Fracción recuperada}},
     ymin=-160, ymax=90, ytick={{-150,-100,-50,0,50}},
     extra y ticks={{0}}, extra y tick style={{grid=major, grid style={{black!40, dashed}}}},
-    xlabel={{Covarianza supuesta entre CORFO y la MiPyME}},
-    ylabel={{\\% de ese costo}},
+    ylabel={{\\% del costo del mandato}},
     legend style={{at={{(0.5,0.04)}}, anchor=south}}]
 {inf}
 \\end{{groupplot}}
 \\end{{tikzpicture}}
 \\caption[Costo del mandato y fracción recuperada]{{Costo del mandato de segundo
-piso, en el panel superior, y fracción de ese costo que recupera la red
-Alternativa, en el inferior, según la covarianza entre CORFO y la MiPyME, en el
+piso, en el panel izquierdo, y fracción de ese costo que recupera la red
+Alternativa, en el derecho, según la covarianza entre CORFO y la MiPyME, en el
 punto central de los intervalos de tasas y con beneficio de transparencia nulo.
 La línea continua es el caso base, la matriz identidad, y las punteadas son las
 dos matrices de sensibilidad, que se recorren solo donde son definidas
-positivas. Los dos paneles no comparten denominador, puesto que el superior es porcentaje
-del bienestar sin restricción y el inferior es porcentaje de ese costo. Los
+positivas. Los dos paneles no comparten denominador, puesto que el izquierdo es porcentaje
+del bienestar sin restricción y el derecho es porcentaje de ese costo. Los
 valores exactos están en la Tabla~\\ref{{tab:contrafactual-sigma}}. Elaboración
 propia.}}
 \\label{{fig:contrafactual-curvas}}
@@ -310,7 +313,7 @@ def tex_friccion(series, rango, central, rango_sigma=None):
 mandato que recupera la red Alternativa, según la fricción de acceso
 $\\lambda_A$, en el punto central de los intervalos de tasas y con beneficio de
 transparencia nulo. El punto rojo es el escenario de
-\\citeA{{venegas_dual_network_2024}}, que no incorpora fricción y donde la
+\\textcite{{venegas_dual_network_2024}}, que no incorpora fricción y donde la
 recuperación vale cien por ciento por la identidad que documenta la
 Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
 Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
@@ -324,7 +327,7 @@ importa mucho, dado que llevarla de cero a $\\pm 0{{,}}75$ con la identidad
 baja la recuperación {amp:.0f} puntos porcentuales en este mismo valor de
 fricción. Esa
 otra dimensión es la que recorre la Figura~\\ref{{fig:contrafactual-curvas}}.
-Elaboración propia.}}
+Elaboración propia, con el punto rojo de \\textcite{{venegas_dual_network_2024}}.}}
 \\label{{fig:recuperacion-friccion}}
 \\end{{figure}}
 """
