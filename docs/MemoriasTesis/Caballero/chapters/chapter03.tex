@@ -109,7 +109,7 @@ la restricción opera como corresponde.
     \caption[Reproducción de los cuatro escenarios de referencia]{Cifras
     publicadas por \citeA{venegas_dual_network_2024} y cifras obtenidas al
     ejecutar la implementación auditada, para los cuatro escenarios de
-    referencia. Las magnitudes son adimensionales. Elaboración propia.}
+    referencia. Las magnitudes son adimensionales. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
     \label{tab:reproduccion-escenarios}
     \begin{tabular}{L{4.6cm}cccc}
         \toprule
@@ -145,7 +145,7 @@ la fuente.
     \citeA{venegas_dual_network_2024} y cifras obtenidas con la implementación de
     la parte del modelo que une ambas redes desarrollada en este trabajo, bajo transparencia y
     fricción nulas. La adopción es la fracción del volumen bilateral que se canaliza
-    por la red Alternativa. Elaboración propia.}
+    por la red Alternativa. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
     \label{tab:reproduccion-dual}
     \begin{tabular}{L{4.6cm}cccc}
         \toprule
@@ -234,7 +234,7 @@ El programa tiene entonces tres agentes y una restricción de acceso, ya que la 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_cadena_corfo.png}
-\caption[Cadena institucional del programa Crédito Corfo Mipyme]{Cadena institucional del programa Crédito Corfo Mipyme. El BID aporta el fondeo a CORFO, que actúa como banca de segundo piso y gira recursos ($W_{12}$) hacia tres tipos de intermediario financiero no bancario, los que a su vez colocan crédito ($W_{23}$) en las empresas beneficiarias. El acceso directo de la MiPyME a los recursos de CORFO está prohibido por el diseño del programa, lo que en el modelo se codifica como $\Psi_1 e_3 = 0$. El BID no se modela como agente de la red porque no contrata con los agentes aguas abajo.}
+\caption[Cadena institucional del programa Crédito Corfo Mipyme]{Cadena institucional del programa Crédito Corfo Mipyme. El BID aporta el fondeo a CORFO, que actúa como banca de segundo piso y gira recursos ($W_{12}$) hacia tres tipos de intermediario financiero no bancario, los que a su vez colocan crédito ($W_{23}$) en las empresas beneficiarias. El acceso directo de la MiPyME a los recursos de CORFO está prohibido por el diseño del programa, lo que en el modelo se codifica como $\Psi_1 e_3 = 0$. El BID no se modela como agente de la red porque no contrata con los agentes aguas abajo. Elaboración propia a partir de \citeA{corfo_informe_publico_2021} y \citeA{bid_pcr_2022}.}
 \label{fig:cadena}
 \end{figure}
 
@@ -249,7 +249,7 @@ La Séptima Encuesta Longitudinal de Empresas, en adelante ELE-7, es una encuest
 
 \begin{table}[H]
 \centering
-\caption[Tramos de tamaño de empresa según ventas anuales]{Tramos de tamaño de empresa según ventas anuales en UF, con la correspondencia entre los cinco tramos de la ELE-7 y las categorías del Estatuto Pyme.}
+\caption[Tramos de tamaño de empresa según ventas anuales]{Tramos de tamaño de empresa según ventas anuales en UF, con la correspondencia entre los cinco tramos de la ELE-7 y las categorías del Estatuto Pyme. Elaboración propia a partir de \citeA{ley_20416_2010} y \citeA{ele7_metodologia_2024}.}
 \label{tab:tramos-tamano}
 \small
 \begin{tabular}{lll}
@@ -306,7 +306,7 @@ El caso se modela como un sistema de tres agentes que participan en dos redes, s
     \draw[habilitada] (c2.south) .. controls (2.4,-1.5) and (4.8,-1.5) .. (m2.south);
   \end{scope}
 \end{tikzpicture}
-\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes. La arista punteada roja y la gruesa azul son el mismo par, el de CORFO con la MiPyME, ya que lo que el mandato de segundo piso prohíbe en la red Tradicional es exactamente lo que la red Alternativa habilita. De esa migración proviene la recuperación de bienestar que el modelo predice, mientras que las aristas grises son los dos contratos que el programa ya ejecuta y que están presentes en ambas redes.}
+\caption[Estructura de las dos redes del caso de aplicación]{Estructura de las dos redes. La arista punteada roja y la gruesa azul son el mismo par, el de CORFO con la MiPyME, ya que lo que el mandato de segundo piso prohíbe en la red Tradicional es exactamente lo que la red Alternativa habilita. De esa migración proviene la recuperación de bienestar que el modelo predice, mientras que las aristas grises son los dos contratos que el programa ya ejecuta y que están presentes en ambas redes. Elaboración propia.}
 \label{fig:redes}
 \end{figure}
 
@@ -314,7 +314,7 @@ La Tabla~\ref{tab:mapeo-venegas} muestra la correspondencia, agente por agente, 
 
 \begin{table}[H]
 \centering
-\caption[Correspondencia con el escenario de Venegas]{Correspondencia entre los agentes del escenario de \citeA{venegas_dual_network_2024} y los del programa Crédito Corfo Mipyme. La restricción regulatoria recae sobre el mismo par en ambos casos.}
+\caption[Correspondencia con el escenario de Venegas]{Correspondencia entre los agentes del escenario de \citeA{venegas_dual_network_2024} y los del programa Crédito Corfo Mipyme. La restricción regulatoria recae sobre el mismo par en ambos casos. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
 \label{tab:mapeo-venegas}
 \small
 \begin{tabular}{ll}
@@ -548,8 +548,7 @@ año, en miles de millones de pesos, para las tres aristas de la especificación
 vigente. La arista entre CORFO y el intermediario es el capital adeudado a CORFO, y
 la arista entre el intermediario y la MiPyME es el saldo de crédito, leasing y
 factoring. Las celdas de borde punteado corresponden a la arista prohibida por el
-mandato de segundo piso, que no puede observarse. Elaboración propia a partir de los
-Informes Públicos del programa de 2018 a 2024.}
+mandato de segundo piso, que no puede observarse. Elaboración propia a partir de los Informes Públicos del programa de \citeauthor{corfo_informe_publico_2021} \citeyear{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}.}
 \label{fig:panel-comparado}
 \end{figure}
 
@@ -563,8 +562,7 @@ arista del programa Crédito Corfo Mipyme, en miles de millones de pesos. La fil
 CORFO--IFNB es lo desembolsado por CORFO y la fila IFNB--MiPyME lo financiado en
 crédito, leasing y factoring. La cifra de 2016 corresponde al programa antecesor de
 Microcrédito, y las de 2017 cubren solo de octubre a diciembre, ya que el programa
-partió en octubre de ese año. Elaboración propia a partir de los Informes Públicos
-del programa de 2018 a 2024 y, para 2016, de la Cuenta Pública de CORFO.}
+partió en octubre de ese año. Elaboración propia a partir de los Informes Públicos del programa de \citeauthor{corfo_informe_publico_2021} \citeyear{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024} y, para 2016, de \citeA{corfo_cuenta_publica_2016}.}
 \label{tab:panel-flujos}
 \vspace{0.25cm}
 \setlength{\tabcolsep}{4pt}
@@ -919,7 +917,7 @@ Para CORFO se construyó el mismo índice con sus estados financieros auditados 
 \begin{table}[htbp]
 \centering
 \small
-\caption[Origen de cada entrada de la matriz de covarianzas]{Respaldo de cada entrada de la matriz de covarianzas del caso base, según las dos vías de \citeA{jalan_incentive-aware_2024}. Las correlaciones de la vía de los retornos son el rango de las estimaciones puntuales en sus variantes. Elaboración propia.}
+\caption[Origen de cada entrada de la matriz de covarianzas]{Respaldo de cada entrada de la matriz de covarianzas del caso base, según las dos vías de \citeA{jalan_incentive-aware_2024}. Las correlaciones de la vía de los retornos son el rango de las estimaciones puntuales en sus variantes. Elaboración propia a partir de \citeA{cmf_provisiones_bancos}, \citeA{cmf_provisiones_cooperativas} y \citeA{corfo_estados_financieros}.}
 \label{tab:sigma-origen}
 \begin{tabular}{L{2.6cm}L{1.1cm}L{3.6cm}L{2.6cm}L{2.6cm}}
 \hline
