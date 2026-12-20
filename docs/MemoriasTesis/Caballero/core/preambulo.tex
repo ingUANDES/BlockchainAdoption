@@ -66,8 +66,6 @@
 % Libreria para ajustar espaciado entre lineas
 \usepackage{setspace}
 
-% Libreria con estilo APA para bibliografia
-\usepackage{core/newapa}
 
 % Si usted está utilizando un teclado en español, puede ser útil
 % usar los paquetes a continuacion. De otra manera tendrá que generar las
@@ -75,6 +73,22 @@
 % Estos caracteres no pueden ser utilizados en etiquetas ni tampoco en modo matemático
 \usepackage[spanish, activeacute]{babel}
 \unaccentedoperators
+
+% Citas y referencias en estilo Harvard (autor, año), con biblatex y biber.
+% Dos autores van unidos por «y» y tres o más se abrevian con «et al.».
+% Varios años de un mismo autor se agrupan, como en CORFO (2018, 2019).
+\usepackage{csquotes}
+\usepackage[backend=biber, style=authoryear-comp, maxcitenames=2, mincitenames=1,
+            maxbibnames=99, uniquelist=false, uniquename=false, dashed=false,
+            giveninits=true, isbn=false, eprint=false, date=year]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\nameyeardelim}{\addcomma\space}
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\AtEveryBibitem{\clearlist{language}\iffieldundef{doi}{}{\clearfield{url}\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+\renewbibmacro*{volume+number+eid}{\printfield{volume}\printfield{number}\setunit{\addcomma\space}\printfield{eid}}
+\renewbibmacro{in:}{\ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
 
 
 % Declaraciones especificas de pdfLaTeX

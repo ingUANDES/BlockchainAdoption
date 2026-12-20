@@ -13,8 +13,8 @@ referencia.
 El capítulo sigue el orden en que se hizo el trabajo. Primero se exponen el
 enfoque general y el estudio del marco teórico que delimitó el aporte. Luego se
 describen los dos trabajos de los que este desciende, que son la aplicación del
-modelo de \citeA{jalan_incentive-aware_2024} a los datos de comercio entre países
-de la OCDE y el ejercicio numérico de \citeA{venegas_dual_network_2024} con la
+modelo de \textcite{jalan_incentive-aware_2024} a los datos de comercio entre países
+de la OCDE y el ejercicio numérico de \textcite{venegas_dual_network_2024} con la
 extensión dual. Sigue la verificación del código de Venegas, que incluye la
 reproducción de sus resultados publicados. Después se presentan el caso real, el
 origen de la restricción que lo define y sus dos redes, las fuentes de datos, los
@@ -25,7 +25,7 @@ calibración, la comparación con las dos referencias y las limitaciones.
 \section{Enfoque de la aplicación empírica}
 \label{c3:enfoque}
 
-El resultado central del modelo de \citeA{venegas_dual_network_2024},
+El resultado central del modelo de \textcite{venegas_dual_network_2024},
 descrito en la Sección~\ref{c24:resultado}, se obtuvo bajo agentes homogéneos y
 parámetros ilustrativos. El propósito de este trabajo es llevar ese resultado a
 un caso concreto de financiamiento en Chile, reemplazando los valores
@@ -48,7 +48,7 @@ Capítulo~\ref{c2}. Esa revisión tuvo un propósito instrumental además del
 expositivo, puesto que de ella se desprende qué pregunta queda abierta y con qué
 herramientas formales puede abordarse.
 
-De \citeA{jalan_incentive-aware_2024} se retuvieron los resultados que sostienen
+De \textcite{jalan_incentive-aware_2024} se retuvieron los resultados que sostienen
 el ejercicio empírico. El Teorema 1 entrega el punto estable como solución de un
 sistema lineal y es el mecanismo que produce el tamaño de contrato predicho. El
 Teorema 5 fija cuántas observaciones históricas requiere la estimación de
@@ -56,7 +56,7 @@ $\Sigma$. La Proposición 1 permite recuperar $\Sigma$ desde la secuencia de
 incrementos de la red observada, sin exigir los retornos internos de cada
 institución.
 
-De \citeA{venegas_dual_network_2024} se retuvo la extensión dual, esto es, la
+De \textcite{venegas_dual_network_2024} se retuvo la extensión dual, esto es, la
 partición del portafolio de cada agente entre una red Tradicional y una
 Alternativa, junto con los parámetros de transparencia $\tau$ y de fricción de
 acceso $\lambda_A$ de la Ecuación~\eqref{eq:utilidad-dual}. El examen de ese
@@ -68,8 +68,8 @@ futuro, que es llevar el modelo a condiciones reales, y mantiene esas cinco
 limitaciones, según la Sección~\ref{c1:alcances}.
 
 Los dos ejercicios de los que este trabajo desciende, la aplicación de
-\citeA{jalan_incentive-aware_2024} a la red de comercio de la OCDE y el ejercicio
-numérico de \citeA{venegas_dual_network_2024}, se describen en las
+\textcite{jalan_incentive-aware_2024} a la red de comercio de la OCDE y el ejercicio
+numérico de \textcite{venegas_dual_network_2024}, se describen en las
 Secciones~\ref{c24:ocde} y~\ref{c24:resultado}, y el Capítulo~\ref{c4} compara sus
 resultados con los de este trabajo.
 
@@ -77,10 +77,10 @@ resultados con los de este trabajo.
 \label{c3:auditoria}
 
 Antes de aplicar el modelo a datos reales se revisó la implementación numérica
-publicada junto con la tesis de \citeA{venegas_dual_network_2024}, para descartar
+publicada junto con la tesis de \textcite{venegas_dual_network_2024}, para descartar
 que una diferencia posterior proviniera del código y no del modelo. La revisión
 se apoyó en 30 pruebas automatizadas y concluyó que el motor de red única es
-confiable, ya que reproduce el Ejemplo~5 de \citeA{jalan_incentive-aware_2024} y
+confiable, ya que reproduce el Ejemplo~5 de \textcite{jalan_incentive-aware_2024} y
 los cuatro escenarios de red única de la fuente. La parte del modelo que une
 ambas redes, en cambio, no tiene código publicado, de modo que hubo que
 implementarla en este trabajo. Esa implementación se apoya en 88 pruebas
@@ -107,9 +107,9 @@ la restricción opera como corresponde.
     \centering
     \small
     \caption[Reproducción de los cuatro escenarios de referencia]{Cifras
-    publicadas por \citeA{venegas_dual_network_2024} y cifras obtenidas al
+    publicadas por \textcite{venegas_dual_network_2024} y cifras obtenidas al
     ejecutar la implementación auditada, para los cuatro escenarios de
-    referencia. Las magnitudes son adimensionales. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
+    referencia. Las magnitudes son adimensionales. Elaboración propia a partir de \textcite{venegas_dual_network_2024}.}
     \label{tab:reproduccion-escenarios}
     \begin{tabular}{L{4.6cm}cccc}
         \toprule
@@ -142,10 +142,10 @@ la fuente.
     \centering
     \small
     \caption[Reproducción de los escenarios duales]{Cifras duales publicadas por
-    \citeA{venegas_dual_network_2024} y cifras obtenidas con la implementación de
+    \textcite{venegas_dual_network_2024} y cifras obtenidas con la implementación de
     la parte del modelo que une ambas redes desarrollada en este trabajo, bajo transparencia y
     fricción nulas. La adopción es la fracción del volumen bilateral que se canaliza
-    por la red Alternativa. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
+    por la red Alternativa. Elaboración propia a partir de \textcite{venegas_dual_network_2024}.}
     \label{tab:reproduccion-dual}
     \begin{tabular}{L{4.6cm}cccc}
         \toprule
@@ -219,22 +219,22 @@ conservan solo para mostrar que ni siquiera con ella se reproducen las publicada
 
 La Corporación de Fomento de la Producción (CORFO) es el organismo del Estado de Chile encargado del fomento productivo y depende del Ministerio de Economía, Fomento y Turismo. Parte de sus instrumentos de financiamiento no llega de forma directa a las empresas beneficiarias, sino a través de instituciones financieras que actúan como intermediarias.
 
-El programa Crédito Corfo Mipyme es el instrumento mediante el cual CORFO canaliza financiamiento hacia micro, pequeñas y medianas empresas sin prestarles de forma directa. CORFO opera en este esquema como banca de segundo piso, es decir, entrega recursos a intermediarios financieros no bancarios (IFNB) para que estos refinancien u originen créditos hacia el segmento MiPyME. Los intermediarios habilitados son cooperativas de ahorro y crédito, sociedades de leasing, empresas de factoring y financieras, y el programa distingue sus operaciones por componente según el tipo de producto que financia, esto es, crédito, leasing y factoring. Su antecesor directo operaba bajo la denominación de programa de Microcrédito, que en 2016 colocó \$9.400 millones en créditos a micro y pequeñas empresas antes de cerrarse para dar paso al programa actual \cite{corfo_cuenta_publica_2016}.
+El programa Crédito Corfo Mipyme es el instrumento mediante el cual CORFO canaliza financiamiento hacia micro, pequeñas y medianas empresas sin prestarles de forma directa. CORFO opera en este esquema como banca de segundo piso, es decir, entrega recursos a intermediarios financieros no bancarios (IFNB) para que estos refinancien u originen créditos hacia el segmento MiPyME. Los intermediarios habilitados son cooperativas de ahorro y crédito, sociedades de leasing, empresas de factoring y financieras, y el programa distingue sus operaciones por componente según el tipo de producto que financia, esto es, crédito, leasing y factoring. Su antecesor directo operaba bajo la denominación de programa de Microcrédito, que en 2016 colocó \$9.400 millones en créditos a micro y pequeñas empresas antes de cerrarse para dar paso al programa actual \parencite{corfo_cuenta_publica_2016}.
 
-Ese mandato de segundo piso no proviene de una prohibición legal sino de una decisión institucional, distinción que conviene establecer de entrada, ya que de ella depende cómo se lee el escenario que el Capítulo~\ref{c4} construye. El Decreto con Fuerza de Ley 211 de 1960, que fija las disposiciones por las que se rige CORFO, le entrega en su artículo 20 la facultad de conceder préstamos sin señalar destinatario ni exigir intermediación \cite{chile_dfl211_1960}, mientras que sus únicas prohibiciones expresas en materia de crédito recaen sobre los fines habitacionales y sobre los avales en moneda nacional. \citeA[p.~11]{foxley_segundo_piso_1998} lo constata de forma directa, ya que señala que CORFO ``no está legalmente impedida de realizar créditos directos''. Por lo tanto la restricción que este trabajo modela es una regla que la propia CORFO se impone y administra, y no una barrera que exija un cambio legislativo para levantarse.
+Ese mandato de segundo piso no proviene de una prohibición legal sino de una decisión institucional, distinción que conviene establecer de entrada, ya que de ella depende cómo se lee el escenario que el Capítulo~\ref{c4} construye. El Decreto con Fuerza de Ley 211 de 1960, que fija las disposiciones por las que se rige CORFO, le entrega en su artículo 20 la facultad de conceder préstamos sin señalar destinatario ni exigir intermediación \parencite{chile_dfl211_1960}, mientras que sus únicas prohibiciones expresas en materia de crédito recaen sobre los fines habitacionales y sobre los avales en moneda nacional. \textcite[p.~11]{foxley_segundo_piso_1998} lo constata de forma directa, ya que señala que CORFO ``no está legalmente impedida de realizar créditos directos''. Por lo tanto la restricción que este trabajo modela es una regla que la propia CORFO se impone y administra, y no una barrera que exija un cambio legislativo para levantarse.
 
-La regla tiene además un origen documentado, y conviene retenerlo porque convierte al escenario del Capítulo~\ref{c4} en algo distinto de un ejercicio hipotético. CORFO operó hasta 1990 como entidad de primer piso no regulada, es decir prestando directo a las empresas y sin supervisión bancaria. Ese período terminó mal. Según \citeA[p.~11]{foxley_segundo_piso_1998}, la cartera de primer piso alcanzaba 714 millones de dólares a fines de 1989, de los cuales 385 millones estaban vencidos, lo que equivale a un 54 por ciento. El mismo autor señala que el Estado ``perdió el 75 por ciento del valor de la cartera que tenía vigente en 1990'' \cite[p.~10]{foxley_segundo_piso_1998}. A mediados de ese año CORFO dejó de conceder créditos directos y pasó al esquema de segundo piso que mantiene hasta hoy.
+La regla tiene además un origen documentado, y conviene retenerlo porque convierte al escenario del Capítulo~\ref{c4} en algo distinto de un ejercicio hipotético. CORFO operó hasta 1990 como entidad de primer piso no regulada, es decir prestando directo a las empresas y sin supervisión bancaria. Ese período terminó mal. Según \textcite[p.~11]{foxley_segundo_piso_1998}, la cartera de primer piso alcanzaba 714 millones de dólares a fines de 1989, de los cuales 385 millones estaban vencidos, lo que equivale a un 54 por ciento. El mismo autor señala que el Estado ``perdió el 75 por ciento del valor de la cartera que tenía vigente en 1990'' \parencite[p.~10]{foxley_segundo_piso_1998}. A mediados de ese año CORFO dejó de conceder créditos directos y pasó al esquema de segundo piso que mantiene hasta hoy.
 
-De esa historia se sigue que el mandato responde a dos motivos y no a uno, separación que los capítulos siguientes necesitan. El primero es operativo, ya que CORFO no está en condiciones de evaluar, monitorear ni cobrar a decenas de miles de empresas pequeñas. El segundo es de riesgo, puesto que traspasar la colocación a intermediarios privados fue ``una alternativa eficaz de inmunizar a CORFO contra las pérdidas patrimoniales'' \cite[p.~13]{foxley_segundo_piso_1998}. Son motivos distintos y no se resuelven con lo mismo, de manera que la Sección~\ref{c3:cierre} vuelve sobre esta separación al declarar el costo del supuesto de cierre.
+De esa historia se sigue que el mandato responde a dos motivos y no a uno, separación que los capítulos siguientes necesitan. El primero es operativo, ya que CORFO no está en condiciones de evaluar, monitorear ni cobrar a decenas de miles de empresas pequeñas. El segundo es de riesgo, puesto que traspasar la colocación a intermediarios privados fue ``una alternativa eficaz de inmunizar a CORFO contra las pérdidas patrimoniales'' \parencite[p.~13]{foxley_segundo_piso_1998}. Son motivos distintos y no se resuelven con lo mismo, de manera que la Sección~\ref{c3:cierre} vuelve sobre esta separación al declarar el costo del supuesto de cierre.
 
-El Banco Interamericano de Desarrollo (BID) es el banco multilateral de desarrollo de América Latina y el Caribe, del que Chile es país miembro. Su vínculo con el programa es el de fuente de fondeo de CORFO y no el de prestamista de las empresas beneficiarias, de modo que no constituye un agente adicional de la red que se modela. En 2016 el BID otorgó a CORFO un préstamo de US\$120 millones dirigido específicamente a intermediarios financieros no bancarios cuyos principales clientes son micro y pequeñas empresas \cite{corfo_cuenta_publica_2016}, y la Cuenta Pública de 2024 confirma que el programa se implementa desde ese año con apoyo del BID \cite{corfo_cuenta_publica_2024}.
+El Banco Interamericano de Desarrollo (BID) es el banco multilateral de desarrollo de América Latina y el Caribe, del que Chile es país miembro. Su vínculo con el programa es el de fuente de fondeo de CORFO y no el de prestamista de las empresas beneficiarias, de modo que no constituye un agente adicional de la red que se modela. En 2016 el BID otorgó a CORFO un préstamo de US\$120 millones dirigido específicamente a intermediarios financieros no bancarios cuyos principales clientes son micro y pequeñas empresas \parencite{corfo_cuenta_publica_2016}, y la Cuenta Pública de 2024 confirma que el programa se implementa desde ese año con apoyo del BID \parencite{corfo_cuenta_publica_2024}.
 
-El programa tiene entonces tres agentes y una restricción de acceso, ya que la MiPyME no puede recibir de forma directa los recursos de CORFO, sino que debe hacerlo a través de un IFNB. Es la misma estructura del Ejemplo~5 de \citeA{jalan_incentive-aware_2024} que \citeA{venegas_dual_network_2024} retoma, según desarrolla la Sección~\ref{c3:eleccion-red}. La Figura~\ref{fig:cadena} muestra la cadena institucional completa.
+El programa tiene entonces tres agentes y una restricción de acceso, ya que la MiPyME no puede recibir de forma directa los recursos de CORFO, sino que debe hacerlo a través de un IFNB. Es la misma estructura del Ejemplo~5 de \textcite{jalan_incentive-aware_2024} que \textcite{venegas_dual_network_2024} retoma, según desarrolla la Sección~\ref{c3:eleccion-red}. La Figura~\ref{fig:cadena} muestra la cadena institucional completa.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_cadena_corfo.png}
-\caption[Cadena institucional del programa Crédito Corfo Mipyme]{Cadena institucional del programa Crédito Corfo Mipyme. El BID aporta el fondeo a CORFO, que actúa como banca de segundo piso y gira recursos ($W_{12}$) hacia tres tipos de intermediario financiero no bancario, los que a su vez colocan crédito ($W_{23}$) en las empresas beneficiarias. El acceso directo de la MiPyME a los recursos de CORFO está prohibido por el diseño del programa, lo que en el modelo se codifica como $\Psi_1 e_3 = 0$. El BID no se modela como agente de la red porque no contrata con los agentes aguas abajo. Elaboración propia a partir de \citeA{corfo_informe_publico_2021} y \citeA{bid_pcr_2022}.}
+\caption[Cadena institucional del programa Crédito Corfo Mipyme]{Cadena institucional del programa Crédito Corfo Mipyme. El BID aporta el fondeo a CORFO, que actúa como banca de segundo piso y gira recursos ($W_{12}$) hacia tres tipos de intermediario financiero no bancario, los que a su vez colocan crédito ($W_{23}$) en las empresas beneficiarias. El acceso directo de la MiPyME a los recursos de CORFO está prohibido por el diseño del programa, lo que en el modelo se codifica como $\Psi_1 e_3 = 0$. El BID no se modela como agente de la red porque no contrata con los agentes aguas abajo. Elaboración propia a partir de \textcite{corfo_informe_publico_2021} y \textcite{bid_pcr_2022}.}
 \label{fig:cadena}
 \end{figure}
 
@@ -243,13 +243,13 @@ La figura distingue tres eslabones que el modelo trata de manera distinta. El pr
 \subsection{Definición de MiPyME y tramos de tamaño}
 \label{c3:mipyme}
 
-La sigla MiPyME agrupa a las micro, pequeñas y medianas empresas. En Chile esa clasificación la fija el artículo 2 de la Ley N.º 20.416, conocida como Estatuto Pyme, que segmenta a las empresas según sus ingresos anuales por ventas, servicios y otras actividades del giro en el último año calendario, descontados el IVA y los impuestos específicos, y los expresa en unidades de fomento (UF) \cite{ley_20416_2010}. Bajo ese criterio una empresa es MiPyME cuando sus ventas anuales no superan las 100.000 UF.
+La sigla MiPyME agrupa a las micro, pequeñas y medianas empresas. En Chile esa clasificación la fija el artículo 2 de la Ley N.º 20.416, conocida como Estatuto Pyme, que segmenta a las empresas según sus ingresos anuales por ventas, servicios y otras actividades del giro en el último año calendario, descontados el IVA y los impuestos específicos, y los expresa en unidades de fomento (UF) \parencite{ley_20416_2010}. Bajo ese criterio una empresa es MiPyME cuando sus ventas anuales no superan las 100.000 UF.
 
-La Séptima Encuesta Longitudinal de Empresas, en adelante ELE-7, es una encuesta del Ministerio de Economía, Fomento y Turismo que recoge información de una muestra representativa de empresas chilenas, entre otras cosas sobre su financiamiento, con datos de 2022. Clasifica a las empresas en cinco tramos de tamaño \cite{ele7_metodologia_2024}, que la Tabla~\ref{tab:tramos-tamano} compara con los de la ley.
+La Séptima Encuesta Longitudinal de Empresas, en adelante ELE-7, es una encuesta del Ministerio de Economía, Fomento y Turismo que recoge información de una muestra representativa de empresas chilenas, entre otras cosas sobre su financiamiento, con datos de 2022. Clasifica a las empresas en cinco tramos de tamaño \parencite{ele7_metodologia_2024}, que la Tabla~\ref{tab:tramos-tamano} compara con los de la ley.
 
 \begin{table}[H]
 \centering
-\caption[Tramos de tamaño de empresa según ventas anuales]{Tramos de tamaño de empresa según ventas anuales en UF, con la correspondencia entre los cinco tramos de la ELE-7 y las categorías del Estatuto Pyme. Elaboración propia a partir de \citeA{ley_20416_2010} y \citeA{ele7_metodologia_2024}.}
+\caption[Tramos de tamaño de empresa según ventas anuales]{Tramos de tamaño de empresa según ventas anuales en UF, con la correspondencia entre los cinco tramos de la ELE-7 y las categorías del Estatuto Pyme. Elaboración propia a partir de \textcite{ley_20416_2010} y \textcite{ele7_metodologia_2024}.}
 \label{tab:tramos-tamano}
 \small
 \begin{tabular}{lll}
@@ -265,12 +265,12 @@ Grande     & Más de 100.000                   & Gran empresa \\
 \end{tabular}
 \end{table}
 
-La Ley N.º 20.416 divide a la MiPyME en tres tamaños según sus ventas anuales, a saber microempresa hasta 2.400 UF, pequeña empresa desde 2.400 hasta 25.000 UF y mediana empresa desde 25.000 hasta 100.000 UF. La ELE-7 sigue esos mismos cortes, al igual que la Quinta Encuesta Longitudinal de Empresas, en adelante ELE-5, que es la versión anterior de la misma encuesta y que este trabajo usa en la Sección~\ref{c3:supuesto-lambda}. Ambas encuestas difieren de la ley en dos puntos. El primero es que dividen a la pequeña empresa en dos tramos, con un corte en 5.000 UF. El segundo es que no encuestan a las empresas de menos ventas, ya que en ambas el tramo Micro parte en 800 UF, salvo para las microempresas que siguen en la encuesta desde una versión anterior, para las que parte en 500 UF \cite[p.~12]{ele7_metodologia_2024}\cite[pp.~20--21]{ele5_tic_2019}.
+La Ley N.º 20.416 divide a la MiPyME en tres tamaños según sus ventas anuales, a saber microempresa hasta 2.400 UF, pequeña empresa desde 2.400 hasta 25.000 UF y mediana empresa desde 25.000 hasta 100.000 UF. La ELE-7 sigue esos mismos cortes, al igual que la Quinta Encuesta Longitudinal de Empresas, en adelante ELE-5, que es la versión anterior de la misma encuesta y que este trabajo usa en la Sección~\ref{c3:supuesto-lambda}. Ambas encuestas difieren de la ley en dos puntos. El primero es que dividen a la pequeña empresa en dos tramos, con un corte en 5.000 UF. El segundo es que no encuestan a las empresas de menos ventas, ya que en ambas el tramo Micro parte en 800 UF, salvo para las microempresas que siguen en la encuesta desde una versión anterior, para las que parte en 500 UF \parencite[p.~12]{ele7_metodologia_2024}\parencite[pp.~20--21]{ele5_tic_2019}.
 
 \subsection{Estructura de las dos redes}
 \label{c3:estructura}
 
-El caso se modela como un sistema de tres agentes que participan en dos redes, siguiendo la extensión dual de \citeA{venegas_dual_network_2024} presentada en la Sección~\ref{c24}. Los agentes son CORFO (1), el intermediario financiero no bancario (2) y la MiPyME (3), y la Figura~\ref{fig:redes} resume la estructura.
+El caso se modela como un sistema de tres agentes que participan en dos redes, siguiendo la extensión dual de \textcite{venegas_dual_network_2024} presentada en la Sección~\ref{c24}. Los agentes son CORFO (1), el intermediario financiero no bancario (2) y la MiPyME (3), y la Figura~\ref{fig:redes} resume la estructura.
 
 \begin{itemize}
     \item \textbf{Red Tradicional (T).} Es el programa tal como opera hoy, en que CORFO fondea al IFNB y el IFNB coloca el crédito en la MiPyME, mientras que la arista directa entre CORFO y la MiPyME está prohibida por el mandato de segundo piso, lo que se codifica como $\Psi_1^T e_3 = 0$.
@@ -310,11 +310,11 @@ El caso se modela como un sistema de tres agentes que participan en dos redes, s
 \label{fig:redes}
 \end{figure}
 
-La Tabla~\ref{tab:mapeo-venegas} muestra la correspondencia, agente por agente, con el escenario de \citeA{venegas_dual_network_2024}, y la Sección~\ref{c3:eleccion-red} explica por qué esta es la red que corresponde usar.
+La Tabla~\ref{tab:mapeo-venegas} muestra la correspondencia, agente por agente, con el escenario de \textcite{venegas_dual_network_2024}, y la Sección~\ref{c3:eleccion-red} explica por qué esta es la red que corresponde usar.
 
 \begin{table}[H]
 \centering
-\caption[Correspondencia con el escenario de Venegas]{Correspondencia entre los agentes del escenario de \citeA{venegas_dual_network_2024} y los del programa Crédito Corfo Mipyme. La restricción regulatoria recae sobre el mismo par en ambos casos. Elaboración propia a partir de \citeA{venegas_dual_network_2024}.}
+\caption[Correspondencia con el escenario de Venegas]{Correspondencia entre los agentes del escenario de \textcite{venegas_dual_network_2024} y los del programa Crédito Corfo Mipyme. La restricción regulatoria recae sobre el mismo par en ambos casos. Elaboración propia a partir de \textcite{venegas_dual_network_2024}.}
 \label{tab:mapeo-venegas}
 \small
 \begin{tabular}{ll}
@@ -336,14 +336,14 @@ Corresponde ser explícito en este punto, ya que condiciona cómo leer todo el C
 \section{Por qué la red de tres agentes}
 \label{c3:eleccion-red}
 
-La red que este trabajo adopta no se escogió por conveniencia, sino que es la misma que usa el trabajo que se continúa. En su configuración de tres agentes, \citeA{venegas_dual_network_2024} hereda íntegra la red del Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, formada por un banco nacional, un banco local y una empresa local, con la arista entre el primero y la tercera prohibida. Esa es, agente por agente y arista por arista, la estructura del programa Crédito Corfo Mipyme, donde CORFO no le presta de forma directa a la MiPyME, sino a través de un intermediario habilitado. Lo que este trabajo aporta en ese punto no es una red nueva, sino el reconocimiento de la red de la fuente en un programa real con tasas medibles.
+La red que este trabajo adopta no se escogió por conveniencia, sino que es la misma que usa el trabajo que se continúa. En su configuración de tres agentes, \textcite{venegas_dual_network_2024} hereda íntegra la red del Ejemplo~5 de \textcite{jalan_incentive-aware_2024}, formada por un banco nacional, un banco local y una empresa local, con la arista entre el primero y la tercera prohibida. Esa es, agente por agente y arista por arista, la estructura del programa Crédito Corfo Mipyme, donde CORFO no le presta de forma directa a la MiPyME, sino a través de un intermediario habilitado. Lo que este trabajo aporta en ese punto no es una red nueva, sino el reconocimiento de la red de la fuente en un programa real con tasas medibles.
 
 \label{c3:eleccion-criterio}
 Sobre esa red, el resultado de la fuente descansa en una idea simple. Hay un contrato que la regulación prohíbe. Existe una segunda red donde ese mismo contrato sí se puede celebrar. Los agentes trasladan el contrato a esa segunda red, y de ese traslado sale todo el bienestar que se recupera.
 
 De ahí se sigue la condición que una red debe cumplir para servir como caso de aplicación, y es una sola. La red Alternativa tiene que habilitar el mismo par que la red Tradicional prohíbe. Si habilita otra cosa, el traslado no ocurre y el resultado no aparece, por más que las ecuaciones del modelo se puedan escribir igual.
 
-\paragraph{La condición en el caso de la fuente.} La condición se verifica comparando las matrices de acceso $\Psi_i^T$ y $\Psi_i^A$ de la Sección~\ref{c24:venegas}. Cada una tiene una fila por cada agente con que $i$ puede contratar, incluido él mismo, con un uno en la columna de ese agente, de modo que basta mirar las del agente que carga la prohibición. En el ejercicio de \citeA{venegas_dual_network_2024}, con el banco nacional como agente 1, el banco local como 2 y la empresa local como 3, la red Tradicional prohíbe el par del primero con el tercero, mientras que la Alternativa permite todos los pares, es decir $\Psi_i^A = I_3$. Para el agente 1,
+\paragraph{La condición en el caso de la fuente.} La condición se verifica comparando las matrices de acceso $\Psi_i^T$ y $\Psi_i^A$ de la Sección~\ref{c24:venegas}. Cada una tiene una fila por cada agente con que $i$ puede contratar, incluido él mismo, con un uno en la columna de ese agente, de modo que basta mirar las del agente que carga la prohibición. En el ejercicio de \textcite{venegas_dual_network_2024}, con el banco nacional como agente 1, el banco local como 2 y la empresa local como 3, la red Tradicional prohíbe el par del primero con el tercero, mientras que la Alternativa permite todos los pares, es decir $\Psi_i^A = I_3$. Para el agente 1,
 \begin{equation}
 \label{eq:psi-venegas}
 \Psi_1^{T} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix},
@@ -352,7 +352,7 @@ De ahí se sigue la condición que una red debe cumplir para servir como caso de
 \end{equation}
 La primera matriz no tiene fila para el agente 3, lo que dice que en la red Tradicional el agente 1 no puede contratar con él. La segunda sí la tiene, por lo tanto en la red Alternativa ese contrato está permitido. Una fila que falta en $\Psi_1^T$ y que está en $\Psi_1^A$ es la condición de esta sección escrita en ecuaciones.
 
-Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. Siguiendo la notación de \citeA{venegas_dual_network_2024}, $w_{ij}^T$ es el tamaño del contrato que el agente $i$ quiere tener con el agente $j$ en la red Tradicional, $w_{ij}^A$ el que quiere tener en la red Alternativa y $w_{ij}^*$ su tamaño total. En el punto estable ambas partes coinciden, de modo que $w_{ij}^T = w_{ji}^T = W_{ij}^T$, donde $W^T$ es la matriz de contratos de la red Tradicional, y lo mismo ocurre en la Alternativa. Para el agente 1,
+Esa fila decide qué hace la partición $w_i^* = w_i^T + w_i^A$ de la Ecuación~\eqref{eq:particion} con el contrato prohibido. Siguiendo la notación de \textcite{venegas_dual_network_2024}, $w_{ij}^T$ es el tamaño del contrato que el agente $i$ quiere tener con el agente $j$ en la red Tradicional, $w_{ij}^A$ el que quiere tener en la red Alternativa y $w_{ij}^*$ su tamaño total. En el punto estable ambas partes coinciden, de modo que $w_{ij}^T = w_{ji}^T = W_{ij}^T$, donde $W^T$ es la matriz de contratos de la red Tradicional, y lo mismo ocurre en la Alternativa. Para el agente 1,
 \begin{equation}
 \label{eq:vector-portafolio}
 w_1^T = \begin{pmatrix} w_{11}^T \\ w_{12}^T \\ w_{13}^T \end{pmatrix},
@@ -403,7 +403,7 @@ Fuera de la fila de la propia MiPyME, que no corresponde a ningún contrato, la 
 
 \paragraph{Si la segunda red fuera una fintech.} Esto depende del rol que cumpla la fintech. Si su tecnología le permite a CORFO prestarle directamente a la MiPyME, verificándola y cobrándole sin un intermediario de por medio, entonces habilita justo el par que el mandato prohíbe y es exactamente la red Alternativa de este trabajo. Si en cambio la fintech presta con recursos propios, es un prestamista más, es decir un cuarto agente como el banco, y falla por la misma razón. En términos de las matrices, la primera fintech le agrega a $\Psi_1^A$ la fila de la MiPyME, como en la Ecuación~\eqref{eq:psi-adoptada}, mientras que la segunda agrega un agente sin dársela, como en la Ecuación~\eqref{eq:psi-banco}. La misma tecnología puede servir para cualquiera de los dos usos, por lo tanto lo que decide es si el contrato de CORFO con la MiPyME queda habilitado.
 
-\paragraph{Qué cuesta esta elección.} La idea central de este trabajo es aplicar el modelo de redes duales de \citeA{venegas_dual_network_2024} a un caso real, alimentándolo con datos reales del programa, para ver cómo funciona sobre una política que efectivamente opera en Chile. Para eso la red tiene que ser fiel al modelo, y la de tres agentes lo es. Esa elección tiene un costo, y es que sus resultados no se pueden comparar con lo que ocurre en la práctica, puesto que el préstamo directo de CORFO a la MiPyME no ocurre. Una red con banco sí podría compararse con lo observado, pero eso no la vuelve fiel al modelo, ya que lo que se compararía es una red que no reproduce el mecanismo de Venegas. Por lo tanto la red Alternativa se lee como un escenario de qué pasaría si CORFO le prestara directamente a la MiPyME. CORFO puede hacerlo, puesto que el mandato de segundo piso es una regla que ella misma se impone y no una prohibición legal, pero hoy no lo hace. El escenario entonces describe lo que ocurriría si CORFO decidiera prestar directo.
+\paragraph{Qué cuesta esta elección.} La idea central de este trabajo es aplicar el modelo de redes duales de \textcite{venegas_dual_network_2024} a un caso real, alimentándolo con datos reales del programa, para ver cómo funciona sobre una política que efectivamente opera en Chile. Para eso la red tiene que ser fiel al modelo, y la de tres agentes lo es. Esa elección tiene un costo, y es que sus resultados no se pueden comparar con lo que ocurre en la práctica, puesto que el préstamo directo de CORFO a la MiPyME no ocurre. Una red con banco sí podría compararse con lo observado, pero eso no la vuelve fiel al modelo, ya que lo que se compararía es una red que no reproduce el mecanismo de Venegas. Por lo tanto la red Alternativa se lee como un escenario de qué pasaría si CORFO le prestara directamente a la MiPyME. CORFO puede hacerlo, puesto que el mandato de segundo piso es una regla que ella misma se impone y no una prohibición legal, pero hoy no lo hace. El escenario entonces describe lo que ocurriría si CORFO decidiera prestar directo.
 
 \section{Datos disponibles y método de obtención}
 \label{c3:datos}
@@ -415,7 +415,7 @@ En el caso de la OCDE los datos provienen de una sola fuente, que ya los publica
 
 \begin{enumerate}
     \item Informes Públicos del programa Crédito Corfo Mipyme, que CORFO publica
-    desde 2018 \cite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}. Con una misma definición
+    desde 2018 \parencite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}. Con una misma definición
     todos los años, entregan el monto que CORFO desembolsó a los intermediarios
     desde 2017 y el que los intermediarios colocaron en las MiPyMEs desde
     octubre de 2017, como flujo del año y como saldo al 31 de diciembre. Son la
@@ -426,7 +426,7 @@ En el caso de la OCDE los datos provienen de una sola fuente, que ya los publica
     2016, 2018, 2019, 2020, 2021, 2023 y 2024. La cifra de 2017 corresponde a
     aprobación de líneas por parte del Comité Ejecutivo de Créditos y no a
     desembolso efectivo, la de 2018 cubre solo de enero a noviembre
-    \cite[p.~53]{corfo_cuenta_publica_2018}, y la Cuenta
+    \parencite[p.~53]{corfo_cuenta_publica_2018}, y la Cuenta
     Pública de 2022 no reporta ninguna cifra monetaria del programa.
     \item Fichas de Monitoreo y Seguimiento de la Oferta Pública de la Dirección
     de Presupuestos (DIPRES), organismo del Ministerio de Hacienda que elabora el
@@ -458,12 +458,12 @@ Por esas tres razones el estado de cada celda pasa a ser parte del dato y no un 
 \subsection[Panel W12 (CORFO a Intermediario/IFNB)]{Panel $W_{12}$ (CORFO $\to$ Intermediario/IFNB)}
 \label{c3:panel-w12}
 
-Esta serie proviene de la tabla de préstamos de CORFO a los intermediarios que trae cada Informe Público del programa \cite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}. La tabla se repite, idéntica en los años comunes, en todos los informes desde 2019, y cubre desde 2017, cuando partió el programa, hasta 2024. Entrega el monto desembolsado en cada año y el capital adeudado por los intermediarios al cierre de cada año. Para 2016 no hay cifra de esta arista, ya que entonces operaba el programa antecesor de Microcrédito.
+Esta serie proviene de la tabla de préstamos de CORFO a los intermediarios que trae cada Informe Público del programa \parencite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}. La tabla se repite, idéntica en los años comunes, en todos los informes desde 2019, y cubre desde 2017, cuando partió el programa, hasta 2024. Entrega el monto desembolsado en cada año y el capital adeudado por los intermediarios al cierre de cada año. Para 2016 no hay cifra de esta arista, ya que entonces operaba el programa antecesor de Microcrédito.
 
 \subsection[Datos insuficientes para W23 (Intermediario a MiPyME)]{Datos insuficientes para $W_{23}$ (Intermediario $\to$ MiPyME)}
 \label{c3:ausencia-w23}
 
-Para esta arista los Informes Públicos entregan, cada año, el monto total colocado y el saldo vigente al 31 de diciembre, sumando a todos los intermediarios y los tres productos del programa. No existe, hasta donde se ha buscado, una fuente pública que reporte esta arista por operación o por mes. Ese vacío no es el mismo que el de la tasa, ya que el Informe Público del programa sí publica la tasa cobrada a la empresa beneficiaria por cada intermediario y sobre esa fuente descansa la Sección~\ref{c3:supuesto-w23}. Lo que falta, entonces, es el monto por operación y su evolución, no el precio. No obstante, el punto 19 del reglamento operativo del programa, titulado ``Justificación de la utilización de los préstamos otorgados a los IFNB'' \cite[punto~19]{corfo_reglamento_credito_mipyme}, revela que CORFO sí recibe internamente, mes a mes y por operación individual, tanto la tasa de interés como el saldo de capital vigente de cada crédito. Dicha información resolvería directamente este vacío, aunque no es pública y solo sería accesible a través de un contacto institucional.
+Para esta arista los Informes Públicos entregan, cada año, el monto total colocado y el saldo vigente al 31 de diciembre, sumando a todos los intermediarios y los tres productos del programa. No existe, hasta donde se ha buscado, una fuente pública que reporte esta arista por operación o por mes. Ese vacío no es el mismo que el de la tasa, ya que el Informe Público del programa sí publica la tasa cobrada a la empresa beneficiaria por cada intermediario y sobre esa fuente descansa la Sección~\ref{c3:supuesto-w23}. Lo que falta, entonces, es el monto por operación y su evolución, no el precio. No obstante, el punto 19 del reglamento operativo del programa, titulado ``Justificación de la utilización de los préstamos otorgados a los IFNB'' \parencite[punto~19]{corfo_reglamento_credito_mipyme}, revela que CORFO sí recibe internamente, mes a mes y por operación individual, tanto la tasa de interés como el saldo de capital vigente de cada crédito. Dicha información resolvería directamente este vacío, aunque no es pública y solo sería accesible a través de un contacto institucional.
 
 Durante el desarrollo de este trabajo se gestionó ese acceso y la gestión no prosperó, puesto que la solicitud no obtuvo respuesta dentro del plazo de la memoria. Por lo tanto el vacío de $W_{23}$ queda como una condición del trabajo y no como una espera pendiente, y todo lo que los capítulos siguientes afirman descansa en fuentes públicas junto con los supuestos que la Sección~\ref{c3:supuestos} declara. Esa constatación tiene además un valor propio, ya que el dato existe y está levantado mes a mes por la institución que administra el programa, de modo que lo que impide la calibración directa no es la inexistencia del registro sino su sistema de publicación.
 
@@ -475,20 +475,20 @@ Las tasas y la fricción de acceso no salen del panel sino de cuatro documentos 
 \begin{itemize}
     \item La tasa mayorista $r_w$, que CORFO cobra al intermediario, sale del
     Informe de Detalle de Programas Sociales de DIPRES con cierre a 2021
-    \cite{dipres_detalle_2021}, que fija 4,23\% anual para los préstamos a los
+    \parencite{dipres_detalle_2021}, que fija 4,23\% anual para los préstamos a los
     intermediarios en pesos a cinco años en crédito y leasing, y 4,73\% en factoring.
     Como $r_s$ es la tasa de los créditos en pesos, se usa la de crédito, 4,23\%.
     \item La tasa $r_s$, que el intermediario cobra a la MiPyME, sale del Informe
-    Público del programa para el año 2021 \cite{corfo_informe_publico_2021}, que
+    Público del programa para el año 2021 \parencite{corfo_informe_publico_2021}, que
     publica la tasa de cada intermediario. La Sección~\ref{c3:supuesto-w23} explica cómo se
     combinan.
     \item La tasa de mercado $r_m$ sale de los microdatos de la ELE-7
-    \cite{ele7_microdatos_2024}, que permiten calcular la tasa del crédito de
+    \parencite{ele7_microdatos_2024}, que permiten calcular la tasa del crédito de
     mayor monto aprobado en 2022 según el tamaño de la empresa. El informe de
-    resultados de la misma encuesta \cite{ele7_informe_2024} entrega además la
+    resultados de la misma encuesta \parencite{ele7_informe_2024} entrega además la
     tasa de rechazo de créditos por tamaño.
     \item La fricción de acceso $\lambda_A$ sale del boletín de tecnologías de la
-    información de la ELE-5 \cite{ele5_tic_2019}, que reporta por tamaño de
+    información de la ELE-5 \parencite{ele5_tic_2019}, que reporta por tamaño de
     empresa qué fracción no usa internet y qué fracción no hace trámites
     financieros en línea. Para la microempresa esas fracciones son 12,8\% y
     40,3\%, de modo que $\lambda_A$ va de 0,128 a 0,403. La
@@ -496,7 +496,7 @@ Las tasas y la fricción de acceso no salen del panel sino de cuatro documentos 
     fricción.
 \end{itemize}
 
-Todas las cifras que este trabajo obtiene de la ELE-7 se ponderan por el factor de expansión transversal de la encuesta, de modo que se leen como representativas de la población de empresas y no de la muestra. Esa convención admite una sola excepción, que corresponde declarar en vez de dejarla implícita. La tasa de rechazo condicional que la Sección~\ref{c3:supuesto-lambda} invoca como evidencia proviene del informe oficial de resultados \cite[p.~11]{ele7_informe_2024} y no del microdato, de modo que no está ponderada por el factor de expansión.
+Todas las cifras que este trabajo obtiene de la ELE-7 se ponderan por el factor de expansión transversal de la encuesta, de modo que se leen como representativas de la población de empresas y no de la muestra. Esa convención admite una sola excepción, que corresponde declarar en vez de dejarla implícita. La tasa de rechazo condicional que la Sección~\ref{c3:supuesto-lambda} invoca como evidencia proviene del informe oficial de resultados \parencite[p.~11]{ele7_informe_2024} y no del microdato, de modo que no está ponderada por el factor de expansión.
 
 Los microdatos de la ELE-7 no se distribuyen junto con el código que acompaña a este trabajo, tanto por su tamaño como por sus condiciones de uso. Se descargan como archivo único desde el sitio del Ministerio de Economía, Fomento y Turismo, y los informes de DIPRES se obtienen desde su biblioteca digital. La dirección exacta de cada documento queda registrada en su entrada de la bibliografía.
 
@@ -548,7 +548,7 @@ año, en miles de millones de pesos, para las tres aristas de la especificación
 vigente. La arista entre CORFO y el intermediario es el capital adeudado a CORFO, y
 la arista entre el intermediario y la MiPyME es el saldo de crédito, leasing y
 factoring. Las celdas de borde punteado corresponden a la arista prohibida por el
-mandato de segundo piso, que no puede observarse. Elaboración propia a partir de los Informes Públicos del programa de \citeauthor{corfo_informe_publico_2021} \citeyear{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}.}
+mandato de segundo piso, que no puede observarse. Elaboración propia a partir de los Informes Públicos del programa de \textcite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}.}
 \label{fig:panel-comparado}
 \end{figure}
 
@@ -562,7 +562,7 @@ arista del programa Crédito Corfo Mipyme, en miles de millones de pesos. La fil
 CORFO--IFNB es lo desembolsado por CORFO y la fila IFNB--MiPyME lo financiado en
 crédito, leasing y factoring. La cifra de 2016 corresponde al programa antecesor de
 Microcrédito, y las de 2017 cubren solo de octubre a diciembre, ya que el programa
-partió en octubre de ese año. Elaboración propia a partir de los Informes Públicos del programa de \citeauthor{corfo_informe_publico_2021} \citeyear{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024} y, para 2016, de \citeA{corfo_cuenta_publica_2016}.}
+partió en octubre de ese año. Elaboración propia a partir de los Informes Públicos del programa de \textcite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024} y, para 2016, de \textcite{corfo_cuenta_publica_2016}.}
 \label{tab:panel-flujos}
 \vspace{0.25cm}
 \setlength{\tabcolsep}{4pt}
@@ -584,14 +584,14 @@ El problema de comparabilidad que este levantamiento dejó al descubierto, junto
 \subsection{El programa en cifras}
 \label{c3:cifras-programa}
 
-Esta subsección describe el programa en 2021, que es el año de las tasas y del saldo con que se calibra el modelo, a partir del Informe Público de ese año \cite{corfo_informe_publico_2021}. La evolución de los saldos entre 2016 y 2024 está en la Figura~\ref{fig:panel-comparado} y la de los flujos en la Tabla~\ref{tab:panel-flujos}, de modo que aquí no se repiten.
+Esta subsección describe el programa en 2021, que es el año de las tasas y del saldo con que se calibra el modelo, a partir del Informe Público de ese año \parencite{corfo_informe_publico_2021}. La evolución de los saldos entre 2016 y 2024 está en la Figura~\ref{fig:panel-comparado} y la de los flujos en la Tabla~\ref{tab:panel-flujos}, de modo que aquí no se repiten.
 
 \paragraph{Las empresas beneficiarias.} La Tabla~\ref{tab:cifras-tamano} muestra que la microempresa es casi la totalidad de las empresas que atiende el programa, el 95,6\% en 2021, y la mayoría de sus operaciones. Su peso en el monto, en cambio, cayó de 91,6\% en 2019 a 21,0\% en 2021, porque los ajustes por la pandemia que describe la Sección~\ref{c3:supuesto-w23} abrieron el programa a empresas más grandes, cuyo crédito promedio es entre seis y doce veces el de una microempresa.
 
 \begin{table}[H]
 \centering
 \small
-\caption[Beneficiarios del programa por tamaño de empresa]{Empresas beneficiarias, operaciones y monto del programa por tamaño de empresa. Flujo de cada año, en miles de millones de pesos el monto, en pesos el monto promedio y en meses el plazo. Las cifras de 2019 se calculan con los valores del Informe Público 2020, que no las publica como porcentaje. Elaboración propia a partir de \citeA[p.~3]{corfo_informe_publico_2020} y \citeA[p.~3]{corfo_informe_publico_2021}.}
+\caption[Beneficiarios del programa por tamaño de empresa]{Empresas beneficiarias, operaciones y monto del programa por tamaño de empresa. Flujo de cada año, en miles de millones de pesos el monto, en pesos el monto promedio y en meses el plazo. Las cifras de 2019 se calculan con los valores del Informe Público 2020, que no las publica como porcentaje. Elaboración propia a partir de \textcite[p.~3]{corfo_informe_publico_2020} y \textcite[p.~3]{corfo_informe_publico_2021}.}
 \label{tab:cifras-tamano}
 \vspace{0.25cm}
 \setlength{\tabcolsep}{4pt}
@@ -616,7 +616,7 @@ Total   & 85.565 & 195.376 & 467,9 & 2.395.114 & 4,1 & 100 & 100 & 100 \\
 \begin{table}[H]
 \centering
 \small
-\caption[Saldo del programa por producto y tamaño de empresa]{Saldo de capital vigente al 31 de diciembre de 2021, por producto y tamaño de empresa, en miles de millones de pesos. Elaboración propia a partir de \citeA[p.~23]{corfo_informe_publico_2021}.}
+\caption[Saldo del programa por producto y tamaño de empresa]{Saldo de capital vigente al 31 de diciembre de 2021, por producto y tamaño de empresa, en miles de millones de pesos. Elaboración propia a partir de \textcite[p.~23]{corfo_informe_publico_2021}.}
 \label{tab:cifras-saldo}
 \vspace{0.25cm}
 \begin{tabular}{lrrrr}
@@ -638,7 +638,7 @@ Total   & 60,7 & 1,5 & 55,5 & 117,6 \\
 \begin{table}[H]
 \centering
 \small
-\caption[Crédito del programa por intermediario]{Empresas, operaciones, monto, monto promedio, plazo y tasa de interés de las operaciones de crédito de cada intermediario en 2021. Monto en miles de millones de pesos, monto promedio en millones de pesos, plazo en meses y tasa anual en porcentaje, para las operaciones en pesos de los intermediarios con más de 30 de ellas. Elaboración propia a partir de \citeA[pp.~10--11]{corfo_informe_publico_2021}.}
+\caption[Crédito del programa por intermediario]{Empresas, operaciones, monto, monto promedio, plazo y tasa de interés de las operaciones de crédito de cada intermediario en 2021. Monto en miles de millones de pesos, monto promedio en millones de pesos, plazo en meses y tasa anual en porcentaje, para las operaciones en pesos de los intermediarios con más de 30 de ellas. Elaboración propia a partir de \textcite[pp.~10--11]{corfo_informe_publico_2021}.}
 \label{tab:cifras-ifnb}
 \vspace{0.25cm}
 \setlength{\tabcolsep}{4pt}
@@ -669,7 +669,7 @@ Total                  &               & 83.620 & 154.964 & 159,7 & 1,0 & 7,9 & 
 \begin{table}[H]
 \centering
 \small
-\caption[Préstamos de CORFO a los intermediarios]{Montos desembolsados por CORFO a los intermediarios entre 2017 y 2021, por tipo de institución, en miles de millones de pesos. Elaboración propia a partir de \citeA[pp.~28--29]{corfo_informe_publico_2021}.}
+\caption[Préstamos de CORFO a los intermediarios]{Montos desembolsados por CORFO a los intermediarios entre 2017 y 2021, por tipo de institución, en miles de millones de pesos. Elaboración propia a partir de \textcite[pp.~28--29]{corfo_informe_publico_2021}.}
 \label{tab:cifras-corfo}
 \vspace{0.25cm}
 \begin{tabular}{lrrr}
@@ -698,9 +698,9 @@ A este se suma un problema de agregación. Las fuentes públicas reportan a los 
 \subsection[Tasa que el intermediario cobra a la MiPyME, rs]{Tasa que el intermediario cobra a la MiPyME, $r_s$}
 \label{c3:supuesto-w23}
 
-Esta tasa se reporta en el Informe Público del programa para el año 2021 \cite{corfo_informe_publico_2021}, que publica la tasa de interés que cada intermediario cobró a las empresas beneficiarias en sus créditos en pesos. Se usa 2021 porque es el mismo año de la tasa mayorista $r_w$, de modo que las dos tasas que entran al modelo corresponden a un mismo año. Como el modelo tiene un solo intermediario, hay que combinar esas tasas en una sola, y la forma de combinarlas es el supuesto que declara esta sección.
+Esta tasa se reporta en el Informe Público del programa para el año 2021 \parencite{corfo_informe_publico_2021}, que publica la tasa de interés que cada intermediario cobró a las empresas beneficiarias en sus créditos en pesos. Se usa 2021 porque es el mismo año de la tasa mayorista $r_w$, de modo que las dos tasas que entran al modelo corresponden a un mismo año. Como el modelo tiene un solo intermediario, hay que combinar esas tasas en una sola, y la forma de combinarlas es el supuesto que declara esta sección.
 
-Conviene declarar que 2021, igual que 2020, es un año atípico. Por la pandemia el programa tuvo ajustes transitorios, vigentes hasta fines de 2021, que le permitieron financiar a empresas con ventas de hasta UF 200.000, subieron el tope de financiamiento por empresa de UF 2.500 a UF 10.000 y aumentaron su presupuesto en USD 150 millones \cite[pp.~1 y~3]{corfo_informe_publico_2020}. La composición por tamaño cambió en consecuencia, ya que el tramo Micro pasó de concentrar el 91,6\% del monto en 2019 al 50,0\% en 2020 \cite[p.~3]{corfo_informe_publico_2020}. En 2021 recibió el 21,0\% del monto, aunque siguió reuniendo el 95,6\% de las empresas beneficiarias y el 69,6\% de las operaciones, mientras que las grandes empresas todavía recibieron el 8,9\% del monto total financiado \cite[p.~3]{corfo_informe_publico_2021}. Eso no invalida la tasa medida, ya que la tasa que cobra cada intermediario casi no cambia entre ambos años. Fondo Esperanza cobró 34,0\% en 2020 y 34,2\% en 2021, Autofin 19,0\% y 18,5\%, y Nuevo Capital 17,5\% y 17,9\% \cite[p.~11]{corfo_informe_publico_2020,corfo_informe_publico_2021}.
+Conviene declarar que 2021, igual que 2020, es un año atípico. Por la pandemia el programa tuvo ajustes transitorios, vigentes hasta fines de 2021, que le permitieron financiar a empresas con ventas de hasta UF 200.000, subieron el tope de financiamiento por empresa de UF 2.500 a UF 10.000 y aumentaron su presupuesto en USD 150 millones \parencite[pp.~1 y~3]{corfo_informe_publico_2020}. La composición por tamaño cambió en consecuencia, ya que el tramo Micro pasó de concentrar el 91,6\% del monto en 2019 al 50,0\% en 2020 \parencite[p.~3]{corfo_informe_publico_2020}. En 2021 recibió el 21,0\% del monto, aunque siguió reuniendo el 95,6\% de las empresas beneficiarias y el 69,6\% de las operaciones, mientras que las grandes empresas todavía recibieron el 8,9\% del monto total financiado \parencite[p.~3]{corfo_informe_publico_2021}. Eso no invalida la tasa medida, ya que la tasa que cobra cada intermediario casi no cambia entre ambos años. Fondo Esperanza cobró 34,0\% en 2020 y 34,2\% en 2021, Autofin 19,0\% y 18,5\%, y Nuevo Capital 17,5\% y 17,9\% \parencite[p.~11]{corfo_informe_publico_2020,corfo_informe_publico_2021}.
 
 La agregación admite dos lecturas, ambas ponderadas por monto colocado, y este trabajo adopta las dos como extremos de un intervalo en lugar de elegir entre ellas. La primera reúne a los seis intermediarios no microfinancieros, que son Incofin, Primus Capital, Nuevo Capital, Autofin, Global Soluciones Financieras y Logros, y entrega 18,36\% anual. La segunda reúne a los nueve intermediarios con tasa publicada, que agregan a los anteriores los tres microfinancieros, a saber Emprende Microfinanzas, Fundación Banigualdad y Fondo Esperanza, y entrega 28,34\% anual. Ambas cifras se calculan con el monto colocado en crédito de la página 10 del informe y la tasa de interés de la página 11. La distancia entre ambas no es error de medición sino composición de cartera, dado que los intermediarios microfinancieros colocan operaciones de monto mucho menor y a tasa mucho más alta. Los seis de la primera agregación representan el 25\% del monto colocado en crédito, de modo que la cifra más baja es a la vez la menos representativa en volumen, mientras que la más alta incorpora a los intermediarios que atienden al segmento que el programa declara como prioritario.
 
@@ -711,11 +711,11 @@ La consecuencia de la cifra medida es que el margen del intermediario, es decir 
 
 La tasa de mercado $r_m$ es lo que la MiPyME pagaría por financiarse fuera del programa. En la corrida de tres agentes no entra al modelo, ya que el contrato directo entre CORFO y la MiPyME se fija con $r_w$ y $r_s$, según la Sección~\ref{c3:cierre}. Su papel es otro, que explica el último párrafo de esta sección.
 
-Se la aproxima con la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada desde los microdatos de la ELE-7 \cite{ele7_microdatos_2024}, por tramo de tamaño. Se usa la mediana y no la media, ya que en el tramo Grande unas pocas tasas extremas desplazan la media. La Tabla~\ref{tab:ele7-tasas} recoge las medianas, y para la MiPyME se adopta el rango de 12,68\% a 14,03\% anual de los tramos Micro y Pequeña~1. El Anexo~\ref{anexo:rm} documenta la distribución completa y la elección de la mediana.
+Se la aproxima con la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, calculada desde los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, por tramo de tamaño. Se usa la mediana y no la media, ya que en el tramo Grande unas pocas tasas extremas desplazan la media. La Tabla~\ref{tab:ele7-tasas} recoge las medianas, y para la MiPyME se adopta el rango de 12,68\% a 14,03\% anual de los tramos Micro y Pequeña~1. El Anexo~\ref{anexo:rm} documenta la distribución completa y la elección de la mediana.
 
 \begin{table}[htbp]
 \centering
-\caption[Tasa de interés mediana anual 2022 por tamaño de empresa (ELE-7)]{Tasa de interés anualizada mediana del crédito de mayor monto aprobado en 2022, por tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}). Las medianas se ponderan por el factor de expansión transversal \texttt{fe\_transversal}, bajo la convención del primer valor cuyo peso acumulado alcanza el cincuenta por ciento. La variante interpolada de esa misma convención daría $12{,}73\%$ en Pequeña~2 y $14{,}06\%$ en Pequeña~1, y deja las tres restantes sin cambio.}
+\caption[Tasa de interés mediana anual 2022 por tamaño de empresa (ELE-7)]{Tasa de interés anualizada mediana del crédito de mayor monto aprobado en 2022, por tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}). Las medianas se ponderan por el factor de expansión transversal \texttt{fe\_transversal}, bajo la convención del primer valor cuyo peso acumulado alcanza el cincuenta por ciento. La variante interpolada de esa misma convención daría $12{,}73\%$ en Pequeña~2 y $14{,}06\%$ en Pequeña~1, y deja las tres restantes sin cambio.}
 \label{tab:ele7-tasas}
 \begin{tabular}{lcc}
 \hline
@@ -758,7 +758,7 @@ Un cierre alternativo, en que CORFO presta directo a la tasa $r_s$ que hoy cobra
 
 La fricción de acceso $\lambda_A$ de la Ecuación~\eqref{eq:utilidad-dual} mide cuánto le cuesta a la MiPyME usar la red Alternativa en comparación con la Tradicional, y por lo tanto decide cómo reparte sus contratos entre ambas. En este trabajo la red Alternativa es una infraestructura de crédito verificable, es decir una red en la que la MiPyME pide, firma y paga su crédito por medios digitales. Una MiPyME que no usa internet, o que no hace trámites financieros por esa vía, no puede operar en esa red sin antes cambiar su forma de trabajar. Por esa razón $\lambda_A$ se mide con la falta de adopción digital de las MiPyMEs.
 
-La fuente es el boletín de tecnologías de la información de la ELE-5 \cite{ele5_tic_2019}, que reporta la adopción digital por tamaño de empresa. Se usa la ELE-5 porque la ELE-7 no incluye preguntas sobre tecnologías de la información. Entre las microempresas, el 12,8\% no usa internet \cite[p.~8]{ele5_tic_2019} y el 40,3\% no hace trámites en bancos u otras instituciones financieras por internet \cite[p.~9]{ele5_tic_2019}. La primera cifra es la fracción de microempresas que no podría entrar a la red Alternativa, y la segunda la fracción que, aun teniendo internet, no lo usa para relacionarse con el sistema financiero. Este trabajo toma ambas como los extremos del rango de la proporción $d$ con que se fija $\lambda_A$, que va entonces de 0,128 a 0,403.
+La fuente es el boletín de tecnologías de la información de la ELE-5 \parencite{ele5_tic_2019}, que reporta la adopción digital por tamaño de empresa. Se usa la ELE-5 porque la ELE-7 no incluye preguntas sobre tecnologías de la información. Entre las microempresas, el 12,8\% no usa internet \parencite[p.~8]{ele5_tic_2019} y el 40,3\% no hace trámites en bancos u otras instituciones financieras por internet \parencite[p.~9]{ele5_tic_2019}. La primera cifra es la fracción de microempresas que no podría entrar a la red Alternativa, y la segunda la fracción que, aun teniendo internet, no lo usa para relacionarse con el sistema financiero. Este trabajo toma ambas como los extremos del rango de la proporción $d$ con que se fija $\lambda_A$, que va entonces de 0,128 a 0,403.
 
 Las dos cifras son del tramo Micro, que es el caso base por las razones de la Sección~\ref{c3:agente-representativo}. El mismo boletín entrega los extremos de los otros tramos, de 0,042 a 0,266 para Pequeña, de 0,013 a 0,122 para Mediana y de 0,006 a 0,081 para Grande, y la Sección~\ref{c4:prediccion-contrafactual} los usa como sensibilidad.
 
@@ -769,7 +769,7 @@ d^{c} = \frac{0{,}128 + 0{,}403}{2} = 0{,}2655 ,
 \end{equation}
 y los resultados se reportan además en los dos extremos.
 
-La ELE-7 apunta en la misma dirección. Según su informe de resultados, a las MiPyMEs que piden crédito se lo rechazan en el 15\% de los casos, y a las empresas grandes en el 3\% \cite[pp.~11--12]{ele7_informe_2024}. Es decir que las empresas más pequeñas enfrentan más barreras para acceder al crédito, lo que es consistente con una fricción mayor para la MiPyME.
+La ELE-7 apunta en la misma dirección. Según su informe de resultados, a las MiPyMEs que piden crédito se lo rechazan en el 15\% de los casos, y a las empresas grandes en el 3\% \parencite[pp.~11--12]{ele7_informe_2024}. Es decir que las empresas más pequeñas enfrentan más barreras para acceder al crédito, lo que es consistente con una fricción mayor para la MiPyME.
 
 El porcentaje de la ELE-5 no puede usarse directamente como valor de $\lambda_A$. En la Ecuación~\eqref{eq:utilidad-dual} la fricción entra como $\lambda_A\lVert w_i^A\rVert^2$, en las mismas unidades que el término de riesgo $\gamma_i (w_i^A)^\top\Sigma_i w_i^A$, de modo que $\lambda_A$ tiene las unidades de $\gamma\sigma^2$, el costo de riesgo por cada unidad de contrato. Por eso este trabajo expresa la fricción como una fracción $d$ de ese costo,
 \begin{equation}
@@ -780,9 +780,9 @@ y toma $d$ de la ELE-5.
 
 Que esa fracción sea la proporción de microempresas sin adopción digital se sigue de comparar la MiPyME representativa del modelo con un conjunto de microempresas iguales, en el que una fracción $d$ no puede operar en la red Alternativa y el resto opera en ella sin fricción. Las empresas que no pueden operar siguen en la red Tradicional y no recuperan nada del costo del mandato, mientras que las demás lo recuperan completo, porque sin fricción la red Alternativa recupera el cien por ciento, según la Sección~\ref{c4:prediccion-contrafactual}. La recuperación del conjunto es entonces $1-d$. La de la MiPyME representativa es $1 - \lambda_A/(\gamma\sigma^2)$ cuando $\Sigma = \sigma^2 I$, según la Sección~\ref{c4:escala-sigma}, y las dos coinciden cuando $\lambda_A = d\,\gamma\sigma^2$. Con la identidad la coincidencia es exacta, porque los contratos de cada par no dependen de los demás, y con covarianzas entre las empresas es una aproximación. Así leídas, las dos cifras de la ELE-5 son la menor y la mayor fracción de microempresas que quedaría fuera de la red Alternativa.
 
-El valor de $\kappa$ se obtiene del saldo observado del programa. Con la identidad, cada contrato vale lo que ganan juntas sus dos partes dividido por $4\kappa$, de modo que el contrato entre el intermediario y la MiPyME mide $W_{23} = (r_s+g)/(4\kappa)$. Se usa el saldo de crédito a microempresas al cierre de 2021, de 25,0 miles de millones de pesos \cite[p.~23]{corfo_informe_publico_2021}, y no el total de 117,6 de la Figura~\ref{fig:panel-comparado}, que suma además leasing, factoring y los demás tamaños de empresa, porque las dos tasas del modelo son de crédito y la MiPyME del modelo es una microempresa. Con ese saldo y el punto central de la rejilla, con $r_s = 23{,}35\%$ y $g = 9{,}56\%$, resulta $\kappa = 0{,}329\%$ anual por cada mil millones de pesos. Con ese valor $\lambda_A$ va de 0,0421 a 0,1324, con 0,0873 como valor central, y la fricción equivale a un costo de entre 2,1 y 6,6 puntos porcentuales anuales por cada peso del contrato directo entre CORFO y la MiPyME, con 4,4 en el valor central. La recuperación no depende de $\kappa$, porque vale $1 - \lambda_A/\kappa$, y con $\lambda_A = d\,\kappa$ eso da $1-d$. Las corridas del Capítulo~\ref{c4} usan la identidad y $\gamma = 1$, es decir $\kappa = 1$ en las unidades del modelo, de modo que los valores de $\lambda_A$ que reportan sus tablas son directamente los de $d$.
+El valor de $\kappa$ se obtiene del saldo observado del programa. Con la identidad, cada contrato vale lo que ganan juntas sus dos partes dividido por $4\kappa$, de modo que el contrato entre el intermediario y la MiPyME mide $W_{23} = (r_s+g)/(4\kappa)$. Se usa el saldo de crédito a microempresas al cierre de 2021, de 25,0 miles de millones de pesos \parencite[p.~23]{corfo_informe_publico_2021}, y no el total de 117,6 de la Figura~\ref{fig:panel-comparado}, que suma además leasing, factoring y los demás tamaños de empresa, porque las dos tasas del modelo son de crédito y la MiPyME del modelo es una microempresa. Con ese saldo y el punto central de la rejilla, con $r_s = 23{,}35\%$ y $g = 9{,}56\%$, resulta $\kappa = 0{,}329\%$ anual por cada mil millones de pesos. Con ese valor $\lambda_A$ va de 0,0421 a 0,1324, con 0,0873 como valor central, y la fricción equivale a un costo de entre 2,1 y 6,6 puntos porcentuales anuales por cada peso del contrato directo entre CORFO y la MiPyME, con 4,4 en el valor central. La recuperación no depende de $\kappa$, porque vale $1 - \lambda_A/\kappa$, y con $\lambda_A = d\,\kappa$ eso da $1-d$. Las corridas del Capítulo~\ref{c4} usan la identidad y $\gamma = 1$, es decir $\kappa = 1$ en las unidades del modelo, de modo que los valores de $\lambda_A$ que reportan sus tablas son directamente los de $d$.
 
-Hay además una precisión sobre el 40,3\%, que se calcula sobre las microempresas que usan internet y no sobre todas, ya que la tabla del boletín recoge las actividades de las empresas conectadas \cite[p.~9]{ele5_tic_2019}, y así se reproduce en los microdatos de la encuesta \cite{ele5_microdatos_2019}. Sobre todas las microempresas, la fracción que no hace trámites financieros por internet es de 48,0\%. Este trabajo usa la cifra que el boletín publica, de modo que el extremo superior del rango podría ser algo mayor.
+Hay además una precisión sobre el 40,3\%, que se calcula sobre las microempresas que usan internet y no sobre todas, ya que la tabla del boletín recoge las actividades de las empresas conectadas \parencite[p.~9]{ele5_tic_2019}, y así se reproduce en los microdatos de la encuesta \parencite{ele5_microdatos_2019}. Sobre todas las microempresas, la fracción que no hace trámites financieros por internet es de 48,0\%. Este trabajo usa la cifra que el boletín publica, de modo que el extremo superior del rango podría ser algo mayor.
 
 \subsection{Los supuestos que hubo que agregar y sus límites}
 \label{c3:supuestos-modulo}
@@ -819,7 +819,7 @@ Dos supuestos entran con dos valores, la fricción de acceso con tres y la matri
 
 Los supuestos estipulados requieren justificar por qué sus valores acotan el rango razonable. La ganancia de la MiPyME recorre desde cero hasta el margen de intermediación completo. El piso corresponde a la empresa marginal, aquella que apenas empata con el crédito del programa, y es borde inferior y no valor central. El techo equivale a suponer que el proyecto que la empresa financia rinde tanto como lo que hoy se reparten CORFO y el intermediario, y opera como cota superior porque por sobre ella la empresa estaría dejando sobre la mesa más de lo que el programa entero mueve. La ganancia no se mide contra la tasa de mercado porque, según la Sección~\ref{c3:tasa-mercado}, la alternativa de la MiPyME del programa no es el crédito de mercado sino quedarse sin crédito.
 
-No se encontró una medición publicada de la ganancia que el crédito del programa deja a la MiPyME. La evaluación de DIPRES de 2019 al programa reporta el volumen de colocación y el alcance, pero no ventas ni ganancias de las empresas beneficiarias \cite{dipres_efa_2019}. El informe de término del préstamo del BID que lo financió entre 2016 y 2021 señala que el análisis contrafactual no había terminado a la fecha del informe y que el proyecto no disponía de información para un análisis de costo y beneficio \cite[párrs.~2.37 y~2.41]{bid_pcr_2022}. La evidencia chilena más cercana evalúa microcréditos de Fondo Esperanza y otras instituciones entre 2000 y 2005, y mide ventas y no ganancias. Encuentra un aumento de 23\% en las ventas de las microempresas con quince o más créditos \cite{henriquez_2009}, cifra que no se traduce en $g$ sin suponer un margen y un tamaño de crédito. Por eso $g$ entra como supuesto y se recorre entre las dos cotas, en lugar de fijarse en un valor medido.
+No se encontró una medición publicada de la ganancia que el crédito del programa deja a la MiPyME. La evaluación de DIPRES de 2019 al programa reporta el volumen de colocación y el alcance, pero no ventas ni ganancias de las empresas beneficiarias \parencite{dipres_efa_2019}. El informe de término del préstamo del BID que lo financió entre 2016 y 2021 señala que el análisis contrafactual no había terminado a la fecha del informe y que el proyecto no disponía de información para un análisis de costo y beneficio \parencite[párrs.~2.37 y~2.41]{bid_pcr_2022}. La evidencia chilena más cercana evalúa microcréditos de Fondo Esperanza y otras instituciones entre 2000 y 2005, y mide ventas y no ganancias. Encuentra un aumento de 23\% en las ventas de las microempresas con quince o más créditos \parencite{henriquez_2009}, cifra que no se traduce en $g$ sin suponer un margen y un tamaño de crédito. Por eso $g$ entra como supuesto y se recorre entre las dos cotas, en lugar de fijarse en un valor medido.
 
 Queda un punto abierto que conviene declarar, porque de él depende cómo leer el tamaño del contrato entre CORFO y el intermediario. El ingreso de CORFO y el costo del intermediario en esa arista son exactamente opuestos, de modo que su excedente conjunto es cero y no existe ganancia de intercambio que la sostenga. El contrato no se anula por ello, dado que el modelo resuelve un problema de cartera y no uno de excedente arista por arista. Lo que queda en ese contrato es un tamaño que solo sirve para cubrir riesgo, cuyo signo lo fija la matriz de covarianzas y no la economía del programa. Por eso puede resultar negativo. Por lo tanto el modelo no representa la arista mayorista, y ni esta corrida ni la del Capítulo~\ref{c4} deben citarse como predicción sobre ella. La causa es estructural y está identificada, a saber que el modelo no impone una restricción de balance que ate lo que el intermediario coloca a lo que se fondea, de manera que nada lo obliga a tomar el fondeo mayorista. El punto queda entonces abierto y declarado. Imponer la restricción de balance es la vía de corrección y queda anotada como tal.
 
@@ -846,7 +846,7 @@ A esto se suma que los $\Delta W$ del panel no son contratos nuevos, sino difere
 \subsection[Identificabilidad de Sigma en la red del programa]{Identificabilidad de $\Sigma$ en la red del programa}
 \label{c3:identificabilidad}
 
-La cota del Teorema 5 responde cuántos periodos se necesitan, pero presupone que $\Sigma$ puede recuperarse en principio. Esa condición se evaluó de forma independiente para la red del programa, mediante el rango de la información del estimador de la Proposición~1 de \citeA{jalan_incentive-aware_2024}. El estimador de la Ecuación~\eqref{eq:prop1} actúa sobre el residuo $\Sigma\,\Delta W + \Delta W\,\Sigma$ evaluado en las aristas permitidas, de modo que el rango del mapa lineal que lleva $\Sigma$ a ese residuo indica cuántas de sus $n(n+1)/2$ entradas libres quedan determinadas. La matriz $\Sigma$ es identificable cuando el rango iguala ese número.
+La cota del Teorema 5 responde cuántos periodos se necesitan, pero presupone que $\Sigma$ puede recuperarse en principio. Esa condición se evaluó de forma independiente para la red del programa, mediante el rango de la información del estimador de la Proposición~1 de \textcite{jalan_incentive-aware_2024}. El estimador de la Ecuación~\eqref{eq:prop1} actúa sobre el residuo $\Sigma\,\Delta W + \Delta W\,\Sigma$ evaluado en las aristas permitidas, de modo que el rango del mapa lineal que lleva $\Sigma$ a ese residuo indica cuántas de sus $n(n+1)/2$ entradas libres quedan determinadas. La matriz $\Sigma$ es identificable cuando el rango iguala ese número.
 
 El residuo es la cuenta con la que el estimador compara la matriz $\Sigma$ con los datos. La cantidad $\Sigma\,\Delta W + \Delta W\,\Sigma$ recoge el cambio en las creencias de retorno que explicaría el cambio observado en los contratos entre un periodo y el siguiente. Como el Supuesto~1 dice que esos cambios de creencias son puramente al azar, el estimador elige la $\Sigma$ que los deja lo más pequeños posible en todos los periodos. Entonces una entrada de $\Sigma$ que no aparece en esa cuenta no cambia lo que el estimador elige, y los datos no dicen nada sobre ella.
 
@@ -900,24 +900,24 @@ No obstante, corresponde ser preciso sobre el alcance de este resultado, puesto 
 \subsection[Calibración de Sigma con los datos disponibles]{Calibración de $\Sigma$ con los datos disponibles}
 \label{c3:sigma-calibracion}
 
-Que $\Sigma$ no se pueda estimar completa desde la red del programa no deja a la matriz sin respaldo. \citeA{jalan_incentive-aware_2024} ofrecen dos vías para obtenerla. La primera parte de los retornos, ya que cada agente estima $\Sigma$ como la covarianza de los retornos que observa, que es la vía de su Teorema~5 y la que el artículo aplica con los retornos de Fama-French en su Apéndice~B. La segunda parte de los contratos y es la Proposición~1, cuya extensión a aristas prohibidas el propio artículo enuncia en la Observación~3 de su Apéndice~A. Esta sección aplica ambas vías con los datos públicos y establece qué entrega cada una para cada entrada de la matriz. El cálculo completo está en el módulo versionado junto con este trabajo (\texttt{caballero\_calibracion\_sigma.py}).
+Que $\Sigma$ no se pueda estimar completa desde la red del programa no deja a la matriz sin respaldo. \textcite{jalan_incentive-aware_2024} ofrecen dos vías para obtenerla. La primera parte de los retornos, ya que cada agente estima $\Sigma$ como la covarianza de los retornos que observa, que es la vía de su Teorema~5 y la que el artículo aplica con los retornos de Fama-French en su Apéndice~B. La segunda parte de los contratos y es la Proposición~1, cuya extensión a aristas prohibidas el propio artículo enuncia en la Observación~3 de su Apéndice~A. Esta sección aplica ambas vías con los datos públicos y establece qué entrega cada una para cada entrada de la matriz. El cálculo completo está en el módulo versionado junto con este trabajo (\texttt{caballero\_calibracion\_sigma.py}).
 
 \paragraph{Lo que entrega la vía de los contratos.} Con las varianzas iguales que el trabajo adopta, las dos cuentas de la Ecuación~\eqref{eq:residuo-cadena} dejan una sola incógnita, que es $\Sigma_{13}$, y el estimador la despeja. Con las seis diferencias del panel, la correlación entre CORFO y la MiPyME resulta de $-0{,}95$. El valor es inestable, ya que al retirar una de las seis transiciones varía entre $-1{,}22$ y $-0{,}62$, y al retirar dos varía entre $-1{,}42$ y $-0{,}19$, mientras que los valores bajo $-1$ no corresponden a ninguna covarianza válida. Solo el signo se mantiene en todas las combinaciones. Ese signo refleja además, en buena parte, la contabilidad del programa y no el riesgo, puesto que el intermediario vuelve a prestar lo que recibe de CORFO y por eso los dos contratos tienden a moverse juntos, con una correlación de 0,45 entre sus cambios anuales. El estimador interpreta ese movimiento conjunto como una cobertura entre CORFO y la MiPyME, y si el traspaso fuera completo la correlación estimada sería exactamente $-1$. El modelo no tiene la restricción de balance que capturaría ese traspaso, según la Sección~\ref{c3:supuestos-modulo}, de modo que el resultado se reporta como hallazgo y no se usa como parámetro de entrada.
 
-Corresponde además una precisión de método. La Proposición~1 suma también los términos de la diagonal, que corresponden a la posición de cada agente consigo mismo. Esa posición no se observa en el programa, por lo tanto este trabajo la trata como prohibida y usa solo las aristas, igual que \citeA{jalan_incentive-aware_2024} en su aplicación a la red de la OCDE, donde el comercio de un país consigo mismo tampoco se observa.
+Corresponde además una precisión de método. La Proposición~1 suma también los términos de la diagonal, que corresponden a la posición de cada agente consigo mismo. Esa posición no se observa en el programa, por lo tanto este trabajo la trata como prohibida y usa solo las aristas, igual que \textcite{jalan_incentive-aware_2024} en su aplicación a la red de la OCDE, donde el comercio de un país consigo mismo tampoco se observa.
 
 \paragraph{Lo que entrega la vía de los retornos.} Esta vía no necesita que dos agentes tengan un contrato entre sí, de modo que alcanza en principio a las tres entradas, incluida la del par prohibido. Lo que exige es una serie que represente el riesgo de cada agente. Se usó el índice de provisiones por riesgo de crédito, que es la fracción de sus préstamos que un prestamista reserva porque espera no recuperarla, y que sube cuando sus deudores pagan peor. Se correlacionan los cambios de los índices y no sus niveles, ya que los niveles tienen tendencias largas que inflan la correlación aunque no haya relación entre los riesgos.
 
-Para el intermediario y la MiPyME se usaron los índices mensuales de la CMF entre 2009 y 2026 \cite{cmf_provisiones_cooperativas,cmf_provisiones_bancos}. El intermediario se representa con el total de las cooperativas de ahorro y crédito supervisadas, puesto que los intermediarios del programa no informan a la CMF, y la MiPyME con la cartera comercial que los bancos evalúan en forma grupal, que reúne los créditos pequeños y numerosos. Se excluyen los cambios que cruzan las dos modificaciones de norma contable del período, la de las cooperativas en enero de 2017 y la de los bancos en enero de 2022. En ocho variantes, que combinan la cartera total o solo la comercial de las cooperativas, cambios mensuales o trimestrales y dos períodos, la correlación va de $-0{,}12$ a $0{,}15$. Los intervalos de confianza del 95 por ciento, obtenidos remuestreando bloques de doce meses, van en conjunto de $-0{,}31$ a $0{,}29$. Por lo tanto no se detecta relación entre el riesgo del intermediario y el de la MiPyME.
+Para el intermediario y la MiPyME se usaron los índices mensuales de la CMF entre 2009 y 2026 \parencite{cmf_provisiones_cooperativas,cmf_provisiones_bancos}. El intermediario se representa con el total de las cooperativas de ahorro y crédito supervisadas, puesto que los intermediarios del programa no informan a la CMF, y la MiPyME con la cartera comercial que los bancos evalúan en forma grupal, que reúne los créditos pequeños y numerosos. Se excluyen los cambios que cruzan las dos modificaciones de norma contable del período, la de las cooperativas en enero de 2017 y la de los bancos en enero de 2022. En ocho variantes, que combinan la cartera total o solo la comercial de las cooperativas, cambios mensuales o trimestrales y dos períodos, la correlación va de $-0{,}12$ a $0{,}15$. Los intervalos de confianza del 95 por ciento, obtenidos remuestreando bloques de doce meses, van en conjunto de $-0{,}31$ a $0{,}29$. Por lo tanto no se detecta relación entre el riesgo del intermediario y el de la MiPyME.
 
-Para CORFO se construyó el mismo índice con sus estados financieros auditados \cite{corfo_estados_financieros}, como la provisión de su cartera de préstamos de intermediación financiera sobre el total de esa cartera, entre 2016 y 2023, ya que antes de 2016 el formato contable no es comparable. El índice pasa de 6,1 por ciento en 2016 a 19,6 por ciento en 2023. Con seis o siete cambios anuales, según se excluyan o no los quiebres contables, la correlación con las cooperativas va de $-0{,}30$ a $0{,}16$ y la correlación con la cartera grupal de los bancos va de $0{,}04$ a $0{,}53$, según cómo se tomen las series de la CMF. En todos los casos el intervalo de confianza incluye el cero y cubre casi todo el rango posible, de modo que estas dos correlaciones no quedan acotadas, pero tampoco se distinguen de cero.
+Para CORFO se construyó el mismo índice con sus estados financieros auditados \parencite{corfo_estados_financieros}, como la provisión de su cartera de préstamos de intermediación financiera sobre el total de esa cartera, entre 2016 y 2023, ya que antes de 2016 el formato contable no es comparable. El índice pasa de 6,1 por ciento en 2016 a 19,6 por ciento en 2023. Con seis o siete cambios anuales, según se excluyan o no los quiebres contables, la correlación con las cooperativas va de $-0{,}30$ a $0{,}16$ y la correlación con la cartera grupal de los bancos va de $0{,}04$ a $0{,}53$, según cómo se tomen las series de la CMF. En todos los casos el intervalo de confianza incluye el cero y cubre casi todo el rango posible, de modo que estas dos correlaciones no quedan acotadas, pero tampoco se distinguen de cero.
 
-\paragraph{El caso base.} La Tabla~\ref{tab:sigma-origen} reúne lo anterior entrada por entrada. Ninguna de las dos vías distingue de cero ninguna de las tres correlaciones, y la única señal que se aleja de cero, el signo de la vía de los contratos, refleja el traspaso de fondos y no el riesgo. Por eso el caso base de este trabajo es la matriz identidad, que fija en cero las tres correlaciones y en uno las varianzas. Las varianzas iguales son una convención, la misma que usan \citeA{venegas_dual_network_2024} y las dos matrices de versiones anteriores de este trabajo, puesto que la vía de los contratos solo ve sus sumas. La escala de la matriz tampoco la fija ningún dato. La identidad tiene traza tres, mientras que el estimador de la Ecuación~\eqref{eq:prop1} normaliza la traza a uno, y la Sección~\ref{c4:escala-sigma} muestra que esa elección no mueve el costo del mandato, y tampoco la fracción recuperada cuando la fricción se mide en unidades de $\kappa$, como hace la Ecuación~\eqref{eq:lambda-kappa}. Las matrices equicorrelada y de ciclo, que asignaban valores sin respaldo de datos, quedan como sensibilidad, junto con los movimientos de cada entrada que reporta la Sección~\ref{c4:sensibilidad-sigma}.
+\paragraph{El caso base.} La Tabla~\ref{tab:sigma-origen} reúne lo anterior entrada por entrada. Ninguna de las dos vías distingue de cero ninguna de las tres correlaciones, y la única señal que se aleja de cero, el signo de la vía de los contratos, refleja el traspaso de fondos y no el riesgo. Por eso el caso base de este trabajo es la matriz identidad, que fija en cero las tres correlaciones y en uno las varianzas. Las varianzas iguales son una convención, la misma que usan \textcite{venegas_dual_network_2024} y las dos matrices de versiones anteriores de este trabajo, puesto que la vía de los contratos solo ve sus sumas. La escala de la matriz tampoco la fija ningún dato. La identidad tiene traza tres, mientras que el estimador de la Ecuación~\eqref{eq:prop1} normaliza la traza a uno, y la Sección~\ref{c4:escala-sigma} muestra que esa elección no mueve el costo del mandato, y tampoco la fracción recuperada cuando la fricción se mide en unidades de $\kappa$, como hace la Ecuación~\eqref{eq:lambda-kappa}. Las matrices equicorrelada y de ciclo, que asignaban valores sin respaldo de datos, quedan como sensibilidad, junto con los movimientos de cada entrada que reporta la Sección~\ref{c4:sensibilidad-sigma}.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption[Origen de cada entrada de la matriz de covarianzas]{Respaldo de cada entrada de la matriz de covarianzas del caso base, según las dos vías de \citeA{jalan_incentive-aware_2024}. Las correlaciones de la vía de los retornos son el rango de las estimaciones puntuales en sus variantes. Elaboración propia a partir de \citeA{cmf_provisiones_bancos}, \citeA{cmf_provisiones_cooperativas} y \citeA{corfo_estados_financieros}.}
+\caption[Origen de cada entrada de la matriz de covarianzas]{Respaldo de cada entrada de la matriz de covarianzas del caso base, según las dos vías de \textcite{jalan_incentive-aware_2024}. Las correlaciones de la vía de los retornos son el rango de las estimaciones puntuales en sus variantes. Elaboración propia a partir de \textcite{cmf_provisiones_bancos}, \textcite{cmf_provisiones_cooperativas} y \textcite{corfo_estados_financieros}.}
 \label{tab:sigma-origen}
 \begin{tabular}{L{2.6cm}L{1.1cm}L{3.6cm}L{2.6cm}L{2.6cm}}
 \hline
@@ -957,8 +957,8 @@ sobre el caso seleccionado comprenden las tareas siguientes.
     Sección~\ref{c3:supuestos}, la ganancia $g$ es estipulada, y la primera
     columna de la fila de la MiPyME y la tercera de la fila de CORFO son el
     cierre de la Ecuación~\eqref{eq:cierre}. La aversión al riesgo es la misma
-    en todos los agentes, $\Gamma = I$, igual que en \citeA{venegas_dual_network_2024}
-    y en el Supuesto~1 de \citeA{jalan_incentive-aware_2024}. La matriz de
+    en todos los agentes, $\Gamma = I$, igual que en \textcite{venegas_dual_network_2024}
+    y en el Supuesto~1 de \textcite{jalan_incentive-aware_2024}. La matriz de
     covarianzas tiene como caso base la identidad, según la
     Sección~\ref{c3:sigma-calibracion}, y como sensibilidad las dos versiones de
     la Sección~\ref{c3:supuestos-modulo},
@@ -1022,7 +1022,7 @@ Esta sección reúne los límites del análisis que no son resultados del trabaj
 
 \begin{enumerate}
     \item Riesgos iguales e independientes en el caso base. La matriz identidad supone que CORFO, el intermediario y la MiPyME tienen riesgos del mismo tamaño y que no se mueven juntos. En la única estimación con datos reales que ofrece la fuente, la de la OCDE, los riesgos resultan muy desiguales, ya que algunas combinaciones de contratos aparecen casi libres de riesgo mientras otras concentran la mayor parte, según la Sección~\ref{c4:comparacion-jalan-lectura}. La sensibilidad de la Sección~\ref{c4:sensibilidad-sigma} cubre desviaciones moderadas respecto de la identidad, pero no un escenario de riesgos tan desiguales, cuyo efecto sobre los resultados no se evaluó.
-    \item Préstamo directo sin costo adicional. El modelo supone que, si CORFO pudiera prestarle directo a la MiPyME, hacerlo no le costaría más que prestarle al intermediario. En la práctica tendría que evaluar, cobrar y hacer seguimiento a miles de empresas pequeñas, tarea que hoy realiza el intermediario, y la experiencia de CORFO como prestamista directo antes de 1990, cuando el 54\% de su cartera terminó vencida \cite[p.~11]{foxley_segundo_piso_1998}, muestra que ese costo es real. Como el modelo no lo descuenta, el beneficio de prestar directo queda sobrestimado, y por lo tanto el costo del mandato que reporta el Capítulo~\ref{c4} debe leerse como un máximo y no como una cifra exacta.
+    \item Préstamo directo sin costo adicional. El modelo supone que, si CORFO pudiera prestarle directo a la MiPyME, hacerlo no le costaría más que prestarle al intermediario. En la práctica tendría que evaluar, cobrar y hacer seguimiento a miles de empresas pequeñas, tarea que hoy realiza el intermediario, y la experiencia de CORFO como prestamista directo antes de 1990, cuando el 54\% de su cartera terminó vencida \parencite[p.~11]{foxley_segundo_piso_1998}, muestra que ese costo es real. Como el modelo no lo descuenta, el beneficio de prestar directo queda sobrestimado, y por lo tanto el costo del mandato que reporta el Capítulo~\ref{c4} debe leerse como un máximo y no como una cifra exacta.
     \item Traducción de la adopción digital en fricción. La fracción recuperada depende de la fricción de acceso relativa a la varianza, y este trabajo la fija con la Ecuación~\eqref{eq:lambda-kappa}, que lee la fricción como la fracción de microempresas que no podría operar en la red Alternativa. Esa lectura es exacta con la identidad y aproximada con covarianzas entre las empresas, y supone que las que sí pueden operar lo hacen sin costo, según la Sección~\ref{c3:supuesto-lambda}.
     \item Alcance del escenario alternativo. El mandato de segundo piso responde a dos motivos. El primero es operativo, ya que CORFO no tiene la capacidad de evaluar, cobrar y hacer seguimiento directo a decenas de miles de empresas pequeñas. El segundo es patrimonial, ya que el mandato protege a CORFO de las pérdidas de esa cartera. La red Alternativa representa una infraestructura que resuelve el primer motivo, pero no el segundo, de modo que los resultados no implican que eliminar el mandato sea seguro, sino que levantar la barrera operativa recuperaría parte de su costo.
 \end{enumerate}

@@ -8,8 +8,8 @@
 
 La Tabla~\ref{tab:notacion} reúne los símbolos empleados en el Capítulo~\ref{c2}
 y en el Capítulo~\ref{c3}, con el significado que cada uno tiene en el modelo de
-\citeA{jalan_incentive-aware_2024} y en su extensión dual de
-\citeA{venegas_dual_network_2024}.
+\textcite{jalan_incentive-aware_2024} y en su extensión dual de
+\textcite{venegas_dual_network_2024}.
 
 \begin{table}[htbp]
 \centering
@@ -124,12 +124,12 @@ Total                                    & 6 & 1 & 15 & 4 \\
 \section{La distribución de la tasa de mercado en la ELE-7}
 \label{anexo:rm}
 
-Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \cite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa.
+Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_ele7_distribucion_tasas.png}
-\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \cite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
+\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
 \label{fig:ele7-distribucion}
 \end{figure}
 
@@ -149,16 +149,16 @@ los tres puntos que la Sección~\ref{c3:venegas-dual} resume, a saber la tensió
 que produce repartir un mismo contrato entre dos redes y la incompatibilidad del
 supuesto de precio único con la presencia de una arista prohibida. Todos se
 obtuvieron al implementar la parte del modelo que une ambas redes que la tesis de
-\citeA{venegas_dual_network_2024} no acompaña con código.
+\textcite{venegas_dual_network_2024} no acompaña con código.
 
 \subsection{La revisión del código publicado}
 \label{anexo:dual-revision}
 
 De las 32 unidades de resultado inventariadas en la tesis de
-\citeA{venegas_dual_network_2024}, 7 son reproducibles con el código versionado,
+\textcite{venegas_dual_network_2024}, 7 son reproducibles con el código versionado,
 16 requieren código que no acompaña al documento, 5 no tienen ni código ni
 derivación asociados y 4 no admiten reproducción por su naturaleza. El núcleo de
-red única reproduce el Ejemplo~5 de \citeA{jalan_incentive-aware_2024}, y su
+red única reproduce el Ejemplo~5 de \textcite{jalan_incentive-aware_2024}, y su
 solución cerrada coincide con la negociación iterada a precisión de máquina. Se
 verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT que
 declara la tesis, sin detectar ningún error que invalide un resultado publicado.
