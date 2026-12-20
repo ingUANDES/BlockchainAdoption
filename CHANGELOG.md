@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-20 · Caballero: resumen en tono formal e impersonal, sin cambios de contenido. Ver `docs/MemoriasTesis/Caballero/Caballero.tex`.
 - 2026-12-20 · Caballero: cap. 1 cita el informe del FSB de 2025 (USD 256,8 billones y 51,0 % a fines de 2024, p. 1 y 6) en lugar del de 2024. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex` y `docs/MemoriasTesis/Caballero/referencias.bib`.
 - 2026-12-20 · Caballero: cap. 1, segunda revisión. Cifra del FSB verificada (USD 238,8 billones, 49,1 %, cierre 2023, p. 1 y 7) y fechada; NBFI ya no se equipara a shadow banking; «restricción regulatoria» pasa a «restricción de acceso»; heterogeneidad definida como γ y Σ distintos. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-20 · Caballero: cap. 1 en tono formal e impersonal. La estructura del documento ya no menciona la sección de alcance que se sacó del cap. 4 y suma el anexo de la ELE-7; la versión homogénea se define como γ = 1 y Σ común; la verificación del código «acota» y no «descarta» el error de implementación. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
