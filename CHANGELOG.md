@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-20 · Caballero: cap. 2 sin la frase sobre la ronda 20, que no tenía fuente en el documento.
 - 2026-12-20 · Caballero: revisión cruzada entre capítulos. Cap. 4 ya no dice que las matrices de sensibilidad (70,1 y 71,5 %) caen dentro del recorrido 71,9–73,5 %; cap. 3 «54 % de la cartera vencida» en vez «de los créditos»; cap. 5 define la heterogeneidad como en el cap. 1 (riesgo y aversión, no creencias).
 - 2026-12-20 · Caballero: la pregunta de investigación se divide en tres, una por objetivo específico, a pedido del profesor guía (reunión del 17-dic). Cap. 5 responde «Primera/Segunda/Tercera pregunta»; referencias en caps. 1, 3 y 5 en plural. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-20 · Caballero: resumen en tono formal e impersonal, sin cambios de contenido. Ver `docs/MemoriasTesis/Caballero/Caballero.tex`.

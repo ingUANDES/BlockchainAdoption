@@ -239,7 +239,7 @@ El factor $\eta$ controla cuánto se avanza hacia el precio negociado en cada ro
 \end{equation}
 donde $\lambda_{\max}$ es el mayor autovalor de la matriz que describe cómo se propaga un error de precio de una ronda a la siguiente. Esa matriz se construye a partir de las mismas $Q_i$ de la Ecuación~\eqref{eq:optimo} y su forma explícita está en el Teorema 4 de \textcite{jalan_incentive-aware_2024}. La lectura que dan los autores es que, si $\lambda_{\max}$ es grande, un desajuste de precios en un par se transmite amplificado al resto de la red, y por eso el paso $\eta$ debe ser más pequeño.
 
-Este trabajo usa el Algoritmo~\ref{alg:negociaciones} tal como lo describen sus autores. Se aplica por una razón práctica, ya que es la forma en que la implementación de \textcite{venegas_dual_network_2024} calcula el punto estable y la que este trabajo reutiliza, también para el modelo dual, según la Sección~\ref{c3:venegas-dual}. Las corridas usan $\eta = 0{,}5$, igual que el ejemplo de la fuente, y 500 rondas, mientras que en el caso de aplicación los precios dejan de cambiar antes de la ronda 20.
+Este trabajo usa el Algoritmo~\ref{alg:negociaciones} tal como lo describen sus autores. Se aplica por una razón práctica, ya que es la forma en que la implementación de \textcite{venegas_dual_network_2024} calcula el punto estable y la que este trabajo reutiliza, también para el modelo dual, según la Sección~\ref{c3:venegas-dual}. Las corridas usan $\eta = 0{,}5$, igual que el ejemplo de la fuente, y 500 rondas.
 
 \subsection[La red de referencia de tres agentes]{La red de referencia de tres agentes (Ejemplo 5)}
 \label{c24:ejemplo5}
