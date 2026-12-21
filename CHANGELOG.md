@@ -163,6 +163,7 @@ repositorio.
   [`chapter03.tex`](docs/MemoriasTesis/Caballero/chapters/chapter03.tex).
 
 ### Agregado
+- 2026-12-21 · Artículo A: lema de verosimilitud de la red bajo el Supuesto 1 de Jalan et alii (2024), con el jacobiano que la Proposición 1 omite y la respuesta a la lectura de estimación conjunta de (M, Σ), más su verificación simbólica para n = 2 y 3. Ver [`lema_verosimilitud.tex`](paper/articuloA/secciones/lema_verosimilitud.tex) y [`lema_verosimilitud_sympy.py`](code/articuloA/lema_verosimilitud_sympy.py) (commit `f443c3e`, issue #11).
 - 2026-12-12. Panel de la Figura 3.3 completado con los Informes Públicos del programa 2018-2024:
   17 de 27 celdas, siete diferencias utilizables en la red Tradicional, y tabla nueva de saldos
   (`tab:panel-saldos`). La conclusión de identificabilidad no cambia (rango 3 de 6). Ver

@@ -1,0 +1,686 @@
+% Artículo A, sección del lema de verosimilitud (issue #11 de ingUANDES/BlockchainAdoption).
+% Fragmento sin preámbulo. Requiere amsmath, amssymb y amsthm, con los entornos
+% lema, teorema, observacion y proof. No define macros.
+% Notación compartida con secciones/identificacion.tex (issue #14).
+
+\section{La Proposición 1 no es el estimador de máxima verosimilitud de $\Sigma$}
+\label{sec:lema-verosimilitud}
+
+Esta sección establece tres resultados sobre la Proposición~1 de Jalan, Chakrabarti
+y Sarkar (2024, p.~8). Primero, la verosimilitud de la secuencia de redes
+$W(1),\dots,W(T)$ bajo el Supuesto~1 contiene el término $(T-1)\log\det L_\Sigma$,
+que es el jacobiano del cambio de variable entre las creencias $M$ y la red $W$
+(Lema~\ref{lem:verosimilitud}). Segundo, el programa semidefinido de la
+Proposición~1 omite ese término y, con probabilidad uno, ninguna de sus soluciones
+maximiza la verosimilitud (Teorema~\ref{thm:no-emv}). Tercero, la lectura del
+programa como estimación conjunta de $(M,\Sigma)$ entrega el mismo estimador, y este
+no converge a la covarianza verdadera $\Sigma_0$ salvo cuando
+$\Sigma_0 = I_n/n$, si todos los pares están permitidos
+(Teorema~\ref{thm:lectura-conjunta}). En toda la sección, ``Proposición~1'' y
+``Proposición~5'' designan los resultados de esos autores; los resultados propios
+se numeran como lemas y teoremas.
+
+\subsection{Enunciados de la fuente}
+\label{sec:lema-fuente}
+
+Los enunciados se cotejaron el 21-12-2026 con dos archivos que no están en el
+repositorio y, por tanto, no son verificables desde él: el artículo en su versión
+\emph{Articles in Advance} (pp.~1--16, publicado en línea el 12-08-2024,
+\texttt{doi:10.1287/opre.2022.0678}) y su suplemento
+\texttt{opre.2022.0678.sm1.pdf} (27 páginas, compilado el 18-06-2024). Se copian en
+el idioma original las frases de las que depende el argumento.
+
+\begin{itemize}
+\item \textbf{Utilidad} (artículo, p.~4, ecuación~(1)):
+  $g_i(W,P) := w_i^T(\mu_i - Pe_i) - \gamma_i\, w_i^T\Sigma_i w_i$, donde $w_i$ es
+  la columna $i$ de $W$ y $\mu_i$ la columna $i$ de $M$.
+\item \textbf{Supuesto 1} (artículo, p.~8): ``Consider a sequence of networks $W(t)$
+  over timesteps $t\in[T]$. We assume that (a) $\Gamma(t)=I$ and $\Sigma_i(t)=\Sigma$
+  for all $t\in[T]$, (b) for all $i,j\in[n]$, $M_{ij}(t)$ varies independently
+  according to a Brownian motion with the same parameters for all $(i,j)$, and
+  (c) $\operatorname{tr}\Sigma=1$.''
+\item \textbf{Proposición 1} (artículo, p.~8): ``Finding the maximum likelihood
+  estimator of $\Sigma$ under Assumption 1 is equivalent to the following
+  semidefinite program (SDP):
+  $\min_{\Sigma}\sum_{t=1}^{T-1}\|\Sigma(W(t+1)-W(t))+(W(t+1)-W(t))\Sigma\|_F^2$
+  s.t. $\Sigma\succeq 0$, $\operatorname{tr}(\Sigma)=1$.''
+\item \textbf{Movimiento browniano} (suplemento, anexo~A.9, Definición~1, p.~16):
+  ``the increment $(X_{t+r})_j-(X_t)_j$ is distributed as $N(0,r\sigma^2)$'', con
+  un parámetro de escala $\sigma>0$ y sin deriva.
+\item \textbf{Proposición 5} (suplemento, anexo~A.9, p.~16): ``Under Assumption 1,
+  the maximum likelihood estimator for $\Sigma$ is the unique $\Sigma\succ 0$ such
+  that $\operatorname{tr}\Sigma=1$ and'' se cumplen dos condiciones. La primera,
+  \emph{Consistency}, es $W(t)\Sigma+\Sigma W(t)=\tfrac12(M(t)+M(t)^T)$ para todo
+  $t\in[T]$ y ciertas $M(1),\dots,M(T)$. La segunda, \emph{Minimum mean shift}, es que
+  esas matrices minimizan $\sum_{t=1}^{T-1}\|M(t+1)-M(t)\|_F^2$.
+\item \textbf{Demostración de la Proposición 5} (suplemento, p.~17):
+  \begin{align*}
+    &\mathbb{P}\bigl(M(1),\dots,M(T)\mid W(1),\dots,W(T),\Sigma\bigr)\\
+    &\quad\propto\mathbb{P}\bigl(W(1),\dots,W(T)\mid M(1),\dots,M(T),\Sigma\bigr)\cdot
+      \mathbb{P}\bigl(M(1),\dots,M(T)\mid\Sigma\bigr)\\
+    &\quad=\prod_{t=1}^{T}\mathbf{1}_{W(t)\Sigma+\Sigma W(t)=0{.}5(M(t)+M(t)^T)}\cdot
+      \prod_{t=1}^{T-1}\exp\Bigl(-\frac{\|\operatorname{vec}(M(t+1)-M(t))\|^2}{2\sigma^2}\Bigr).
+  \end{align*}
+\item \textbf{Aristas prohibidas} (suplemento, anexo~A.9, \emph{Remark}~1, p.~18):
+  ``Proposition 1 generalizes straightforwardly to the setting of prohibited
+  edges. [\dots] the objective just zeroes out prohibited edges''. El ejercicio con
+  datos de la OCDE usa esa versión porque la red no tiene lazos (suplemento,
+  anexo~B.2, p.~26).
+\end{itemize}
+
+El suplemento llama ``Corollary 2'' al resultado que el artículo publicado numera
+como Corolario~A.1 (p.~14), $\Sigma W\Gamma+\Gamma W\Sigma=\tfrac12(M+M^T)$. Que
+ambos nombres designan el mismo resultado es una inferencia, apoyada en que la
+ecuación coincide con la condición \emph{Consistency} cuando $\Gamma=I$.
+
+\subsection{Notación, modelo y forma reducida}
+\label{sec:lema-modelo}
+
+Sea $n\ge 2$. $\operatorname{Sym}_n$ es el espacio de matrices reales simétricas de
+$n\times n$ con el producto de Frobenius $\langle X,Y\rangle=\operatorname{tr}(XY)$
+y la norma $\|\cdot\|_F$. $E$ es el conjunto de pares permitidos: pares no
+ordenados $\{i,j\}$ con $1\le i\le j\le n$, que incluye el lazo $\{i,i\}$ cuando el
+agente $i$ puede contratar consigo mismo. Se definen
+\[
+  \operatorname{Sym}_E=\{X\in\operatorname{Sym}_n : X_{ij}=0 \text{ si } \{i,j\}\notin E\},
+  \qquad d_E=|E|=\dim\operatorname{Sym}_E ,
+\]
+la proyección ortogonal $P_E:\operatorname{Sym}_n\to\operatorname{Sym}_E$, que anula
+las entradas fuera de $E$, y, para $\Sigma\in\operatorname{Sym}_n$, el operador de
+Lyapunov restringido
+\[
+  L_\Sigma:\operatorname{Sym}_E\to\operatorname{Sym}_E,\qquad
+  L_\Sigma(D)=P_E(\Sigma D+D\Sigma).
+\]
+Si $E$ contiene todos los pares, que es el caso de la Proposición~1, entonces
+$\operatorname{Sym}_E=\operatorname{Sym}_n$, $d_E=n(n+1)/2$ y
+$L_\Sigma(D)=\Sigma D+D\Sigma$. Una base ortonormal de $\operatorname{Sym}_E$ es
+$B_{ii}=e_ie_i^T$ para los lazos de $E$ y $B_{ij}=(e_ie_j^T+e_je_i^T)/\sqrt2$ para los
+pares de $E$ con $i<j$. La medida de Lebesgue de $\operatorname{Sym}_E$ es la
+imagen de la medida de Lebesgue de $\mathbb{R}^{d_E}$ por la isometría
+$z\mapsto\sum_{e\in E}z_eB_e$. El espacio de parámetros y el conjunto factible del
+programa semidefinido son
+\[
+  \Theta=\{\Sigma\in\operatorname{Sym}_n:\Sigma\succ0,\ \operatorname{tr}\Sigma=1\},
+  \qquad
+  \overline{\Theta}=\{\Sigma\in\operatorname{Sym}_n:\Sigma\succeq0,\ \operatorname{tr}\Sigma=1\}.
+\]
+Se escribe $H(t)=\tfrac12\bigl(M(t)+M(t)^T\bigr)$ y $\varphi_E(\Sigma)=\log\det L_\Sigma$.
+
+\paragraph{Modelo.} El modelo estadístico es el del Supuesto~1 con la
+Definición~1 del anexo~A.9 y pasos de tiempo unitarios; un espaciado constante
+distinto de uno se absorbe en la escala. Hay una covarianza
+$\Sigma_0\in\Theta$ y una escala $\sigma_0>0$; los incrementos
+$M(t+1)-M(t)$, $t=1,\dots,T-1$, son independientes entre sí e independientes de
+$M(1)$, y sus $n^2$ entradas son independientes con ley $N(0,\sigma_0^2)$. La ley
+de $M(1)$ no se especifica. Se observan $W(1),\dots,W(T)$; no se observan
+$M(t)$ ni los precios $P(t)$.
+
+\begin{lema}[Operador restringido]
+\label{lem:operador-restringido}
+Sea $\Sigma\succ0$.
+\begin{enumerate}
+\item[(a)] $L_\Sigma$ es autoadjunto y definido positivo en
+  $(\operatorname{Sym}_E,\langle\cdot,\cdot\rangle)$, con
+  $\langle D,L_\Sigma D\rangle=2\operatorname{tr}(D\Sigma D)$. En particular es
+  invertible y $\det L_\Sigma>0$.
+\item[(b)] En la base $(B_e)_{e\in E}$ la matriz de $L_\Sigma$ es
+  $U_E^T(\Sigma\otimes I_n+I_n\otimes\Sigma)U_E$, donde $U_E$ es la matriz de
+  $n^2\times d_E$ con columnas $\operatorname{vec}(B_e)$. Es la suma de Kronecker
+  $\Sigma\oplus\Sigma$ restringida a los pares permitidos.
+\item[(c)] Si $E$ contiene todos los pares y $\Sigma=\sum_k\lambda_kv_kv_k^T$ con
+  $(v_k)$ ortonormal, los valores propios de $L_\Sigma$ son $\lambda_i+\lambda_j$,
+  $1\le i\le j\le n$, y
+  \[
+    \det L_\Sigma=\prod_{i\le j}(\lambda_i+\lambda_j)
+      =2^n\det(\Sigma)\prod_{i<j}(\lambda_i+\lambda_j).
+  \]
+\item[(d)] La aplicación $\Sigma\mapsto L_\Sigma$ es lineal; en particular
+  $L_{c\Sigma}=cL_\Sigma$ y $\varphi_E(c\Sigma)=\varphi_E(\Sigma)+d_E\log c$ para $c>0$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+(a) Para $D,D'\in\operatorname{Sym}_E$ se tiene
+$\langle D',P_EX\rangle=\langle D',X\rangle$, de modo que
+\[
+  \langle D',L_\Sigma D\rangle=\operatorname{tr}(D'\Sigma D)+\operatorname{tr}(D'D\Sigma),
+\]
+expresión simétrica en $(D,D')$. Con $D'=D$ resulta
+$\langle D,L_\Sigma D\rangle=2\operatorname{tr}(D\Sigma D)=2\|\Sigma^{1/2}D\|_F^2$,
+que es positivo si $D\ne0$.
+(b) Se tiene
+$\operatorname{vec}(\Sigma D+D\Sigma)=(I_n\otimes\Sigma+\Sigma\otimes I_n)\operatorname{vec}(D)$
+y $\langle B_e,P_EX\rangle=\operatorname{vec}(B_e)^T\operatorname{vec}(X)$, de modo
+que la entrada $(e,e')$ de la matriz es
+\[
+  \langle B_e,L_\Sigma B_{e'}\rangle
+  =\operatorname{vec}(B_e)^T(I_n\otimes\Sigma+\Sigma\otimes I_n)\operatorname{vec}(B_{e'}).
+\]
+(c) $L_\Sigma(v_iv_j^T+v_jv_i^T)=(\lambda_i+\lambda_j)(v_iv_j^T+v_jv_i^T)$, y las
+matrices $v_iv_j^T+v_jv_i^T$, $i\le j$, forman una base de $\operatorname{Sym}_n$.
+(d) Es inmediato de la definición.
+\end{proof}
+
+\begin{lema}[Forma reducida]
+\label{lem:forma-reducida}
+Bajo el Supuesto~1(a), con covarianza común $\Sigma\succ0$ y pares permitidos $E$,
+para cada $M\in\mathbb{R}^{n\times n}$ existe un único punto estable $(W,P)$, y $W$
+es la única solución en $\operatorname{Sym}_E$ de
+\[
+  L_\Sigma(W)=P_E(H),\qquad H=\tfrac12(M+M^T).
+\]
+\end{lema}
+
+\begin{proof}
+El agente $j$ maximiza $g_j$ sobre los vectores $w_j$ con soporte en sus
+contrapartes permitidas. Con $\gamma_j=1$ y $\Sigma\succ0$ el problema es
+estrictamente cóncavo, y sus condiciones de primer orden, necesarias y
+suficientes, son $M_{ij}-P_{ij}=2(\Sigma W)_{ij}$ para cada $i$ permitido a $j$.
+Sea $(W,P)$ estable y $\{i,j\}\in E$. La condición de $j$ respecto de $i$ y la de
+$i$ respecto de $j$ dan $M_{ij}-P_{ij}=2(\Sigma W)_{ij}$ y
+$M_{ji}-P_{ji}=2(\Sigma W)_{ji}=2(W\Sigma)_{ij}$. Al sumarlas con $P_{ij}=-P_{ji}$ se
+obtiene $(M+M^T)_{ij}=2(\Sigma W+W\Sigma)_{ij}$, es decir $L_\Sigma(W)=P_E(H)$.
+Por el Lema~\ref{lem:operador-restringido}(a) esta ecuación tiene una única solución
+$W\in\operatorname{Sym}_E$. Recíprocamente, dada esa solución, se define
+$P_{ij}=M_{ij}-2(\Sigma W)_{ij}$ si $\{i,j\}\in E$ y $P_{ij}=0$ si no. La ecuación
+implica $P_{ij}+P_{ji}=0$ en $E$, incluido $P_{ii}=0$ en los lazos, y $(W,P)$
+cumple todas las condiciones de primer orden, luego es estable. Si $E$ contiene
+todos los pares, la ecuación es la del Corolario~A.1 del artículo (p.~14) con
+$\Gamma=I$. La fórmula del \emph{Remark}~1 del anexo~A.9 (p.~18) omite el precio
+$P_{ij}$; la suma de las dos condiciones lo elimina.
+\end{proof}
+
+\begin{lema}[Ley de las diferencias]
+\label{lem:ley-incrementos}
+Bajo el modelo con parámetro $(\Sigma,\sigma^2)$, las diferencias
+$D_t=W(t+1)-W(t)$, $t=1,\dots,T-1$, son independientes entre sí e independientes
+de $W(1)$, con ley común $N(0,\sigma^2L_\Sigma^{-2})$ en $\operatorname{Sym}_E$. Su
+densidad respecto de la medida de Lebesgue de $\operatorname{Sym}_E$ es
+\[
+  f(D;\Sigma,\sigma^2)=(2\pi\sigma^2)^{-d_E/2}\,\det(L_\Sigma)\,
+  \exp\!\Bigl(-\frac{\|L_\Sigma D\|_F^2}{2\sigma^2}\Bigr).
+\]
+\end{lema}
+
+\begin{proof}
+Por el Lema~\ref{lem:forma-reducida} y la linealidad, $L_\Sigma D_t=P_E\,\Delta H_t$
+con $\Delta H_t=H(t+1)-H(t)$. Para $A\in\operatorname{Sym}_n$,
+$\langle A,\Delta H_t\rangle=\langle A,M(t+1)-M(t)\rangle
+=\sum_{i,j}A_{ij}(M(t+1)-M(t))_{ij}\sim N(0,\sigma^2\|A\|_F^2)$. Por tanto las
+coordenadas $\langle B_e,P_E\Delta H_t\rangle=\langle B_e,\Delta H_t\rangle$, $e\in E$,
+son conjuntamente gaussianas, centradas y con covarianza
+$\sigma^2\langle B_e,B_{e'}\rangle$, es decir, independientes con ley
+$N(0,\sigma^2)$. Así $Z_t=P_E\Delta H_t$ tiene densidad
+$p_Z(z)=(2\pi\sigma^2)^{-d_E/2}\exp(-\|z\|_F^2/(2\sigma^2))$ en $\operatorname{Sym}_E$.
+Como $D_t=L_\Sigma^{-1}Z_t$, para todo boreliano $B\subset\operatorname{Sym}_E$,
+\[
+  \mathbb{P}(D_t\in B)=\mathbb{P}(Z_t\in L_\Sigma B)=\int_{L_\Sigma B}p_Z(z)\,dz
+  =\int_Bp_Z(L_\Sigma D)\,|\det L_\Sigma|\,dD ,
+\]
+por la sustitución lineal $z=L_\Sigma D$, y $\det L_\Sigma>0$ por el
+Lema~\ref{lem:operador-restringido}(a). La independencia entre las $D_t$ y respecto
+de $W(1)=L_\Sigma^{-1}P_EH(1)$ se hereda de la de los incrementos de $M$ y $M(1)$.
+\end{proof}
+
+\subsection{Verosimilitud de la red y jacobiano}
+\label{sec:lema-verosimilitud-jacobiano}
+
+\begin{lema}[Verosimilitud de $W$]
+\label{lem:verosimilitud}
+Condicional en $W(1)$, la log-verosimilitud de $(\Sigma,\sigma^2)\in\Theta\times(0,\infty)$
+dada la secuencia $W(1),\dots,W(T)$ es
+\[
+  \ell_T(\Sigma,\sigma^2)=(T-1)\log\det L_\Sigma
+  -\frac{d_E(T-1)}{2}\log(2\pi\sigma^2)-\frac{S_T(\Sigma)}{2\sigma^2},
+\]
+con
+\[
+  S_T(\Sigma)=\sum_{t=1}^{T-1}\bigl\|P_E(\Sigma D_t+D_t\Sigma)\bigr\|_F^2 .
+\]
+Además:
+\begin{enumerate}
+\item[(a)] $\ell_T(c\Sigma,c^2\sigma^2)=\ell_T(\Sigma,\sigma^2)$ para todo $c>0$.
+\item[(b)] Si $S_T(\Sigma)>0$, el máximo en $\sigma^2$ se alcanza en
+  $\hat\sigma^2(\Sigma)=S_T(\Sigma)/(d_E(T-1))$ y vale
+  \[
+    \ell_T^{p}(\Sigma)=(T-1)\Bigl[\varphi_E(\Sigma)-\frac{d_E}{2}\log S_T(\Sigma)\Bigr]+c_T ,
+  \]
+  con $c_T$ independiente de $\Sigma$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+Por el Lema~\ref{lem:ley-incrementos}, la densidad conjunta de
+$(D_1,\dots,D_{T-1})$ condicional en $W(1)$ es $\prod_tf(D_t;\Sigma,\sigma^2)$, y
+$\|L_\Sigma D_t\|_F=\|P_E(\Sigma D_t+D_t\Sigma)\|_F$. (a) Por el
+Lema~\ref{lem:operador-restringido}(d), $\log\det L_{c\Sigma}=\log\det L_\Sigma+d_E\log c$
+y $S_T(c\Sigma)=c^2S_T(\Sigma)$, y los términos en $\log c$ se cancelan. (b) Es la
+maximización de $-\tfrac{N}{2}\log\sigma^2-S/(2\sigma^2)$ con $N=d_E(T-1)$.
+\end{proof}
+
+El primer término de $\ell_T$ es el jacobiano del enunciado: por el
+Lema~\ref{lem:operador-restringido}(b), $(T-1)\log\det L_\Sigma$ es $(T-1)$ veces el
+logaritmo del determinante de $\Sigma\oplus\Sigma$ restringida a los pares
+permitidos. La propiedad (a) indica que los datos solo informan sobre
+$\Sigma/\sigma$ y que la condición $\operatorname{tr}\Sigma=1$ del Supuesto~1(c)
+fija la escala cuando $\sigma$ es desconocida.
+
+Si $E$ contiene todos los pares, $S_T$ es la función objetivo de la
+Proposición~1. Para $E$ general, $S_T$ es la función objetivo del \emph{Remark}~1
+del anexo~A.9 salvo un factor constante, siempre que $E$ no contenga lazos o que
+la suma sobre $\{i,j\}\in E$ de ese enunciado se lea sobre pares ordenados; el
+texto no precisa cuál de las dos lecturas corresponde.
+
+\begin{observacion}[Dónde se omite el jacobiano en el anexo A.9]
+\label{obs:donde-se-pierde}
+La demostración de la Proposición~5 maximiza el lado derecho de la cadena copiada
+en la Sección~\ref{sec:lema-fuente}. Tres hechos separan esa expresión de la
+verosimilitud de $\Sigma$.
+\begin{enumerate}
+\item[(i)] El lado izquierdo es la densidad condicional de la trayectoria latente
+  $M$ dados los datos y $\Sigma$. El factor de proporcionalidad omitido es
+  $1/\mathbb{P}(W(1),\dots,W(T)\mid\Sigma)$, que depende de $\Sigma$ y es el recíproco
+  de la verosimilitud. El lado derecho, como función de $\Sigma$, no es la
+  verosimilitud ni es proporcional a ella.
+\item[(ii)] $W(t)$ es función determinista de $(M(t),\Sigma)$, de modo que
+  $\mathbb{P}(W\mid M,\Sigma)$ es una masa puntual y no una densidad. Como
+  densidad generalizada en la variable $W$ es
+  $\delta\bigl(W-L_\Sigma^{-1}P_EH\bigr)=\det(L_\Sigma)\,\delta\bigl(L_\Sigma W-P_EH\bigr)$.
+  Escribirla como indicatriz suprime un factor $\det L_\Sigma$ por período.
+\item[(iii)] Sin funciones generalizadas: $\exp(-S_T(\Sigma)/(2\sigma^2))$ es la
+  densidad de los incrementos de $P_EH$ evaluada en $L_\Sigma D_t$, una densidad
+  respecto de $dH$. Como función de los datos $D_t$ no integra una constante:
+  $\int_{\operatorname{Sym}_E}\exp(-\|L_\Sigma D\|_F^2/(2\sigma^2))\,dD
+  =(2\pi\sigma^2)^{d_E/2}/\det L_\Sigma$. La constante de normalización depende
+  del parámetro y la verosimilitud debe incluirla.
+\end{enumerate}
+\end{observacion}
+
+\subsection{El programa semidefinido no maximiza la verosimilitud}
+\label{sec:lema-no-emv}
+
+El gradiente $\nabla$ se toma respecto del producto de Frobenius en
+$\operatorname{Sym}_n$. Un punto $\Sigma\in\Theta$ es estacionario en $\Theta$ para
+una función diferenciable $h$ si $\nabla h(\Sigma)=\nu I_n$ para algún
+$\nu\in\mathbb{R}$, es decir, si la derivada de $h$ se anula en las direcciones de
+traza nula.
+
+\begin{teorema}[La Proposición 1 no es el estimador de máxima verosimilitud]
+\label{thm:no-emv}
+Sean $T\ge2$ y $D_1,\dots,D_{T-1}\in\operatorname{Sym}_E$ tales que $S_T(\Sigma)>0$
+para todo $\Sigma\in\overline{\Theta}$, y sea
+$\widetilde\Sigma\in\arg\min_{\overline{\Theta}}S_T$ una solución del programa
+semidefinido.
+\begin{enumerate}
+\item[(a)] Para todo $\Sigma\in\Theta$ y $\sigma^2>0$,
+  $\ell_T(\Sigma,\sigma^2)=(T-1)\varphi_E(\Sigma)-S_T(\Sigma)/(2\sigma^2)+c(\sigma^2)$:
+  la log-verosimilitud y la función objetivo del programa difieren en el
+  jacobiano $(T-1)\varphi_E(\Sigma)$.
+\item[(b)] Si $\widetilde\Sigma\succ0$, entonces $\widetilde\Sigma$ es punto
+  estacionario en $\Theta$ de $\ell_T^{p}$, y de $\ell_T(\cdot,\sigma^2)$ para cada
+  $\sigma^2$ fijo, si y solo si $\nabla\varphi_E(\widetilde\Sigma)=d_E\,I_n$.
+\item[(c)] Si $E$ contiene todos los pares y $\Sigma=\sum_k\lambda_kv_kv_k^T\succ0$,
+  \[
+    \nabla\varphi_E(\Sigma)=\sum_{k=1}^ng_k(\lambda)\,v_kv_k^T,\qquad
+    g_k(\lambda)=\frac{1}{2\lambda_k}+\sum_{j=1}^n\frac{1}{\lambda_k+\lambda_j},
+  \]
+  y, para $\Sigma\in\Theta$, $\nabla\varphi_E(\Sigma)=d_E\,I_n$ si y solo si
+  $\Sigma=I_n/n$.
+\item[(d)] Si $E$ contiene todos los pares, $\widetilde\Sigma$ maximiza la
+  verosimilitud solo si $\widetilde\Sigma=I_n/n$, lo que exige
+  $\sum_tD_t^2\in\operatorname{span}(I_n)$. Bajo el modelo, para todo
+  $(\Sigma_0,\sigma_0)$ y todo $T\ge2$, con probabilidad uno: $S_T>0$ en
+  $\overline{\Theta}$, existe un maximizador de la verosimilitud en $\Theta$, con
+  $\sigma$ conocida o desconocida, y ninguna solución del programa semidefinido de
+  la Proposición~1 lo es.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Es el Lema~\ref{lem:verosimilitud}.
+
+(b) $S_T$ es una forma cuadrática en $\Sigma$ y $\varphi_E(c\Sigma)=\varphi_E(\Sigma)+d_E\log c$,
+de modo que las identidades de Euler dan
+$\langle\nabla S_T(\Sigma),\Sigma\rangle=2S_T(\Sigma)$ y
+$\langle\nabla\varphi_E(\Sigma),\Sigma\rangle=d_E$. Como $\widetilde\Sigma$ minimiza $S_T$
+en $\overline{\Theta}$ y es interior, $\nabla S_T(\widetilde\Sigma)=\tilde\nu I_n$, y
+el producto con $\widetilde\Sigma$ da $\tilde\nu=2S_T(\widetilde\Sigma)$. La
+condición de estacionariedad de $\ell_T^p$ es
+$\nabla\varphi_E(\Sigma)-\tfrac{d_E}{2S_T(\Sigma)}\nabla S_T(\Sigma)=\nu I_n$; en
+$\widetilde\Sigma$ equivale a $\nabla\varphi_E(\widetilde\Sigma)=(\nu+d_E)I_n$, y el
+producto con $\widetilde\Sigma$ fuerza $\nu=0$. Para $\sigma^2$ fijo la condición es
+$(T-1)\nabla\varphi_E(\Sigma)-\nabla S_T(\Sigma)/(2\sigma^2)=\nu I_n$; en
+$\widetilde\Sigma$ equivale a que $\nabla\varphi_E(\widetilde\Sigma)$ sea múltiplo de
+$I_n$, y la identidad de Euler fija el múltiplo en $d_E$.
+
+(c) Como $\Sigma\mapsto L_\Sigma$ es lineal, la derivada de $\varphi_E$ en la
+dirección $H\in\operatorname{Sym}_n$ es $\operatorname{tr}(L_\Sigma^{-1}L_H)$. Sea
+$(B^\Sigma_{ij})_{i\le j}$ la base ortonormal construida con los vectores propios de
+$\Sigma$: $B^\Sigma_{ii}=v_iv_i^T$ y $B^\Sigma_{ij}=(v_iv_j^T+v_jv_i^T)/\sqrt2$. Por
+el Lema~\ref{lem:operador-restringido}(c),
+$L_\Sigma^{-1}B^\Sigma_{ij}=B^\Sigma_{ij}/(\lambda_i+\lambda_j)$, y
+$\langle B,L_HB\rangle=2\operatorname{tr}(HB^2)$ con
+$(B^\Sigma_{ii})^2=v_iv_i^T$ y $(B^\Sigma_{ij})^2=(v_iv_i^T+v_jv_j^T)/2$. Entonces
+\[
+  \operatorname{tr}(L_\Sigma^{-1}L_H)
+  =\sum_i\frac{2\,v_i^THv_i}{2\lambda_i}
+   +\sum_{i<j}\frac{v_i^THv_i+v_j^THv_j}{\lambda_i+\lambda_j}
+  =\sum_k\Bigl(\frac1{\lambda_k}+\sum_{j\ne k}\frac1{\lambda_k+\lambda_j}\Bigr)v_k^THv_k ,
+\]
+que es $\langle\sum_kg_k(\lambda)v_kv_k^T,H\rangle$. Si $\lambda_i<\lambda_k$, cada
+término de $g_i$ supera al correspondiente de $g_k$, luego $g_i>g_k$. Así
+$\nabla\varphi_E(\Sigma)$ es múltiplo de $I_n$ solo si todos los $\lambda_k$ son
+iguales, y en $\Theta$ eso significa $\Sigma=I_n/n$, donde
+$g_k=n/2+n^2/2=d_E$.
+
+(d) El modelo exige $\Sigma\succ0$. Si $\widetilde\Sigma$ es singular, no pertenece
+a $\Theta$, y la extensión continua de $\exp\ell_T$ a $\overline{\Theta}$ se anula en
+$\widetilde\Sigma$, porque $\det L_\Sigma=\prod_{i\le j}(\lambda_i+\lambda_j)$ contiene el
+factor $2\lambda_{\min}=0$, mientras que $\exp\ell_T>0$ en $\Theta$. Lo mismo vale
+para $\exp\ell_T^p$ porque $S_T(\widetilde\Sigma)>0$. Si $\widetilde\Sigma\succ0$ y
+maximiza la verosimilitud en $\Theta$, es estacionario, y por (b) y (c)
+$\widetilde\Sigma=I_n/n$. Con todos los pares permitidos,
+$S_T(\Sigma)=\sum_t\|D_t\Sigma+\Sigma D_t\|_F^2$ y
+$\nabla S_T(\Sigma)=2\sum_t(D_t^2\Sigma+2D_t\Sigma D_t+\Sigma D_t^2)$, que en
+$I_n/n$ vale $(8/n)\sum_tD_t^2$; la condición $\nabla S_T(I_n/n)=\tilde\nu I_n$ exige
+$\sum_tD_t^2\in\operatorname{span}(I_n)$.
+
+Para la afirmación de probabilidad uno, la ley de $(D_1,\dots,D_{T-1})$ es gaussiana
+no degenerada en $(\operatorname{Sym}_n)^{T-1}$ por el Lema~\ref{lem:ley-incrementos},
+luego absolutamente continua. El conjunto
+$\{\sum_tD_t^2\in\operatorname{span}(I_n)\}$ es el conjunto de ceros de una
+aplicación polinomial no nula, porque $D_1=e_1e_1^T$ y $D_t=0$ para $t\ge2$ no lo
+cumplen cuando $n\ge2$, y tiene medida nula. Si $S_T(\Sigma)=0$ con
+$\Sigma\in\overline{\Theta}$, entonces $\Sigma D_1+D_1\Sigma=0$ con $\Sigma\ne0$, lo
+que en la base de vectores propios de $D_1$, con valores propios $\omega_k$, exige
+$\omega_k+\omega_l=0$ para algún par $(k,l)$; ese conjunto es
+$\{\det L_{D_1}=0\}$, de medida nula porque $\det L_{I_n}\ne0$. Fuera de ambos
+conjuntos, $S_T$ es continua y positiva en el compacto $\overline{\Theta}$, luego
+está acotada inferiormente por una constante positiva, y
+$\varphi_E(\Sigma)=\sum_{i\le j}\log(\lambda_i+\lambda_j)$ está acotada superiormente en
+$\Theta$ y tiende a $-\infty$ cuando $\lambda_{\min}\to0$. Por tanto $\ell_T^p$ y
+$\ell_T(\cdot,\sigma^2)$ tienden a $-\infty$ en el borde de $\Theta$ y alcanzan su
+máximo en un punto de $\Theta$, que es estacionario y, por lo anterior, no es
+solución del programa.
+\end{proof}
+
+\subsection{La lectura como estimación conjunta de $(M,\Sigma)$}
+\label{sec:lema-lectura-conjunta}
+
+La Proposición~5 admite una segunda lectura: el programa no estimaría $\Sigma$ por
+máxima verosimilitud de los datos, sino que elegiría a la vez la trayectoria
+$M(1),\dots,M(T)$ y la covarianza $\Sigma$, tomando, entre los pares compatibles
+con las redes observadas, el que hace más probable la trayectoria browniana. Con
+$p_\sigma$ la densidad de una matriz de $n\times n$ con entradas independientes
+$N(0,\sigma^2)$, esa lectura define
+\begin{equation}
+\label{eq:problema-conjunto}
+  \max_{\Sigma\in\overline{\Theta},\ M(1),\dots,M(T)\in\mathbb{R}^{n\times n}}\
+  \prod_{t=1}^{T-1}p_\sigma\bigl(M(t+1)-M(t)\bigr)
+  \quad\text{sujeto a}\quad
+  L_\Sigma W(t)=P_E H(t),\ \ t=1,\dots,T .
+\end{equation}
+
+\begin{teorema}[Lectura conjunta]
+\label{thm:lectura-conjunta}
+Sea $\widetilde\Sigma_T$ la componente en $\Sigma$ de una solución de
+\eqref{eq:problema-conjunto}.
+\begin{enumerate}
+\item[(a)] \emph{El estimador es el mismo.} Para cada $\Sigma\in\overline{\Theta}$,
+  el mínimo de $\sum_t\|M(t+1)-M(t)\|_F^2$ sobre las trayectorias compatibles con
+  $\Sigma$ es $S_T(\Sigma)$, y se alcanza con $M(t)=L_\Sigma W(t)$. Por tanto
+  $\widetilde\Sigma_T\in\arg\min_{\overline{\Theta}}S_T$ para todo $\sigma>0$.
+\item[(b)] \emph{Sin la ley de $M$ no hay selección.} Todo $\Sigma\in\Theta$ es
+  compatible con los datos, con $M(t)=L_\Sigma W(t)$. Si las $M(t)$ se tratan como
+  parámetros libres, la verosimilitud de $(\Sigma,M)$ es la indicatriz de la
+  restricción de \eqref{eq:problema-conjunto} y vale uno en todos los pares
+  compatibles.
+\item[(c)] \emph{Límite.} Bajo el modelo con $(\Sigma_0,\sigma_0)$, cuando
+  $T\to\infty$ y con probabilidad uno, $S_T(\Sigma)/(T-1)$ converge uniformemente
+  en $\overline{\Theta}$ a
+  \[
+    q_0(\Sigma)=\mathbb{E}\,\|L_\Sigma D_1\|_F^2
+    =\sigma_0^2\,\bigl\|L_\Sigma L_{\Sigma_0}^{-1}\bigr\|_{HS}^2 ,
+  \]
+  donde $\|\cdot\|_{HS}$ es la norma de Hilbert--Schmidt de operadores en
+  $\operatorname{Sym}_E$, y la distancia de $\widetilde\Sigma_T$ a
+  $\mathcal{A}_0=\arg\min_{\overline{\Theta}}q_0$ tiende a cero. Además
+  \[
+    \nabla q_0(\Sigma_0)=2\sigma_0^2\,\nabla\varphi_E(\Sigma_0),
+  \]
+  de modo que $\Sigma_0\in\mathcal{A}_0$ si y solo si
+  $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$. Si esta igualdad falla,
+  $\liminf_T\|\widetilde\Sigma_T-\Sigma_0\|_F>0$ con probabilidad uno.
+\item[(d)] \emph{Todos los pares permitidos.} $q_0$ es estrictamente convexa,
+  $\mathcal{A}_0=\{\Sigma^*\}$ y $\widetilde\Sigma_T\to\Sigma^*$ con probabilidad
+  uno, con $\Sigma^*=\Sigma_0$ si y solo si $\Sigma_0=I_n/n$. Para $n=2$ y
+  $\Sigma_0=\lambda_1v_1v_1^T+\lambda_2v_2v_2^T$,
+  \[
+    \Sigma^*=\frac{\lambda_1^2\,v_1v_1^T+\lambda_2^2\,v_2v_2^T}{\lambda_1^2+\lambda_2^2},
+  \]
+  cuyo número de condición es el cuadrado del de $\Sigma_0$.
+\item[(e)] \emph{Contraste con la verosimilitud.} El puntaje esperado de la
+  verosimilitud del Lema~\ref{lem:verosimilitud} se anula en el valor
+  verdadero:
+  $\mathbb{E}\,\nabla_\Sigma\ell_T(\Sigma_0,\sigma_0^2)
+  =(T-1)\bigl[\nabla\varphi_E(\Sigma_0)-\nabla q_0(\Sigma_0)/(2\sigma_0^2)\bigr]=0$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Sea $M(1),\dots,M(T)$ compatible con $\Sigma$, y sean $\Delta H_t$ y
+$\Delta A_t$ las partes simétrica y antisimétrica de $M(t+1)-M(t)$. La restricción
+da $P_E\Delta H_t=L_\Sigma D_t$, y por ortogonalidad
+$\|M(t+1)-M(t)\|_F^2=\|\Delta H_t\|_F^2+\|\Delta A_t\|_F^2\ge\|P_E\Delta H_t\|_F^2
+=\|L_\Sigma D_t\|_F^2$, con igualdad si y solo si $\Delta A_t=0$ y
+$\Delta H_t\in\operatorname{Sym}_E$. La trayectoria $M(t)=L_\Sigma W(t)$ es
+compatible y alcanza la igualdad. El producto de \eqref{eq:problema-conjunto} es
+una función decreciente de $\sum_t\|M(t+1)-M(t)\|_F^2$ para todo $\sigma$, de modo
+que maximizarlo equivale a minimizar $S_T$ en $\overline{\Theta}$. La misma
+descomposición muestra que la proporcionalidad entre
+$\sum_t\|M(t+1)-M(t)\|_F^2$ y
+$\sum_t\|(M(t+1)+M(t+1)^T)-(M(t)+M(t)^T)\|_F^2$ que invoca la demostración de la
+Proposición~1 (suplemento, p.~17) vale solo sobre trayectorias con
+$\Delta A_t=0$, que son las que alcanzan el mínimo.
+
+(b) $M(t)=L_\Sigma W(t)$ es simétrica y cumple la restricción para cualquier
+$\Sigma$. Dados $(\Sigma,M)$, la red $W$ queda determinada por el
+Lema~\ref{lem:forma-reducida}, así que la probabilidad de los datos es uno si el par
+es compatible y cero si no.
+
+(c) Para $D$ fijo, $L_\Sigma D$ es lineal en $\Sigma$, luego $S_T(\Sigma)/(T-1)$ es
+una forma cuadrática en $\Sigma$ cuyos coeficientes son promedios de productos de
+dos entradas de $D_t$. Las $D_t$ son independientes, con la misma ley y segundos
+momentos finitos (Lema~\ref{lem:ley-incrementos}), y por la ley fuerte de los
+grandes números esos coeficientes convergen con probabilidad uno a sus esperanzas.
+Como $\|\Sigma\|_F\le\operatorname{tr}\Sigma=1$ en $\overline{\Theta}$, la
+convergencia de la forma cuadrática a $q_0(\Sigma)=\mathbb{E}\|L_\Sigma D_1\|_F^2$ es
+uniforme en $\overline{\Theta}$. Con $D_1=L_{\Sigma_0}^{-1}Z$ y $Z\sim N(0,\sigma_0^2)$
+en cada coordenada ortonormal de $\operatorname{Sym}_E$,
+$\mathbb{E}\|AZ\|_F^2=\sigma_0^2\|A\|_{HS}^2$ para $A=L_\Sigma L_{\Sigma_0}^{-1}$.
+
+Sea $\varepsilon_T$ el supremo en $\overline{\Theta}$ de
+$|S_T/(T-1)-q_0|$. Para $\Sigma'\in\mathcal{A}_0$,
+$q_0(\widetilde\Sigma_T)\le S_T(\widetilde\Sigma_T)/(T-1)+\varepsilon_T
+\le S_T(\Sigma')/(T-1)+\varepsilon_T\le\min_{\overline{\Theta}}q_0+2\varepsilon_T$. Como
+$\overline{\Theta}$ es compacto y $q_0$ continua, todo punto de acumulación de
+$(\widetilde\Sigma_T)$ pertenece a $\mathcal{A}_0$, y la distancia a $\mathcal{A}_0$
+tiende a cero.
+
+Para el gradiente, con $H\in\operatorname{Sym}_n$,
+$q_0(\Sigma_0+H)=\sigma_0^2\|\mathrm{Id}+L_HL_{\Sigma_0}^{-1}\|_{HS}^2
+=\sigma_0^2\bigl[d_E+2\operatorname{tr}(L_HL_{\Sigma_0}^{-1})+\|L_HL_{\Sigma_0}^{-1}\|_{HS}^2\bigr]$,
+y $\operatorname{tr}(L_HL_{\Sigma_0}^{-1})=\operatorname{tr}(L_{\Sigma_0}^{-1}L_H)$ es la
+derivada de $\varphi_E$ en $\Sigma_0$ en la dirección $H$. Por último, $q_0$ es
+convexa, $\overline{\Theta}$ es convexo y $\Sigma_0$ está en su interior relativo,
+luego $\Sigma_0\in\mathcal{A}_0$ si y solo si $\nabla q_0(\Sigma_0)$ es múltiplo de
+$I_n$, es decir, si y solo si $\nabla\varphi_E(\Sigma_0)$ lo es, y la identidad de
+Euler del Teorema~\ref{thm:no-emv}(b) fija el múltiplo en $d_E$. Si
+$\Sigma_0\notin\mathcal{A}_0$, la distancia de $\Sigma_0$ al compacto $\mathcal{A}_0$
+es positiva y acota inferiormente el límite inferior.
+
+(d) Si $q_0(\Sigma)=0$ entonces $L_\Sigma=0$, y $L_\Sigma(I_n)=2\Sigma=0$. La forma
+cuadrática $q_0$ es definida positiva en $\operatorname{Sym}_n$, luego
+estrictamente convexa, y tiene un único minimizador en $\overline{\Theta}$. La
+equivalencia con $\Sigma_0=I_n/n$ es el Teorema~\ref{thm:no-emv}(c). Para $n=2$,
+en la base de vectores propios de $\Sigma_0$ y con
+$\Sigma=\bigl(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\bigr)$,
+\[
+  \frac{q_0(\Sigma)}{\sigma_0^2}=\frac{a^2}{\lambda_1^2}+\frac{c^2}{\lambda_2^2}
+  +\frac{(a+c)^2}{(\lambda_1+\lambda_2)^2}
+  +b^2\Bigl(\frac{1}{2\lambda_1^2}+\frac{1}{2\lambda_2^2}+\frac{4}{(\lambda_1+\lambda_2)^2}\Bigr),
+\]
+que con $a+c=1$ se minimiza en $b=0$ y $a/c=\lambda_1^2/\lambda_2^2$.
+
+(e) $\mathbb{E}\,S_T(\Sigma)=(T-1)q_0(\Sigma)$, y basta derivar la expresión de
+$\ell_T$ y usar (c).
+\end{proof}
+
+\paragraph{Respuesta a la lectura conjunta.}
+La lectura conjunta no modifica el estimador. Por (a), su componente en $\Sigma$
+es la solución del programa semidefinido, de modo que cambia el nombre del
+procedimiento y no su resultado. Por (c) y (d), ese estimador no es consistente:
+con todos los pares permitidos converge a $\Sigma^*\ne\Sigma_0$ para toda
+$\Sigma_0\ne I_n/n$. Con $n=2$ y valores propios $(4/5,\,1/5)$ el límite tiene
+valores propios $(16/17,\,1/17)$. Con $n=3$ y valores propios $(1/2,\,1/3,\,1/6)$ el
+límite tiene valores propios $(358/563,\,167/563,\,38/563)$, y la razón entre el
+mayor y el menor pasa de $3$ a $179/19$. La identidad
+$\nabla q_0(\Sigma_0)=2\sigma_0^2\nabla\varphi_E(\Sigma_0)$ indica el origen del sesgo: el
+gradiente del objetivo poblacional en el valor verdadero es el gradiente del
+jacobiano omitido, el mismo término que en (e) anula el puntaje de la
+verosimilitud.
+
+La lectura tampoco convierte a \eqref{eq:problema-conjunto} en un problema de
+máxima verosimilitud, por tres razones.
+\begin{enumerate}
+\item[(i)] Si las $M(t)$ son parámetros, (b) muestra que los datos no ordenan
+  $\Theta$. Es la no identificabilidad que el propio artículo enuncia en la
+  Sección~2.4.1 (p.~8): ``we cannot identify the underlying beliefs even if we
+  observe multiple networks generated using the same $\Sigma$ and $\Gamma$ (but
+  different $M$)''. La selección de $\widetilde\Sigma_T$ descansa entonces en la ley
+  browniana de $M$, es decir, en tratar a $M$ como variable aleatoria latente.
+\item[(ii)] Si las $M(t)$ son latentes, la verosimilitud de $\Sigma$ es la ley de
+  los datos con $M$ integrada, que es la del Lema~\ref{lem:verosimilitud}.
+  La ley conjunta de $(W,M)$ dado $\Sigma$ está concentrada en el grafo de la
+  restricción y no tiene densidad respecto de una medida producto. Su densidad
+  sobre el grafo depende de la coordenada elegida: en la coordenada $M$ es
+  $\prod_tp_\sigma$, la función objetivo de la Proposición~5, y en la coordenada
+  $W$ incluye $(\det L_\Sigma)^{T-1}$. La primera corresponde a la medida de
+  referencia $\det(L_\Sigma)\,dW$ sobre los datos, que depende del parámetro. Comparar
+  su valor en dos covarianzas distintas compara densidades respecto de medidas
+  distintas.
+\item[(iii)] Maximizar sobre la trayectoria latente en vez de integrarla agrega
+  $d_E$ incógnitas por cada diferencia observada, que aporta $d_E$ coordenadas. La
+  proporción de cantidades no observadas no disminuye con $T$. Little y Rubin
+  (1983) tratan este procedimiento, la maximización de la verosimilitud de datos
+  completos sobre parámetros y datos faltantes, y según su resumen ``it does not
+  share the optimal properties of maximum likelihood estimation, except under the
+  trivial asymptotics in which the proportion of missing data goes to zero as the
+  sample size increases''. El resumen se leyó en el registro de OpenAlex; el texto
+  completo no se consultó.
+\end{enumerate}
+
+Una lectura bayesiana tampoco recupera el programa. Con una densidad a priori
+$\pi$ para $\Sigma$ y $M$ integrada, la densidad a posteriori de $\Sigma$ es
+proporcional a $\pi(\Sigma)(\det L_\Sigma)^{T-1}\exp(-S_T(\Sigma)/(2\sigma^2))$. Su moda
+es la solución del programa cuando la densidad a priori cancela el jacobiano,
+$\pi(\Sigma)\propto(\det L_\Sigma)^{-(T-1)}$. Esa densidad depende del tamaño de la
+muestra y, con todos los pares permitidos, no es integrable en $\Theta$ para
+$T\ge2$, porque se comporta como $\lambda_{\min}^{-(T-1)}$ cerca de las matrices
+singulares.
+
+En resumen, como máxima verosimilitud de $\Sigma$ la Proposición~1 omite el
+jacobiano (Teorema~\ref{thm:no-emv}), y como estimación conjunta de
+$(M,\Sigma)$ define un estimador distinto del de máxima verosimilitud que no es
+consistente (Teorema~\ref{thm:lectura-conjunta}). La caracterización de
+$\Sigma^*$ para $n$ general corresponde al issue~\#12 y la consistencia del
+estimador de máxima verosimilitud al issue~\#13.
+
+\subsection{Aristas prohibidas con dos y tres agentes}
+\label{sec:lema-aristas}
+
+El Lema~\ref{lem:verosimilitud}, el Teorema~\ref{thm:no-emv}(a)--(b) y
+el Teorema~\ref{thm:lectura-conjunta}(a)--(c) valen para todo $E$. Los incisos
+que suponen todos los pares permitidos no se extienden sin condiciones, como
+muestra el segundo caso de la lista siguiente, donde $e_1=\operatorname{tr}\Sigma$,
+$e_2$ es la suma de los menores principales de $2\times2$ y $e_3=\det\Sigma$.
+
+\begin{center}
+\begin{tabular}{llll}
+\hline
+$n$ & $E$ & $\det L_\Sigma$ & ¿Constante en $\Theta$? \\
+\hline
+2 & todos los pares & $4\det(\Sigma)\operatorname{tr}(\Sigma)$ & no \\
+2 & $\{1,2\}$ & $\operatorname{tr}\Sigma$ & sí \\
+3 & todos los pares & $8\det(\Sigma)\,(e_1e_2-e_3)$ & no \\
+3 & $\{1,2\},\{1,3\},\{2,3\}$ & $e_1e_2-e_3+4\,\Sigma_{12}\Sigma_{13}\Sigma_{23}$ & no \\
+3 & $\{1,2\},\{2,3\}$ & $(\Sigma_{11}+\Sigma_{22})(\Sigma_{22}+\Sigma_{33})-\Sigma_{13}^2$ & no \\
+\hline
+\end{tabular}
+\end{center}
+
+Con dos agentes y solo el par $\{1,2\}$, $L_\Sigma D=(\operatorname{tr}\Sigma)D$: el
+jacobiano y $S_T$ son constantes en $\Theta$, ninguno de los dos criterios
+distingue covarianzas y el Teorema~\ref{thm:no-emv}(d) no se aplica. El cuarto
+caso es el diseño sin lazos que el suplemento usa con los datos de la OCDE
+(anexo~B.2, p.~26: ``the network has no self-loops ($W_{ii}=0$). So we modify the
+inference according to Remark 1 in Appendix A.9''), con $n=3$ en lugar de $n=46$. El quinto es la
+cadena de tres agentes con el par $\{1,3\}$ prohibido de la memoria de Caballero
+(\texttt{docs/MemoriasTesis/Caballero/chapters/chapter02.tex}, línea~367, commit
+\texttt{52ef1f1}: ``Sobre la cadena de tres agentes formada por CORFO (1), IFNB (2)
+y MiPyME (3), con la arista entre 1 y 3 prohibida''), sin lazos, como la arma la
+función \texttt{topologia\_programa} de
+\texttt{code/caballero/caballero\_identificabilidad.py}. En ambos el jacobiano varía
+en $\Theta$, de modo que omitirlo cambia la función que se maximiza. Qué parte de
+$\Sigma$ identifican los datos en cada diseño corresponde al issue~\#14.
+
+\subsection{Verificación simbólica y fuentes}
+\label{sec:lema-verificacion}
+
+Las fórmulas cerradas de esta sección se comprobaron simbólicamente para $n=2$ y
+$n=3$ con sympy~1.14.0 en \texttt{code/articuloA/lema\_verosimilitud\_sympy.py}
+(commit \texttt{f443c3e}), que calcula cada objeto desde su definición y lo compara
+con la fórmula. Las diez comprobaciones coinciden y se repiten con
+\begin{center}
+\texttt{python -m pytest code/articuloA/test\_lema\_verosimilitud\_sympy.py}
+\end{center}
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Resultado & Función del script \\
+\hline
+Lema~\ref{lem:forma-reducida} & \texttt{comprobar\_c1} \\
+Lema~\ref{lem:operador-restringido}(a)--(b) & \texttt{comprobar\_c2} \\
+Lema~\ref{lem:operador-restringido}(c) y tabla de la Sección~\ref{sec:lema-aristas} & \texttt{comprobar\_c3} \\
+Observación~\ref{obs:donde-se-pierde}(iii) & \texttt{comprobar\_c4} \\
+Teorema~\ref{thm:no-emv}(c) & \texttt{comprobar\_c5} \\
+Teorema~\ref{thm:no-emv}(d), gradiente de $S_T$ & \texttt{comprobar\_c6} \\
+Teorema~\ref{thm:lectura-conjunta}(c) y (e), gradientes & \texttt{comprobar\_c7\_gradientes} \\
+Teorema~\ref{thm:lectura-conjunta}(d), $n=2$ y ejemplo $(16/17,\,1/17)$ & \texttt{comprobar\_c7\_n2} \\
+Ejemplo $(358/563,\,167/563,\,38/563)$ & \texttt{comprobar\_c7\_n3} \\
+$q_0$ en el caso diagonal & \texttt{comprobar\_c7\_diagonal} \\
+\hline
+\end{tabular}
+\end{center}
+
+La identidad de gradientes del Teorema~\ref{thm:lectura-conjunta}(c) se
+comprobó con $\Sigma_0$ simétrica simbólica general para $n=2$ con todos los pares
+y para los dos diseños de tres agentes con aristas prohibidas, y con $\Sigma_0$
+diagonal para $n=3$ con todos los pares. El script no cubre la ley gaussiana del
+Lema~\ref{lem:ley-incrementos}, el Lema~\ref{lem:verosimilitud}(a)--(b), las
+afirmaciones de probabilidad uno ni los límites; esos pasos descansan en las
+demostraciones del texto.
+
+\paragraph{Fuentes.}
+\begin{itemize}
+\item Jalan, A., Chakrabarti, D. y Sarkar, P. (2024). Incentive-Aware Models of
+  Financial Networks. \emph{Operations Research}, Articles in Advance, pp.~1--16.
+  \texttt{doi:10.1287/opre.2022.0678}. Suplemento en línea
+  \texttt{opre.2022.0678.sm1.pdf}. Ninguno de los dos archivos se versiona.
+\item Little, R. J. A. y Rubin, D. B. (1983). On Jointly Estimating Parameters and
+  Missing Data by Maximizing the Complete-Data Likelihood. \emph{The American
+  Statistician} 37(3), 218--220. \texttt{doi:10.1080/00031305.1983.10483106}.
+  Referencia y resumen tomados del registro de OpenAlex el 21-12-2026.
+\end{itemize}
