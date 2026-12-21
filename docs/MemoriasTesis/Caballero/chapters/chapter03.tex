@@ -831,20 +831,20 @@ Sea la cadena CORFO (1), IFNB (2) y MiPyME (3), con la arista 1--3 prohibida, de
 Solo intervienen cuatro de las seis entradas de $\Sigma$. Las covarianzas $\Sigma_{12}$ y $\Sigma_{23}$ no figuran en ninguna ecuación y las varianzas aparecen únicamente a través de sumas. En cambio, $\Sigma_{13}$ aparece de forma aislada, por lo que queda determinada aunque el contrato directo 1--3 esté prohibido. En consecuencia, el rango es 3 de 6 grados de libertad. La normalización de la traza fija la escala de $\Sigma$, pero no aporta información sobre esas entradas, de modo que no cierra la brecha.
 
 \paragraph{Estructura bipartita de la red de registros de CORFO.}
-La red que entregan los registros de CORFO, formada por CORFO, los $k$ intermediarios y la MiPyME, es bipartita. Un lado lo integran CORFO y la MiPyME, y el otro lado los intermediarios, de modo que toda arista une agentes de lados distintos y ninguna une agentes del mismo lado. Como consecuencia, el residuo de cada arista involucra solo covarianzas entre agentes del mismo lado, y las covarianzas entre lados, que son las de las propias aristas, no intervienen en ninguna ecuación. Este resultado se limita a la red Tradicional y no se traslada al sistema completo de las dos redes, puesto que la red Alternativa agrega la arista entre CORFO y la MiPyME, que une a dos agentes del mismo lado y rompe por lo tanto la bipartición.
+La red que entregan los registros de CORFO, formada por CORFO, los $q$ intermediarios y la MiPyME, es bipartita. Un lado lo integran CORFO y la MiPyME, y el otro lado los intermediarios, de modo que toda arista une agentes de lados distintos y ninguna une agentes del mismo lado. Como consecuencia, el residuo de cada arista involucra solo covarianzas entre agentes del mismo lado, y las covarianzas entre lados, que son las de las propias aristas, no intervienen en ninguna ecuación. Este resultado se limita a la red Tradicional y no se traslada al sistema completo de las dos redes, puesto que la red Alternativa agrega la arista entre CORFO y la MiPyME, que une a dos agentes del mismo lado y rompe por lo tanto la bipartición.
 
-La Tabla~\ref{tab:rango-bipartita}, calculada en este trabajo para uno a seis intermediarios, muestra que en la red Tradicional el déficit de rango es 3, 5, 7, 9, 11 y 13, con un crecimiento de $2k+1$. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}, de manera que el rango satura en dos periodos y no vuelve a crecer. La limitación es, por lo tanto, estructural y no muestral.
+La Tabla~\ref{tab:rango-bipartita}, calculada en este trabajo para uno a seis intermediarios, muestra que en la red Tradicional el déficit de rango es 3, 5, 7, 9, 11 y 13, con un crecimiento de $2q+1$. En consecuencia, agregar intermediarios no repara la identificación. Tampoco lo hace aumentar el número de periodos, ya que cada periodo adicional aporta ecuaciones de la misma forma que la Ecuación~\eqref{eq:residuo-cadena}, de manera que el rango satura en dos periodos y no vuelve a crecer. La limitación es, por lo tanto, estructural y no muestral.
 
 \begin{table}[htbp]
 \centering
-\caption[Rango de identificación en las dos redes]{Rango de la información del estimador de la Proposición~1 en la red formada por CORFO, $k$ intermediarios y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa la habilita y esa es su única diferencia. Elaboración propia.}
+\caption[Rango de identificación en las dos redes]{Rango de la información del estimador de la Proposición~1 en la red formada por CORFO, $q$ intermediarios y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa la habilita y esa es su única diferencia. Elaboración propia.}
 \label{tab:rango-bipartita}
 \small
 \begin{tabular}{ccccccc}
 \hline
  & & & \multicolumn{2}{c}{Red Tradicional} & \multicolumn{2}{c}{Red Alternativa} \\
 \cline{4-5}\cline{6-7}
-$k$ & Agentes $n$ & Grados de libertad & Rango & Déficit & Rango & Déficit \\
+$q$ & Agentes $n$ & Grados de libertad & Rango & Déficit & Rango & Déficit \\
 \hline
 1 & 3 & 6  & 3  & 3  & 6  & 0 \\
 2 & 4 & 10 & 5  & 5  & 10 & 0 \\
