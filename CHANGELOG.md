@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-20 · Caballero: el documento deja de orientarse a recomendaciones de política pública. Cap. 5: la subsección «Para la discusión de política» pasa a «Para la lectura de los resultados» (dos precauciones de lectura; se quita la recomendación sobre motivo operativo y de riesgo); se quitan las «lecturas de política» de 5.1.3 y 5.2; el escenario es una «decisión administrativa de CORFO». Caps. 3 y 4 sin la palabra «política». Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-20 · Caballero: el número de intermediarios de la Tabla de rango pasa de $k$ a $q$ (déficit $2q+1$), para no confundirlo con el costo de riesgo κ de la fricción de acceso. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-20 · Caballero: bibliografía revisada. Kane (1977) con páginas 55–69; Makarov sin número repetido; Gorton y Metrick 2010(2); Nakamoto con URL; reglamento CORFO como «s.f.» sin advertencia de biber; notas de trabajo quitadas de las entradas; fechas de consulta en formato «consultado el … de …»; 16 entradas no citadas eliminadas del .bib. Ver `docs/MemoriasTesis/Caballero/referencias.bib` y `docs/MemoriasTesis/Caballero/core/preambulo.tex`.
 - 2026-12-20 · Caballero: cap. 2 sin la frase sobre la ronda 20, que no tenía fuente en el documento.
