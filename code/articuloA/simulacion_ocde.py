@@ -45,7 +45,8 @@ def main(carpeta, salida):
             sim[:, i, j] = Y
             sim += sim.transpose(0, 2, 1)
             S_sdp, _ = resolver_proposicion1(sim)
-            S_hat, _ = maxima_verosimilitud(sim, inicial=S_sdp + 0.05 * np.eye(n) / n,
+            S_hat, _ = maxima_verosimilitud(sim, inicial=S_sdp + 0.05 * np.eye(n) / n
+                                            + 1e-10 * np.eye(n),
                                             max_iter=1500)
             for estimador, S in [("truth", verdad), ("SDP (Prop.1)", S_sdp),
                                  ("exact MLE", S_hat)]:

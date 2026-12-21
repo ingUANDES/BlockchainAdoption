@@ -12,6 +12,7 @@ from estimadores import maxima_verosimilitud, resolver_proposicion1
 from material import cargar_diferencias, cargar_sigmas
 from modelo import (espectro, log_verosimilitud, objetivo_proposicion1,
                     rango_efectivo)
+from poblacional import optimo_poblacional
 
 
 @pytest.fixture(scope="module")
@@ -53,20 +54,31 @@ def test_programa_de_la_proposicion1(datos, sdp):
 
 
 def test_maxima_verosimilitud(datos, mle):
-    assert log_verosimilitud(mle, datos[0]) == pytest.approx(-410070.9, abs=0.2)
+    assert log_verosimilitud(mle, datos[0]) == pytest.approx(-410070.9, abs=0.05)
     assert rango_efectivo(mle) == pytest.approx(13.7, abs=0.05)
 
 
 def test_deteccion_de_fuente(material):
     t = tabla(material).set_index("m")
-    esperado = {  # m: (autores top1, propio top1, autores top10, propio top10)
-        0: (0.911, 0.913, 1.000, 1.000),
-        46: (0.001, 0.264, 0.012, 0.601),
-        71: (0.784, 0.791, 0.940, 0.950),
-        96: (0.802, 0.803, 0.978, 0.980),
+    # m: (autores top1: todas, fuera de la diagonal, diagonales;
+    #     propio top1; autores top10; propio top10)
+    esperado = {
+        0: (0.911, 0.909, 1.000, 0.913, 1.000, 1.000),
+        46: (0.001, 0.000, 0.043, 0.264, 0.012, 0.601),
+        71: (0.784, 0.780, 1.000, 0.791, 0.940, 0.950),
+        96: (0.802, 0.798, 1.000, 0.803, 0.978, 0.980),
     }
-    columnas = ["authors_top1_all", "consistent_top1", "authors_top10",
+    columnas = ["authors_top1_all", "authors_top1_offdiag",
+                "authors_top1_diagsources", "consistent_top1", "authors_top10",
                 "consistent_top10"]
     for m, valores in esperado.items():
         np.testing.assert_allclose(t.loc[m, columnas].to_numpy(float), valores,
                                    atol=5e-4, err_msg=f"m = {m}")
+
+
+def test_optimo_poblacional():
+    """Sección 1 del cuaderno; no usa el material de los autores."""
+    for c, razon in [(10, 243), (100, 2.64e7)]:
+        l0 = np.geomspace(c, 1, 46)
+        l = optimo_poblacional(l0 / l0.sum())
+        assert l[0] / l[-1] == pytest.approx(razon, rel=5e-3)

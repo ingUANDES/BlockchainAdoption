@@ -51,10 +51,12 @@ def log_verosimilitud(sigma, diferencias, con_gradiente=False,
     incluye.
     """
     n = sigma.shape[0]
+    if np.linalg.eigvalsh((sigma + sigma.T) / 2)[0] < -1e-8 * np.trace(sigma):
+        raise ValueError("Σ no es semidefinida positiva")
     T = diferencias.shape[0]
     L = operador(sigma)
     N = T * L.shape[0]
-    signo, logdet = np.linalg.slogdet(L)
+    logdet = np.linalg.slogdet(L)[1]
     r = residuos(sigma, diferencias)
     rss = 0.5 * np.sum(r ** 2)
     ll = T * logdet - 0.5 * N * (np.log(rss / N) + 1.0)

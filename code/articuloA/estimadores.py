@@ -40,13 +40,18 @@ def resolver_proposicion1(diferencias, mascara=None):
 def maxima_verosimilitud(diferencias, inicial=None, max_iter=3000):
     """L-BFGS sobre el factor de Cholesky de Σ, normalizada a traza uno.
 
-    El problema no es convexo: el resultado es un óptimo local, que depende del
-    punto inicial (por defecto I/n). Devuelve (Σ, resultado de scipy).
+    El problema no es convexo: el resultado es un óptimo local. ``inicial`` (por
+    defecto I/n) debe ser definida positiva. El objetivo omite las constantes,
+    como en el cuaderno del 21-12-2026: L-BFGS-B se detiene por reducción
+    relativa, así que sumarlas cambia dónde para. Devuelve (Σ, resultado de
+    scipy).
     """
     n = diferencias[0].shape[0]
     tril = np.tril_indices(n)
     if inicial is None:
         inicial = np.eye(n) / n
+
+    N = len(diferencias) * n * (n - 1) // 2
 
     def sigma_de(x):
         C = np.zeros((n, n))
@@ -56,9 +61,10 @@ def maxima_verosimilitud(diferencias, inicial=None, max_iter=3000):
     def objetivo(x):
         C, sigma = sigma_de(x)
         ll, G = log_verosimilitud(sigma, diferencias, con_gradiente=True)
-        return -ll, -(2.0 * G @ C)[tril]
+        valor = -ll - 0.5 * N + 0.5 * N * np.log(N)
+        return valor, -(2.0 * G @ C)[tril]
 
-    x0 = np.linalg.cholesky(inicial + 1e-10 * np.eye(n))[tril]
+    x0 = np.linalg.cholesky(inicial)[tril]
     res = minimize(objetivo, x0, jac=True, method="L-BFGS-B",
                    options={"maxiter": max_iter})
     sigma = sigma_de(res.x)[1]
