@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: cap. 3, λ_A corregido a 0,0874 (central) y 0,1326 (alto), recalculado con κ = (23,35 + 9,56)/(4 · 25,0) = 0,3291 sin redondear; antes decía 0,0873 y 0,1324. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-20 · Caballero: cap. 5 sin la subsección «Para quien quiera cerrar la brecha de datos» (recomendación de solicitar los registros por operación). Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-20 · Caballero: el documento deja de orientarse a recomendaciones de política pública. Cap. 5: la subsección «Para la discusión de política» pasa a «Para la lectura de los resultados» (dos precauciones de lectura; se quita la recomendación sobre motivo operativo y de riesgo); se quitan las «lecturas de política» de 5.1.3 y 5.2; el escenario es una «decisión administrativa de CORFO». Caps. 3 y 4 sin la palabra «política». Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-20 · Caballero: el número de intermediarios de la Tabla de rango pasa de $k$ a $q$ (déficit $2q+1$), para no confundirlo con el costo de riesgo κ de la fricción de acceso. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
