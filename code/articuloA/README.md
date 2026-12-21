@@ -23,7 +23,7 @@ Los `.txt` de `resultados/` son la salida en pantalla redirigida
 El cuaderno corrió con numpy 2.5.3 y pandas 3.0.5; `entorno.txt` fija las
 versiones con que se generaron las salidas de aquí.
 
-Las salidas de `resultados/` se generaron con el código del commit 1a4ba07.
+Las salidas de `resultados/` se generaron con el código del commit 441a616.
 
 | Script | Qué calcula | Salida en `resultados/` |
 |---|---|---|

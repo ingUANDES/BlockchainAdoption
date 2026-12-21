@@ -8,7 +8,7 @@ repositorio.
 ## [No publicado] — Artículo A
 
 ### Agregado
-- 2026-12-21 · Cálculos del Artículo A como scripts con pruebas en [`code/articuloA/`](code/articuloA/README.md), issue #10 (commit 1a4ba07).
+- 2026-12-21 · Cálculos del Artículo A como scripts con pruebas en [`code/articuloA/`](code/articuloA/README.md), issue #10 (commit 441a616).
 
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
