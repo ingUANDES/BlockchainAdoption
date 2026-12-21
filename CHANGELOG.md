@@ -5,6 +5,11 @@ Registro de hitos de la línea de investigación en redes financieras duales
 inverso; cada entrada referencia el/los commit(s) correspondientes de este
 repositorio.
 
+## [No publicado] — Artículo A: corrección de la Proposición 1 de Jalan et alii (2024)
+
+### Añadido
+- 2026-12-21 · Artículo A: identificación de Σ con aristas prohibidas (issue #14). Conjunto identificado, déficit `b(G) + p2(G)` según el grafo de aristas permitidas, redes bipartitas y cierre con la arista prohibida, con verificación numérica (`cf824c3`). Ver [`paper/articuloA/secciones/identificacion.tex`](paper/articuloA/secciones/identificacion.tex) y [`code/articuloA/identificacion_rangos.py`](code/articuloA/identificacion_rangos.py).
+
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
