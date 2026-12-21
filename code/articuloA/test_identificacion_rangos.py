@@ -1,0 +1,141 @@
+"""Pruebas de identificacion_rangos.py."""
+
+import os
+import sys
+from math import ceil
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import identificacion_rangos as ir  # noqa: E402
+
+
+def grafos_aleatorios(cantidad, semilla=20261221):
+    generador = np.random.default_rng(semilla)
+    for _ in range(cantidad):
+        n = int(generador.integers(2, 8))
+        p = generador.uniform(0.1, 0.9)
+        p_lazo = generador.choice([0.0, 0.3, 1.0])
+        aristas = [(i, j) for i, j in ir.pares_libres(n)
+                   if generador.random() < (p_lazo if i == j else p)]
+        yield n, aristas
+
+
+def test_cadena_k23_y_par_directo():
+    assert ir.rango_exacto(*ir.red_programa(1)) == 3
+    assert ir.rango_exacto(*ir.bipartita_completa(2, 3)) == 8
+    assert ir.rango_exacto(*ir.red_programa_con_par_directo(1)) == 6
+
+
+def test_tabla_red_programa():
+    obtenido = []
+    for q in range(1, 7):
+        sin = ir.red_programa(q)
+        con = ir.red_programa_con_par_directo(q)
+        for familia in (sin, con):
+            assert ir.rango_exacto(*familia) == ir.rango_teorico(*familia)
+        obtenido.append((ir.rango_exacto(*sin), ir.rango_exacto(*con)))
+        assert sum(ir.deficit_teorico(*sin)) == 2 * q + 1
+    assert obtenido == [(3, 6), (5, 10), (8, 15), (12, 21), (17, 28), (23, 36)]
+
+
+def test_red_completa_46():
+    n, aristas = ir.red_completa(46)
+    assert ir.rango_teorico(n, aristas) == 1081
+    assert ir.rango_muestral(n, aristas, 2, semilla=0) == 1081
+    assert ir.rango_muestral(n, aristas, 1, semilla=0) == 1035
+
+
+def test_rango_exacto_en_grafos_aleatorios():
+    for n, aristas in grafos_aleatorios(300):
+        if not aristas:
+            assert ir.rango_teorico(n, aristas) == 0
+        assert ir.rango_exacto(n, aristas) == ir.rango_teorico(n, aristas), (n, aristas)
+
+
+def test_base_nucleo():
+    for n, aristas in grafos_aleatorios(100):
+        base = ir.base_nucleo(n, aristas)
+        assert len(base) == sum(ir.deficit_teorico(n, aristas))
+        if base:
+            assert ir.rango(np.array([S.ravel() for S in base])) == len(base)
+        for S in base:
+            np.testing.assert_array_equal(S, S.T)
+            for D in ir.diferencias_canonicas(n, aristas):
+                assert not np.any(ir.aplica_L(S, D, aristas))
+
+
+@pytest.mark.parametrize("x", range(1, 5))
+@pytest.mark.parametrize("y", range(1, 5))
+def test_bipartita_completa(x, y):
+    n, aristas = ir.bipartita_completa(x, y)
+    assert sum(ir.deficit_teorico(n, aristas)) == x * y + 1
+    assert ir.rango_exacto(n, aristas) == x * (x + 1) // 2 + y * (y + 1) // 2 - 1
+
+
+@pytest.mark.parametrize("x", range(1, 5))
+@pytest.mark.parametrize("y", range(1, 5))
+def test_cierre_con_pares_del_mismo_lado(x, y):
+    n, aristas = ir.bipartita_completa(x, y)
+    candidatos = [(i, k) for i in range(n) for k in range(i + 1, n)
+                  if (i < x) == (k < x)]
+    if not candidatos:
+        pytest.skip("no hay pares del mismo lado")
+    generador = np.random.default_rng([x, y])
+    for _ in range(20):
+        tamano = int(generador.integers(1, len(candidatos) + 1))
+        elegidos = generador.choice(len(candidatos), size=tamano, replace=False)
+        F = [candidatos[c] for c in elegidos]
+        cubiertos = {v for par in F for v in par}
+        X_F = sum(v < x for v in cubiertos)
+        Y_F = len(cubiertos) - X_F
+        esperado = (x - X_F) * (y - Y_F)
+        ampliado = aristas + F
+        assert sum(ir.deficit_teorico(n, ampliado)) == esperado, F
+        assert n * (n + 1) // 2 - ir.rango_exacto(n, ampliado) == esperado, F
+
+
+def test_numero_de_diferencias():
+    for q in range(1, 6):
+        assert ir.diferencias_hasta_rango_maximo(*ir.estrella(q)) == q
+    for q in range(1, 7):
+        assert ir.diferencias_hasta_rango_maximo(*ir.red_programa(q)) == max(2, ceil(q / 2))
+    assert ir.diferencias_hasta_rango_maximo(*ir.red_completa(3)) == 3
+    for n in range(4, 9):
+        assert ir.diferencias_hasta_rango_maximo(*ir.red_completa(n)) == 2
+
+
+def test_molino_y_estrella():
+    for k in range(1, 5):
+        n, aristas = ir.molino(k)
+        assert ir.rango_exacto(n, aristas) == n * (n + 1) // 2
+    for q in range(2, 6):
+        n, aristas = ir.estrella(q)
+        assert n * (n + 1) // 2 - ir.rango_exacto(n, aristas) == q + 1
+
+
+JCS_CODE = os.environ.get("JCS_CODE")
+
+
+@pytest.mark.skipif(
+    not JCS_CODE or not (Path(JCS_CODE) / ir.ARCHIVO_OCDE).exists(),
+    reason="requiere JCS_CODE con el material suplementario")
+def test_red_ocde():
+    diferencias = ir.carga_diferencias_ocde(JCS_CODE)
+    assert len(diferencias) == 49
+    for D in diferencias:
+        assert D.shape == (46, 46)
+        np.testing.assert_allclose(D, D.T)
+        assert not np.any(np.diag(D))
+    r = ir.resumen_ocde(diferencias)
+    assert r["rango"] == 1081
+    assert r["razon_entradas_libres"] == pytest.approx(0.0016516, rel=1e-3)
+    assert r["razon_siguiente"] == pytest.approx(0.0033995, rel=1e-3)
+    assert r["razon_frobenius"] == pytest.approx(0.0021103, rel=1e-3)
+    assert r["peso_diagonal"] == pytest.approx(0.9922, abs=1e-3)
+    assert r["cota_delta"] == pytest.approx(0.004467, rel=1e-3)
+    assert r["indice_menor_delta"] == r["indice_direccion_menor"]
+    assert r["razon_frobenius"] <= r["cota_delta"]
