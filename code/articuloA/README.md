@@ -11,6 +11,8 @@ pip install -r entorno.txt
 pytest . --material <ruta>/code      # o la variable JCS_CODE
 ```
 
+Las salidas de `resultados/` se generaron con el código del commit 1a4ba07.
+
 | Script | Qué calcula | Salida en `resultados/` |
 |---|---|---|
 | `reproducir.py <ruta>` | Σ publicada, programa de la Proposición 1, máxima verosimilitud | `reproducir.txt` |

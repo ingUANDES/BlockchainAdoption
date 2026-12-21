@@ -1,0 +1,5 @@
+Σ publicada: traza 1.0195 | máx 0.2748 | mín 6.545e-05 | #<1e-6 0 | rango efectivo 7.30 | objetivo (i<j) 1.1466e+08 | log-verosimilitud -443295.7
+Clarabel: optimal
+Proposición 1: traza 1.0000 | máx 0.4223 | mín 7.572e-12 | #<1e-6 7 | rango efectivo 4.63 | objetivo (i<j) 5.4523e+07 | log-verosimilitud -464817.5
+L-BFGS-B: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH (411 iteraciones)
+Máxima verosimilitud: traza 1.0000 | máx 0.1841 | mín 1.321e-09 | #<1e-6 1 | rango efectivo 13.70 | objetivo (i<j) 1.1115e+08 | log-verosimilitud -410070.8

@@ -5,6 +5,11 @@ Registro de hitos de la línea de investigación en redes financieras duales
 inverso; cada entrada referencia el/los commit(s) correspondientes de este
 repositorio.
 
+## [No publicado] — Artículo A
+
+### Agregado
+- 2026-12-21 · Cálculos del Artículo A como scripts con pruebas en [`code/articuloA/`](code/articuloA/README.md), issue #10 (commit 1a4ba07).
+
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
