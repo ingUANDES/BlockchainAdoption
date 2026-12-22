@@ -1,8 +1,6 @@
 """Pruebas de identificacion_rangos.py."""
 
-import os
 import sys
-from math import ceil
 from pathlib import Path
 
 import numpy as np
@@ -99,13 +97,53 @@ def test_cierre_con_pares_del_mismo_lado(x, y):
 
 
 def test_numero_de_diferencias():
-    for q in range(1, 6):
-        assert ir.diferencias_hasta_rango_maximo(*ir.estrella(q)) == q
-    for q in range(1, 7):
-        assert ir.diferencias_hasta_rango_maximo(*ir.red_programa(q)) == max(2, ceil(q / 2))
-    assert ir.diferencias_hasta_rango_maximo(*ir.red_completa(3)) == 3
+    casos = (
+        ("estrella", ir.estrella, range(1, 6)),
+        ("programa", ir.red_programa, range(1, 9)),
+        ("completa_sin_lazos", ir.red_completa, range(3, 9)),
+        ("completa_con_lazos",
+         lambda n: ir.red_completa(n, lazos=True), range(2, 7)),
+    )
+    for familia, grafo, valores in casos:
+        for v in valores:
+            assert (ir.diferencias_hasta_rango_maximo(*grafo(v))
+                    == ir.minimo_diferencias_teorico(familia, v)), (familia, v)
+
+
+def test_par_explicito_red_completa_sin_lazos():
+    for n in range(4, 11):
+        _, aristas = ir.red_completa(n)
+        par = ir.par_red_completa_sin_lazos(n)
+        assert len(par) == 2
+        for D in par:
+            assert D.shape == (n, n)
+            np.testing.assert_array_equal(D, np.round(D))
+            np.testing.assert_array_equal(D, D.T)
+            assert not np.any(np.diag(D))
+        M = ir.matriz_informacion(n, aristas, par)
+        assert ir.rango_racional(M) == n * (n + 1) // 2, n
+    # El par del caso n >= 5 no alcanza el rango máximo en n = 4.
+    _, aristas = ir.red_completa(4)
+    D1 = np.ones((4, 4)) - np.eye(4)
+    D2 = np.zeros((4, 4))
+    D2[0, 1] = D2[1, 0] = D2[1, 2] = D2[2, 1] = 1.0
+    assert ir.rango_racional(ir.matriz_informacion(4, aristas, [D1, D2])) == 9
+
+
+def test_una_diferencia():
     for n in range(4, 9):
-        assert ir.diferencias_hasta_rango_maximo(*ir.red_completa(n)) == 2
+        assert ir.rango_muestral(*ir.red_completa(n), 1) == n * (n - 1) // 2
+    for n in range(2, 7):
+        _, aristas = ir.red_completa(n, lazos=True)
+        M = ir.matriz_informacion(n, aristas, [np.eye(n)])
+        assert ir.rango_racional(M) == n * (n + 1) // 2
+        assert ir.rango_muestral(n, aristas, 1) == n * (n + 1) // 2
+
+
+def test_triangulo():
+    n, aristas = ir.red_completa(3)
+    assert ir.rango_muestral(n, aristas, 2) == 5
+    assert ir.rango_muestral(n, aristas, 3) == 6
 
 
 def test_molino_y_estrella():
@@ -117,14 +155,8 @@ def test_molino_y_estrella():
         assert n * (n + 1) // 2 - ir.rango_exacto(n, aristas) == q + 1
 
 
-JCS_CODE = os.environ.get("JCS_CODE")
-
-
-@pytest.mark.skipif(
-    not JCS_CODE or not (Path(JCS_CODE) / ir.ARCHIVO_OCDE).exists(),
-    reason="requiere JCS_CODE con el material suplementario")
-def test_red_ocde():
-    diferencias = ir.carga_diferencias_ocde(JCS_CODE)
+def test_red_ocde(material):
+    diferencias = ir.carga_diferencias_ocde(material)
     assert len(diferencias) == 49
     for D in diferencias:
         assert D.shape == (46, 46)
@@ -139,3 +171,14 @@ def test_red_ocde():
     assert r["cota_delta"] == pytest.approx(0.004467, rel=1e-3)
     assert r["indice_menor_delta"] == r["indice_direccion_menor"]
     assert r["razon_frobenius"] <= r["cota_delta"]
+    assert r["condicion_entradas_libres"] == pytest.approx(605.47, rel=1e-3)
+    assert r["condicion_frobenius"] == pytest.approx(473.88, rel=1e-3)
+    assert r["razon_siguiente_frobenius"] == pytest.approx(0.0033151, rel=1e-3)
+    assert r["peso_diagonal_frobenius"] == pytest.approx(0.98985, abs=1e-3)
+    assert r["peso_una_varianza_frobenius"] == pytest.approx(0.98984, abs=1e-3)
+    assert r["peso_una_varianza"] == pytest.approx(0.99223, abs=1e-3)
+    assert r["rango_por_diferencias"][1] == 1035
+    assert r["rango_por_diferencias"][2] == 1081
+    assert r["rango_por_diferencias"][49] == 1081
+    assert r["razon_frobenius_por_diferencias"] == pytest.approx(
+        {2: 0.0011052, 10: 0.0037520, 49: 0.0021103}, rel=1e-3)

@@ -5,13 +5,16 @@ S -> L_S, con L_S(D) = P_E(S D + D S) y D en Sym_E, y lo compara con el valor
 del teorema n(n+1)/2 - b(G) - p2(G), donde b(G) es el número de componentes
 bipartitas sin lazos y p2(G) el número de pares de agentes distintos sin
 contraparte común. Calcula además el número de diferencias gaussianas con que
-se alcanza ese rango y el condicionamiento de la matriz de información en la
-red de la OCDE.
+se alcanza ese rango; el número mínimo de diferencias de la red completa (con y
+sin lazos), la estrella y K_{2,q}, con rangos exactos sobre los racionales para
+los testigos explícitos; y el condicionamiento de la matriz de información en la
+red de la OCDE, por número de diferencias y por coordenadas.
 
-Sustenta la Tabla «Déficit en familias de grafos» y las Observaciones «Número
-de diferencias en grafos densos» y «Rango completo e identificación débil en
-la red de la OCDE» de paper/articuloA/secciones/identificacion.tex (issue #14
-de ingUANDES/BlockchainAdoption).
+Sustenta las Proposiciones «Número mínimo de diferencias» y «Número mínimo de
+diferencias en K_{2,q}», la Tabla «Déficit en familias de grafos» y la
+Observación «Rango completo y condicionamiento del objetivo en la red de la
+OCDE» de paper/articuloA/secciones/identificacion.tex (issue #14 de
+ingUANDES/BlockchainAdoption).
 
 Ejecución desde la raíz del repositorio:
 
@@ -25,6 +28,7 @@ JCS_CODE.
 
 import argparse
 import os
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -170,6 +174,28 @@ def rango(matriz, tol_rel=1e-9):
     return int(np.sum(s > tol_rel * s[0]))
 
 
+def rango_racional(matriz):
+    """Rango exacto sobre los racionales de una matriz de entradas enteras."""
+    A = np.asarray(matriz)
+    if not (np.all(np.isfinite(A)) and np.all(A == np.round(A))):
+        raise ValueError("rango_racional requiere entradas enteras")
+    filas = [[Fraction(int(x)) for x in fila] for fila in A.tolist()]
+    r = 0
+    for c in range(A.shape[1]):
+        pivote = next((i for i in range(r, len(filas)) if filas[i][c]), None)
+        if pivote is None:
+            continue
+        filas[r], filas[pivote] = filas[pivote], filas[r]
+        no_nulas = [k for k in range(c, A.shape[1]) if filas[r][k]]
+        for i in range(r + 1, len(filas)):
+            if filas[i][c]:
+                factor = filas[i][c] / filas[r][c]
+                for k in no_nulas:
+                    filas[i][k] -= factor * filas[r][k]
+        r += 1
+    return r
+
+
 def _factor_r(n, aristas, diferencias):
     """Factor triangular con los valores singulares de la matriz de información.
 
@@ -239,6 +265,43 @@ def diferencias_hasta_rango_maximo(n, aristas, semilla=0, maximo=None):
     return None
 
 
+# --- Número mínimo de diferencias -------------------------------------------
+
+def _simetrica(n, pares):
+    """Matriz n x n con unos en los pares (numerados desde 1) y sus simétricos."""
+    D = np.zeros((n, n))
+    for i, j in pares:
+        D[i - 1, j - 1] = D[j - 1, i - 1] = 1.0
+    return D
+
+
+def par_red_completa_sin_lazos(n):
+    """Testigos [D1, D2] del rango n(n+1)/2 en la red completa sin lazos."""
+    if n < 4:
+        raise ValueError(f"se requiere n >= 4 y se recibió n={n}")
+    if n == 4:
+        return [_simetrica(n, [(1, 2), (2, 3)]),
+                _simetrica(n, [(1, 4), (2, 4), (2, 3)])]
+    return [np.ones((n, n)) - np.eye(n), _simetrica(n, [(1, 2), (2, 3)])]
+
+
+def minimo_diferencias_teorico(familia, parametro):
+    """Menor número m* de diferencias con que se alcanza el rango máximo.
+
+    familia: "completa_con_lazos" o "completa_sin_lazos" (parametro = n),
+    "estrella" o "programa" (parametro = q).
+    """
+    if familia == "completa_con_lazos" and parametro >= 1:
+        return 1
+    if familia == "completa_sin_lazos" and parametro >= 3:
+        return 3 if parametro == 3 else 2
+    if familia == "estrella" and parametro >= 1:
+        return parametro
+    if familia == "programa" and parametro >= 1:
+        return max(2, (parametro + 1) // 2)
+    raise ValueError(f"caso no cubierto: {familia!r} con parámetro {parametro}")
+
+
 # --- Familias de grafos -----------------------------------------------------
 
 def red_completa(n, lazos=False):
@@ -279,18 +342,32 @@ def carga_diferencias_ocde(carpeta_code):
 
 
 def resumen_ocde(diferencias):
-    """Rango y condicionamiento en la red completa sin lazos."""
+    """Rango y condicionamiento en la red completa sin lazos.
+
+    Las claves *_por_diferencias usan las primeras m diferencias.
+    """
     n = diferencias[0].shape[0]
     _, aristas = red_completa(n)
     ncol = n * (n + 1) // 2
-    R = np.zeros((0, ncol))
-    for D in diferencias:
-        R = np.linalg.qr(
-            np.vstack([R, matriz_informacion(n, aristas, [D])]), mode="r")
-    _, s, Vt = np.linalg.svd(R)
     pares = pares_libres(n)
     escala = np.array([1.0 if p == q else 1 / np.sqrt(2) for p, q in pares])
-    s_frob = np.linalg.svd(R * escala, compute_uv=False)
+    total = len(diferencias)
+    cortes = {m for m in (1, 2, 10) if m <= total} | {total}
+    rango_por_diferencias, razon_frobenius_por_diferencias = {}, {}
+    R = np.zeros((0, ncol))
+    for m, D in enumerate(diferencias, start=1):
+        R = np.linalg.qr(
+            np.vstack([R, matriz_informacion(n, aristas, [D])]), mode="r")
+        if m in cortes:
+            rango_por_diferencias[m] = rango(R)
+            if rango_por_diferencias[m] == ncol:
+                s_m = np.linalg.svd(R * escala, compute_uv=False)
+                razon_frobenius_por_diferencias[m] = float(s_m[-1] / s_m[0])
+    _, s, Vt = np.linalg.svd(R)
+    _, s_frob, Vt_frob = np.linalg.svd(R * escala)
+    # Dirección del menor valor singular en coordenadas de Frobenius (norma 1).
+    cuadrados_diagonales = np.array(
+        [c ** 2 for (p, q), c in zip(pares, Vt_frob[-1]) if p == q])
     S_v = np.zeros((n, n))
     for (p, q), valor in zip(pares, Vt[-1]):
         S_v[p, q] = S_v[q, p] = valor
@@ -307,6 +384,14 @@ def resumen_ocde(diferencias):
         "indice_menor_delta": int(np.argmin(delta)),
         "indice_direccion_menor": int(np.argmax(np.abs(diagonal))),
         "cota_delta": float(np.sqrt(delta.min() / delta.max())),
+        "condicion_entradas_libres": float(s[0] / s[-1]),
+        "condicion_frobenius": float(s_frob[0] / s_frob[-1]),
+        "razon_siguiente_frobenius": float(s_frob[-2] / s_frob[0]),
+        "peso_una_varianza": float((diagonal ** 2).max() / (S_v ** 2).sum()),
+        "peso_diagonal_frobenius": float(cuadrados_diagonales.sum()),
+        "peso_una_varianza_frobenius": float(cuadrados_diagonales.max()),
+        "rango_por_diferencias": rango_por_diferencias,
+        "razon_frobenius_por_diferencias": razon_frobenius_por_diferencias,
     }
 
 
@@ -332,14 +417,34 @@ def _tabla_familias():
               f"{rango_teorico(n, aristas):>9}{rango_exacto(n, aristas):>8}")
 
 
-def _numero_de_diferencias():
-    print("\nDiferencias gaussianas hasta el rango máximo (semilla 0)")
-    for nombre, familia, valores in (
-            ("estrella q", estrella, range(1, 6)),
-            ("K_{2,q}, q", red_programa, range(1, 7)),
-            ("completa sin lazos n", red_completa, range(3, 9))):
+def _minimo_diferencias():
+    print("\nNúmero mínimo de diferencias")
+    print("Rango exacto, red completa sin lazos, par explícito")
+    for n in range(4, 11):
+        _, aristas = red_completa(n)
+        M = matriz_informacion(n, aristas, par_red_completa_sin_lazos(n))
+        print(f"n={n}: {rango_racional(M)} de {n * (n + 1) // 2}")
+    n, aristas = red_completa(4)
+    # Par del caso n >= 5 evaluado en n = 4.
+    par = [np.ones((n, n)) - np.eye(n), _simetrica(n, [(1, 2), (2, 3)])]
+    print(f"n=4 con el par del caso n >= 5: "
+          f"{rango_racional(matriz_informacion(n, aristas, par))} de 10")
+    print("Rango exacto, red completa con lazos, D = identidad")
+    for n in range(2, 7):
+        _, aristas = red_completa(n, lazos=True)
+        M = matriz_informacion(n, aristas, [np.eye(n)])
+        print(f"n={n}: {rango_racional(M)} de {n * (n + 1) // 2}")
+    print("Mínimo con diferencias gaussianas (semilla 0) y mínimo teórico")
+    for nombre, familia, grafo, valores in (
+            ("estrella q", "estrella", estrella, range(1, 6)),
+            ("K_{2,q}, q", "programa", red_programa, range(1, 9)),
+            ("completa sin lazos n", "completa_sin_lazos", red_completa,
+             range(3, 9)),
+            ("completa con lazos n", "completa_con_lazos",
+             lambda n: red_completa(n, lazos=True), range(2, 7))):
         for v in valores:
-            print(f"{nombre}={v}: {diferencias_hasta_rango_maximo(*familia(v))}")
+            print(f"{nombre}={v}: {diferencias_hasta_rango_maximo(*grafo(v))} "
+                  f"(teórico {minimo_diferencias_teorico(familia, v)})")
     n, aristas = red_completa(46)
     for m in (1, 2):
         print(f"completa sin lazos n=46, m={m}: rango muestral "
@@ -353,7 +458,7 @@ def main(argv=None):
         help="carpeta code del material suplementario de Jalan et alii")
     args = parser.parse_args(argv)
     _tabla_familias()
-    _numero_de_diferencias()
+    _minimo_diferencias()
     if not args.material:
         print("\nRed de la OCDE omitida: pasar --material RUTA o definir JCS_CODE.")
         return
