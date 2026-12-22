@@ -1,0 +1,6 @@
+n = 46, todas las aristas permitidas
+razón verdadera 1: razón estimada 1 | mín 2.17e-02 | #<1e-6 0
+razón verdadera 3: razón estimada 9.91 | mín 5.12e-03 | #<1e-6 0
+razón verdadera 10: razón estimada 243 | mín 3.71e-04 | #<1e-6 0
+razón verdadera 100: razón estimada 2.64e+07 | mín 6.60e-09 | #<1e-6 2
+razón verdadera 4228: razón estimada 3.02e+15 | mín 0.00e+00 | #<1e-6 11

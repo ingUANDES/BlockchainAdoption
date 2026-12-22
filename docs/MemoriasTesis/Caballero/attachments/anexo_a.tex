@@ -1,6 +1,9 @@
 % anexo_a.tex
 
-\chapter{Anexos}
+% Un solo anexo: título «Anexos» sin la etiqueta «Anexo A»; las secciones siguen como A.1, A.2...
+\refstepcounter{chapter}
+\chapter*{Anexos}
+\markboth{Anexos}{Anexos}
 \label{anexos}
 
 \section{Notación del modelo}
@@ -13,7 +16,7 @@ y en el Capítulo~\ref{c3}, con el significado que cada uno tiene en el modelo d
 
 \begin{table}[htbp]
 \centering
-\caption[Notación del modelo de redes duales]{Notación empleada en el documento para el modelo de redes duales y su calibración empírica.}
+\caption{Notación del modelo de redes duales}
 \label{tab:notacion}
 \small
 \begin{tabular}{lL{0.78\linewidth}}
@@ -44,18 +47,20 @@ $m$ & Número de observaciones históricas por agente para estimar $\Sigma_i$ \\
 $n$ & Número de agentes de la red. En el caso de aplicación, $n=3$ \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia a partir de \textcite{jalan_incentive-aware_2024} y \textcite{venegas_dual_network_2024}.}
 \end{table}
 
+\clearpage
 \section{Fuentes de datos consultadas}
 \label{anexo:fuentes}
 
 La Tabla~\ref{tab:fuentes} detalla las fuentes revisadas durante el
 levantamiento descrito en la Sección~\ref{c3:datos}, el régimen de acceso de
-cada una y el insumo que aporta a la calibración del modelo.
+cada una y el insumo que aporta a la aplicación del modelo.
 
 \begin{table}[htbp]
 \centering
-\caption[Fuentes de datos consultadas para la calibración empírica]{Fuentes de datos consultadas, régimen de acceso e insumo que aporta cada una a la calibración del caso CORFO--Intermediario--MiPyME. Elaboración propia.}
+\caption{Fuentes de datos consultadas}
 \label{tab:fuentes}
 \small
 \begin{tabular}{L{0.26\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
@@ -69,16 +74,12 @@ DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 & Público &
 Tasa de interés mayorista CORFO$\to$IFNB ($r_w$), 4,23\% anual en crédito \\
 Informe Público 2021 del programa Crédito Corfo Mipyme & Público &
 Tasa que cada intermediario cobra a la empresa beneficiaria, de la que salen las
-dos agregaciones ponderadas por monto que fijan $r_s$, a saber 18,36\% con los
+dos agregaciones ponderadas por monto que fijan $r_s$, que son 18,36\% con los
 seis intermediarios no microfinancieros y 28,34\% con los nueve que publican
 tasa \\
 Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
 Composición del monto colocado por tamaño de empresa en 2019 y 2020, y ajustes
 transitorios por la pandemia \\
-DIPRES, ficha de Monitoreo 2021 del programa & Público &
-Spread de la tasa a cliente final respecto del benchmark de mercado ACHEF/EFA.
-Sustentaba la derivación indirecta de $r_s$ que la Sección~\ref{c3:supuesto-w23}
-descarta, y no alimenta la corrida \\
 ELE-7, microdatos \texttt{ele7-full.csv} & Público &
 Tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por
 tamaño de empresa, empleada como $r_m$, la tasa de mercado con que se compara
@@ -95,8 +96,10 @@ el saldo de capital vigente por operación, información que no es pública y qu
 resolvería directamente el vacío de $W_{23}$ \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
+\clearpage
 \section{Entradas de $\Sigma$ recuperables por el estimador}
 \label{anexo:entradas}
 
@@ -104,7 +107,7 @@ La Tabla~\ref{tab:entradas-sigma} clasifica las entradas de $\Sigma$ según su t
 
 \begin{table}[htbp]
 \centering
-\caption[Entradas de Sigma determinadas por el estimador]{Número de entradas de $\Sigma$ por tipo y estado de identificación. Elaboración propia.}
+\caption{Entradas de $\Sigma$ determinadas por el estimador}
 \label{tab:entradas-sigma}
 \small
 \begin{tabular}{lcccc}
@@ -119,18 +122,21 @@ Covarianzas entre agentes sin contrato   & 1 & 1 & 4 & 4 \\
 Total                                    & 6 & 1 & 15 & 4 \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
+\clearpage
 \section{La distribución de la tasa de mercado en la ELE-7}
 \label{anexo:rm}
 
-Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa.
+Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_ele7_distribucion_tasas.png}
-\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
+\caption{Distribución de la tasa de interés anualizada de 2022 por tamaño de empresa}
 \label{fig:ele7-distribucion}
+\fuente{Elaboración propia a partir de \textcite{ele7_microdatos_2024}.}
 \end{figure}
 
 El panel (a) de la Figura~\ref{fig:ele7-distribucion} muestra que la distribución es asimétrica a la derecha en los cinco tramos, con coeficientes de asimetría que van de $0{,}47$ en Pequeña~1 a $9{,}77$ en Grande. En una distribución con esta forma la media deja de representar al caso típico, porque las observaciones de la cola larga la desplazan hacia arriba sin que exista una cola equivalente que compense hacia abajo. El tramo Grande concentra el problema, ya que registra $41$ observaciones atípicas superiores según el criterio de rango intercuartílico y una tasa máxima de $289{,}6\%$ anual.
@@ -139,13 +145,12 @@ El panel (b) hace explícita la consecuencia para el supuesto que aquí interesa
 
 Por lo tanto, la mediana es el estimador adecuado en este caso. Es insensible a las observaciones extremas que distorsionan la media, preserva el ordenamiento económico entre tramos y no depende de una decisión arbitraria sobre qué observaciones recortar.
 
-Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
-
+\clearpage
 \section{Diagnóstico de la especificación dual}
 \label{anexo:dual}
 
 Este anexo reúne el detalle de la revisión del código publicado y desarrolla
-los tres puntos que la Sección~\ref{c3:venegas-dual} resume, a saber la tensión entre las dos contabilidades del riesgo, la brecha
+los tres puntos que la Sección~\ref{c3:venegas-dual} resume, que son la tensión entre las dos contabilidades del riesgo, la brecha
 que produce repartir un mismo contrato entre dos redes y la incompatibilidad del
 supuesto de precio único con la presencia de una arista prohibida. Todos se
 obtuvieron al implementar la parte del modelo que une ambas redes que la tesis de
@@ -162,19 +167,8 @@ red única reproduce el Ejemplo~5 de \textcite{jalan_incentive-aware_2024}, y su
 solución cerrada coincide con la negociación iterada a precisión de máquina. Se
 verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT que
 declara la tesis, sin detectar ningún error que invalide un resultado publicado.
-Las derivaciones del modelo dual tienen el término lineal y el Hessiano del
-problema del agente bien obtenidos, mientras que la expresión impresa para la
-matriz que resuelve el problema restringido tiene el error de transcripción que
-la Sección~\ref{anexo:dual-transcripcion} describe.
-
-La reproducción dejó ver además un detalle de implementación que la fuente no
-menciona. La configuración de cuatro agentes necesita del orden de ochocientas
-rondas de negociación para converger, mientras que con tres agentes bastan unas
-pocas decenas, ya que la correlación de $0,99$ entre los dos intermediarios deja
-la matriz de covarianzas casi singular, con un valor propio menor de $0,01$. Con
-menos rondas las cifras se aproximan a las publicadas sin coincidir en el cuarto
-decimal, de modo que quien quiera repetir el ejercicio debe fijar un criterio de
-convergencia y no un número de rondas.
+Las derivaciones del modelo dual tienen bien obtenidos el término lineal y el
+término cuadrático del problema del agente.
 
 \subsection{Las dos contabilidades del riesgo}
 \label{anexo:dual-contabilidades}
@@ -187,15 +181,15 @@ objeto se evalúa el término de riesgo de la utilidad.
 
 Si el riesgo se evalúa por separado en cada red, la utilidad del agente incluye
 los dos términos $w_i^{T\top}\Sigma_i w_i^{T}$ y $w_i^{A\top}\Sigma_i w_i^{A}$.
-En ese caso el problema del agente es estrictamente cóncavo en $w_i^{T}$, su
-Hessiano es $H_i = 4\gamma_i\Sigma_i + 2\lambda_A I$ y existe un óptimo interior,
+En ese caso el problema del agente es estrictamente cóncavo en $w_i^{T}$, la
+matriz $H_i$ de la forma cuadrática del Capítulo~\ref{c2} es $H_i = 2\gamma_i\Sigma_i + \lambda_A I$ y existe un óptimo interior,
 que con transparencia y fricción nulas entrega $w_i^{T} = \tfrac{1}{2}w_i^{*}$,
 es decir el reparto por mitades que la fuente publica.
 
 Si en cambio el riesgo se evalúa sobre el tamaño total de los contratos, el término
 cuadrático es $w_i^{*\top}\Sigma_i w_i^{*}$, que no depende del reparto porque
-$w_i^{*}$ está fijo por supuesto. El Hessiano colapsa entonces a
-$H_i = 2\lambda_A I$, sin intervención de $\Sigma_i$, y con $\lambda_A = 0$, que
+$w_i^{*}$ está fijo por supuesto. La matriz $H_i$ se reduce entonces a
+$H_i = \lambda_A I$, sin intervención de $\Sigma_i$, y con $\lambda_A = 0$, que
 es el valor declarado para los escenarios de validación, el problema pasa a ser
 lineal en $w_i^{T}$. Un problema lineal sin cotas no tiene óptimo interior, de
 modo que el agente resulta indiferente entre todos los repartos y la cifra de
@@ -203,8 +197,7 @@ adopción deja de estar determinada por el modelo.
 
 La dificultad es que la primera contabilidad no reproduce el bienestar publicado
 y la segunda sí. Bajo riesgo separado el bienestar total del escenario simétrico
-asciende a $2,1507$ y cae a $1,7869$ al activarse la restricción, mientras que
-bajo riesgo combinado vale $1,4339$ en ambos casos, que es la cifra que la fuente
+asciende a $2,1507$ y cae a $1,7869$ al activarse la restricción, mientras que bajo riesgo combinado alcanza $1,4339$ en ambos casos, que es la cifra que la fuente
 reporta. Por lo tanto el reparto por mitades proviene de una contabilidad y la
 igualdad del bienestar con la referencia de red única proviene de la otra, sin
 que ninguna de las dos produzca ambos resultados.
@@ -251,17 +244,12 @@ matriz de acceso $\Psi_i$ es distinta para cada agente y el resultado deja de se
 simétrico. La Tabla~\ref{tab:dual-simetria} recoge la asimetría máxima de la
 matriz de contratos de la red Tradicional en ambos casos, medida contra la
 tolerancia de convergencia del propio motor, que es de $7{,}72\times10^{-4}$ y se
-obtiene sobre el portafolio total.
+obtiene sobre el portafolio total. El punto estable del modelo exige que ambas partes acuerden la misma cantidad, de modo que una asimetría muy superior a la tolerancia numérica indica que la asignación no es factible.
 
 \begin{table}[htbp]
     \centering
     \small
-    \caption[Simetría de la red Tradicional bajo precio único]{Asimetría máxima
-    de la matriz de contratos de la red Tradicional, según se permita o no que el
-    precio difiera entre redes. El punto estable del modelo exige que ambas partes
-    acuerden la misma cantidad, de modo que una asimetría muy superior a la
-    tolerancia numérica indica que la asignación no es factible. Elaboración
-    propia.}
+    \caption{Simetría de la red Tradicional bajo precio único}
     \label{tab:dual-simetria}
     \begin{tabular}{lcc}
         \toprule
@@ -271,6 +259,7 @@ obtiene sobre el portafolio total.
         Con restricción en la red Tradicional & $2{,}27\times10^{-1}$ & $2{,}45\times10^{-4}$ \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
 La asimetría bajo precio único es dos órdenes de magnitud mayor que la tolerancia,
@@ -278,15 +267,3 @@ y se traduce en que una misma arista recibe dos cantidades distintas según desd
 qué extremo se la observe. Permitir que el precio difiera entre redes la devuelve
 al nivel del ruido numérico, lo que identifica al diferencial de precio entre
 redes como el único instrumento que restaura la factibilidad.
-
-\subsection{Un error de transcripción sin consecuencia numérica}
-\label{anexo:dual-transcripcion}
-
-Corresponde dejar constancia de un punto menor, detectado al verificar las
-derivaciones. La expresión que la tesis imprime para la matriz que resuelve el
-problema restringido no satisface la condición de estacionariedad proyectada y,
-al evaluarla en el caso sin restricciones, contradice la simplificación que el
-propio enunciado declara dos líneas después. La forma que sí resuelve el problema
-es análoga a la del artículo base. El punto no afecta ninguna cifra, puesto que
-la implementación publicada emplea la forma correcta, de modo que se trata de un
-error de redacción y no de cálculo.
