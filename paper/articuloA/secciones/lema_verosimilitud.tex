@@ -11,12 +11,15 @@ y Sarkar (2024, p.~8). Primero, la verosimilitud de la secuencia de redes
 $W(1),\dots,W(T)$ bajo el Supuesto~1 contiene el término $(T-1)\log\det L_\Sigma$,
 que es el jacobiano del cambio de variable entre las creencias $M$ y la red $W$
 (Lema~\ref{lem:verosimilitud}). Segundo, el programa semidefinido de la
-Proposición~1 omite ese término y, con probabilidad uno, ninguna de sus soluciones
-maximiza la verosimilitud (Teorema~\ref{thm:no-emv}). Tercero, la lectura del
+Proposición~1 omite ese término y, si todos los pares están permitidos, con
+probabilidad uno ninguna de sus soluciones maximiza la verosimilitud
+(Teorema~\ref{thm:no-emv}). Tercero, la lectura del
 programa como estimación conjunta de $(M,\Sigma)$ entrega el mismo estimador, y este
 no converge a la covarianza verdadera $\Sigma_0$ salvo cuando
 $\Sigma_0 = I_n/n$, si todos los pares están permitidos
-(Teorema~\ref{thm:lectura-conjunta}). En toda la sección, ``Proposición~1'' y
+(Teorema~\ref{thm:lectura-conjunta}). Con aristas prohibidas la sección prueba la
+omisión del jacobiano y un criterio para los otros dos hechos, pero no esos hechos
+(Sección~\ref{sec:lema-aristas}). En toda la sección, ``Proposición~1'' y
 ``Proposición~5'' designan los resultados de esos autores; los resultados propios
 se numeran como lemas y teoremas.
 
@@ -592,8 +595,8 @@ singulares.
 
 En resumen, como máxima verosimilitud de $\Sigma$ la Proposición~1 omite el
 jacobiano (Teorema~\ref{thm:no-emv}), y como estimación conjunta de
-$(M,\Sigma)$ define un estimador distinto del de máxima verosimilitud que no es
-consistente (Teorema~\ref{thm:lectura-conjunta}). La caracterización de
+$(M,\Sigma)$ define el mismo estimador, que con todos los pares permitidos no es
+consistente salvo en $\Sigma_0=I_n/n$ (Teorema~\ref{thm:lectura-conjunta}). La caracterización de
 $\Sigma^*$ para $n$ general corresponde al issue~\#12 y la consistencia del
 estimador de máxima verosimilitud al issue~\#13.
 
@@ -632,7 +635,23 @@ cadena de tres agentes con el par $\{1,3\}$ prohibido de la memoria de Caballero
 y MiPyME (3), con la arista entre 1 y 3 prohibida''), sin lazos, como la arma la
 función \texttt{topologia\_programa} de
 \texttt{code/caballero/caballero\_identificabilidad.py}. En ambos el jacobiano varía
-en $\Theta$, de modo que omitirlo cambia la función que se maximiza. Qué parte de
+en $\Theta$, de modo que omitirlo cambia la función que se maximiza.
+
+\paragraph{Alcance con aristas prohibidas.}
+Para un conjunto $E$ cualquiera la sección establece tres hechos. La verosimilitud
+contiene el jacobiano (Lema~\ref{lem:verosimilitud}). Una solución definida
+positiva del programa es punto estacionario de la verosimilitud si y solo si
+$\nabla\varphi_E(\widetilde\Sigma)=d_E\,I_n$ (Teorema~\ref{thm:no-emv}(b)). El
+programa no converge a $\Sigma_0$ cuando $\nabla\varphi_E(\Sigma_0)\ne d_E\,I_n$
+(Teorema~\ref{thm:lectura-conjunta}(c)). La sección no establece, cuando hay
+aristas prohibidas, qué covarianzas cumplen $\nabla\varphi_E(\Sigma)=d_E\,I_n$, ni
+que las soluciones del programa difieran con probabilidad uno del estimador de
+máxima verosimilitud, ni la existencia de este, ni la unicidad del límite del
+programa. Las demostraciones de esos puntos en el Teorema~\ref{thm:no-emv}(c)--(d)
+y en el Teorema~\ref{thm:lectura-conjunta}(d) usan los valores propios
+$\lambda_i+\lambda_j$ de $L_\Sigma$, que el
+Lema~\ref{lem:operador-restringido}(c) da solo con todos los pares permitidos. En
+particular, quedan sin demostrar para el diseño sin lazos de la OCDE. Qué parte de
 $\Sigma$ identifican los datos en cada diseño corresponde al issue~\#14.
 
 \subsection{Verificación simbólica y fuentes}
