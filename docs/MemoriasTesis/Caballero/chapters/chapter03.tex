@@ -738,6 +738,17 @@ La fracción $d$ corresponde a la proporción de microempresas sin adopción dig
 
 El valor de $\kappa$ se obtiene del saldo observado del programa. Con la identidad, el tamaño de cada contrato es la ganancia conjunta de sus dos partes dividida por $4\kappa$, de modo que el contrato entre el intermediario y la MiPyME mide $W_{23} = (r_s+g)/(4\kappa)$. Se usa el saldo de crédito a microempresas al cierre de 2021, de 25,0 miles de millones de pesos \parencite[p.~23]{corfo_informe_publico_2021}, y no el total de 117,6 de la Figura~\ref{fig:panel-comparado}, que suma además leasing, factoring y los demás tamaños de empresa, porque las dos tasas del modelo son de crédito y la MiPyME del modelo es una microempresa. Con ese saldo y el punto central de la rejilla, con $r_s = 23{,}35\%$ y $g = 9{,}56\%$, resulta $\kappa = 0{,}329\%$ anual por cada mil millones de pesos. Con ese valor $\lambda_A$ va de 0,0421 a 0,1326, con 0,0874 como valor central, y la fricción equivale a un costo de entre 2,1 y 6,6 puntos porcentuales anuales por cada peso del contrato directo entre CORFO y la MiPyME, con 4,4 en el valor central. La recuperación no depende de $\kappa$, porque es igual a $1 - \lambda_A/\kappa$, y con $\lambda_A = d\,\kappa$ eso da $1-d$. Las ejecuciones del Capítulo~\ref{c4} usan la identidad y $\gamma = 1$, es decir $\kappa = 1$ en las unidades del modelo, de modo que los valores de $\lambda_A$ que reportan sus tablas son directamente los de $d$.
 
+\paragraph{El cálculo paso a paso.} Para el valor central, el paso de la ELE-5 a $\lambda_A$ es el siguiente.
+\begin{enumerate}
+    \item La ELE-5 entrega la fracción de microempresas sin adopción digital, entre 12,8\% y 40,3\%, con 26,55\% en el punto medio. Esa fracción es $d = 0{,}2655$, un número sin unidades.
+    \item El saldo de crédito a microempresas al cierre de 2021 fija el tamaño del contrato entre el intermediario y la MiPyME, $W_{23} = 25{,}0$ miles de millones de pesos.
+    \item Con la identidad, $W_{23} = (r_s+g)/(4\kappa)$, de modo que $\kappa = (23{,}35 + 9{,}56)/(4 \times 25{,}0) = 0{,}3291$, en puntos porcentuales anuales por cada mil millones de pesos de contrato.
+    \item La fricción es $\lambda_A = d\,\kappa = 0{,}2655 \times 0{,}3291 = 0{,}0874$, en las mismas unidades que $\kappa$.
+    \item Evaluado en un contrato del tamaño de $W_{23}$, el costo marginal de la fricción es $2\lambda_A W_{23} = 2 \times 0{,}0874 \times 25{,}0 = 4{,}4$ puntos porcentuales anuales por cada peso del contrato.
+    \item La recuperación es $1 - \lambda_A/\kappa = 1 - d = 73{,}5\%$, de modo que $\kappa$ se cancela y el resultado no depende de su valor ni de sus unidades.
+\end{enumerate}
+Los extremos se obtienen igual con $d = 0{,}128$ y $d = 0{,}403$.
+
 La cifra de 40,3\% se calcula sobre las microempresas que usan internet y no sobre todas, ya que la tabla del boletín recoge las actividades de las empresas conectadas \parencite[p.~9]{ele5_tic_2019}, y así se reproduce en los microdatos de la encuesta \parencite{ele5_microdatos_2019}. Sobre todas las microempresas, la fracción que no hace trámites financieros por internet es de 48,0\%. Este trabajo usa la cifra que el boletín publica, de modo que el extremo superior del rango podría ser mayor.
 
 \subsection{Supuestos adicionales y sus límites}
