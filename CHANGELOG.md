@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: cap. 4, segunda revisión: se quitan la columna de umbrales de la tabla por tramo, el rango efectivo de la matriz de la OCDE, la ganancia de volumen y el detalle numérico del barrido dual de Venegas; las condiciones de cada tabla pasan al párrafo que la presenta. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-21 · Caballero: cap. 4, revisión de tono: títulos 4.3.1 y 4.3.2 sin forma de pregunta, se quita la frase sobre un cambio de r_s «de un orden de magnitud» que ya no tenía respaldo, párrafo del costo del mandato dividido, «shock» pasa a «perturbación», porcentajes del texto en un solo formato. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-21 · Caballero: cap. 3, segunda revisión de tono: nueve oraciones largas divididas, «prestar directo» pasa a «prestar directamente», «remueve» a «elimina» y otras expresiones coloquiales corregidas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-21 · Caballero: el anexo se titula solo «Anexos», sin la etiqueta «Anexo A», porque hay uno solo; se repone «\$9.400 millones» en el cap. 3. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
