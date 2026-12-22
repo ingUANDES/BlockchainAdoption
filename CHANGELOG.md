@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: observaciones del centro de escritura. Resumen reestructurado (tema, meta y objetivo, marco teórico, metodología, resultados, conclusión principal); cap. 1 reordenado (antecedentes con relevancia y pertinencia, alcances con metodología, pregunta general y tres específicas, objetivos, estructura); párrafo introductorio en la Sección 3.6; 40 frases más en tono formal y «corrida» reemplazada por «ejecución»; los anexos se titulan «Anexo». Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-21 · Caballero: formato del centro de escritura. Títulos breves en tablas y figuras con la explicación movida al texto; fuente centrada y aparte con el macro `\fuente`; la Figura 4.3 pasa a Gráfico 4.1 con su propio índice; anexos en página nueva y solo «Anexos» en el índice general. Ver `docs/MemoriasTesis/Caballero/core/preambulo.tex` y `code/caballero/caballero_figuras_tikz.py`.
 - 2026-12-21 · Caballero: cap. 3, λ_A corregido a 0,0874 (central) y 0,1326 (alto), recalculado con κ = (23,35 + 9,56)/(4 · 25,0) = 0,3291 sin redondear; antes decía 0,0873 y 0,1324. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-20 · Caballero: cap. 5 sin la subsección «Para quien quiera cerrar la brecha de datos» (recomendación de solicitar los registros por operación). Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.

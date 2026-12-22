@@ -71,7 +71,7 @@ DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 & Público &
 Tasa de interés mayorista CORFO$\to$IFNB ($r_w$), 4,23\% anual en crédito \\
 Informe Público 2021 del programa Crédito Corfo Mipyme & Público &
 Tasa que cada intermediario cobra a la empresa beneficiaria, de la que salen las
-dos agregaciones ponderadas por monto que fijan $r_s$, a saber 18,36\% con los
+dos agregaciones ponderadas por monto que fijan $r_s$, que son 18,36\% con los
 seis intermediarios no microfinancieros y 28,34\% con los nueve que publican
 tasa \\
 Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
@@ -80,7 +80,7 @@ transitorios por la pandemia \\
 DIPRES, ficha de Monitoreo 2021 del programa & Público &
 Spread de la tasa a cliente final respecto del benchmark de mercado ACHEF/EFA.
 Sustentaba la derivación indirecta de $r_s$ que la Sección~\ref{c3:supuesto-w23}
-descarta, y no alimenta la corrida \\
+descarta, y no alimenta la ejecución \\
 ELE-7, microdatos \texttt{ele7-full.csv} & Público &
 Tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por
 tamaño de empresa, empleada como $r_m$, la tasa de mercado con que se compara
@@ -153,7 +153,7 @@ Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La ta
 \label{anexo:dual}
 
 Este anexo reúne el detalle de la revisión del código publicado y desarrolla
-los tres puntos que la Sección~\ref{c3:venegas-dual} resume, a saber la tensión entre las dos contabilidades del riesgo, la brecha
+los tres puntos que la Sección~\ref{c3:venegas-dual} resume, que son la tensión entre las dos contabilidades del riesgo, la brecha
 que produce repartir un mismo contrato entre dos redes y la incompatibilidad del
 supuesto de precio único con la presencia de una arista prohibida. Todos se
 obtuvieron al implementar la parte del modelo que une ambas redes que la tesis de
@@ -175,7 +175,7 @@ problema del agente bien obtenidos, mientras que la expresión impresa para la
 matriz que resuelve el problema restringido tiene el error de transcripción que
 la Sección~\ref{anexo:dual-transcripcion} describe.
 
-La reproducción dejó ver además un detalle de implementación que la fuente no
+La reproducción reveló además un detalle de implementación que la fuente no
 menciona. La configuración de cuatro agentes necesita del orden de ochocientas
 rondas de negociación para converger, mientras que con tres agentes bastan unas
 pocas decenas, ya que la correlación de $0,99$ entre los dos intermediarios deja
@@ -211,8 +211,7 @@ adopción deja de estar determinada por el modelo.
 
 La dificultad es que la primera contabilidad no reproduce el bienestar publicado
 y la segunda sí. Bajo riesgo separado el bienestar total del escenario simétrico
-asciende a $2,1507$ y cae a $1,7869$ al activarse la restricción, mientras que
-bajo riesgo combinado vale $1,4339$ en ambos casos, que es la cifra que la fuente
+asciende a $2,1507$ y cae a $1,7869$ al activarse la restricción, mientras que bajo riesgo combinado alcanza $1,4339$ en ambos casos, que es la cifra que la fuente
 reporta. Por lo tanto el reparto por mitades proviene de una contabilidad y la
 igualdad del bienestar con la referencia de red única proviene de la otra, sin
 que ninguna de las dos produzca ambos resultados.
