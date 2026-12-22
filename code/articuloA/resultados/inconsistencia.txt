@@ -1,0 +1,234 @@
+python 3.13.18 | numpy 2.5.5 | scipy 1.18.1 | cvxpy 1.10.0 | mpmath 1.3.0 | Clarabel {'tol_gap_abs': 1e-12, 'tol_gap_rel': 1e-12, 'tol_feas': 1e-12, 'tol_ktratio': 1e-10, 'max_iter': 500}
+
+===== Tabla poblacional n = 46 [tabla_poblacional] =====
+n=46 c=1 | todos los pares | soporte 46 | nulos 0 | máx 2.1739e-02 | mín>0 2.1739e-02 | razón 1 | r_ef(Σ0) 46.000 | r_ef(Σ*) 46.000 | holgura — | mpmath sí (mín z 2.174e-02, holgura —)
+    poblacional.py (solver): razón 1 | mín 2.17e-02 | #<1e-6 0 || exacto: razón max/min>0 1, ceros exactos 0, #<1e-6 0 | máx|x_solver−x_exacto| 6.25e-17
+n=46 c=1 | sin lazos, Σ0 diag | soporte 46 | nulos 0 | máx 2.1739e-02 | mín>0 2.1739e-02 | razón 1 | r_ef(Σ0) 46.000 | r_ef(Σ*) 46.000 | holgura — | mpmath sí (mín z 2.174e-02, holgura —)
+n=46 c=3 | todos los pares | soporte 46 | nulos 0 | máx 5.0720e-02 | mín>0 5.1191e-03 | razón 9.908 | r_ef(Σ0) 41.708 | r_ef(Σ*) 33.669 | holgura — | mpmath sí (mín z 5.119e-03, holgura —)
+    poblacional.py (solver): razón 9.91 | mín 5.12e-03 | #<1e-6 0 || exacto: razón max/min>0 9.91, ceros exactos 0, #<1e-6 0 | máx|x_solver−x_exacto| 3.90e-13
+n=46 c=3 | sin lazos, Σ0 diag | soporte 46 | nulos 0 | máx 5.0573e-02 | mín>0 4.9872e-03 | razón 10.14 | r_ef(Σ0) 41.708 | r_ef(Σ*) 33.691 | holgura — | mpmath sí (mín z 4.987e-03, holgura —)
+n=46 c=10 | todos los pares | soporte 46 | nulos 0 | máx 9.0039e-02 | mín>0 3.7094e-04 | razón 242.7 | r_ef(Σ0) 32.311 | r_ef(Σ*) 20.557 | holgura — | mpmath sí (mín z 3.709e-04, holgura —)
+    poblacional.py (solver): razón 243 | mín 3.71e-04 | #<1e-6 0 || exacto: razón max/min>0 243, ceros exactos 0, #<1e-6 0 | máx|x_solver−x_exacto| 3.62e-13
+n=46 c=10 | sin lazos, Σ0 diag | soporte 46 | nulos 0 | máx 8.9683e-02 | mín>0 2.0018e-04 | razón 448 | r_ef(Σ0) 32.311 | r_ef(Σ*) 20.621 | holgura — | mpmath sí (mín z 2.002e-04, holgura —)
+n=46 c=100 | todos los pares | soporte 44 | nulos 2 | máx 1.7458e-01 | mín>0 1.5675e-06 | razón 1.114e+05 | r_ef(Σ0) 19.210 | r_ef(Σ*) 10.432 | holgura 1.048e+01 | mpmath sí (mín z 1.567e-06, holgura 1.048e+01)
+    poblacional.py (solver): razón 2.64e+07 | mín 6.60e-09 | #<1e-6 2 || exacto: razón max/min>0 1.11e+05, ceros exactos 2, #<1e-6 2 | máx|x_solver−x_exacto| 4.01e-08
+n=46 c=100 | sin lazos, Σ0 diag | soporte 42 | nulos 4 | máx 1.7424e-01 | mín>0 1.0935e-05 | razón 1.593e+04 | r_ef(Σ0) 19.210 | r_ef(Σ*) 10.455 | holgura 7.215e-01 | mpmath sí (mín z 1.093e-05, holgura 7.215e-01)
+n=46 c=4228 | todos los pares | soporte 44 | nulos 2 | máx 3.0195e-01 | mín>0 5.1206e-09 | razón 5.897e+07 | r_ef(Σ0) 10.806 | r_ef(Σ*) 5.618 | holgura 3.573e+00 | mpmath sí (mín z 5.121e-09, holgura 3.573e+00)
+    poblacional.py (solver): razón 3.02e+15 | mín 0.00e+00 | #<1e-6 11 || exacto: razón max/min>0 5.9e+07, ceros exactos 2, #<1e-6 11 | máx|x_solver−x_exacto| 1.06e-09
+n=46 c=4228 | sin lazos, Σ0 diag | soporte 43 | nulos 3 | máx 3.0174e-01 | mín>0 4.5059e-09 | razón 6.697e+07 | r_ef(Σ0) 10.806 | r_ef(Σ*) 5.623 | holgura 5.707e+00 | mpmath sí (mín z 4.506e-09, holgura 5.707e+00)
+(tiempo de la sección: 2 s)
+
+===== Teorema óptimo poblacional (a),(b): fórmula de q0 y programa [comprobar_formula_q0] =====
+n=3: 10 Σ0, 200 Σ | error relativo máx. de q0 vs fórmula 5.0e-15 | programa vs KKT: máx‖ΔΣ*‖_F 8.4e-15, máx|Δ valor propio| 3.9e-15, máx‖[Σ*,Σ0]‖ 2.5e-15
+n=4: 10 Σ0, 200 Σ | error relativo máx. de q0 vs fórmula 3.5e-14 | programa vs KKT: máx‖ΔΣ*‖_F 1.7e-14, máx|Δ valor propio| 1.1e-14, máx‖[Σ*,Σ0]‖ 2.1e-15
+n=5: 10 Σ0, 200 Σ | error relativo máx. de q0 vs fórmula 1.9e-14 | programa vs KKT: máx‖ΔΣ*‖_F 2.6e-14, máx|Δ valor propio| 9.2e-15, máx‖[Σ*,Σ0]‖ 3.0e-15
+(programas resueltos: 30; peor residuo KKT relativo 3.8e-17)
+(tiempo de la sección: 0 s)
+
+===== Teorema amplificación, mayorización y rango [comprobar_espectro] =====
+-- todos los pares
+n=2: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 0 | mín k 2, mín k/n 1.000 | mín (y_a−y_b)/y_a 6.3e-03
+n=3: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 0 | mín k 3, mín k/n 1.000 | mín (y_a−y_b)/y_a 2.6e-05
+n=4: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 0 | mín k 4, mín k/n 1.000 | mín (y_a−y_b)/y_a 2.9e-05
+n=5: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 79 | mín k 4, mín k/n 0.800 | mín (y_a−y_b)/y_a 3.5e-05
+n=6: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 126 | mín k 5, mín k/n 0.833 | mín (y_a−y_b)/y_a 1.3e-05
+n=7: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 204 | mín k 6, mín k/n 0.857 | mín (y_a−y_b)/y_a 7.2e-06
+n=8: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 288 | mín k 6, mín k/n 0.750 | mín (y_a−y_b)/y_a 7.8e-06
+n=9: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 326 | mín k 7, mín k/n 0.778 | mín (y_a−y_b)/y_a 5.0e-06
+n=10: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 371 | mín k 8, mín k/n 0.800 | mín (y_a−y_b)/y_a 1.9e-06
+n=11: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 421 | mín k 8, mín k/n 0.727 | mín (y_a−y_b)/y_a 3.2e-06
+n=12: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 454 | mín k 9, mín k/n 0.750 | mín (y_a−y_b)/y_a 3.8e-06
+-- sin lazos, Σ0 diagonal (cota 2k ≥ n+1)
+n=3: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 965 | mín k 2, mín k/n 0.667 | mín (y_a−y_b)/y_a 1.9e-04
+n=4: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 936 | mín k 3, mín k/n 0.750 | mín (y_a−y_b)/y_a 2.7e-05
+n=5: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 970 | mín k 4, mín k/n 0.800 | mín (y_a−y_b)/y_a 3.7e-06
+n=6: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 949 | mín k 4, mín k/n 0.667 | mín (y_a−y_b)/y_a 5.2e-06
+n=7: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 937 | mín k 5, mín k/n 0.714 | mín (y_a−y_b)/y_a 1.3e-06
+n=8: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 937 | mín k 6, mín k/n 0.750 | mín (y_a−y_b)/y_a 2.4e-06
+n=9: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 951 | mín k 6, mín k/n 0.667 | mín (y_a−y_b)/y_a 2.1e-06
+n=10: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 965 | mín k 7, mín k/n 0.700 | mín (y_a−y_b)/y_a 1.4e-06
+n=11: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 961 | mín k 8, mín k/n 0.727 | mín (y_a−y_b)/y_a 1.0e-06
+n=12: 1200 espectros | violaciones: decreciente 0, razón 0, sumas parciales 0, normas 0, extremos 0, rango 0, KKT 0 | singulares 966 | mín k 8, mín k/n 0.667 | mín (y_a−y_b)/y_a 5.8e-06
+Tolerancias: decreciente 1e-10; razón (y_a−y_b)/y_a > −1e-9 para λ_a > λ_b(1+1e-6); sumas y normas 1e-12; KKT relativo 1e-8.
+(tiempo de la sección: 5 s)
+
+===== Óptimo singular con n = 4 (control n = 5) [buscar_singular_n4] =====
+n=4: 40000 espectros + 300 Nelder–Mead (log λ en [−12,0]) | mín (min z/max z) 9.278e-16 | mín (min w/max|w|), w=z/λ², 0.000025 | en λ = [3.3333e-01 3.3333e-01 3.3333e-01 2.0481e-06] | soporte 4 | no se halló singular
+n=5: 40000 espectros + 300 Nelder–Mead (log λ en [−12,0]) | mín (min z/max z) -4.323e-04 | mín (min w/max|w|), w=z/λ², -0.499963 | en λ = [2.5000e-01 2.5000e-01 2.5000e-01 2.5000e-01 1.5361e-06] | soporte 4 | HAY óptimo singular
+Nota: min z/max z tiende a 0⁺ con solo separar el espectro (z ≈ cte·λ²); el indicador informativo es el de w = z/λ².
+(tiempo de la sección: 15 s)
+
+===== Límite definido positivo con n = 4: identidad de la demostración [comprobar_identidad_n4] =====
+identidad en la malla t = 0..4, u = 0..5 (aritmética entera): 30/30 coinciden
+20000 espectros con n = 4: soporte mínimo 4 | mín de (x*_i/x*_j)/R(t), R(t) = (1+3t)/(t²(3+t)), t = λ_j/λ_i < 1: 1.000008 (la demostración usa que es ≥ 1)
+(tiempo de la sección: 2 s)
+
+===== Corolario dos regímenes (a) y corolario sin lazos: dos niveles [comprobar_dos_niveles] =====
+todos los pares, n=2: máx|fórmula − KKT| en 12 valores de r 2.2e-16 | sin umbral (no hay singularidad)
+todos los pares, n=3: máx|fórmula − KKT| en 12 valores de r 6.7e-16 | sin umbral (no hay singularidad)
+todos los pares, n=5: máx|fórmula − KKT| en 12 valores de r 1.1e-16 | umbral r* = 0.095445 | soporte en r*(1−1e-6): 4, en r*(1+1e-6): 5
+todos los pares, n=10: máx|fórmula − KKT| en 12 valores de r 7.8e-16 | umbral r* = 0.264911 | soporte en r*(1−1e-6): 9, en r*(1+1e-6): 10
+todos los pares, n=46: máx|fórmula − KKT| en 12 valores de r 7.8e-16 | umbral r* = 0.383128 | soporte en r*(1−1e-6): 45, en r*(1+1e-6): 46
+sin lazos, n=3: máx|fórmula − KKT| en 12 valores de r 5.6e-16 | umbral r* = 0.414214 | soporte en r*(1−1e-6): 2, en r*(1+1e-6): 3
+sin lazos, n=5: máx|fórmula − KKT| en 12 valores de r 6.7e-16 | umbral r* = 0.414214 | soporte en r*(1−1e-6): 4, en r*(1+1e-6): 5
+sin lazos, n=10: máx|fórmula − KKT| en 12 valores de r 4.4e-16 | umbral r* = 0.414214 | soporte en r*(1−1e-6): 9, en r*(1+1e-6): 10
+sin lazos, n=46: máx|fórmula − KKT| en 12 valores de r 1.7e-15 | umbral r* = 0.414214 | soporte en r*(1−1e-6): 45, en r*(1+1e-6): 46
+(tiempo de la sección: 0 s)
+
+===== Corolario dos regímenes (b): espectro separado [comprobar_espectro_separado] =====
+n=4 ε=0.1: soporte 4 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.080e-01
+n=4 ε=0.01: soporte 4 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.309e-02
+n=4 ε=0.001: soporte 4 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.331e-03
+n=6 ε=0.1: soporte 6 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.406e-01
+n=6 ε=0.01: soporte 6 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.578e-02
+n=6 ε=0.001: soporte 6 | máx_k |(x_k/λ_k²)/(x_1/λ_1²) − 1| = 1.598e-03
+(tiempo de la sección: 0 s)
+
+===== Lema gradiente y concavidad del jacobiano [comprobar_jacobiano] =====
+completa con lazos n=3 (d_E=6, N(E)={0}: True): grad 3.2e-10 | <∇φ_E(Σ),Σ>−d_E 4.4e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 6.7e-08, negativa True | signos 0.0e+00 | diagonal 1.1e-15
+completa sin lazos n=3 (d_E=3, N(E)={0}: True): grad 3.6e-10 | <∇φ_E(Σ),Σ>−d_E 8.9e-16 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 7.9e-07, negativa True | signos 0.0e+00 | diagonal 1.0e-15
+completa con lazos n=4 (d_E=10, N(E)={0}: True): grad 9.9e-10 | <∇φ_E(Σ),Σ>−d_E 8.9e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 3.2e-07, negativa True | signos 0.0e+00 | diagonal 1.3e-15
+completa sin lazos n=4 (d_E=6, N(E)={0}: True): grad 4.5e-09 | <∇φ_E(Σ),Σ>−d_E 3.6e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 1.0e-05, negativa True | signos 0.0e+00 | diagonal 2.2e-15
+completa con lazos n=5 (d_E=15, N(E)={0}: True): grad 8.2e-09 | <∇φ_E(Σ),Σ>−d_E 2.1e-14 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 1.5e-06, negativa True | signos 0.0e+00 | diagonal 3.9e-15
+completa sin lazos n=5 (d_E=10, N(E)={0}: True): grad 1.6e-08 | <∇φ_E(Σ),Σ>−d_E 7.1e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 1.7e-04, negativa True | signos 0.0e+00 | diagonal 3.0e-15
+triángulo con lazo en 1 (d_E=4, N(E)={0}: True): grad 1.8e-10 | <∇φ_E(Σ),Σ>−d_E 1.8e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 8.8e-08, negativa True | signos 0.0e+00 | diagonal 8.9e-16
+estrella con lazo q=1 (d_E=2, N(E)={0}: True): grad 3.6e-11 | <∇φ_E(Σ),Σ>−d_E 8.9e-16 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 1.8e-07, negativa True | signos 0.0e+00 | diagonal 2.2e-16
+estrella con lazo q=2 (d_E=3, N(E)={0}: True): grad 3.8e-09 | <∇φ_E(Σ),Σ>−d_E 1.8e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 1.4e-05, negativa True | signos 0.0e+00 | diagonal 5.6e-16
+estrella con lazo q=4 (d_E=5, N(E)={0}: True): grad 5.5e-10 | <∇φ_E(Σ),Σ>−d_E 3.6e-15 | ∇φ_E(I/n) 0.0e+00 | 2ª deriv. (rel.) 2.5e-07, negativa True | signos 0.0e+00 | diagonal 1.6e-15
+(tiempo de la sección: 0 s)
+
+===== Teorema único punto de consistencia [comprobar_punto_consistencia] =====
+completa con lazos n=3: s° = [0.333333 0.333333 0.333333] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 2.5e-17 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 9.867e-02 | ‖Σ*(I/n)−I/n‖ 0.000e+00
+completa sin lazos n=3: s° = [0.333333 0.333333 0.333333] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 1.9e-16 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 1.014e-01 | ‖Σ*(I/n)−I/n‖ 7.850e-17
+completa con lazos n=4: s° = [0.25 0.25 0.25 0.25] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 5.6e-17 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 6.933e-02 | ‖Σ*(I/n)−I/n‖ 2.776e-17
+completa sin lazos n=4: s° = [0.25 0.25 0.25 0.25] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 1.2e-16 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 8.492e-02 | ‖Σ*(I/n)−I/n‖ 3.925e-17
+completa con lazos n=5: s° = [0.2 0.2 0.2 0.2 0.2] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 7.3e-17 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 1.016e-01 | ‖Σ*(I/n)−I/n‖ 6.206e-17
+completa sin lazos n=5: s° = [0.2 0.2 0.2 0.2 0.2] | error vs forma cerrada 0.0e+00 | ‖∇φ_E(Σ°)−d_E I‖ 0.0e+00 | ‖Σ*(Σ°)−Σ°‖ (programa) 8.8e-17 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 1.012e-01 | ‖Σ*(I/n)−I/n‖ 5.551e-17
+triángulo con lazo en 1: s° = [0.640388 0.179806 0.179806] | error vs forma cerrada 1.1e-16 | ‖∇φ_E(Σ°)−d_E I‖ 8.9e-16 | ‖Σ*(Σ°)−Σ°‖ (programa) 2.6e-16 | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 4.593e-02 | ‖Σ*(I/n)−I/n‖ 2.969e-01
+estrella con lazo q=1: s° = [1.000000e+00 5.551115e-17] | error vs forma cerrada 1.1e-16 | Σ° no existe (s° en el borde) | det L(e0) 2.000000, máx det L en 20000 Σ aleatorias 1.999998 (cota 2) | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 7.386e-02 | ‖Σ*(I/n)−I/n‖ 7.071e-01
+estrella con lazo q=2: s° = [1.000000e+00 1.332493e-17 1.332493e-17] | error vs forma cerrada 1.3e-17 | Σ° no existe (s° en el borde) | det L(e0) 2.000000, máx det L en 20000 Σ aleatorias 1.996871 (cota 2) | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 6.531e-02 | ‖Σ*(I/n)−I/n‖ 4.082e-01
+estrella con lazo q=4: s° = [1.000000e+00 2.684355e-18 2.684355e-18 2.684355e-18 2.684355e-18] | error vs forma cerrada 2.7e-18 | Σ° no existe (s° en el borde) | det L(e0) 2.000000, máx det L en 20000 Σ aleatorias 1.847439 (cota 2) | mín‖Σ*(Σ0)−Σ0‖ en 100 Σ0 aleatorias 1.446e-01 | ‖Σ*(I/n)−I/n‖ 2.236e-01
+(programas resueltos: 584; peor residuo KKT relativo 6.5e-17)
+(tiempo de la sección: 7 s)
+
+===== Teorema el programa reduce el jacobiano [comprobar_jacobiano_menor] =====
+  aviso completa con lazos n=3: cond(Q_0) = 4.7e+12 > 1e10; Σ* recalculada a 50 dígitos
+completa con lazos n=3: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.685485 | (b) 20 muestras, 161 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.287
+completa sin lazos n=3: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.981192 | (b) 20 muestras, 122 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.012
+  aviso completa con lazos n=4: cond(Q_0) = 6.7e+11 > 1e10; Σ* recalculada a 50 dígitos
+  aviso completa con lazos n=4: cond(Q_0) = 1.5e+11 > 1e10; Σ* recalculada a 50 dígitos
+  aviso completa con lazos n=4: cond(Q_0) = 6.0e+13 > 1e10; Σ* recalculada a 50 dígitos
+completa con lazos n=4: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.383085 | (b) 20 muestras, 141 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 2.007
+completa sin lazos n=4: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.734558 | (b) 20 muestras, 124 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.074
+  aviso completa con lazos n=5: cond(Q_0) = 6.0e+12 > 1e10; Σ* recalculada a 50 dígitos
+completa con lazos n=5: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.141053 | (b) 20 muestras, 160 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 5.091
+completa sin lazos n=5: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.434116 | (b) 20 muestras, 122 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.194
+triángulo con lazo en 1: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.773418 | (b) 20 muestras, 241 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.055
+estrella con lazo q=1: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.895271 | (b) 20 muestras, 357 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.014
+estrella con lazo q=2: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.734064 | (b) 20 muestras, 460 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.649
+estrella con lazo q=4: (a) máx det L(Σ*)/det L(Σ0) en 200 Σ0 = 0.047139 | (b) 20 muestras, 435 puntos con Λ ≥ Λ(Σ̃): violaciones 0 (tol. 1e-8), mín cociente det 1.802
+(programas resueltos: 1261; peor residuo KKT relativo 6.7e-17)
+(tiempo de la sección: 19 s)
+
+===== Corolario sin lazos con Σ0 diagonal [comprobar_sin_lazos_diagonal] =====
+n=3: 10 s, 200 Σ | error relativo máx. de q0 vs fórmula 5.7e-16 | máx‖Σ*(programa) − diag(x* KKT)‖_F 4.0e-16
+n=4: 10 s, 200 Σ | error relativo máx. de q0 vs fórmula 5.9e-16 | máx‖Σ*(programa) − diag(x* KKT)‖_F 2.6e-16
+n=5: 10 s, 200 Σ | error relativo máx. de q0 vs fórmula 5.9e-16 | máx‖Σ*(programa) − diag(x* KKT)‖_F 2.3e-16
+Σ0 = diag(5,5,2)/12: x* KKT = [0.5 0.5 0. ] (soporte 2, holgura 2.939e-02) | programa diag = [5.0000000e-01 5.0000000e-01 1.0617531e-52], fuera de diagonal máx 7.1e-27
+(programas resueltos: 31; peor residuo KKT relativo 8.2e-17)
+(tiempo de la sección: 0 s)
+
+===== Sin lazos con Σ0 no diagonal [comprobar_sin_lazos_no_diagonal] =====
+n=4: 40 Σ0 no diagonales | Σ* singular (λmin<1e-8) en 29 (por familia de 10: Wishart 9, razón 3 0, razón 10 10, razón 100 10) | Σ* mayoriza a Σ0 en 40/40 (tol. 1e-8; menor suma parcial de diferencias 2.44e-05) | máx‖Σ*Σ0−Σ0Σ*‖_F 4.263e-02 | programas resueltos 29, peor residuo KKT 3.5e-17
+n=5: 40 Σ0 no diagonales | Σ* singular (λmin<1e-8) en 30 (por familia de 10: Wishart 10, razón 3 0, razón 10 10, razón 100 10) | Σ* mayoriza a Σ0 en 40/40 (tol. 1e-8; menor suma parcial de diferencias 2.89e-08) | máx‖Σ*Σ0−Σ0Σ*‖_F 1.702e-02 | programas resueltos 30, peor residuo KKT 3.1e-17
+n=6: 40 Σ0 no diagonales | Σ* singular (λmin<1e-8) en 30 (por familia de 10: Wishart 10, razón 3 0, razón 10 10, razón 100 10) | Σ* mayoriza a Σ0 en 40/40 (tol. 1e-8; menor suma parcial de diferencias 9.11e-05) | máx‖Σ*Σ0−Σ0Σ*‖_F 1.804e-02 | programas resueltos 30, peor residuo KKT 3.0e-17
+n=8: 40 Σ0 no diagonales | Σ* singular (λmin<1e-8) en 30 (por familia de 10: Wishart 10, razón 3 0, razón 10 10, razón 100 10) | Σ* mayoriza a Σ0 en 40/40 (tol. 1e-8; menor suma parcial de diferencias 3.82e-05) | máx‖Σ*Σ0−Σ0Σ*‖_F 8.440e-03 | programas resueltos 30, peor residuo KKT 2.2e-17
+n=46, espectro geométrico de razón 10, vectores propios aleatorios: Σ♯ tiene λmin 4.24e-05 | residuo KKT 1.5e-17 | cond(Q0) 1.95e+01 | Σ* valores propios máx 8.9403e-02, mín 4.2424e-05, nulos (<1e-8) 0 | mayoriza True (menor suma parcial 5.47e-03) | ‖Σ*Σ0−Σ0Σ*‖_F 4.227e-06 | 43 s
+(programas resueltos: 30; peor residuo KKT relativo 2.2e-17)
+(tiempo de la sección: 45 s)
+
+===== Sin lazos con Σ0 no diagonal: contraejemplo a la mayorización [contraejemplo_mayorizacion] =====
+Σ0 = (1/301)·[[100,60,60,0],[60,100,60,0],[60,60,100,0],[0,0,0,1]] (red completa sin lazos, n = 4)
+Σ♯ exacta: diagonal 201731600/608139611, 201731600/608139611, 201731600/608139611, 2944811/608139611 | covarianzas 12, 13, 23: 189999600/608139611, 189999600/608139611, 189999600/608139611 | covarianzas con el agente 4: 0, 0, 0 | traza 1
+Σ♯ definida positiva (menores principales exactos): True, luego Σ* = Σ♯
+valores propios de Σ0: 0.73090 0.13289 0.13289 0.00332 | de Σ*: 0.95657 0.01929 0.01929 0.00484
+sumas parciales de Σ* menos las de Σ0 (m = 1, 2, 3): +0.22568 +0.11208 -0.00152 | la tercera es negativa: no hay mayorización
+menor valor propio: Σ0 1/301 = 0.00332 | Σ* 2944811/608139611 = 0.00484 (aumenta) | razón de varianzas agente 1 / agente 4: Σ0 100.0, Σ* 68.50
+det L(Σ0) = 3.1330e-03 | det L(Σ*) = 8.8884e-05 (el jacobiano sí baja) | residuo KKT relativo de Σ* en doble precisión 2.3e-17
+(tiempo de la sección: 0 s)
+
+===== Teorema asintótico (d): duplicación [comprobar_duplicacion] =====
+completa con lazos n=4: ‖(Σ*−I/n)/ε − 2H‖_F para ε=1e-2, 1e-3, 1e-4: 9.872e-03, 9.868e-04, 9.871e-05
+completa con lazos n=5: ‖(Σ*−I/n)/ε − 2H‖_F para ε=1e-2, 1e-3, 1e-4: 1.499e-02, 1.486e-03, 1.485e-04
+completa sin lazos n=4: ‖(Σ*−I/n)/ε − 2H‖_F para ε=1e-2, 1e-3, 1e-4: 2.445e-03, 2.335e-04, 2.327e-05
+completa sin lazos n=5: ‖(Σ*−I/n)/ε − 2H‖_F para ε=1e-2, 1e-3, 1e-4: 3.730e-03, 3.589e-04, 3.581e-05
+(tiempo de la sección: 0 s)
+
+===== Teorema asintótico (a),(b),(c) [comprobar_asintotica] =====
+-- sin lazos n=3, Σ0 = I/3 + 0,05H: ϱ0 = 2.116, λmin(Σ*) = 2.680e-01, C_0 = 238.8, cota C_0/ϱ0² = 53.35
+m=5: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.4526 | m·media‖Σ̃−Σ*‖² = 1.668
+m=20: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.5241 | m·media‖Σ̃−Σ*‖² = 3.384
+m=100: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.5002 | m·media‖Σ̃−Σ*‖² = 4.072
+m=1000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.5261 | m·media‖Σ̃−Σ*‖² = 4.213
+m=5000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.5214 | m·media‖Σ̃−Σ*‖² = 3.843
+E ξ1 − Q0σ*: 4.4e-16 | ley límite: m=2000, 2000 réplicas (0 requirieron el programa) | traza empírica 4.423, teórica 4.4284 | ‖emp−teo‖_F/‖teo‖_F = 0.041
+  valores propios covarianza empírica: 1.03 0.983 0.8351 0.7979 0.7774 -8.761e-17
+  valores propios covarianza teórica : 0.9959 0.9896 0.866 0.8012 0.7756 -1.513e-16
+-- sin lazos n=3, Σ0 = diag(5,5,2)/12: ϱ0 = 1.692, λmin(Σ*) = 1.388e-17, C_0 = 285.3, cota C_0/ϱ0² = 99.64
+m=5: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3157 | m·media‖Σ̃−Σ*‖² = 1.777
+m=20: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3815 | m·media‖Σ̃−Σ*‖² = 2.821
+m=100: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.4020 | m·media‖Σ̃−Σ*‖² = 3.422
+m=1000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3292 | m·media‖Σ̃−Σ*‖² = 2.483
+m=5000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3708 | m·media‖Σ̃−Σ*‖² = 3.579
+Σ* singular: no se compara la ley límite (el teorema no la caracteriza).
+-- con lazos n=3, Σ0 aleatoria: ϱ0 = 8.027, λmin(Σ*) = 1.503e-01, C_0 = 2621, cota C_0/ϱ0² = 40.67
+m=5: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3391 | m·media‖Σ̃−Σ*‖² = 0.5914
+m=20: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3366 | m·media‖Σ̃−Σ*‖² = 0.8487
+m=100: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.3120 | m·media‖Σ̃−Σ*‖² = 0.7935
+m=1000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.2628 | m·media‖Σ̃−Σ*‖² = 0.6127
+m=5000: 20 réplicas | máx ‖Σ̃−Σ*‖/(‖Q̂−Q0‖op/ϱ0) = 0.4117 | m·media‖Σ̃−Σ*‖² = 0.8122
+E ξ1 − Q0σ*: 2.0e-15 | ley límite: m=2000, 2000 réplicas (0 requirieron el programa) | traza empírica 0.70241, teórica 0.70964 | ‖emp−teo‖_F/‖teo‖_F = 0.070
+  valores propios covarianza empírica: 0.2173 0.1881 0.1533 0.08098 0.06273 -1.338e-17
+  valores propios covarianza teórica : 0.216 0.1926 0.1516 0.08177 0.06766 2.153e-18
+(programas resueltos: 105; peor residuo KKT relativo 1.0e-16)
+(tiempo de la sección: 2 s)
+
+===== Teorema programa y máxima verosimilitud [comprobar_diferencia_emv] =====
+completa sin lazos n=3, m=2 (m<d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 1.743e-01 | mín Δlog Λ finita 6.928e-03 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 20 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=3, m=3 (m≥d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 1.776e-01 | mín Δlog Λ finita 7.622e-03 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 19 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=3, m=5 (m≥d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 1.792e-01 | mín Δlog Λ finita 8.816e-03 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 17 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=3, m=6 (m≥d_E), 20 muestras: Σ̃ singulares 18 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 2.819e-01, Σ̃ singular 2.159e-01 | mín Δlog Λ finita 1.643e-02 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 11 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=3, m=50 (m≥d_E), 20 muestras: Σ̃ singulares 19 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 5.552e-01, Σ̃ singular 3.207e-01 | mín Δlog Λ finita 5.583e-02 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 7 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=4, m=2 (m<d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 9.015e-01 | mín Δlog Λ finita 2.445e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 16 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=4, m=5 (m<d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 6.212e-01 | mín Δlog Λ finita 2.460e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 14 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=4, m=6 (m≥d_E), 20 muestras: Σ̃ singulares 19 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.691e+00, Σ̃ singular 8.788e-01 | mín Δlog Λ finita 2.978e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 7 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=4, m=12 (m≥d_E), 20 muestras: Σ̃ singulares 19 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.817e+00, Σ̃ singular 7.191e-01 | mín Δlog Λ finita 1.876e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 8 | S_T(Σ̃)≈0 en 0
+completa sin lazos n=4, m=50 (m≥d_E), 20 muestras: Σ̃ singulares 19 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 2.400e+00, Σ̃ singular 5.690e-01 | mín Δlog Λ finita 7.587e-02 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 6 | S_T(Σ̃)≈0 en 0
+completa con lazos n=3, m=2 (m<d_E), 20 muestras: Σ̃ singulares 2 | det L(Σ̃)=0 en 2 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.194e+00, Σ̃ singular — | mín Δlog Λ finita 7.091e-01 (+inf en 2) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+completa con lazos n=3, m=5 (m<d_E), 20 muestras: Σ̃ singulares 2 | det L(Σ̃)=0 en 2 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.629e+00, Σ̃ singular — | mín Δlog Λ finita 1.373e+00 (+inf en 2) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+completa con lazos n=3, m=6 (m≥d_E), 20 muestras: Σ̃ singulares 1 | det L(Σ̃)=0 en 1 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.343e+00, Σ̃ singular — | mín Δlog Λ finita 6.839e-01 (+inf en 1) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+completa con lazos n=3, m=12 (m≥d_E), 20 muestras: Σ̃ singulares 0 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.351e+00, Σ̃ singular — | mín Δlog Λ finita 8.979e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+completa con lazos n=3, m=50 (m≥d_E), 20 muestras: Σ̃ singulares 0 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.199e+00, Σ̃ singular — | mín Δlog Λ finita 5.996e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+triángulo con lazo en 1, m=2 (m<d_E), 20 muestras: Σ̃ singulares 19 | det L(Σ̃)=0 en 2 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.457e+00, Σ̃ singular 1.825e+00 | mín Δlog Λ finita 3.952e-01 (+inf en 2) | Δ≤1e-9 en 0 | Σ̂ singulares 11 | S_T(Σ̃)≈0 en 0
+triángulo con lazo en 1, m=4 (m≥d_E), 20 muestras: Σ̃ singulares 18 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.979e+00, Σ̃ singular 1.320e+00 | mín Δlog Λ finita 2.985e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 7 | S_T(Σ̃)≈0 en 0
+triángulo con lazo en 1, m=5 (m≥d_E), 20 muestras: Σ̃ singulares 20 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 —, Σ̃ singular 1.200e+00 | mín Δlog Λ finita 2.775e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 9 | S_T(Σ̃)≈0 en 0
+triángulo con lazo en 1, m=8 (m≥d_E), 20 muestras: Σ̃ singulares 16 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.407e+00, Σ̃ singular 9.140e-01 | mín Δlog Λ finita 1.069e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 6 | S_T(Σ̃)≈0 en 0
+triángulo con lazo en 1, m=50 (m≥d_E), 20 muestras: Σ̃ singulares 13 | det L(Σ̃)=0 en 0 | mín‖(∇φ_E(Σ̃)−d_E I)Σ̃‖: Σ̃≻0 1.528e+00, Σ̃ singular 8.678e-01 | mín Δlog Λ finita 1.405e-01 (+inf en 0) | Δ≤1e-9 en 0 | Σ̂ singulares 0 | S_T(Σ̃)≈0 en 0
+-- demostración de (a): Ω = D R + R D en Σ°, con D = B_e y k fuera de e
+completa sin lazos n=3: 3 pares (e,k) | máx|Ω_kk| 0.0e+00 | máx|tr Ω − 4tr(B_e Σ° B_e)| 2.2e-16 | mín tr Ω 1.3333
+completa sin lazos n=4: 12 pares (e,k) | máx|Ω_kk| 0.0e+00 | máx|tr Ω − 4tr(B_e Σ° B_e)| 1.1e-16 | mín tr Ω 1.0000
+completa con lazos n=3: 9 pares (e,k) | máx|Ω_kk| 0.0e+00 | máx|tr Ω − 4tr(B_e Σ° B_e)| 2.2e-16 | mín tr Ω 1.3333
+triángulo con lazo en 1: 5 pares (e,k) | máx|Ω_kk| 0.0e+00 | máx|tr Ω − 4tr(B_e Σ° B_e)| 6.7e-16 | mín tr Ω 0.7192
+(programas resueltos: 285; peor residuo KKT relativo 5.9e-17)
+(tiempo de la sección: 11 s)
+
+===== Observación: corrango y det L_Σ = 0 [comprobar_corrango] =====
+n=46, núcleo c=9 (c(c+1)/2=45), Σ #1: λmin(L_Σ) = 3.607e-07 | valores propios |η|<1e-12: 0 | L_Σ 1035×1035
+n=46, núcleo c=9 (c(c+1)/2=45), Σ #2: λmin(L_Σ) = 2.808e-07 | valores propios |η|<1e-12: 0 | L_Σ 1035×1035
+n=46, núcleo c=9 (c(c+1)/2=45), Σ #3: λmin(L_Σ) = 1.707e-08 | valores propios |η|<1e-12: 0 | L_Σ 1035×1035
+n=46, núcleo c=10 (c(c+1)/2=55), Σ #1: λmin(L_Σ) = -1.973e-16 | valores propios |η|<1e-12: 9 | L_Σ 1035×1035
+n=46, núcleo c=10 (c(c+1)/2=55), Σ #2: λmin(L_Σ) = 3.246e-17 | valores propios |η|<1e-12: 9 | L_Σ 1035×1035
+n=46, núcleo c=10 (c(c+1)/2=55), Σ #3: λmin(L_Σ) = -1.250e-16 | valores propios |η|<1e-12: 9 | L_Σ 1035×1035
+(tiempo de la sección: 1 s)
+
+Tiempo total: 109 s
