@@ -5,9 +5,9 @@
 % teorema, lema, proposicion, corolario y observacion.
 %
 % Etiquetas externas que cita, definidas en secciones/lema_verosimilitud.tex
-% (issue #11): lem:operador-restringido, lem:forma-reducida y
-% lem:ley-incrementos. La notación E, Sym_E, P_E, L_Sigma, D_t y d_E es común
-% a ambos archivos.
+% (issue #11): lem:operador-restringido, lem:forma-reducida,
+% lem:ley-incrementos, thm:lectura-conjunta y sec:lema-aristas. La notación E,
+% Sym_E, P_E, L_Sigma, D_t y d_E es común a ambos archivos.
 %
 % Cifras: toda cifra numérica de esta sección sale de
 % code/articuloA/identificacion_rangos.py; el commit se indica junto a cada una.
@@ -15,7 +15,7 @@
 \section{Identificación de $\Sigma$ con aristas prohibidas}
 \label{sec:identificacion}
 
-Esta sección caracteriza cuándo la ley de las diferencias de la red determina la matriz $\Sigma$ si algunos pares de agentes no pueden contratar. El Teorema~\ref{thm:conjunto-identificado} establece que, bajo el Supuesto~1 de Jalan et alii\footnote{Jalan, A., Chakrabarti, D. y Sarkar, P. (2024). Incentive-aware models of financial networks. \emph{Operations Research}, Articles in Advance, pp.~1--16. \texttt{https://doi.org/10.1287/opre.2022.0678}. El artículo y su anexo en línea (\texttt{opre.2022.0678.sm1.pdf}) son material de los autores y no están en el repositorio, de modo que las páginas citadas no son verificables desde el repositorio.} (2024, p.~8), esa ley determina el operador de Lyapunov restringido a las aristas permitidas, salvo escala, y ninguna otra función de $\Sigma$. El Teorema~\ref{thm:nucleo-grafo} describe el núcleo de la aplicación que lleva $\Sigma$ a ese operador en términos del grafo de aristas permitidas. La condición resultante es que todo par de agentes distintos tenga una contraparte común. Las redes bipartitas no la cumplen, y la red completa sin lazos de la aplicación a la OCDE sí.
+Esta sección caracteriza cuándo la ley de las diferencias de la red determina la matriz $\Sigma$ si algunos pares de agentes no pueden contratar. El Teorema~\ref{thm:conjunto-identificado} establece que, bajo el Supuesto~1 de Jalan et alii\footnote{Jalan, A., Chakrabarti, D. y Sarkar, P. (2024). Incentive-aware models of financial networks. \emph{Operations Research}, Articles in Advance, pp.~1--16. \texttt{https://doi.org/10.1287/opre.2022.0678}. El artículo y su anexo en línea (\texttt{opre.2022.0678.sm1.pdf}) son material de los autores y no están en el repositorio, de modo que las páginas citadas no son verificables desde el repositorio.} (2024, p.~8), esa ley determina el operador de Lyapunov restringido a las aristas permitidas, salvo escala, y ninguna otra función de $\Sigma$. El Teorema~\ref{thm:nucleo-grafo} describe el núcleo de la aplicación que lleva $\Sigma$ a ese operador en términos del grafo de aristas permitidas. La condición resultante es que todo par de agentes distintos tenga una contraparte común. Las redes bipartitas no la cumplen, y la red completa sin lazos de la aplicación a la OCDE sí. Esos resultados son poblacionales. La Sección~\ref{sec:identificacion-muestral} los separa del rango del objetivo del programa de la Proposición~1, que es una propiedad de las diferencias realizadas, y determina el número mínimo de diferencias con que ese rango alcanza el valor poblacional: una en la red completa con lazos, dos en la red completa sin lazos con al menos cuatro agentes y tantas como aristas en una estrella.
 
 \subsection{Planteamiento y notación}
 \label{sec:identificacion-planteamiento}
@@ -153,14 +153,42 @@ Si $b(G)=0$, las afirmaciones valen también para $\Sigma$ con $\operatorname{tr
 Por el Teorema~\ref{thm:conjunto-identificado}, el conjunto de valores de $\Theta$ observacionalmente equivalentes es la intersección del espacio afín $\Theta+\mathcal N(E)$ con el cono de matrices definidas positivas, que es abierto en ese espacio afín y contiene a $\Theta$. Un funcional lineal es constante en ese conjunto si y solo si se anula en $\mathcal N(E)$. Las afirmaciones (a), (b) y (c) resultan de aplicar ese criterio, con la descripción de $\mathcal N(E)$ del Teorema~\ref{thm:nucleo-grafo}, a las matrices $\Phi$ que extraen $\Theta_{ik}$, $\Theta_{ii}+\Theta_{jj}$ y $\Theta_{ii}$. Si $b(G)=0$, los elementos de $\mathcal N(E)$ tienen diagonal nula, de modo que la traza de $\Theta$ está identificada y con $\operatorname{tr}\Sigma=1$ lo está $\sigma=1/\operatorname{tr}\Theta$.
 \end{proof}
 
-\subsection{Rango muestral y programa de la Proposición~1}
+\subsection{Rango del objetivo del programa de la Proposición~1}
 \label{sec:identificacion-muestral}
 
-El programa de la Proposición~1 de Jalan et alii (2024, p.~8), con la modificación para aristas prohibidas de la Observación~1 de su anexo en línea (A.9, p.~18), minimiza $S_T(\Sigma)=\sum_{t=1}^{T-1}\lVert L_\Sigma D_t\rVert_F^2$ sobre $\Sigma\succeq0$ con $\operatorname{tr}\Sigma=1$. Para matrices $D_1,\dots,D_m\in\operatorname{Sym}_E$ se define la aplicación lineal
+Las Secciones~\ref{sec:identificacion-conjunto} y~\ref{sec:identificacion-grafo} tratan la identificación poblacional: comparan las leyes de las diferencias bajo dos valores del parámetro, y sus conclusiones dependen solo del grafo $G$ y valen para todo $T\geq2$. Esta subsección trata un objeto distinto, el objetivo del programa de la Proposición~1 de Jalan et alii (2024, p.~8). Con la modificación para aristas prohibidas de la Observación~1 de su anexo en línea (A.9, p.~18), el programa minimiza $S_T(\Sigma)=\sum_{t=1}^{T-1}\lVert L_\Sigma D_t\rVert_F^2$ sobre $\Sigma\succeq0$ con $\operatorname{tr}\Sigma=1$. Para matrices $D_1,\dots,D_m\in\operatorname{Sym}_E$ se define la aplicación lineal
 \[
 \mathcal A_m:\operatorname{Sym}_n\to(\operatorname{Sym}_E)^m,\qquad \mathcal A_m(S)=(L_SD_1,\dots,L_SD_m),
 \]
-de modo que $S_T(\Sigma)=\lVert\mathcal A_{T-1}(\Sigma)\rVert^2$ cuando las $D_t$ son las diferencias observadas.
+de modo que $S_T(\Sigma)=\lVert\mathcal A_{T-1}(\Sigma)\rVert^2$ cuando las $D_t$ son las diferencias observadas. $S_T$ es entonces una forma cuadrática en $\Sigma$ cuyos coeficientes dependen de la muestra.
+
+Una matriz $S\in\operatorname{Sym}_n$ es una \emph{dirección plana} de una forma cuadrática $q$ en $\operatorname{Sym}_n$ si $q(\Sigma+S)=q(\Sigma)$ para todo $\Sigma\in\operatorname{Sym}_n$. Las direcciones planas de $S_T$ son los elementos de $\ker\mathcal A_{T-1}$: si $\mathcal A_{T-1}(S)=0$, entonces $S_T(\Sigma+S)=\lVert\mathcal A_{T-1}(\Sigma)\rVert^2$, y si $S$ es plana, $\Sigma=0$ da $\lVert\mathcal A_{T-1}(S)\rVert^2=0$. Se distinguen tres propiedades.
+\begin{enumerate}
+\item[(I)] \emph{Identificación poblacional.} Dos valores del parámetro inducen la misma ley de las diferencias si y solo si $\Sigma'/\sigma'-\Sigma/\sigma\in\mathcal N(E)$ (Teorema~\ref{thm:conjunto-identificado}). Es una propiedad de la familia de leyes, y no depende de la muestra ni de un estimador.
+\item[(II)] \emph{Rango del objetivo límite.} Las direcciones planas del límite $q_0$ de $S_T/(T-1)$ son los elementos de $\mathcal N(E)$ (Proposición~\ref{prop:objetivo-limite}). Es una propiedad de una función determinista de $\Sigma$, que depende del valor verdadero $(\Sigma_0,\sigma_0)$.
+\item[(III)] \emph{Rango muestral.} Las direcciones planas de $S_T$ forman $\ker\mathcal A_{T-1}$, que contiene a $\mathcal N(E)$ y puede ser mayor (Proposiciones~\ref{prop:rango-muestral} y~\ref{prop:numero-diferencias}). Es una propiedad algebraica de las diferencias realizadas.
+\end{enumerate}
+Las tres propiedades no son equivalentes. La propiedad (I) no implica que las direcciones planas de $S_T$ se reduzcan a $\mathcal N(E)$: con menos diferencias que el mínimo $m^*(G)$ de la Proposición~\ref{prop:numero-diferencias}, $S_T$ tiene direcciones planas fuera de $\mathcal N(E)$, aunque la identificación de (I) valga para todo $T\geq2$. Ninguna de las tres ubica el mínimo del objetivo. Si $\ker\mathcal A_{T-1}=\{0\}$, $S_T$ es una forma cuadrática definida positiva y el programa tiene una única solución. Esa solución converge al minimizador de $q_0$ (Proposición~\ref{prop:objetivo-limite}(b)), que es $\Sigma_0$ si y solo si $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$, con $\varphi_E(\Sigma)=\log\det L_\Sigma$ (Teorema~\ref{thm:lectura-conjunta}(c)). El rango completo del objetivo, muestral o límite, da entonces la unicidad de la solución del programa y de su límite, y no la consistencia del estimador.
+
+\begin{proposicion}[Direcciones planas del objetivo límite]
+\label{prop:objetivo-limite}
+Bajo el Supuesto~1 de Jalan et alii (2024, p.~8) con conjunto de aristas permitidas $E$ y valor verdadero $(\Sigma_0,\sigma_0)$, sea $q_0(S)=\mathbb E\,\lVert L_SD_1\rVert_F^2$ para $S\in\operatorname{Sym}_n$.
+\begin{enumerate}
+\item[(a)] $q_0(S)=\sigma_0^2\,\lVert L_SL_{\Sigma_0}^{-1}\rVert_{HS}^2$, donde $\lVert\cdot\rVert_{HS}$ es la norma de Hilbert--Schmidt de los operadores de $\operatorname{Sym}_E$, y las direcciones planas de $q_0$ son los elementos de $\mathcal N(E)$.
+\item[(b)] Si todo par de agentes distintos tiene una contraparte común, $q_0$ es definida positiva y tiene un único minimizador $\Sigma^*$ en el conjunto factible $\{\Sigma\succeq0:\operatorname{tr}\Sigma=1\}$, y las soluciones $\widetilde\Sigma_T$ del programa convergen a $\Sigma^*$ con probabilidad uno cuando $T\to\infty$.
+\item[(c)] Si algún par de agentes distintos no tiene contraparte común y $q_0$ tiene un minimizador definido positivo en el conjunto factible, ese minimizador no es único.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(a) Para $S\in\operatorname{Sym}_n$ y $D,D'\in\operatorname{Sym}_E$ se tiene $\langle D',L_SD\rangle=\operatorname{tr}(D'SD)+\operatorname{tr}(D'DS)$, expresión simétrica en $(D,D')$, de modo que $L_S$ es autoadjunto; es la cuenta de la demostración del Lema~\ref{lem:operador-restringido}(a), que no usa $S\succ0$. Por el Lema~\ref{lem:ley-incrementos}, $D_1$ es centrada con operador de covarianza $\sigma_0^2L_{\Sigma_0}^{-2}$, luego $\mathbb E\,\lVert L_SD_1\rVert_F^2=\sigma_0^2\operatorname{tr}(L_SL_{\Sigma_0}^{-2}L_S)=\sigma_0^2\lVert L_SL_{\Sigma_0}^{-1}\rVert_{HS}^2$. La función $q_0$ es la forma cuadrática de la forma bilineal simétrica $\beta(S,S')=\mathbb E\,\langle L_SD_1,L_{S'}D_1\rangle$, y $q_0(\Sigma+S)-q_0(\Sigma)=2\beta(\Sigma,S)+q_0(S)$. Si $S\in\mathcal N(E)$, entonces $L_S=0$ y los dos términos se anulan. Si $S$ es plana, $\Sigma=0$ da $q_0(S)=0$, es decir $L_SL_{\Sigma_0}^{-1}=0$ y $L_S=0$.
+
+(b) Por el Corolario~\ref{cor:criterio-contraparte-comun}, $\mathcal N(E)=\{0\}$, y por (a) $q_0(S)>0$ para todo $S\neq0$. Una forma cuadrática definida positiva es estrictamente convexa y tiene un único minimizador en un conjunto convexo y compacto. Por el Teorema~\ref{thm:lectura-conjunta}(c), que vale para todo $E$ (Sección~\ref{sec:lema-aristas}), la distancia de $\widetilde\Sigma_T$ al conjunto de minimizadores de $q_0$ en el conjunto factible tiende a cero con probabilidad uno.
+
+(c) Por el Corolario~\ref{cor:criterio-contraparte-comun}, $\mathcal N(E)$ contiene una matriz $S\neq0$ de traza cero. Si $\Sigma^*\succ0$ es un minimizador, para $\varepsilon\neq0$ suficientemente pequeño $\Sigma^*+\varepsilon S$ es definida positiva, tiene traza uno y, por (a), $q_0(\Sigma^*+\varepsilon S)=q_0(\Sigma^*)$.
+\end{proof}
+
+La parte (b) se aplica al diseño sin lazos de la aplicación a la OCDE, que cumple la condición para $n\geq3$ (Sección~\ref{sec:identificacion-familias}): el límite del programa es único. Ese límite no es $\Sigma_0$ salvo que $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$ (Teorema~\ref{thm:lectura-conjunta}(c)).
 
 \begin{proposicion}[Rango muestral]
 \label{prop:rango-muestral}
@@ -180,10 +208,74 @@ Para toda elección de $D_1,\dots,D_m\in\operatorname{Sym}_E$:
 (c) Sea $0$ el centro de la estrella y $1,\dots,q$ sus hojas. Una matriz $D\in\operatorname{Sym}_E$ se identifica con el vector $d\in\mathbb R^q$ de entradas $d_i=D_{0i}$. Por \eqref{eq:entrada-arista}, $(L_SD)_{0i}=(\tilde Sd)_i$, donde $\tilde S\in\operatorname{Sym}_q$ tiene entradas $\tilde S_{ii}=S_{00}+S_{ii}$ y $\tilde S_{ik}=S_{ik}$ para $i\neq k$. La aplicación $S\mapsto\tilde S$ es sobreyectiva y su núcleo es $\mathcal N(E)$. Si $m<q$, los vectores $d_1,\dots,d_m$ generan un subespacio propio de $\mathbb R^q$, y la proyección ortogonal sobre su complemento es una matriz $\tilde S\neq0$ simétrica con $\tilde Sd_t=0$ para todo $t$.
 \end{proof}
 
-\begin{observacion}[Número de diferencias en grafos densos]
-\label{obs:numero-diferencias}
-En grafos con más aristas permitidas el rango máximo se alcanza con menos de $d_E$ diferencias. Con diferencias gaussianas simuladas, el rango $n(n+1)/2$ de la red completa sin lazos se alcanza con dos diferencias para $4\leq n\leq8$ y para $n=46$, y con tres para $n=3$; en la red bipartita completa con partes de tamaño $2$ y $q$ el rango máximo se alcanza con $\max\{2,\lceil q/2\rceil\}$ diferencias para $1\leq q\leq6$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{cf824c3}). El valor para $n=3$ coincide con la cota de la parte (b): en el triángulo, $S\mapsto L_S$ es una biyección entre $\operatorname{Sym}_3$ y los operadores autoadjuntos de $\operatorname{Sym}_E$, de modo que $L_SD_t=0$ para $t\leq m$ implica $L_S=0$ solo si las diferencias generan $\operatorname{Sym}_E$.
-\end{observacion}
+La condición $m\geq d_E$ de la parte (b) es suficiente y no es necesaria. La estrella de la parte (c) es el caso extremo, y en grafos con más aristas permitidas el núcleo de $\mathcal A_m$ se reduce a $\mathcal N(E)$ con menos diferencias. La proposición siguiente da el número mínimo.
+
+\begin{proposicion}[Número mínimo de diferencias]
+\label{prop:numero-diferencias}
+Sea $E\neq\emptyset$ y sea $\rho(G)=n(n+1)/2-b(G)-p_2(G)$ el rango de $S\mapsto L_S$.
+\begin{enumerate}
+\item[(a)] Existe un entero $m^*(G)$, con
+\[
+\lceil\rho(G)/d_E\rceil\leq m^*(G)\leq d_E,
+\]
+tal que, si $m<m^*(G)$, $\ker\mathcal A_m\neq\mathcal N(E)$ para toda elección de $D_1,\dots,D_m\in\operatorname{Sym}_E$, y si $m\geq m^*(G)$, $\ker\mathcal A_m=\mathcal N(E)$ para toda $(D_1,\dots,D_m)$ fuera del conjunto de ceros de un polinomio no nulo en $(\operatorname{Sym}_E)^m$. Bajo el Supuesto~1 de Jalan et alii (2024, p.~8), $\ker\mathcal A_{T-1}=\mathcal N(E)$ con probabilidad uno si $T-1\geq m^*(G)$, y para ninguna muestra si $T-1<m^*(G)$.
+\item[(b)] Si $G$ es la red completa con lazos, $m^*(G)=1$.
+\item[(c)] Si $G$ es la red completa sin lazos, $m^*(G)=3$ para $n=3$ y $m^*(G)=2$ para $n\geq4$.
+\item[(d)] Si $G$ es una estrella con $q\geq1$ hojas y sin lazos, $m^*(G)=q=d_E$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(a) Sea $m^*(G)$ el menor $m$ para el que existe una elección de $D_1,\dots,D_m$ con $\ker\mathcal A_m=\mathcal N(E)$. Existe y es a lo más $d_E$ por la Proposición~\ref{prop:rango-muestral}(b), aplicada a una base de $\operatorname{Sym}_E$. La igualdad $\ker\mathcal A_m=\mathcal N(E)$ equivale a que el rango de $\mathcal A_m$ sea $\rho(G)$, y ese rango es a lo más $m\,d_E$ (Proposición~\ref{prop:rango-muestral}(a)), de modo que $m^*(G)\,d_E\geq\rho(G)$. Por la definición de $m^*(G)$, ninguna elección de menos de $m^*(G)$ matrices da la igualdad. Sea $m\geq m^*(G)$. En coordenadas fijas, las entradas de la matriz de $\mathcal A_m$ son funciones lineales de $(D_1,\dots,D_m)$, y su rango es $\rho(G)$ si y solo si no se anula alguno de sus menores de orden $\rho(G)$. Una elección de $m^*(G)$ matrices con núcleo $\mathcal N(E)$, completada con $m-m^*(G)$ matrices cualesquiera, tiene el mismo núcleo, porque agregar matrices no agranda $\ker\mathcal A_m$ y este contiene siempre a $\mathcal N(E)$. Algún menor de orden $\rho(G)$ es entonces un polinomio no nulo en $(\operatorname{Sym}_E)^m$, y $\ker\mathcal A_m=\mathcal N(E)$ fuera de su conjunto de ceros, que tiene medida de Lebesgue nula. Bajo el Supuesto~1 la ley conjunta de $(D_1,\dots,D_{T-1})$ es gaussiana y no degenerada en $(\operatorname{Sym}_E)^{T-1}$ (Lema~\ref{lem:ley-incrementos}), luego absolutamente continua, y asigna probabilidad cero a ese conjunto.
+
+(b) Con todos los pares y todos los lazos permitidos, $L_SD=SD+DS$ y $\mathcal N(E)=\{0\}$. La matriz identidad pertenece a $\operatorname{Sym}_E$ y $L_SI_n=2S$, de modo que $D_1=I_n$ da $\ker\mathcal A_1=\{0\}$.
+
+(c) En la red completa sin lazos con $n\geq3$ se tiene $\mathcal N(E)=\{0\}$, $\rho(G)=n(n+1)/2$ y $d_E=n(n-1)/2<\rho(G)$, de modo que la cota de (a) da $m^*(G)\geq2$. Por \eqref{eq:entrada-arista} con $J_i=[n]\setminus\{i\}$, para $i\neq j$,
+\begin{equation}
+\label{eq:entrada-completa}
+(L_SD)_{ij}=(S_{ii}+S_{jj})\,D_{ij}+\sum_{m\neq i,j}\bigl(S_{im}D_{mj}+S_{mj}D_{im}\bigr).
+\end{equation}
+
+\emph{Caso $n=3$.} Por \eqref{eq:entrada-completa}, en las coordenadas $(D_{12},D_{13},D_{23})$ la matriz de $L_S$ es
+\[
+\begin{pmatrix}
+S_{11}+S_{22} & S_{23} & S_{13}\\
+S_{23} & S_{11}+S_{33} & S_{12}\\
+S_{13} & S_{12} & S_{22}+S_{33}
+\end{pmatrix},
+\]
+y $S\mapsto L_S$ es una biyección lineal entre $\operatorname{Sym}_3$ y las matrices simétricas de orden tres. Si $m\leq2$, los vectores de coordenadas de $D_1,\dots,D_m$ generan un subespacio propio de $\mathbb R^3$. La proyección ortogonal sobre su complemento es una matriz simétrica no nula que los anula, y es la matriz de $L_S$ para algún $S\neq0$, que pertenece a $\ker\mathcal A_m$. Luego $m^*(G)\geq3=d_E$, y hay igualdad por (a).
+
+\emph{Caso $n\geq5$.} Sea $D_1$ la matriz con todas las entradas fuera de la diagonal iguales a uno, y sea $D_2\in\operatorname{Sym}_E$ la matriz con $(D_2)_{12}=(D_2)_{23}=1$ y las demás entradas sobre la diagonal iguales a cero. Sean $S\in\ker\mathcal A_2$, $r_i=\sum_mS_{im}$ y $R=\sum_ir_i$. Por \eqref{eq:entrada-completa}, $(L_SD_1)_{ij}=r_i+r_j-2S_{ij}$, de modo que $L_SD_1=0$ equivale a $S_{ij}=\tfrac12(r_i+r_j)$ para $i\neq j$. Al sumar sobre $j\neq i$ resulta $r_i-S_{ii}=\tfrac12(n-2)\,r_i+\tfrac12R$, es decir,
+\[
+S_{ij}=\tfrac12(r_i+r_j)\quad(i\neq j),\qquad S_{ii}=\tfrac12(4-n)\,r_i-\tfrac12R .
+\]
+También por \eqref{eq:entrada-completa}, para $k\geq4$,
+\begin{align*}
+(L_SD_2)_{1k}&=S_{2k}, & (L_SD_2)_{2k}&=S_{1k}+S_{3k},\\
+(L_SD_2)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{12}&=S_{11}+S_{22}+S_{13}.
+\end{align*}
+Las tres primeras expresiones, igualadas a cero, dan $r_2+r_k=0$, $r_1+r_3+2r_k=0$ y $r_1+2r_2+r_3=0$. Las dos primeras implican $r_1+r_3=2r_2$, y con la tercera $r_2=0$. Entonces $r_k=0$ para $k\geq4$, $r_3=-r_1$ y $R=0$. La cuarta se reduce a $S_{11}+S_{22}+S_{13}=\tfrac12(4-n)\,r_1$, que se anula solo si $r_1=0$ porque $n\neq4$. Así $r=0$ y $S=0$.
+
+\emph{Caso $n=4$.} El par anterior no sirve: la matriz $S$ con $S_{12}=S_{14}=1$, $S_{23}=S_{34}=-1$ y las demás entradas sobre la diagonal y en ella iguales a cero cumple $L_SD_1=L_SD_2=0$. Se toman en su lugar $D_1$ con $(D_1)_{12}=(D_1)_{23}=1$ y $D_2$ con $(D_2)_{14}=(D_2)_{24}=(D_2)_{23}=1$, en ambos casos con las demás entradas sobre la diagonal iguales a cero. Por \eqref{eq:entrada-completa},
+\begin{align*}
+(L_SD_1)_{12}&=S_{11}+S_{22}+S_{13}, & (L_SD_2)_{12}&=S_{13}+S_{14}+S_{24},\\
+(L_SD_1)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{13}&=S_{12}+S_{34},\\
+(L_SD_1)_{14}&=S_{24}, & (L_SD_2)_{14}&=S_{11}+S_{44}+S_{12},\\
+(L_SD_1)_{23}&=S_{22}+S_{33}+S_{13}, & (L_SD_2)_{23}&=S_{22}+S_{33}+S_{34},\\
+(L_SD_1)_{24}&=S_{14}+S_{34}, & (L_SD_2)_{24}&=S_{22}+S_{44}+S_{12}+S_{34},\\
+(L_SD_1)_{34}&=S_{24}, & (L_SD_2)_{34}&=S_{13}+S_{23}+S_{24}.
+\end{align*}
+Sea $S\in\ker\mathcal A_2$. Las entradas de $L_SD_1$ dan $S_{24}=0$, $S_{23}=-S_{12}$ y $S_{34}=-S_{14}$. La entrada $(1,3)$ de $L_SD_2$ da $S_{34}=-S_{12}$, luego $S_{14}=S_{12}$; la entrada $(1,2)$ da $S_{13}=-S_{12}$, y la entrada $(3,4)$ da $-2S_{12}=0$. Las entradas de $S$ fuera de la diagonal son entonces nulas. Las entradas $(1,2)$ y $(2,3)$ de $L_SD_1$ y $(1,4)$ y $(2,4)$ de $L_SD_2$ dan $S_{11}+S_{22}=S_{22}+S_{33}=S_{11}+S_{44}=S_{22}+S_{44}=0$, de donde $S_{44}=-S_{11}=S_{22}$ y $2S_{22}=0$, y la diagonal de $S$ es nula.
+
+En los dos casos existe una elección de dos matrices con $\ker\mathcal A_2=\{0\}$, y $m^*(G)=2$.
+
+(d) Por la Proposición~\ref{prop:rango-muestral}(c), $m^*(G)\geq q=d_E$, y hay igualdad por (a).
+\end{proof}
+
+La parte (b) corresponde al caso sin aristas prohibidas de la Proposición~1 de Jalan et alii (2024, p.~8): una sola diferencia, es decir $T=2$, da rango muestral completo con probabilidad uno. En la red completa sin lazos de la aplicación a la OCDE una diferencia aporta $n(n-1)/2$ ecuaciones para $n(n+1)/2$ incógnitas, y el rango completo requiere dos diferencias, es decir $T=3$. La cota inferior de (a) se alcanza en (b) y en (c) con $n\geq4$, y la superior en (d) y en (c) con $n=3$. La Proposición~\ref{prop:diferencias-k2q} da el valor de $m^*$ en la red bipartita completa con un lado de tamaño dos.
+
+Las matrices de la demostración de (c) dan rango $n(n+1)/2$ en aritmética racional exacta para $4\leq n\leq10$. Con diferencias gaussianas simuladas, el menor número de diferencias con que se alcanza el rango máximo coincide con $m^*(G)$ en la red completa con lazos para $2\leq n\leq6$, en la red completa sin lazos para $3\leq n\leq8$ y para $n=46$, en la estrella para $1\leq q\leq5$ y en $K_{2,q}$ para $1\leq q\leq8$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{d1cbc53}).
 
 \begin{observacion}[Alcance de la Observación~1 del anexo de Jalan et alii]
 \label{obs:alcance-observacion-1}
@@ -231,7 +323,31 @@ Sea $J'_i$ el conjunto de contrapartes de $i$ en el grafo ampliado y $F(i)$ el c
 
 Una arista $\{u,v\}$ agregada a las permitidas crea los recorridos de longitud dos que pasan por ella: identifica las covarianzas de $u$ con las contrapartes de $v$ y las de $v$ con las contrapartes de $u$. La covarianza entre $u$ y $v$ no depende de esa arista, sino de que ambos tengan una contraparte común. Como $E\subseteq E'$ implica $\mathcal N(E')\subseteq\mathcal N(E)$, permitir aristas nunca reduce el rango.
 
-\paragraph{Red de un programa de crédito de segundo piso.} La red formada por una agencia pública, $q$ intermediarios y una empresa beneficiaria, en la que la agencia y la empresa no pueden contratar entre sí, es $K_{2,q}$ con $X$ formado por la agencia y la empresa. Por la Proposición~\ref{prop:bipartitas}(c), el déficit es $2q+1$ y el rango es $q(q+1)/2+2$ de $(q+2)(q+3)/2$ entradas libres: $3$ de $6$ con un intermediario y $8$ de $15$ con tres. Por la Proposición~\ref{prop:cierre}(c), permitir la arista entre la agencia y la empresa cubre el lado $X$ y lleva el déficit a cero para todo $q$. Esos valores coinciden con los de la tabla de rango que Caballero calculó numéricamente para $q=1,\dots,6$ en la red del programa Crédito Corfo Mipyme (memoria en curso, \texttt{docs/MemoriasTesis/Caballero/chapters/chapter03.tex}, commit \texttt{52ef1f1}, líneas 849--854; la fila de $q=3$ dice «3 \& 5 \& 15 \& 8 \& 7 \& 15 \& 0»). Con $q\geq2$ el déficit también se anula con $\lceil q/2\rceil$ aristas entre intermediarios que los cubran a todos.
+\begin{proposicion}[Número mínimo de diferencias en $K_{2,q}$]
+\label{prop:diferencias-k2q}
+Para $q\geq1$, el número mínimo de diferencias de la Proposición~\ref{prop:numero-diferencias}(a) en la red bipartita completa $K_{2,q}$ es
+\[
+m^*(K_{2,q})=\max\{2,\lceil q/2\rceil\}.
+\]
+\end{proposicion}
+
+\begin{proof}
+Sean $a$ y $b$ los agentes del lado de tamaño dos e $Y=\{1,\dots,q\}$ el otro lado. Una matriz $D\in\operatorname{Sym}_E$ se identifica con el par de vectores $u,v\in\mathbb R^q$ de entradas $u_i=D_{ai}$ y $v_i=D_{bi}$. Por \eqref{eq:entrada-arista}, con $J_i=\{a,b\}$ para $i\in Y$ y $J_a=J_b=Y$,
+\[
+\bigl((L_SD)_{ai}\bigr)_{i\in Y}=\tilde Su+\theta v,\qquad\bigl((L_SD)_{bi}\bigr)_{i\in Y}=(\tilde S+\delta I_q)\,v+\theta u,
+\]
+donde $\tilde S\in\operatorname{Sym}_q$ tiene entradas $\tilde S_{ii}=S_{aa}+S_{ii}$ y $\tilde S_{ik}=S_{ik}$ para $i\neq k$ en $Y$, $\delta=S_{bb}-S_{aa}$ y $\theta=S_{ab}$. La aplicación $S\mapsto(\tilde S,\delta,\theta)$ es sobreyectiva sobre $\operatorname{Sym}_q\times\mathbb R^2$ y su núcleo es $\mathcal N(E)$ (Proposición~\ref{prop:bipartitas}(c)). Para diferencias $D_t$ con vectores $(u_t,v_t)$, $\ker\mathcal A_m=\mathcal N(E)$ si y solo si el sistema
+\[
+\tilde Su_t+\theta v_t=0,\qquad(\tilde S+\delta I_q)\,v_t+\theta u_t=0,\qquad t=1,\dots,m,
+\]
+tiene como única solución $(\tilde S,\delta,\theta)=0$.
+
+Si $2m<q$, los vectores $u_t$ y $v_t$ generan un subespacio propio de $\mathbb R^q$, y la proyección ortogonal sobre su complemento, con $\delta=\theta=0$, es una solución no nula. Si $m=1$ y $q\leq2$, el sistema tiene $2q$ ecuaciones y $q(q+1)/2+2>2q$ incógnitas. Luego $m^*(K_{2,q})\geq\max\{2,\lceil q/2\rceil\}$.
+
+Sea ahora $m\geq2$ con $2m\geq q$, y sean $u_t$, $v_t$ tales que $u_1^\top v_2\neq u_2^\top v_1$ y tales que $u_1,\dots,u_m,v_1,\dots,v_m$ generan $\mathbb R^q$. Cada una de las dos condiciones excluye el conjunto de ceros de un polinomio no nulo, y el producto de dos polinomios no nulos es no nulo, de modo que existen elecciones que cumplen ambas. Sea $(\tilde S,\delta,\theta)$ una solución del sistema. Como $\tilde S$ es simétrica, $u_1^\top\tilde Su_2=u_2^\top\tilde Su_1$, y la primera ecuación da $\theta\,(u_1^\top v_2-u_2^\top v_1)=0$, luego $\theta=0$. Entonces $\tilde Su_t=0$ y $\tilde Sv_t=-\delta v_t$ para todo $t$, de modo que $0=(\tilde Su_1)^\top v_2=u_1^\top\tilde Sv_2=-\delta\,u_1^\top v_2$ y, del mismo modo, $\delta\,u_2^\top v_1=0$. Como $u_1^\top v_2$ y $u_2^\top v_1$ no son ambos nulos, $\delta=0$. Por último, $\tilde S$ anula un conjunto generador de $\mathbb R^q$, y $\tilde S=0$.
+\end{proof}
+
+\paragraph{Red de un programa de crédito de segundo piso.} La red formada por una agencia pública, $q$ intermediarios y una empresa beneficiaria, en la que la agencia y la empresa no pueden contratar entre sí, es $K_{2,q}$ con $X$ formado por la agencia y la empresa. Por la Proposición~\ref{prop:bipartitas}(c), el déficit es $2q+1$ y el rango es $q(q+1)/2+2$ de $(q+2)(q+3)/2$ entradas libres: $3$ de $6$ con un intermediario y $8$ de $15$ con tres. Por la Proposición~\ref{prop:cierre}(c), permitir la arista entre la agencia y la empresa cubre el lado $X$ y lleva el déficit a cero para todo $q$. Esos valores coinciden con los de la tabla de rango que Caballero calculó numéricamente para $q=1,\dots,6$ en la red del programa Crédito Corfo Mipyme (memoria en curso, \texttt{docs/MemoriasTesis/Caballero/chapters/chapter03.tex}, commit \texttt{52ef1f1}, líneas 849--854; la fila de $q=3$ dice «3 \& 5 \& 15 \& 8 \& 7 \& 15 \& 0»). Con $q\geq2$ el déficit también se anula con $\lceil q/2\rceil$ aristas entre intermediarios que los cubran a todos. Sin la arista entre la agencia y la empresa, el rango $q(q+1)/2+2$ se alcanza con probabilidad uno a partir de $\max\{2,\lceil q/2\rceil\}$ diferencias (Proposición~\ref{prop:diferencias-k2q}): dos diferencias bastan si y solo si $q\leq4$.
 
 \subsection{Familias de grafos y red de la OCDE}
 \label{sec:identificacion-familias}
@@ -240,7 +356,7 @@ La Tabla~\ref{tab:deficit-familias} aplica \eqref{eq:deficit} a familias de graf
 
 \begin{table}[htbp]
 \centering
-\caption{Déficit $\dim\mathcal N(E)=b(G)+p_2(G)$ y rango de $S\mapsto L_S$ en familias de grafos de aristas permitidas. Los rangos coinciden con los rangos numéricos de \texttt{code/articuloA/identificacion\_rangos.py} (commit \texttt{cf824c3}).}
+\caption{Déficit $\dim\mathcal N(E)=b(G)+p_2(G)$ y rango de $S\mapsto L_S$ en familias de grafos de aristas permitidas. Los rangos coinciden con los rangos numéricos de \texttt{code/articuloA/identificacion\_rangos.py} (commit \texttt{d1cbc53}).}
 \label{tab:deficit-familias}
 \small
 \begin{tabular}{lccccc}
@@ -261,13 +377,22 @@ Molino con $k\geq1$ aristas disjuntas & $2k+1$ & $0$ & $0$ & $(2k+1)(k+1)$ & $(2
 \end{tabular}
 \end{table}
 
-\begin{observacion}[Rango completo e identificación débil en la red de la OCDE]
+\begin{observacion}[Rango completo y condicionamiento del objetivo en la red de la OCDE]
 \label{obs:ocde-debil}
-El rango completo no acota el condicionamiento de $\mathcal A_m$. Con las $49$ diferencias trimestrales de la red de la OCDE del material suplementario de los autores (\texttt{oecd\_diffs\_scaled\_1eminus5.npz}, no versionado), la matriz de $\mathcal A_{49}$ en las coordenadas $(S_{pq})_{p\leq q}$ tiene rango $1081$ y la razón entre su menor y su mayor valor singular es $0{,}00165$; con la norma de Frobenius en $\operatorname{Sym}_n$ la razón es $0{,}00211$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{cf824c3}). La dirección del menor valor singular tiene el $99{,}2$\,\% de su norma de Frobenius al cuadrado en la diagonal, concentrado en la varianza de una sola economía, la de menor $\delta_i=\sum_t\sum_{j\neq i}D_{t,ij}^2$.
+Esta observación trata solo el rango muestral, la propiedad (III) de la Sección~\ref{sec:identificacion-muestral}. La identificación poblacional de $\Sigma$ en la red de la OCDE es exacta (Corolario~\ref{cor:identificacion-traza}), y el rango completo no acota el condicionamiento de $\mathcal A_m$. Los datos son las $49$ diferencias trimestrales de la red de la OCDE del material suplementario de los autores (archivo \texttt{code/data/oecd/oecd\_diffs\_scaled\_1eminus5.npz} de \texttt{opre.2022.0678.sm2.zip}). Ese material no se versiona, de modo que las cifras siguientes no son verificables desde el repositorio sin él; se reproducen con \texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{d1cbc53}, con la opción \texttt{-{}-material} y la ruta a la carpeta \texttt{code} del material descomprimido.
+
+Con la primera diferencia el rango de $\mathcal A_1$ es $1035=46\cdot45/2$, y con las dos primeras el rango de $\mathcal A_2$ es $1081$, como indica la Proposición~\ref{prop:numero-diferencias}(c). La matriz de $\mathcal A_{49}$ tiene rango $1081$. Las dos cifras siguientes son razones adimensionales $s_{\min}/s_{\max}$ entre el menor y el mayor valor singular de esa matriz, y ninguna de las dos es un valor singular. Difieren en las coordenadas que se usan en $\operatorname{Sym}_n$:
+\begin{itemize}
+\item en las coordenadas $(S_{pq})_{p\leq q}$ la razón es $0{,}00165$, es decir, un número de condición $s_{\max}/s_{\min}=605$;
+\item en coordenadas ortonormales para el producto de Frobenius, en las que cada entrada fuera de la diagonal lleva el factor $\sqrt2$, la razón es $0{,}00211$, es decir, $s_{\max}/s_{\min}=474$.
+\end{itemize}
+La segunda razón es la que corresponde a la norma de Frobenius de $\operatorname{Sym}_n$ y a la cota de más abajo. Con las primeras $2$, $10$ y $49$ diferencias, esa razón vale $0{,}0011$, $0{,}0038$ y $0{,}0021$: no crece de forma sostenida con el número de diferencias.
+
+La dirección del menor valor singular no es una covarianza entre economías. En las dos parametrizaciones tiene al menos el $98{,}9$\,\% de su norma de Frobenius al cuadrado en una sola entrada de la diagonal ($99{,}2$\,\% en la primera y $99{,}0$\,\% en la segunda), que es la varianza de la economía de menor $\delta_i=\sum_t\sum_{j\neq i}D_{t,ij}^2$, la de la posición $19$ en el orden del archivo. La razón entre el segundo menor valor singular y el mayor es $0{,}00340$ en la primera parametrización y $0{,}00332$ en la segunda.
 
 La concentración tiene una cota general. Si $G$ no tiene lazos y $S=e_ie_i^\top$, por \eqref{eq:entrada-arista} $L_SD$ es la restricción de $D$ a la fila y la columna $i$, de modo que $\lVert\mathcal A_m(S)\rVert^2=2\delta_i$ con $\lVert S\rVert_F=1$. Los valores singulares extremos de $\mathcal A_m$ respecto de la norma de Frobenius cumplen entonces
 \[
 \frac{s_{\min}(\mathcal A_m)}{s_{\max}(\mathcal A_m)}\leq\sqrt{\frac{\min_i\delta_i}{\max_i\delta_i}} .
 \]
-En los datos de la OCDE el lado derecho vale $0{,}0045$. La varianza de un agente cuyos contratos cambian poco respecto de los del resto está débilmente determinada por el objetivo $S_T$, aunque el Corolario~\ref{cor:identificacion-traza} garantice su identificación.
+En los datos de la OCDE el lado derecho vale $0{,}0045$. La misma cuenta con el objetivo límite de la Proposición~\ref{prop:objetivo-limite} da $q_0(e_ie_i^\top)=2\,\mathbb E\sum_{j\neq i}D_{1,ij}^2$, de modo que la razón entre el menor y el mayor valor propio de $q_0$ respecto de la norma de Frobenius es a lo más $\min_i\mathbb E\sum_{j\neq i}D_{1,ij}^2\big/\max_i\mathbb E\sum_{j\neq i}D_{1,ij}^2$, una cota que no depende de $T$. La varianza de un agente cuyos contratos cambian poco respecto de los del resto queda entonces mal determinada por el objetivo, muestral o límite, aunque el Corolario~\ref{cor:identificacion-traza} garantice su identificación.
 \end{observacion}
