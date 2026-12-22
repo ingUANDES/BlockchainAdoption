@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: cap. 2, segunda revisión según la rúbrica de escritura (registro formal, tercera persona, oraciones con verbo). Los ítems de parámetros llevan verbo; «shock», «congelado», «dispararse», «importan», «dice que» y «sirve para» reemplazados por formas académicas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-21 · Caballero: cap. 2 con revisión de tono (16 frases; se quita la repetición del ejemplo de dos firmas entre el texto y la explicación de la Figura 2.1; sin paréntesis de referencia a capítulos) y el panel (a) de la Figura 2.1 ya no recorta su título, la etiqueta $x_2^*$ ni la nota. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-21 · Caballero: la pregunta general del cap. 1 se acorta y va en texto normal, sin cursiva ni recuadro. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-21 · Caballero: la apertura del cap. 1 vuelve a los cuatro párrafos originales (FSB, Venegas, programa, datos) más una frase que anuncia el resto; Relevancia y Pertinencia pasan a ser las secciones 1.1 y 1.2. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
