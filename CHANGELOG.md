@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: la apertura del cap. 1 vuelve a los cuatro párrafos originales (FSB, Venegas, programa, datos) más una frase que anuncia el resto; Relevancia y Pertinencia pasan a ser las secciones 1.1 y 1.2. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-21 · Caballero: cap. 1 abre con una introducción antes de 1.1 (motivación, pregunta, modelo de Venegas, programa como caso y orden del capítulo); los antecedentes dejan de repetirla. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-21 · Caballero: el gráfico comparte numeración con las figuras (Gráfico 4.3) y aparece en el índice de figuras, sin índice propio. Cap. 1 con primera revisión de tono (14 frases). Ver `docs/MemoriasTesis/Caballero/core/preambulo.tex` y `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-21 · Caballero: observaciones del centro de escritura. Resumen reestructurado (tema, meta y objetivo, marco teórico, metodología, resultados, conclusión principal); cap. 1 reordenado (antecedentes con relevancia y pertinencia, alcances con metodología, pregunta general y tres específicas, objetivos, estructura); párrafo introductorio en la Sección 3.6; 40 frases más en tono formal y «corrida» reemplazada por «ejecución»; los anexos se titulan «Anexo». Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
