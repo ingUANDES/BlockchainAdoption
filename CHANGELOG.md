@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-22 · Caballero: correcciones 1 a 4 del correo del profesor: la red de Fama-French de Jalan es simulada (cap. 2); se retira la comparación de las 96 muestras con la cota del Teorema 5 y el argumento del espectro de la OCDE contra la identidad (caps. 3 y 4); se declara que la posición propia se excluye al estimar y se incluye al predecir, sin efecto sobre las cifras (cap. 3). Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-22 · Caballero: la Sección 3.5 explica por qué no se modela a Fondo Esperanza solo, con su participación de 73,6 % del crédito en 2020 y 39,3 % en 2021 (punto 7 del correo del profesor). Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-21 · Caballero: revisión de remisiones en todo el documento: el cap. 5 ya no cita un cambio de la tasa «de un orden de magnitud», las remisiones al anexo dicen «Anexo» y no «Sección», el algoritmo del cap. 2 se numera «Algoritmo 1» y no «2.4.1». Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex` y `docs/MemoriasTesis/Caballero/core/preambulo.tex`.
 - 2026-12-21 · Caballero: se quita la única subsubsección del documento (3.3.2.1); su texto queda dentro de la Sección 3.3.2 y el cap. 5 cita esa sección. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
