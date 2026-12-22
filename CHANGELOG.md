@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-22 · Caballero: el cap. 3 agrega la tasa máxima convencional de 2021 como referencia para el piso de la ganancia g de la MiPyME (punto 10 del correo del profesor), y el cap. 5 agrega la separación por intermediario como quinto punto del trabajo futuro (5.4.1). Tres entradas nuevas en `referencias.bib`. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` y `chapter05.tex`.
 - 2026-12-22 · Caballero: la Figura 3.3 de saldos y la Tabla 3.4 de flujos dicen en su título que están en miles de millones de pesos. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-22 · Caballero: el cap. 2 ya no llama «de máxima verosimilitud» al estimador de la Proposición 1 de Jalan; dice que lo proponen en esa proposición. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-22 · Caballero: aclaraciones 5, 11 y 12 del correo del profesor: qué mide Σ y cómo se concilia con la Proposición 1 (cap. 2), el paso de la ELE-5 a λ_A en seis pasos con unidades (cap. 3) y la justificación de los rangos de la sensibilidad de Σ (cap. 4). Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
