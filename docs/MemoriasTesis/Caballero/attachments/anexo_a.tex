@@ -142,8 +142,6 @@ El panel (b) hace explícita la consecuencia para el supuesto que aquí interesa
 
 Por lo tanto, la mediana es el estimador adecuado en este caso. Es insensible a las observaciones extremas que distorsionan la media, preserva el ordenamiento económico entre tramos y no depende de una decisión arbitraria sobre qué observaciones recortar.
 
-Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
-
 \clearpage
 \section{Diagnóstico de la especificación dual}
 \label{anexo:dual}
@@ -166,19 +164,8 @@ red única reproduce el Ejemplo~5 de \textcite{jalan_incentive-aware_2024}, y su
 solución cerrada coincide con la negociación iterada a precisión de máquina. Se
 verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT que
 declara la tesis, sin detectar ningún error que invalide un resultado publicado.
-Las derivaciones del modelo dual tienen el término lineal y el Hessiano del
-problema del agente bien obtenidos, mientras que la expresión impresa para la
-matriz que resuelve el problema restringido tiene el error de transcripción que
-la Sección~\ref{anexo:dual-transcripcion} describe.
-
-La reproducción reveló además un detalle de implementación que la fuente no
-menciona. La configuración de cuatro agentes necesita del orden de ochocientas
-rondas de negociación para converger, mientras que con tres agentes bastan unas
-pocas decenas, ya que la correlación de $0,99$ entre los dos intermediarios deja
-la matriz de covarianzas casi singular, con un valor propio menor de $0,01$. Con
-menos rondas las cifras se aproximan a las publicadas sin coincidir en el cuarto
-decimal, de modo que quien quiera repetir el ejercicio debe fijar un criterio de
-convergencia y no un número de rondas.
+Las derivaciones del modelo dual tienen bien obtenidos el término lineal y el
+término cuadrático del problema del agente.
 
 \subsection{Las dos contabilidades del riesgo}
 \label{anexo:dual-contabilidades}
@@ -191,15 +178,15 @@ objeto se evalúa el término de riesgo de la utilidad.
 
 Si el riesgo se evalúa por separado en cada red, la utilidad del agente incluye
 los dos términos $w_i^{T\top}\Sigma_i w_i^{T}$ y $w_i^{A\top}\Sigma_i w_i^{A}$.
-En ese caso el problema del agente es estrictamente cóncavo en $w_i^{T}$, su
-Hessiano es $H_i = 4\gamma_i\Sigma_i + 2\lambda_A I$ y existe un óptimo interior,
+En ese caso el problema del agente es estrictamente cóncavo en $w_i^{T}$, la
+matriz $H_i$ de la forma cuadrática del Capítulo~\ref{c2} es $H_i = 2\gamma_i\Sigma_i + \lambda_A I$ y existe un óptimo interior,
 que con transparencia y fricción nulas entrega $w_i^{T} = \tfrac{1}{2}w_i^{*}$,
 es decir el reparto por mitades que la fuente publica.
 
 Si en cambio el riesgo se evalúa sobre el tamaño total de los contratos, el término
 cuadrático es $w_i^{*\top}\Sigma_i w_i^{*}$, que no depende del reparto porque
-$w_i^{*}$ está fijo por supuesto. El Hessiano colapsa entonces a
-$H_i = 2\lambda_A I$, sin intervención de $\Sigma_i$, y con $\lambda_A = 0$, que
+$w_i^{*}$ está fijo por supuesto. La matriz $H_i$ se reduce entonces a
+$H_i = \lambda_A I$, sin intervención de $\Sigma_i$, y con $\lambda_A = 0$, que
 es el valor declarado para los escenarios de validación, el problema pasa a ser
 lineal en $w_i^{T}$. Un problema lineal sin cotas no tiene óptimo interior, de
 modo que el agente resulta indiferente entre todos los repartos y la cifra de
@@ -277,15 +264,3 @@ y se traduce en que una misma arista recibe dos cantidades distintas según desd
 qué extremo se la observe. Permitir que el precio difiera entre redes la devuelve
 al nivel del ruido numérico, lo que identifica al diferencial de precio entre
 redes como el único instrumento que restaura la factibilidad.
-
-\subsection{Un error de transcripción sin consecuencia numérica}
-\label{anexo:dual-transcripcion}
-
-Corresponde dejar constancia de un punto menor, detectado al verificar las
-derivaciones. La expresión que la tesis imprime para la matriz que resuelve el
-problema restringido no satisface la condición de estacionariedad proyectada y,
-al evaluarla en el caso sin restricciones, contradice la simplificación que el
-propio enunciado declara dos líneas después. La forma que sí resuelve el problema
-es análoga a la del artículo base. El punto no afecta ninguna cifra, puesto que
-la implementación publicada emplea la forma correcta, de modo que se trata de un
-error de redacción y no de cálculo.
