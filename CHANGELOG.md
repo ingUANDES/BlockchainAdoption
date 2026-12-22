@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: cap. 5, revisión de tono: «remueve» pasa a «elimina», «más cuesta» a «cuesta más», 2k+1 pasa a 2q+1 como en el cap. 3, oraciones largas divididas; se quitan el hallazgo del error de transcripción y la cautela de la referencia de factoring de DIPRES, cuyas fuentes ya no están en la memoria. Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-21 · Caballero: cap. 4, segunda revisión: se quitan la columna de umbrales de la tabla por tramo, el rango efectivo de la matriz de la OCDE, la ganancia de volumen y el detalle numérico del barrido dual de Venegas; las condiciones de cada tabla pasan al párrafo que la presenta. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-21 · Caballero: cap. 4, revisión de tono: títulos 4.3.1 y 4.3.2 sin forma de pregunta, se quita la frase sobre un cambio de r_s «de un orden de magnitud» que ya no tenía respaldo, párrafo del costo del mandato dividido, «shock» pasa a «perturbación», porcentajes del texto en un solo formato. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-21 · Caballero: cap. 3, segunda revisión de tono: nueve oraciones largas divididas, «prestar directo» pasa a «prestar directamente», «remueve» a «elimina» y otras expresiones coloquiales corregidas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
