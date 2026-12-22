@@ -19,7 +19,7 @@ Esa medición exige construir la situación que el mandato impide, de modo que d
 
 La corrida usa tres agentes, es decir CORFO, el intermediario y la MiPyME. La red Tradicional mantiene prohibida la arista entre CORFO y la MiPyME, mientras que la red Alternativa no tiene restricción, de modo que en ella CORFO sí puede prestar directo. El barrido recorre las 36 combinaciones de la Tabla~\ref{tab:rejilla-supuestos}, todas admisibles, puesto que al medir la tasa cobrada a la MiPyME de forma directa el margen del intermediario resulta positivo en todo el rectángulo, según establece la Sección~\ref{c3:supuesto-w23}. La matriz de covarianzas del caso base es la identidad, según la Sección~\ref{c3:sigma-calibracion}, y las dos matrices que usaban versiones anteriores de este trabajo, la equicorrelada y la de ciclo, se reportan como sensibilidad.
 
-\paragraph{El costo del mandato.} Es la brecha entre el bienestar alcanzable sin restricción y el que logra la red Tradicional con la arista prohibida, expresada como fracción del primero. No interviene la parte dual del modelo ni la fricción de acceso. Con la identidad su valor se obtiene de forma directa. Los contratos no comparten riesgo, de modo que cada uno aporta al bienestar según lo que ganan las dos partes juntas. Con el cierre de la Ecuación~\eqref{eq:cierre}, el contrato entre CORFO y el intermediario no deja excedente, ya que el ingreso de CORFO y el costo del intermediario se cancelan, y los dos contratos con la MiPyME valen lo mismo, ya que la MiPyME gana en el crédito directo exactamente el margen que deja de ganar el intermediario. Por lo tanto, con la identidad, el 50,0 por ciento no es un hallazgo sino la consecuencia aritmética del cierre, puesto que el mandato prohíbe uno de dos contratos que valen lo mismo. El aporte del ejercicio es medir cuánto se aparta el costo de esa mitad cuando los riesgos no son iguales e independientes. Con las matrices de sensibilidad vale 44,8 por ciento con la equicorrelada y 51,4 con la de ciclo. Al mover las correlaciones entre CORFO y el intermediario y entre el intermediario y la MiPyME dentro de lo que los datos permiten va de 39,3 a 57,5 por ciento, según la Tabla~\ref{tab:sensibilidad-sigma}, y al mover la covarianza entre CORFO y la MiPyME llega a 80,8 por ciento, según la Tabla~\ref{tab:contrafactual-sigma}. Bajo estos supuestos, el mandato hace perder del orden de la mitad del bienestar alcanzable, y esa mitad debe leerse como cota superior y no como valor, puesto que el cierre adoptado supone que CORFO puede originar crédito minorista al mismo costo que el mayorista, es decir sin costo de evaluación ni de cobranza, que es parte de aquello que el propio mandato justifica.
+\paragraph{El costo del mandato.} Es la brecha entre el bienestar alcanzable sin restricción y el que logra la red Tradicional con la arista prohibida, expresada como fracción del primero. No interviene la parte dual del modelo ni la fricción de acceso. Con la identidad su valor se obtiene de forma directa. Los contratos no comparten riesgo, de modo que cada uno aporta al bienestar según lo que ganan las dos partes juntas. Con el cierre de la Ecuación~\eqref{eq:cierre}, el contrato entre CORFO y el intermediario no deja excedente, ya que el ingreso de CORFO y el costo del intermediario se cancelan, y los dos contratos con la MiPyME valen lo mismo, ya que la MiPyME gana en el crédito directo exactamente el margen que deja de ganar el intermediario. Por lo tanto, con la identidad, el 50,0 por ciento no es un hallazgo sino la consecuencia aritmética del cierre, puesto que el mandato prohíbe uno de dos contratos que valen lo mismo. El aporte del ejercicio es medir cuánto se aparta el costo de esa mitad cuando los riesgos no son iguales e independientes. Con las matrices de sensibilidad vale 44,8 por ciento con la equicorrelada y 51,4 con la de ciclo. Al mover las correlaciones entre CORFO y el intermediario y entre el intermediario y la MiPyME dentro de lo que los datos permiten va de 39,3 a 57,5 por ciento, según la Tabla~\ref{tab:sensibilidad-sigma}, y al mover la covarianza entre CORFO y la MiPyME llega a 80,8 por ciento, según la Tabla~\ref{tab:contrafactual-sigma}. Bajo estos supuestos, el mandato hace perder del orden de la mitad del bienestar alcanzable, y esa mitad debe leerse como cota superior y no como valor, puesto que el cierre adoptado supone que CORFO puede originar crédito minorista al mismo costo que el mayorista, es decir sin costo de evaluación ni de cobranza, que es parte de aquello que el propio mandato justifica. La Tabla~\ref{tab:contrafactual-sigma} se evalúa en el punto central de los intervalos de tasas, con $\lambda_A = 0{,}2655$ y beneficio de transparencia nulo, y en ella el guion indica que la matriz no es definida positiva en ese valor. La Tabla~\ref{tab:sensibilidad-sigma} mueve las correlaciones $\Sigma_{12}$ y $\Sigma_{23}$ a partir de la identidad, en el punto central de los intervalos de tasas, con $\lambda_A = 0{,}2655$ y beneficio de transparencia nulo.
 
 \paragraph{El costo no depende de las tasas.} Esas cifras no son medianas de una distribución sino valores únicos, ya que el costo relativo del mandato resulta idéntico en las 36 combinaciones, con un recorrido menor a 0,05 puntos porcentuales en cada matriz. Ese resultado no se debe a una rejilla estrecha. En un rectángulo mucho más ancho que el declarado, con la tasa mayorista entre 0,1\% y 30\%, la tasa cobrada a la MiPyME entre 4,2\% y 95\% y la ganancia de la empresa entre cero y tres, el costo se mueve menos de un cuarto de punto porcentual. El costo depende, por lo tanto, solo de la matriz de covarianzas y de la topología de la red. Con la identidad la razón es la del párrafo anterior, ya que las tasas solo cambian cuánto valen los dos contratos con la MiPyME, que siguen valiendo lo mismo entre sí.
 
@@ -33,21 +33,12 @@ Existe además una fricción de equilibrio, por sobre la cual sostener la red Al
 
 Por sobre ese umbral la fracción recuperada se vuelve negativa. Ese valor no significa que la red Alternativa destruya bienestar por sí misma, sino que el contrato prohibido está forzado a ejecutarse en ella por factibilidad y no por conveniencia, de modo que a fricciones altas sostenerlo cuesta más de lo que aporta. Un agente con libertad para abstenerse no tomaría ese contrato, de manera que la región negativa describe el límite del supuesto de portafolio fijo y no una predicción de comportamiento.
 
-\paragraph{Los tramos Pequeña y Mediana como sensibilidad.} La MiPyME del modelo es una microempresa, según la Sección~\ref{c3:agente-representativo}. La Tabla~\ref{tab:lambda-tramo} repite el cálculo con las fracciones $d$ que el mismo boletín entrega para los tramos Pequeña y Mediana. No representan empresas adicionales en la red, sino otros valores de $d$, y muestran cómo cambia la recuperación cuando la fricción es la de empresas más grandes. El tramo Grande no se incluye, ya que el programa está dirigido a MiPyMEs. La fricción de acceso es el único parámetro de entrada que cambia entre tramos. La tasa cobrada a la MiPyME no se ajusta por tramo, ya que el costo del mandato y la fracción recuperada no dependen de las tasas, según el comienzo de esta sección. La matriz de covarianzas tampoco se ajusta, dado que las series de la Sección~\ref{c3:sigma-calibracion} no se publican por tramo.
+\paragraph{Los tramos Pequeña y Mediana como sensibilidad.} La MiPyME del modelo es una microempresa, según la Sección~\ref{c3:agente-representativo}. La Tabla~\ref{tab:lambda-tramo} repite el cálculo con las fracciones $d$ que el mismo boletín entrega para los tramos Pequeña y Mediana. No representan empresas adicionales en la red, sino otros valores de $d$, y muestran cómo cambia la recuperación cuando la fricción es la de empresas más grandes. El tramo Grande no se incluye, ya que el programa está dirigido a MiPyMEs. La fricción de acceso es el único parámetro de entrada que cambia entre tramos. La tasa cobrada a la MiPyME no se ajusta por tramo, ya que el costo del mandato y la fracción recuperada no dependen de las tasas, según el comienzo de esta sección. La matriz de covarianzas tampoco se ajusta, dado que las series de la Sección~\ref{c3:sigma-calibracion} no se publican por tramo. En la tabla, la fracción recuperada se expresa en porcentaje y se evalúa en las dos cotas de $\lambda_A$ de cada tramo y en su punto medio, con la identidad como matriz de covarianzas, beneficio de transparencia nulo y el punto central de los intervalos de tasas, que difiere en menos de 0,1 puntos de la mediana sobre la rejilla. Como la identidad es simétrica, los dos umbrales tienen el mismo valor con signo opuesto. La sigla n.c. indica que no hay cambio de signo dentro del tramo en que la matriz es definida positiva.
 
 \begin{table}[H]
     \centering
     \small
-    \caption[Recuperación y umbrales de covarianza por tramo de tamaño]{Fracción
-    del costo del mandato que recupera la red Alternativa, en porcentaje, y
-    valores de $\Sigma_{\text{CORFO,MiPyME}}$ entre los cuales es positiva,
-    evaluados en las dos cotas de $\lambda_A$ de cada tramo y en su punto medio,
-    con la identidad como matriz de covarianzas y beneficio de transparencia
-    nulo. La fracción es la del punto central de los intervalos de tasas, que
-    difiere en menos de 0,1 puntos de la mediana sobre la rejilla. Como la
-    identidad es simétrica, los dos umbrales tienen el mismo valor con signo
-    opuesto. La sigla n.c. indica que no hay cambio de signo dentro del tramo en
-    que la matriz es definida positiva. Elaboración propia, con las cotas de $\lambda_A$ de \textcite{ele5_tic_2019}.}
+    \caption{Recuperación y umbrales de covarianza por tramo de tamaño}
     \label{tab:lambda-tramo}
     \begin{tabular}{llcc}
         \toprule
@@ -64,20 +55,17 @@ Por sobre ese umbral la fracción recuperada se vuelve negativa. Ese valor no si
                 & 0,122  & 87,8 & $\pm 0{,}937$ \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia a partir de \textcite{ele5_tic_2019}.}
 \end{table}
 
 La tabla muestra tres resultados. El primero es que el tramo Micro es el más exigente, ya que las microempresas son las de menor adopción digital y por lo tanto las que más fricción enfrentan, de modo que su recuperación es la más baja de los tres tramos. El segundo es que, con la identidad, en ningún tramo la fricción alcanza la de equilibrio y la recuperación es positiva en las nueve filas. El tercero es que el tramo de covarianzas con recuperación positiva se ensancha a medida que crece la empresa, y el más estrecho de toda la tabla, entre $-0{,}773$ y $0{,}773$, es el del extremo superior del tramo Micro.
 
-\paragraph{El beneficio de transparencia que compensaría la fricción.} El beneficio de transparencia $\tau$ queda fijo en cero en todas las corridas, según la Sección~\ref{c3:supuestos-modulo}. Para medir el efecto de esa decisión, la Tabla~\ref{tab:tau-compensacion} entrega el valor de $\tau$ con el que la red Alternativa devuelve todo el bienestar que el mandato destruye, es decir con el que la fracción recuperada llega al cien por ciento. En el modelo, $\tau$ se suma a la rentabilidad esperada de ambas partes en cada contrato de la red Alternativa, de modo que se mide en las mismas unidades que las tasas, es decir en porcentaje anual. En el punto medio del tramo Micro se requiere un beneficio de 1,40 por ciento anual con la identidad, y en los tramos Pequeña y Mediana se requiere menos, ya que enfrentan menos fricción. Con las matrices de sensibilidad la cifra del punto medio del tramo Micro sube a 1,41 por ciento anual con la equicorrelada y a 1,59 con la de ciclo.
+\paragraph{El beneficio de transparencia que compensaría la fricción.} El beneficio de transparencia $\tau$ queda fijo en cero en todas las corridas, según la Sección~\ref{c3:supuestos-modulo}. Para medir el efecto de esa decisión, la Tabla~\ref{tab:tau-compensacion} entrega el valor de $\tau$ con el que la red Alternativa devuelve todo el bienestar que el mandato destruye, es decir con el que la fracción recuperada llega al cien por ciento. En el modelo, $\tau$ se suma a la rentabilidad esperada de ambas partes en cada contrato de la red Alternativa, de modo que se mide en las mismas unidades que las tasas, es decir en porcentaje anual. En el punto medio del tramo Micro se requiere un beneficio de 1,40 por ciento anual con la identidad, y en los tramos Pequeña y Mediana se requiere menos, ya que enfrentan menos fricción. Con las matrices de sensibilidad la cifra del punto medio del tramo Micro sube a 1,41 por ciento anual con la equicorrelada y a 1,59 con la de ciclo. Los valores de la tabla se evalúan en las dos cotas de $\lambda_A$ de cada tramo y en su punto medio, con la identidad como matriz de covarianzas y en el punto central de los intervalos de tasas.
 
 \begin{table}[H]
     \centering
     \small
-    \caption[Beneficio de transparencia que compensa la fricción]{Valor de
-    $\tau$, en porcentaje anual, con el que la fracción recuperada llega al cien
-    por ciento, en las dos cotas de $\lambda_A$ de cada tramo y en su punto
-    medio, con la identidad como matriz de covarianzas y en el punto central de
-    los intervalos de tasas. Elaboración propia, con las cotas de $\lambda_A$ de \textcite{ele5_tic_2019}.}
+    \caption{Beneficio de transparencia que compensa la fricción}
     \label{tab:tau-compensacion}
     \begin{tabular}{lccc}
         \toprule
@@ -88,13 +76,14 @@ La tabla muestra tres resultados. El primero es que el tramo Micro es el más ex
         Mediana & 0,07 & 0,36 & 0,64 \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia a partir de \textcite{ele5_tic_2019}.}
 \end{table}
 
 No se dispone de una medición de ese beneficio, por lo tanto el trabajo mantiene $\tau$ en cero, que es el supuesto conservador, y la Tabla~\ref{tab:tau-compensacion} indica cuánto beneficio se requeriría para que la red Alternativa compense por completo la fricción.
 
 \paragraph{Aislamiento del efecto del mandato.} La red Alternativa de esta corrida no tiene restricción, de modo que habilita los tres pares y no solo el del mandato. Aun así el ejercicio aísla el mandato por completo, ya que con las tres matrices el par del mandato concentra todo el volumen de la red Alternativa y toda la desviación respecto del bienestar de referencia. La razón es que, con el riesgo cobrado sobre el tamaño total y beneficio de transparencia nulo, un contrato que la red Tradicional permite no gana nada al pasar a la Alternativa y solo pagaría la fricción, de modo que permanece en la red Tradicional. Solo se traslada el contrato prohibido, que no puede ejecutarse en otra red.
 
-\paragraph{Variación con la covarianza entre CORFO y la MiPyME.} El resultado principal es la forma en que varían ambas magnitudes con la covarianza entre CORFO y la MiPyME, que es la entrada de la matriz cuyo valor menos acotan los datos, puesto que el intervalo de la vía de los retornos va de valores cercanos a cero hasta 0,53 y la vía de los contratos entrega un valor negativo que refleja el traspaso de fondos y no el riesgo, según la Sección~\ref{c3:sigma-calibracion}. El barrido mantiene fijas las demás entradas de cada matriz y recorre esa covarianza entre $-0{,}90$ y $0{,}90$. La Figura~\ref{fig:contrafactual-curvas} y la Tabla~\ref{tab:contrafactual-sigma} lo muestran en el punto central de los intervalos de tasas. Las matrices de sensibilidad no son definidas positivas en todo el recorrido, de modo que en sus columnas faltan los extremos en que dejan de ser una matriz de covarianzas válida.
+\paragraph{Variación con la covarianza entre CORFO y la MiPyME.} El resultado principal es la forma en que varían ambas magnitudes con la covarianza entre CORFO y la MiPyME, que es la entrada de la matriz cuyo valor menos acotan los datos, puesto que el intervalo de la vía de los retornos va de valores cercanos a cero hasta 0,53 y la vía de los contratos entrega un valor negativo que refleja el traspaso de fondos y no el riesgo, según la Sección~\ref{c3:sigma-calibracion}. El barrido mantiene fijas las demás entradas de cada matriz y recorre esa covarianza entre $-0{,}90$ y $0{,}90$. La Figura~\ref{fig:contrafactual-curvas} y la Tabla~\ref{tab:contrafactual-sigma} lo muestran en el punto central de los intervalos de tasas. En la figura, el panel izquierdo muestra el costo del mandato y el derecho la fracción recuperada, ambos con beneficio de transparencia nulo. La línea continua es el caso base, la matriz identidad, y las punteadas son las dos matrices de sensibilidad, que se recorren solo donde son definidas positivas. Los dos paneles no comparten denominador, puesto que el izquierdo es porcentaje del bienestar sin restricción y el derecho es porcentaje de ese costo. Las matrices de sensibilidad no son definidas positivas en todo el recorrido, de modo que en sus columnas faltan los extremos en que dejan de ser una matriz de covarianzas válida.
 
 \input{fig_contrafactual_curvas}
 
@@ -104,12 +93,7 @@ Las dos magnitudes se comportan de forma distinta, y esa diferencia constituye e
 \begin{table}[H]
     \centering
     \small
-    \caption[Costo del mandato y fracción recuperada]{Costo del mandato de
-    segundo piso y fracción de ese costo que recupera la red Alternativa, según
-    la covarianza entre CORFO y la MiPyME, en el punto central de los
-    intervalos de tasas, con $\lambda_A = 0{,}2655$ y beneficio de transparencia
-    nulo. El guion indica que la matriz no es definida positiva en ese valor.
-    Elaboración propia.}
+    \caption{Costo del mandato y fracción recuperada según la covarianza entre CORFO y la MiPyME}
     \label{tab:contrafactual-sigma}
     \begin{tabular}{rrrrrrr}
         \toprule
@@ -132,19 +116,17 @@ Las dos magnitudes se comportan de forma distinta, y esa diferencia constituye e
         $0{,}90$  & 80,8 & 79,0 & -- & $-39{,}7$ & $-39{,}9$ & -- \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
 Fuera de la covarianza nula las dos magnitudes apuntan en direcciones opuestas. Cuanto más cuesta el mandato, menos lo recupera la red Alternativa. La razón es que la misma covarianza que vuelve valioso el contrato directo encarece sostenerlo bajo la fricción de acceso, de modo que el canal alternativo sirve menos en los casos en que la prohibición es más costosa. Los valores negativos de los extremos se interpretan como se indicó para la región negativa, es decir como el límite del supuesto de portafolio fijo.
 
-La fracción cambia de signo dentro del rango recorrido, por lo tanto el resultado se enuncia con sus umbrales explícitos y no como afirmación incondicional. La Tabla~\ref{tab:umbral-sigma} reúne los dos valores de $\Sigma_{\text{CORFO,MiPyME}}$ en que ese cambio ocurre, uno negativo y uno positivo, para los tres niveles de fricción del tramo Micro.
+La fracción cambia de signo dentro del rango recorrido, por lo tanto el resultado se enuncia con sus umbrales explícitos y no como afirmación incondicional. La Tabla~\ref{tab:umbral-sigma} reúne los dos valores de $\Sigma_{\text{CORFO,MiPyME}}$ en que ese cambio ocurre, uno negativo y uno positivo, para los tres niveles de fricción del tramo Micro. Los umbrales se calculan con beneficio de transparencia nulo.
 
 \begin{table}[H]
     \centering
     \small
-    \caption[Umbrales de covarianza en que la recuperación cambia de signo]{Valores
-    de $\Sigma_{\text{CORFO,MiPyME}}$ entre los cuales la fracción recuperada es
-    positiva, según la matriz de covarianzas y el nivel de fricción de acceso
-    del tramo Micro, con beneficio de transparencia nulo. Elaboración propia.}
+    \caption{Umbrales de covarianza en que la recuperación cambia de signo}
     \label{tab:umbral-sigma}
     \begin{tabular}{lccc}
         \toprule
@@ -155,6 +137,7 @@ La fracción cambia de signo dentro del rango recorrido, por lo tanto el resulta
         Por ciclo            & $-0{,}922$ a $0{,}790$ & $-0{,}846$ a $0{,}721$ & $-0{,}762$ a $0{,}644$ \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
 Los umbrales muestran dos resultados. El primero es que el caso base, con covarianza nula, queda en el centro de la región positiva, y que esa región contiene además todo el intervalo que la vía de los retornos entrega para esa covarianza, cuyo extremo superior es 0,53, en los tres niveles de fricción. El segundo es que con el valor de la vía de los contratos, $-0{,}95$, la recuperación sería negativa, pero ese valor no se adopta, puesto que la Sección~\ref{c3:sigma-calibracion} muestra que refleja el traspaso de fondos del programa y no la relación entre los riesgos de ambos agentes.
@@ -167,12 +150,7 @@ Esta subsección mide cuánto cambian los resultados cuando se mueven las otras 
 \begin{table}[H]
     \centering
     \small
-    \caption[Sensibilidad a las otras dos correlaciones]{Costo del mandato,
-    fracción recuperada y umbrales de $\Sigma_{\text{CORFO,MiPyME}}$ al mover
-    las correlaciones entre CORFO y el intermediario, $\Sigma_{12}$, y entre el
-    intermediario y la MiPyME, $\Sigma_{23}$, a partir de la identidad, en el
-    punto central de los intervalos de tasas, con $\lambda_A = 0{,}2655$ y
-    beneficio de transparencia nulo. Elaboración propia.}
+    \caption{Sensibilidad a las otras dos correlaciones}
     \label{tab:sensibilidad-sigma}
     \begin{tabular}{rrccc}
         \toprule
@@ -189,6 +167,7 @@ Esta subsección mide cuánto cambian los resultados cuando se mueven las otras 
         $0{,}3$   & $0{,}29$  & 39,7 & 72,0 & $-0{,}701$ a $0{,}857$ \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
 La tabla muestra tres resultados. El primero es que la recuperación es estable, puesto que se mueve entre 71,9 y 73,5 por ciento en los nueve casos, de modo que el resultado central del capítulo no depende de cuál valor del intervalo de la CMF se adopte ni del signo de la correlación entre CORFO y el intermediario. El segundo es que el costo del mandato sí se mueve con esta última, entre 39,3 y 57,5 por ciento, y lo hace en sentido contrario a ella, puesto que sube a 57,5 por ciento cuando vale $-0{,}3$ y baja a 42,5 cuando vale $0{,}3$. Por eso el costo del mandato se reporta como un orden de magnitud y no como una cifra exacta. El tercero es que el intervalo que la vía de los retornos entrega para la covarianza entre CORFO y la MiPyME, de cero a 0,53, queda dentro de la región positiva en los nueve casos, puesto que el umbral superior más bajo de la tabla es 0,690.
@@ -206,19 +185,14 @@ El primer hallazgo de \textcite{jalan_incentive-aware_2024} es que el espectro d
 
 El segundo hallazgo de los autores es la consecuencia práctica de lo anterior. Si un agente quiere identificar cuál fue el contrato que recibió un shock de creencias, observando únicamente cómo se movió la red, su tasa de acierto depende de cuántas muestras sustentan la estimación de $\hat\Sigma$. Con 46 muestras la tasa de acierto exacto es nula y la de acertar dentro de los diez contratos más movidos es de 0,008, mientras que con 96 muestras suben a 0,824 y 0,974 respectivamente, con crecimiento monótono entre ambos extremos. La lectura que hacen los autores es que el sesgo espectral, combinado con el ruido, provoca que los efectos indirectos de un cambio de creencias superen a los efectos directos sobre el propio contrato afectado, lo que vuelve difícil la intervención dirigida sobre una red real.
 
-La Figura~\ref{fig:ocde-resultados} reproduce ambos hallazgos a partir de los archivos de ese material suplementario.
+La Figura~\ref{fig:ocde-resultados} reproduce ambos hallazgos a partir de los archivos de ese material suplementario. El panel izquierdo muestra el espectro de la matriz inferida por el programa semidefinido sobre 49 diferencias trimestrales, junto con el espectro de estimaciones construidas con $m$ muestras. El panel derecho muestra la tasa de acierto en el problema de detección de la fuente, sobre 500 réplicas por tamaño de muestra.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{fig_jalan_ocde_resultados.png}
-    \caption[Resultados del caso OCDE reproducidos]{Reproducción de los dos
-    resultados empíricos del caso OCDE a partir del material suplementario de
-    \textcite{jalan_incentive-aware_2024}. El panel izquierdo muestra el espectro de
-    la matriz inferida por el programa semidefinido sobre 49 diferencias
-    trimestrales, junto con el espectro de estimaciones construidas con $m$
-    muestras. El panel derecho muestra la tasa de acierto en el problema de
-    detección de la fuente, sobre 500 réplicas por tamaño de muestra. Elaboración propia a partir de \textcite{jalan_incentive-aware_2024}.}
+    \caption{Resultados del caso OCDE reproducidos}
     \label{fig:ocde-resultados}
+\fuente{Elaboración propia a partir del material suplementario de \textcite{jalan_incentive-aware_2024}.}
 \end{figure}
 
 
@@ -242,15 +216,12 @@ Esta subsección identifica cuál de los parámetros de entrada que estipula esa
 
 El primer resultado de ese ejercicio es que la escala de $\Sigma$ no interviene. Al multiplicar la matriz por un factor positivo cualquiera, el tamaño de contrato del punto estable se divide exactamente por ese mismo factor, lo que concuerda con la propiedad de escalamiento que \textcite{jalan_incentive-aware_2024} establecen para este modelo, según la cual un aumento proporcional de la covarianza percibida contrae la red en la misma proporción. Las utilidades se comportan de igual modo, de manera que la pérdida de bienestar permanece en $50,75$~\% y la ganancia de volumen en $140,4$~\% para factores de $0,5$, de $2$ y de $10$. Los porcentajes que dicha tesis reporta son, por lo tanto, invariantes a la escala de las creencias de riesgo.
 
-El segundo resultado es que la forma sí interviene, y de manera concentrada. La Tabla~\ref{tab:sensibilidad-sigma13} muestra qué ocurre al variar únicamente la covarianza entre los dos agentes que la restricción separa, manteniendo el resto de la matriz fija y verificando en cada caso que siga siendo definida positiva. La pérdida de bienestar cae de $50,8$~\% a $20,0$~\% cuando esa covarianza baja de $0,75$ a $0,45$, y queda en $2,4$~\% cuando se anula. El costo que la restricción impone descansa entonces casi por completo en una sola entrada de $\Sigma$, puesto que la restricción solo destruye bienestar en la medida en que impide un contrato que habría sido valioso para cubrir riesgo. Este resultado es distinto del de la Sección~\ref{c3:venegas-dual}, ya que aquél se refiere a cómo se recupera el bienestar mediante la red Alternativa, mientras que éste se refiere a cuánto bienestar destruye la restricción en primer lugar. Ambos resultados son consistentes, ya que uno muestra que la pérdida depende de una sola covarianza y el otro que la recuperación depende de un supuesto.
+El segundo resultado es que la forma sí interviene, y de manera concentrada. La Tabla~\ref{tab:sensibilidad-sigma13} muestra qué ocurre al variar únicamente la covarianza entre los dos agentes que la restricción separa, manteniendo el resto de la matriz fija y verificando en cada caso que siga siendo definida positiva. La pérdida de bienestar cae de $50,8$~\% a $20,0$~\% cuando esa covarianza baja de $0,75$ a $0,45$, y queda en $2,4$~\% cuando se anula. El costo que la restricción impone descansa entonces casi por completo en una sola entrada de $\Sigma$, puesto que la restricción solo destruye bienestar en la medida en que impide un contrato que habría sido valioso para cubrir riesgo. Este resultado es distinto del de la Sección~\ref{c3:venegas-dual}, ya que aquél se refiere a cómo se recupera el bienestar mediante la red Alternativa, mientras que éste se refiere a cuánto bienestar destruye la restricción en primer lugar. Ambos resultados son consistentes, ya que uno muestra que la pérdida depende de una sola covarianza y el otro que la recuperación depende de un supuesto. El cálculo usa la implementación auditada en la Sección~\ref{c3:auditoria}.
 
 \begin{table}[H]
     \centering
     \small
-    \caption[Sensibilidad del costo de la restricción]{Pérdida de bienestar que
-    provoca la restricción en el escenario base de tres agentes, al variar solo
-    la covarianza entre los dos agentes separados por ella. Elaboración propia a partir del escenario base de \textcite{venegas_dual_network_2024}, con la implementación auditada en la Sección~\ref{c3:auditoria}. Las seis
-    matrices son definidas positivas.}
+    \caption{Sensibilidad del costo de la restricción a la covarianza del par separado}
     \label{tab:sensibilidad-sigma13}
     \begin{tabular}{cccc}
         \toprule
@@ -265,6 +236,7 @@ El segundo resultado es que la forma sí interviene, y de manera concentrada. La
         0,00 & 1,0613 & 1,0879 & 2,4~\% \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia a partir de \textcite{venegas_dual_network_2024}.}
 \end{table}
 
 El mismo barrido, repetido en la configuración dual de dicha tesis, muestra que
@@ -280,19 +252,12 @@ Este barrido usa los valores de ejemplo de dicha tesis. El caso chileno comparte
 \subsection{Qué se sigue de esa comparación}
 \label{c4:comparacion-venegas-lectura}
 
-La Tabla~\ref{tab:comparacion-resultados} compara las dos magnitudes que ambos trabajos calculan de la misma forma.
+La Tabla~\ref{tab:comparacion-resultados} compara las dos magnitudes que ambos trabajos calculan de la misma forma. Ambos trabajos consideran tres agentes con el mismo par prohibido. Las cifras de este trabajo corresponden al caso base con la identidad y, entre paréntesis, a las dos matrices de sensibilidad, equicorrelada y de ciclo. Son invariantes a las tasas, y la fracción con fricción corresponde al valor central del tramo Micro, según la Sección~\ref{c4:prediccion-contrafactual}.
 
 \begin{table}[H]
     \centering
     \small
-    \caption[Comparación de resultados con el trabajo que se continúa]{Costo de
-    la restricción y fracción recuperada en el ejercicio ilustrativo de
-    \textcite{venegas_dual_network_2024} y en la corrida de este trabajo, ambos
-    sobre tres agentes con el mismo par prohibido. Las cifras de este trabajo
-    corresponden al caso base con la identidad y, entre paréntesis, a las dos
-    matrices de sensibilidad, equicorrelada y de ciclo. Son invariantes a las
-    tasas y la fracción con fricción corresponde al valor central del tramo
-    Micro, según la Sección~\ref{c4:prediccion-contrafactual}. Elaboración propia, con las cifras de la primera columna de \textcite{venegas_dual_network_2024}.}
+    \caption{Comparación de resultados con el trabajo de Venegas}
     \label{tab:comparacion-resultados}
     \begin{tabular}{lcc}
         \toprule
@@ -303,15 +268,16 @@ La Tabla~\ref{tab:comparacion-resultados} compara las dos magnitudes que ambos t
         Fracción recuperada, con fricción & no se reporta como fracción & 73,5 \% con la identidad \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia, con la primera columna a partir de \textcite{venegas_dual_network_2024}.}
 \end{table}
 
 El primer resultado de la comparación es de coincidencia. El costo de la restricción que dicha tesis obtiene con parámetros ilustrativos es de $50{,}8$ por ciento de la utilidad alcanzable, mientras que este trabajo obtiene $50{,}0$ por ciento con la identidad, de modo que las cifras quedan dentro de un punto porcentual. Con las matrices de sensibilidad este trabajo obtiene $44{,}8$ por ciento con la equicorrelada y $51{,}4$ con la de ciclo, con una diferencia máxima de seis puntos.
 
 Esa coincidencia tiene un alcance acotado, que el resultado de invariancia de la Sección~\ref{c4:prediccion-contrafactual} permite precisar. El costo de la restricción se expresa como fracción del bienestar de referencia, de modo que el nivel de las tasas no solo se cancela sino que el cociente completo resulta invariante a ellas dentro de la estructura contable del programa. Por lo tanto, la coincidencia no es evidencia de que las tasas chilenas confirmen los parámetros de dicha tesis, puesto que cualquier conjunto de tasas con esta misma estructura habría entregado las mismas cifras. Tampoco es evidencia de que ambos modelos compartan un mecanismo, puesto que las dos cifras salen de razones distintas. La de este trabajo es la mitad exacta que se sigue del cierre con riesgos iguales e independientes, según la Sección~\ref{c4:prediccion-contrafactual}, mientras que la de dicha tesis descansa casi por completo en la covarianza de 0,75 entre los dos agentes separados, según la Sección~\ref{c4:venegas-sigma}, y caería a 2,4 por ciento si esa covarianza se anulara. La coincidencia es, en consecuencia, casual, y lo comparable entre ambos trabajos no es el nivel del costo sino su dependencia de la matriz de covarianzas.
 
-El segundo resultado de la comparación es de divergencia y es el más informativo. Dicha tesis obtiene recuperación completa, dado que su escenario dual alcanza exactamente la utilidad de la referencia sin restricción. Este trabajo obtiene una recuperación incompleta en el valor central del tramo Micro, de 73,5 por ciento con la identidad. La diferencia no proviene de la calibración de las tasas sino de un solo parámetro, la fricción de acceso, que el escenario de recuperación completa de esa tesis fija en cero, aunque sus barridos sí la recorren, y que aquí queda acotada por la adopción digital del tramo Micro según la Sección~\ref{c3:supuesto-lambda}.
+El segundo resultado de la comparación es de divergencia y es el más informativo. Dicha tesis obtiene recuperación completa, dado que su escenario dual alcanza exactamente la utilidad de la referencia sin restricción. Este trabajo obtiene una recuperación incompleta en el valor central del tramo Micro, de 73,5 por ciento con la identidad. La diferencia no proviene de las tasas sino de un solo parámetro, la fricción de acceso, que el escenario de recuperación completa de esa tesis fija en cero, aunque sus barridos sí la recorren, y que aquí queda acotada por la adopción digital del tramo Micro según la Sección~\ref{c3:supuesto-lambda}.
 
-La Figura~\ref{fig:recuperacion-friccion} sitúa ambos resultados sobre la misma curva, donde aparecen como dos puntos de una misma relación.
+El Gráfico~\ref{fig:recuperacion-friccion} sitúa ambos resultados sobre la misma curva, donde aparecen como dos puntos de una misma relación. El gráfico muestra la fracción recuperada según la fricción de acceso, en el punto central de los intervalos de tasas y con beneficio de transparencia nulo. El punto rojo es el escenario de \textcite{venegas_dual_network_2024}, que no incorpora fricción. La banda es el intervalo que la Sección~\ref{c3:supuesto-lambda} ancla en la ELE-5, y la curva cruza cero en la fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más que el propio mandato. La línea continua es el caso base, la matriz identidad, y las otras dos son las matrices de sensibilidad. Las tres quedan cerca sobre este eje, y esa cercanía no debe leerse como independencia respecto de la covarianza. La forma de la matriz importa poco sobre este eje, mientras que el nivel de la entrada $\Sigma_{\text{CORFO,MiPyME}}$ importa mucho, dado que llevarla de cero a $\pm 0{,}75$ con la identidad baja la recuperación 34 puntos porcentuales en este mismo valor de fricción, según la Figura~\ref{fig:contrafactual-curvas}.
 
 \input{fig_recuperacion_friccion}
 

@@ -196,17 +196,9 @@ def tex_contrafactual(series):
 {inf}
 \\end{{groupplot}}
 \\end{{tikzpicture}}
-\\caption[Costo del mandato y fracción recuperada]{{Costo del mandato de segundo
-piso, en el panel izquierdo, y fracción de ese costo que recupera la red
-Alternativa, en el derecho, según la covarianza entre CORFO y la MiPyME, en el
-punto central de los intervalos de tasas y con beneficio de transparencia nulo.
-La línea continua es el caso base, la matriz identidad, y las punteadas son las
-dos matrices de sensibilidad, que se recorren solo donde son definidas
-positivas. Los dos paneles no comparten denominador, puesto que el izquierdo es porcentaje
-del bienestar sin restricción y el derecho es porcentaje de ese costo. Los
-valores exactos están en la Tabla~\\ref{{tab:contrafactual-sigma}}. Elaboración
-propia.}}
+\\caption{{Costo del mandato y fracción recuperada}}
 \\label{{fig:contrafactual-curvas}}
+\\fuente{{Elaboración propia.}}
 \\end{{figure}}
 """
 
@@ -278,7 +270,8 @@ def tex_friccion(series, rango, central, rango_sigma=None):
     y_central = float(np.interp(central, eq["x"], eq["y"]))
     return f"""%% Fracción recuperada frente a la fricción de acceso. Generada desde
 %% code/caballero/caballero_contrafactual_resultados.csv, bloque lambda_A_fino.
-\\begin{{figure}}[H]
+%% Es un solo gráfico, por eso usa el entorno grafico y no figure.
+\\begin{{grafico}}[H]
 \\centering
 \\begin{{tikzpicture}}
 \\begin{{axis}}[
@@ -309,27 +302,10 @@ def tex_friccion(series, rango, central, rango_sigma=None):
   {{valor central, {_coma(y_central)}\\%}};
 \\end{{axis}}
 \\end{{tikzpicture}}
-\\caption[Recuperación frente a la fricción de acceso]{{Fracción del costo del
-mandato que recupera la red Alternativa, según la fricción de acceso
-$\\lambda_A$, en el punto central de los intervalos de tasas y con beneficio de
-transparencia nulo. El punto rojo es el escenario de
-\\textcite{{venegas_dual_network_2024}}, que no incorpora fricción y donde la
-recuperación vale cien por ciento por la identidad que documenta la
-Sección~\\ref{{c4:prediccion-contrafactual}}. La banda es el intervalo que la
-Sección~\\ref{{c3:supuesto-lambda}} ancla en la ELE-5. La curva cruza cero en la
-fricción de equilibrio, por sobre la cual sostener la red Alternativa cuesta más
-que el propio mandato. La línea continua es el caso base, la matriz identidad,
-y las otras dos son las matrices de sensibilidad. Las tres quedan cerca sobre
-este eje, y esa cercanía no debe leerse como independencia respecto de la
-covarianza. Lo que muestra es que la forma de la matriz importa poco sobre este
-eje, mientras que el nivel de la entrada $\\Sigma_{{\\text{{CORFO,MiPyME}}}}$
-importa mucho, dado que llevarla de cero a $\\pm 0{{,}}75$ con la identidad
-baja la recuperación {amp:.0f} puntos porcentuales en este mismo valor de
-fricción. Esa
-otra dimensión es la que recorre la Figura~\\ref{{fig:contrafactual-curvas}}.
-Elaboración propia, con el punto rojo de \\textcite{{venegas_dual_network_2024}}.}}
+\\caption{{Recuperación frente a la fricción de acceso}}
 \\label{{fig:recuperacion-friccion}}
-\\end{{figure}}
+\\fuente{{Elaboración propia, con el punto rojo a partir de \\textcite{{venegas_dual_network_2024}}.}}
+\\end{{grafico}}
 """
 
 def main(destino=DESTINO):

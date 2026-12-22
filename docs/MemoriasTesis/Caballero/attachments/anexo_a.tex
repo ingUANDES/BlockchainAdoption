@@ -13,7 +13,7 @@ y en el Capítulo~\ref{c3}, con el significado que cada uno tiene en el modelo d
 
 \begin{table}[htbp]
 \centering
-\caption[Notación del modelo de redes duales]{Notación empleada en el documento para el modelo de redes duales y su calibración empírica.}
+\caption{Notación del modelo de redes duales}
 \label{tab:notacion}
 \small
 \begin{tabular}{lL{0.78\linewidth}}
@@ -44,18 +44,20 @@ $m$ & Número de observaciones históricas por agente para estimar $\Sigma_i$ \\
 $n$ & Número de agentes de la red. En el caso de aplicación, $n=3$ \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia a partir de \textcite{jalan_incentive-aware_2024} y \textcite{venegas_dual_network_2024}.}
 \end{table}
 
+\clearpage
 \section{Fuentes de datos consultadas}
 \label{anexo:fuentes}
 
 La Tabla~\ref{tab:fuentes} detalla las fuentes revisadas durante el
 levantamiento descrito en la Sección~\ref{c3:datos}, el régimen de acceso de
-cada una y el insumo que aporta a la calibración del modelo.
+cada una y el insumo que aporta a la aplicación del modelo.
 
 \begin{table}[htbp]
 \centering
-\caption[Fuentes de datos consultadas para la calibración empírica]{Fuentes de datos consultadas, régimen de acceso e insumo que aporta cada una a la calibración del caso CORFO--Intermediario--MiPyME. Elaboración propia.}
+\caption{Fuentes de datos consultadas}
 \label{tab:fuentes}
 \small
 \begin{tabular}{L{0.26\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
@@ -95,8 +97,10 @@ el saldo de capital vigente por operación, información que no es pública y qu
 resolvería directamente el vacío de $W_{23}$ \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
+\clearpage
 \section{Entradas de $\Sigma$ recuperables por el estimador}
 \label{anexo:entradas}
 
@@ -104,7 +108,7 @@ La Tabla~\ref{tab:entradas-sigma} clasifica las entradas de $\Sigma$ según su t
 
 \begin{table}[htbp]
 \centering
-\caption[Entradas de Sigma determinadas por el estimador]{Número de entradas de $\Sigma$ por tipo y estado de identificación. Elaboración propia.}
+\caption{Entradas de $\Sigma$ determinadas por el estimador}
 \label{tab:entradas-sigma}
 \small
 \begin{tabular}{lcccc}
@@ -119,18 +123,21 @@ Covarianzas entre agentes sin contrato   & 1 & 1 & 4 & 4 \\
 Total                                    & 6 & 1 & 15 & 4 \\
 \hline
 \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
+\clearpage
 \section{La distribución de la tasa de mercado en la ELE-7}
 \label{anexo:rm}
 
-Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa.
+Este anexo documenta cómo se obtuvo el rango de $r_m$ que la Sección~\ref{c3:tasa-mercado} adopta. Se usa la variable \texttt{B066} de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024}, segmentada por \texttt{TAMANO}, con anualización explícita de los casos reportados en base mensual, sobre las 1.252 empresas que reportan tasa. La Figura~\ref{fig:ele7-distribucion} muestra la distribución completa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_ele7_distribucion_tasas.png}
-\caption[Distribución de la tasa de interés anualizada 2022 por tamaño de empresa]{Distribución de la tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por tramo de tamaño de empresa. Elaboración propia a partir de los microdatos de la ELE-7 \parencite{ele7_microdatos_2024} (variable \texttt{B066} segmentada por \texttt{TAMANO}), sobre las $1.252$ empresas que reportan tasa. El panel (a) usa escala logarítmica para hacer visible el rango completo de los datos, con cada punto gris una empresa y la caja los cuartiles. El panel (b) contrasta mediana y media por tramo. Los cuartiles y ambas síntesis se ponderan por el factor de expansión transversal, mientras que los puntos son las observaciones.}
+\caption{Distribución de la tasa de interés anualizada de 2022 por tamaño de empresa}
 \label{fig:ele7-distribucion}
+\fuente{Elaboración propia a partir de \textcite{ele7_microdatos_2024}.}
 \end{figure}
 
 El panel (a) de la Figura~\ref{fig:ele7-distribucion} muestra que la distribución es asimétrica a la derecha en los cinco tramos, con coeficientes de asimetría que van de $0{,}47$ en Pequeña~1 a $9{,}77$ en Grande. En una distribución con esta forma la media deja de representar al caso típico, porque las observaciones de la cola larga la desplazan hacia arriba sin que exista una cola equivalente que compense hacia abajo. El tramo Grande concentra el problema, ya que registra $41$ observaciones atípicas superiores según el criterio de rango intercuartílico y una tasa máxima de $289{,}6\%$ anual.
@@ -141,6 +148,7 @@ Por lo tanto, la mediana es el estimador adecuado en este caso. Es insensible a 
 
 Queda un rasgo de la distribución que condiciona cómo leer estas cifras. La tasa anualizada no se distribuye de forma suave, sino que presenta puntos de masa, y los cuatro más poblados son 12,68\% con 65 casos, 26,82\% con 43, 15,39\% con 38 y 19,56\% con 28. Esos cuatro valores corresponden exactamente a tasas mensuales de 1,0\%, 2,0\%, 1,2\% y 1,5\% capitalizadas a doce meses, de manera que las empresas declaran tasas mensuales redondas y la anualización las lleva a esos valores. De ahí se siguen dos consecuencias. La primera es que la regla de anualización queda confirmada como capitalización compuesta y no como multiplicación por doce, lo que se verificó invirtiendo los 705 casos declarados en base mensual. La segunda es que la precisión aparente de dos decimales resulta engañosa, ya que las medianas caen sobre puntos de masa y saltan de uno a otro en lugar de moverse de forma continua. Por eso Micro y Pequeña~2 coinciden, y por eso ponderar desplaza la mediana de Micro en 1,32 puntos de una sola vez. El intervalo de $r_m$ no es una medición fina sino una elección entre puntos de masa contiguos.
 
+\clearpage
 \section{Diagnóstico de la especificación dual}
 \label{anexo:dual}
 
@@ -251,17 +259,12 @@ matriz de acceso $\Psi_i$ es distinta para cada agente y el resultado deja de se
 simétrico. La Tabla~\ref{tab:dual-simetria} recoge la asimetría máxima de la
 matriz de contratos de la red Tradicional en ambos casos, medida contra la
 tolerancia de convergencia del propio motor, que es de $7{,}72\times10^{-4}$ y se
-obtiene sobre el portafolio total.
+obtiene sobre el portafolio total. El punto estable del modelo exige que ambas partes acuerden la misma cantidad, de modo que una asimetría muy superior a la tolerancia numérica indica que la asignación no es factible.
 
 \begin{table}[htbp]
     \centering
     \small
-    \caption[Simetría de la red Tradicional bajo precio único]{Asimetría máxima
-    de la matriz de contratos de la red Tradicional, según se permita o no que el
-    precio difiera entre redes. El punto estable del modelo exige que ambas partes
-    acuerden la misma cantidad, de modo que una asimetría muy superior a la
-    tolerancia numérica indica que la asignación no es factible. Elaboración
-    propia.}
+    \caption{Simetría de la red Tradicional bajo precio único}
     \label{tab:dual-simetria}
     \begin{tabular}{lcc}
         \toprule
@@ -271,6 +274,7 @@ obtiene sobre el portafolio total.
         Con restricción en la red Tradicional & $2{,}27\times10^{-1}$ & $2{,}45\times10^{-4}$ \\
         \bottomrule
     \end{tabular}
+\fuente{Elaboración propia.}
 \end{table}
 
 La asimetría bajo precio único es dos órdenes de magnitud mayor que la tolerancia,

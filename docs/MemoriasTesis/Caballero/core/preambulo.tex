@@ -210,6 +210,12 @@
 
 \setlength{\parindent}{0cm}
 \usepackage{float}
+% Fuente de tablas y figuras, centrada y aparte, bajo el cuerpo o el título
+% Gráficos: un solo gráfico se numera aparte de las figuras
+\newfloat{grafico}{htbp}{lgr}[chapter]
+\floatname{grafico}{Gráfico}
+\makeatletter\let\l@grafico\l@figure\makeatother
+\newcommand{\fuente}[1]{\par\vspace{0.2cm}{\centering\small Fuente: #1\par}}
 \usepackage{subfigure}
 \usepackage{array}
 \newcolumntype{E}{>{$}c<{$}}

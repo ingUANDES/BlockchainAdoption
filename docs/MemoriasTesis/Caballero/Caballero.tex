@@ -92,6 +92,8 @@ ok..
 
 % Escribe 'Anexos' en el Indice General
 \addcontentsline{toc}{chapter}{Anexos}
+% Los anexos no se detallan en el índice general, solo la entrada Anexos
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
 
 \input{attachments/anexo_a.tex}    % archivo de apendice
 
