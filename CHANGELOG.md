@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: el anexo se titula solo «Anexos», sin la etiqueta «Anexo A», porque hay uno solo; se repone «\$9.400 millones» en el cap. 3. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-21 · Caballero: Anexo A sin el error de transcripción (A.5.5), el detalle de las 800 rondas y los puntos de masa de la ELE-7; H_i del anexo alineada con la notación del cap. 2. Cap. 3, revisión de tono: títulos sin forma de pregunta, d y no λ_A en el rango 0,128–0,403, DIPRES y CMF definidas una sola vez, repeticiones quitadas, sin mención a versiones anteriores del trabajo. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-21 · Caballero: se quita del Anexo A la fila de la ficha de Monitoreo 2021 de DIPRES (diferencial respecto de la tasa de referencia de mercado), que no alimentaba la ejecución. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-21 · Caballero: siglas definidas en su primer uso (resumen y cuerpo): CORFO, MiPyME, DIPRES, CMF, IFNB, ELE-7, ELE-5, OCDE, IVA; USD y US$ escritos como dólares estadounidenses; «MiPyMEs» pasa a «MiPyME» (las siglas no llevan plural); se quita ACHEF/EFA del Anexo. Cap. 2, tercera revisión: 14 oraciones largas divididas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
