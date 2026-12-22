@@ -9,6 +9,7 @@ repositorio.
 
 ### Agregado
 - 2026-12-21 · Cálculos del Artículo A como scripts con pruebas en [`code/articuloA/`](code/articuloA/README.md), issue #10 (commit 441a616).
+- 2026-12-21 · Artículo A: lema de verosimilitud de la red bajo el Supuesto 1 de Jalan et alii (2024), con el jacobiano que la Proposición 1 omite y la respuesta a la lectura de estimación conjunta de (M, Σ), más su verificación simbólica para n = 2 y 3. Ver [`lema_verosimilitud.tex`](paper/articuloA/secciones/lema_verosimilitud.tex) y [`lema_verosimilitud_sympy.py`](code/articuloA/lema_verosimilitud_sympy.py) (commit `f443c3e`, issue #11).
 
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
