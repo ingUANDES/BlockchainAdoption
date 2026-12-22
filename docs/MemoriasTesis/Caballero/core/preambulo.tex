@@ -212,10 +212,11 @@
 \setlength{\parindent}{0cm}
 \usepackage{float}
 % Fuente de tablas y figuras, centrada y aparte, bajo el cuerpo o el título
-% Gráficos: un solo gráfico se numera aparte de las figuras
-\newfloat{grafico}{htbp}{lgr}[chapter]
+% Gráficos: un solo gráfico se titula Gráfico, comparte numeración con las figuras
+% y aparece en el índice de figuras
+\newfloat{grafico}{htbp}{lof}[chapter]
 \floatname{grafico}{Gráfico}
-\makeatletter\let\l@grafico\l@figure\makeatother
+\makeatletter\let\l@grafico\l@figure\let\c@grafico\c@figure\let\thegrafico\thefigure\makeatother
 \newcommand{\fuente}[1]{\par\vspace{0.2cm}{\centering\small Fuente: #1\par}}
 \usepackage{subfigure}
 \usepackage{array}
