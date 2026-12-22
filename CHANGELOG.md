@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: se quita del Anexo A la fila de la ficha de Monitoreo 2021 de DIPRES (diferencial respecto de la tasa de referencia de mercado), que no alimentaba la ejecución. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-21 · Caballero: siglas definidas en su primer uso (resumen y cuerpo): CORFO, MiPyME, DIPRES, CMF, IFNB, ELE-7, ELE-5, OCDE, IVA; USD y US$ escritos como dólares estadounidenses; «MiPyMEs» pasa a «MiPyME» (las siglas no llevan plural); se quita ACHEF/EFA del Anexo. Cap. 2, tercera revisión: 14 oraciones largas divididas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-21 · Caballero: cap. 2, segunda revisión según la rúbrica de escritura (registro formal, tercera persona, oraciones con verbo). Los ítems de parámetros llevan verbo; «shock», «congelado», «dispararse», «importan», «dice que» y «sirve para» reemplazados por formas académicas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-21 · Caballero: cap. 2 con revisión de tono (16 frases; se quita la repetición del ejemplo de dos firmas entre el texto y la explicación de la Figura 2.1; sin paréntesis de referencia a capítulos) y el panel (a) de la Figura 2.1 ya no recorta su título, la etiqueta $x_2^*$ ni la nota. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
