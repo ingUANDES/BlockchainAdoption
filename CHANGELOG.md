@@ -8,6 +8,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-21 · Caballero: cap. 4, revisión de tono: títulos 4.3.1 y 4.3.2 sin forma de pregunta, se quita la frase sobre un cambio de r_s «de un orden de magnitud» que ya no tenía respaldo, párrafo del costo del mandato dividido, «shock» pasa a «perturbación», porcentajes del texto en un solo formato. Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-21 · Caballero: cap. 3, segunda revisión de tono: nueve oraciones largas divididas, «prestar directo» pasa a «prestar directamente», «remueve» a «elimina» y otras expresiones coloquiales corregidas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-21 · Caballero: el anexo se titula solo «Anexos», sin la etiqueta «Anexo A», porque hay uno solo; se repone «\$9.400 millones» en el cap. 3. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-21 · Caballero: Anexo A sin el error de transcripción (A.5.5), el detalle de las 800 rondas y los puntos de masa de la ELE-7; H_i del anexo alineada con la notación del cap. 2. Cap. 3, revisión de tono: títulos sin forma de pregunta, d y no λ_A en el rango 0,128–0,403, DIPRES y CMF definidas una sola vez, repeticiones quitadas, sin mención a versiones anteriores del trabajo. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
