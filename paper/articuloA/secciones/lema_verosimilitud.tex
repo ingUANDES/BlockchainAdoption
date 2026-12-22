@@ -2,6 +2,8 @@
 % Fragmento sin preámbulo. Requiere amsmath, amssymb y amsthm, con los entornos
 % lema, teorema, observacion y proof. No define macros.
 % Notación compartida con secciones/identificacion.tex (issue #14).
+% Cita de secciones/inconsistencia.tex (issue #12): sec:inconsistencia,
+% thm:punto-consistencia y thm:difiere-emv.
 
 \section{La Proposición 1 no es el estimador de máxima verosimilitud de $\Sigma$}
 \label{sec:lema-verosimilitud}
@@ -597,8 +599,8 @@ En resumen, como máxima verosimilitud de $\Sigma$ la Proposición~1 omite el
 jacobiano (Teorema~\ref{thm:no-emv}), y como estimación conjunta de
 $(M,\Sigma)$ define el mismo estimador, que con todos los pares permitidos no es
 consistente salvo en $\Sigma_0=I_n/n$ (Teorema~\ref{thm:lectura-conjunta}). La caracterización de
-$\Sigma^*$ para $n$ general corresponde al issue~\#12 y la consistencia del
-estimador de máxima verosimilitud al issue~\#13.
+$\Sigma^*$ para $n$ general está en la Sección~\ref{sec:inconsistencia}, y la
+consistencia del estimador de máxima verosimilitud corresponde al issue~\#13.
 
 \subsection{Aristas prohibidas con dos y tres agentes}
 \label{sec:lema-aristas}
@@ -651,7 +653,12 @@ programa. Las demostraciones de esos puntos en el Teorema~\ref{thm:no-emv}(c)--(
 y en el Teorema~\ref{thm:lectura-conjunta}(d) usan los valores propios
 $\lambda_i+\lambda_j$ de $L_\Sigma$, que el
 Lema~\ref{lem:operador-restringido}(c) da solo con todos los pares permitidos. En
-particular, quedan sin demostrar para el diseño sin lazos de la OCDE. Qué parte de
+particular, esta sección no los demuestra para el diseño sin lazos de la OCDE.
+Cuando $S\mapsto L_S$ es inyectiva en $\operatorname{Sym}_n$, lo que ese diseño
+cumple, la Sección~\ref{sec:inconsistencia} responde la primera y la última de
+esas preguntas (Teorema~\ref{thm:punto-consistencia}) y la segunda en los
+términos del Teorema~\ref{thm:difiere-emv}; la existencia del estimador de
+máxima verosimilitud con aristas prohibidas sigue sin demostrar. Qué parte de
 $\Sigma$ identifican los datos en cada diseño corresponde al issue~\#14.
 
 \subsection{Verificación simbólica y fuentes}
