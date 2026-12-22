@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-22 · Caballero: el cap. 2 ya no llama «de máxima verosimilitud» al estimador de la Proposición 1 de Jalan; dice que lo proponen en esa proposición. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-22 · Caballero: aclaraciones 5, 11 y 12 del correo del profesor: qué mide Σ y cómo se concilia con la Proposición 1 (cap. 2), el paso de la ELE-5 a λ_A en seis pasos con unidades (cap. 3) y la justificación de los rangos de la sensibilidad de Σ (cap. 4). Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-22 · Caballero: correcciones 1 a 4 del correo del profesor: la red de Fama-French de Jalan es simulada (cap. 2); se retira la comparación de las 96 muestras con la cota del Teorema 5 y el argumento del espectro de la OCDE contra la identidad (caps. 3 y 4); se declara que la posición propia se excluye al estimar y se incluye al predecir, sin efecto sobre las cifras (cap. 3). Ver `docs/MemoriasTesis/Caballero/chapters/chapter04.tex`.
 - 2026-12-22 · Caballero: la Sección 3.5 explica por qué no se modela a Fondo Esperanza solo, con su participación de 73,6 % del crédito en 2020 y 39,3 % en 2021 (punto 7 del correo del profesor). Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
