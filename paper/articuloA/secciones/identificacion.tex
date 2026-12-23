@@ -6,8 +6,11 @@
 %
 % Etiquetas externas que cita, definidas en secciones/lema_verosimilitud.tex
 % (issue #11): lem:operador-restringido, lem:forma-reducida,
-% lem:ley-incrementos, thm:lectura-conjunta y sec:lema-aristas. La notación E,
-% Sym_E, P_E, L_Sigma, D_t y d_E es común a ambos archivos.
+% lem:ley-incrementos, thm:lectura-conjunta y sec:lema-aristas; y en
+% secciones/inconsistencia.tex (issue #12): sec:inconsistencia. Esa sección
+% cita de aquí thm:conjunto-identificado, cor:criterio-contraparte-comun,
+% cor:identificacion-traza y prop:objetivo-limite. La notación E, Sym_E, P_E,
+% L_Sigma, D_t y d_E es común a los tres archivos.
 %
 % Numeración: «Proposición 1», «Supuesto 1» y «Observación 1» nombran en el
 % texto resultados de Jalan et alii. Para que los entornos propios no se
@@ -183,6 +186,7 @@ Bajo el Supuesto~1 de Jalan et alii (2024, p.~8) con conjunto de aristas permiti
 \item[(b)] Si todo par de agentes distintos tiene una contraparte común, $q_0$ es definida positiva y tiene un único minimizador $\Sigma^*$ en el conjunto factible $\{\Sigma\succeq0:\operatorname{tr}\Sigma=1\}$, y las soluciones $\widetilde\Sigma_T$ del programa convergen a $\Sigma^*$ con probabilidad uno cuando $T\to\infty$.
 \item[(c)] Si algún par de agentes distintos no tiene contraparte común y $q_0$ tiene un minimizador definido positivo en el conjunto factible, ese minimizador no es único.
 \end{enumerate}
+El minimizador $\Sigma^*$ de (b) es un \emph{parámetro seudoverdadero}: es el límite del estimador, y la proposición no afirma que coincida con la covarianza $\Sigma_0$ que generó los datos.
 \end{proposicion}
 
 \begin{proof}
@@ -193,7 +197,16 @@ Bajo el Supuesto~1 de Jalan et alii (2024, p.~8) con conjunto de aristas permiti
 (c) Por el Corolario~\ref{cor:criterio-contraparte-comun}, $\mathcal N(E)$ contiene una matriz $S\neq0$ de traza cero. Si $\Sigma^*\succ0$ es un minimizador, para $\varepsilon\neq0$ suficientemente pequeño $\Sigma^*+\varepsilon S$ es definida positiva, tiene traza uno y, por (a), $q_0(\Sigma^*+\varepsilon S)=q_0(\Sigma^*)$.
 \end{proof}
 
-La parte (b) se aplica al diseño sin lazos de la aplicación a la OCDE, que cumple la condición para $n\geq3$ (Sección~\ref{sec:identificacion-familias}): el límite del programa es único. Ese límite no es $\Sigma_0$ salvo que $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$ (Teorema~\ref{thm:lectura-conjunta}(c)).
+El parámetro seudoverdadero $\Sigma^*=\arg\min\{q_0(\Sigma):\Sigma\succeq0,\ \operatorname{tr}\Sigma=1\}$ es el valor que estima el programa de la Proposición~1 de Jalan et alii. Coincide con $\Sigma_0$ si y solo si $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$ (Teorema~\ref{thm:lectura-conjunta}(c)), una condición sobre $\Sigma_0$ y $E$ que no se sigue de la identificación de $\Sigma$ ni de la unicidad del minimizador: con todos los pares y lazos permitidos $\Sigma$ está identificada y el minimizador es único, y $\Sigma^*=\Sigma_0$ solo si $\Sigma_0=I_n/n$ (Teorema~\ref{thm:lectura-conjunta}(d)). La parte (b) se aplica al diseño sin lazos de la aplicación a la OCDE, que cumple la condición de la contraparte común para $n\geq3$ (Sección~\ref{sec:identificacion-familias}): en ese diseño $\Sigma$ está identificada, el parámetro seudoverdadero es único y el estimador converge a él, sea o no igual a $\Sigma_0$. La Sección~\ref{sec:inconsistencia} determina para qué $\Sigma_0$ se cumple $\Sigma^*=\Sigma_0$.
+
+\begin{lema}[Ceros de un polinomio]
+\label{lem:ceros-polinomio}
+Sea $p$ un polinomio real no nulo en $N\geq1$ variables. El conjunto de ceros de $p$ tiene medida de Lebesgue nula en $\mathbb R^N$. En consecuencia, si $X$ es un vector aleatorio con ley absolutamente continua en $\mathbb R^N$, entonces $p(X)\neq0$ con probabilidad uno.
+\end{lema}
+
+\begin{proof}
+Por inducción sobre $N$. Si $N=1$, $p$ tiene un número finito de raíces. Si $N>1$, se escribe $p(x,y)=\sum_kc_k(x)\,y^k$ con $x\in\mathbb R^{N-1}$ e $y\in\mathbb R$, donde los $c_k$ son polinomios y alguno, $c_{k_0}$, no es nulo. Por la hipótesis de inducción, el conjunto $Z'$ de ceros de $c_{k_0}$ tiene medida nula en $\mathbb R^{N-1}$. Para $x\notin Z'$, $y\mapsto p(x,y)$ es un polinomio no nulo y tiene un número finito de raíces. El conjunto de ceros de $p$ es cerrado, y por el teorema de Fubini su medida es la integral sobre $x$ de la medida de $\{y:p(x,y)=0\}$. Esa medida es cero para $x\notin Z'$ y $Z'$ tiene medida nula, de modo que la integral es cero. La segunda afirmación es la definición de continuidad absoluta.
+\end{proof}
 
 \begin{proposicion}[Rango muestral]
 \label{prop:rango-muestral}
@@ -208,12 +221,76 @@ Para toda elección de $D_1,\dots,D_m\in\operatorname{Sym}_E$:
 \begin{proof}
 (a) Si $L_S=0$ entonces $L_SD_t=0$ para todo $t$. La cota del rango resulta de \eqref{eq:deficit} y de que el espacio de llegada tiene dimensión $m\,d_E$. La invariancia de $S_T$ resulta de $L_{\Sigma+S}=L_\Sigma+L_S$.
 
-(b) Si $L_SD_t=0$ para todo $t$ y las $D_t$ generan $\operatorname{Sym}_E$, entonces $L_S=0$ por linealidad. Bajo el Supuesto~1 las diferencias son independientes con una ley gaussiana no degenerada en $\operatorname{Sym}_E$ (Lema~\ref{lem:ley-incrementos}), y $d_E$ vectores independientes con ley absolutamente continua en un espacio de dimensión $d_E$ son linealmente independientes con probabilidad uno.
+(b) Si $L_SD_t=0$ para todo $t$ y las $D_t$ generan $\operatorname{Sym}_E$, entonces $L_S=0$ por linealidad. Bajo el Supuesto~1 las diferencias son independientes con una ley gaussiana no degenerada en $\operatorname{Sym}_E$ (Lema~\ref{lem:ley-incrementos}), de modo que $(D_1,\dots,D_{d_E})$ tiene una ley absolutamente continua en $(\operatorname{Sym}_E)^{d_E}$. Esas $d_E$ matrices generan $\operatorname{Sym}_E$ si y solo si no se anula el determinante de la matriz de sus coordenadas en una base fija. Ese determinante es un polinomio en $(D_1,\dots,D_{d_E})$ y vale uno cuando las matrices son las de la base, de modo que no es nulo. Por el Lema~\ref{lem:ceros-polinomio}, es distinto de cero con probabilidad uno.
 
 (c) Sea $0$ el centro de la estrella y $1,\dots,q$ sus hojas. Una matriz $D\in\operatorname{Sym}_E$ se identifica con el vector $d\in\mathbb R^q$ de entradas $d_i=D_{0i}$. Por \eqref{eq:entrada-arista}, $(L_SD)_{0i}=(\tilde Sd)_i$, donde $\tilde S\in\operatorname{Sym}_q$ tiene entradas $\tilde S_{ii}=S_{00}+S_{ii}$ y $\tilde S_{ik}=S_{ik}$ para $i\neq k$. La aplicación $S\mapsto\tilde S$ es sobreyectiva y su núcleo es $\mathcal N(E)$. Si $m<q$, los vectores $d_1,\dots,d_m$ generan un subespacio propio de $\mathbb R^q$, y la proyección ortogonal sobre su complemento es una matriz $\tilde S\neq0$ simétrica con $\tilde Sd_t=0$ para todo $t$.
 \end{proof}
 
-La condición $m\geq d_E$ de la parte (b) es suficiente y no es necesaria. La estrella de la parte (c) es el caso extremo, y en grafos con más aristas permitidas el núcleo de $\mathcal A_m$ se reduce a $\mathcal N(E)$ con menos diferencias. La proposición siguiente da el número mínimo.
+La condición $m\geq d_E$ de la parte (b) es suficiente y no es necesaria. La estrella de la parte (c) es el caso extremo, y en grafos con más aristas permitidas el núcleo de $\mathcal A_m$ se reduce a $\mathcal N(E)$ con menos diferencias. La Proposición~\ref{prop:numero-diferencias} da el número mínimo. Su parte sobre la red completa sin lazos se apoya en el lema siguiente, que exhibe dos matrices con núcleo trivial y elimina una por una las entradas de $S$.
+
+\begin{lema}[Dos matrices con núcleo trivial en la red completa sin lazos]
+\label{lem:dos-matrices}
+Sea $G$ la red completa sin lazos con $n\geq4$ agentes. Para $S\in\operatorname{Sym}_n$, $D\in\operatorname{Sym}_E$ e $i\neq j$,
+\begin{equation}
+\label{eq:entrada-completa}
+(L_SD)_{ij}=(S_{ii}+S_{jj})\,D_{ij}+\sum_{m\neq i,j}\bigl(S_{im}D_{mj}+S_{mj}D_{im}\bigr).
+\end{equation}
+En cada uno de los dos casos siguientes, las únicas entradas no nulas de $D_1$ y $D_2$ por encima de la diagonal son las indicadas, y $L_SD_1=L_SD_2=0$ implica $S=0$.
+\begin{enumerate}
+\item[(a)] $n\geq5$: $(D_1)_{ij}=1$ para todo $i<j$, y $(D_2)_{12}=(D_2)_{23}=1$.
+\item[(b)] $n=4$: $(D_1)_{12}=(D_1)_{23}=1$, y $(D_2)_{14}=(D_2)_{24}=(D_2)_{23}=1$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+La identidad \eqref{eq:entrada-completa} es \eqref{eq:entrada-arista} con $J_i=[n]\setminus\{i\}$.
+
+(a) Sean $r_i=\sum_mS_{im}$ la suma de la fila $i$ de $S$ y $R=\sum_ir_i$.
+
+\emph{Paso 1: la ecuación $L_SD_1=0$ expresa $S$ en función de $r$.} Con $(D_1)_{ij}=1$ para $i\neq j$, \eqref{eq:entrada-completa} da
+\[
+(L_SD_1)_{ij}=S_{ii}+S_{jj}+\sum_{m\neq i,j}(S_{im}+S_{mj})=(r_i-S_{ij})+(r_j-S_{ij})=r_i+r_j-2S_{ij}.
+\]
+Luego $L_SD_1=0$ equivale a $S_{ij}=\tfrac12(r_i+r_j)$ para $i\neq j$. Al sumar esa igualdad sobre $j\neq i$ se obtiene $r_i-S_{ii}=\tfrac12\bigl((n-1)\,r_i+R-r_i\bigr)$, es decir,
+\begin{equation}
+\label{eq:parametrizacion-r}
+S_{ij}=\tfrac12(r_i+r_j)\quad(i\neq j),\qquad S_{ii}=\tfrac12(4-n)\,r_i-\tfrac12R .
+\end{equation}
+
+\emph{Paso 2: entradas de $L_SD_2$.} En \eqref{eq:entrada-completa} con $D=D_2$, el término $S_{im}(D_2)_{mj}$ es no nulo solo si $\{m,j\}$ es $\{1,2\}$ o $\{2,3\}$, y el término $S_{mj}(D_2)_{im}$ solo si $\{i,m\}$ es $\{1,2\}$ o $\{2,3\}$. Para $k,l\geq4$ con $k<l$ resulta
+\begin{align*}
+(L_SD_2)_{12}&=S_{11}+S_{22}+S_{13}, & (L_SD_2)_{1k}&=S_{2k},\\
+(L_SD_2)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{2k}&=S_{1k}+S_{3k},\\
+(L_SD_2)_{23}&=S_{22}+S_{33}+S_{13}, & (L_SD_2)_{3k}&=S_{2k},
+\end{align*}
+y $(L_SD_2)_{kl}=0$.
+
+\emph{Paso 3: las entradas $(1,k)$, $(2,k)$ y $(1,3)$ determinan $r$ salvo $r_1$.} Con \eqref{eq:parametrizacion-r}, las ecuaciones de esas tres entradas son, para cada $k\geq4$,
+\[
+r_2+r_k=0,\qquad r_1+r_3+2r_k=0,\qquad r_1+2r_2+r_3=0 .
+\]
+La primera da $r_k=-r_2$. Con ella, la segunda da $r_1+r_3=2r_2$, y la tercera da $r_1+r_3=-2r_2$. Por lo tanto $r_2=0$, y entonces $r_k=0$ para todo $k\geq4$, $r_3=-r_1$ y $R=0$.
+
+\emph{Paso 4: la entrada $(1,2)$ determina $r_1$.} Con los valores del Paso~3, \eqref{eq:parametrizacion-r} da $S_{11}=\tfrac12(4-n)\,r_1$, $S_{22}=0$ y $S_{13}=\tfrac12(r_1+r_3)=0$. La ecuación $(L_SD_2)_{12}=0$ es entonces $\tfrac12(4-n)\,r_1=0$, y como $n\neq4$, $r_1=0$ y $r_3=0$.
+
+\emph{Paso 5.} Con $r=0$, \eqref{eq:parametrizacion-r} da $S=0$.
+
+(b) Por \eqref{eq:entrada-completa}, las entradas de $L_SD_1$ y $L_SD_2$ son
+\begin{align*}
+(L_SD_1)_{12}&=S_{11}+S_{22}+S_{13}, & (L_SD_2)_{12}&=S_{13}+S_{14}+S_{24},\\
+(L_SD_1)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{13}&=S_{12}+S_{34},\\
+(L_SD_1)_{14}&=S_{24}, & (L_SD_2)_{14}&=S_{11}+S_{44}+S_{12},\\
+(L_SD_1)_{23}&=S_{22}+S_{33}+S_{13}, & (L_SD_2)_{23}&=S_{22}+S_{33}+S_{34},\\
+(L_SD_1)_{24}&=S_{14}+S_{34}, & (L_SD_2)_{24}&=S_{22}+S_{44}+S_{12}+S_{34},\\
+(L_SD_1)_{34}&=S_{24}, & (L_SD_2)_{34}&=S_{13}+S_{23}+S_{24}.
+\end{align*}
+
+\emph{Paso 1: entradas fuera de la diagonal.} Las entradas $(1,4)$, $(1,3)$ y $(2,4)$ de $L_SD_1$ dan $S_{24}=0$, $S_{23}=-S_{12}$ y $S_{34}=-S_{14}$. La entrada $(1,3)$ de $L_SD_2$ da $S_{34}=-S_{12}$, luego $S_{14}=S_{12}$. La entrada $(1,2)$ de $L_SD_2$ da $S_{13}=-S_{14}-S_{24}=-S_{12}$. La entrada $(3,4)$ de $L_SD_2$ da $S_{13}+S_{23}+S_{24}=-2S_{12}=0$. Luego $S_{12}=0$ y, con las igualdades anteriores, todas las entradas de $S$ fuera de la diagonal son nulas.
+
+\emph{Paso 2: diagonal.} Con las entradas fuera de la diagonal nulas, las entradas $(1,2)$ y $(2,3)$ de $L_SD_1$ y $(1,4)$ y $(2,4)$ de $L_SD_2$ dan $S_{11}+S_{22}=0$, $S_{22}+S_{33}=0$, $S_{11}+S_{44}=0$ y $S_{22}+S_{44}=0$. La primera y la tercera dan $S_{44}=S_{22}$, y la cuarta da $S_{22}=0$. Entonces $S_{11}=S_{33}=S_{44}=0$.
+\end{proof}
+
+El par de (a) no sirve para $n=4$: el Paso~4 deja libre $r_1$, y la matriz $S$ con $S_{12}=S_{14}=1$, $S_{23}=S_{34}=-1$ y las demás entradas nulas, que corresponde a $r=(2,0,-2,0)$, cumple $L_SD_1=L_SD_2=0$. Con cálculo simbólico se comprobaron las identidades de los Pasos~1 y~2 de (a) y la conclusión $S=0$ para $n=5$ y $n=6$, y la tabla de (b), la conclusión $S=0$ y ese contraejemplo para $n=4$. En aritmética racional exacta, el rango de la matriz de $\mathcal A_2$ con las matrices del lema es $n(n+1)/2$ para $4\leq n\leq10$ (funciones \texttt{comprobacion\_simbolica} y \texttt{rango\_racional} de \texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{245a601}). Esas comprobaciones no reemplazan la demostración, que vale para todo $n$.
 
 \begin{proposicion}[Número mínimo de diferencias]
 \label{prop:numero-diferencias}
@@ -231,17 +308,15 @@ tal que, si $m<m^*(G)$, $\ker\mathcal A_m\neq\mathcal N(E)$ para toda elección 
 \end{proposicion}
 
 \begin{proof}
-(a) Sea $m^*(G)$ el menor $m$ para el que existe una elección de $D_1,\dots,D_m$ con $\ker\mathcal A_m=\mathcal N(E)$. Existe y es a lo más $d_E$ por la Proposición~\ref{prop:rango-muestral}(b), aplicada a una base de $\operatorname{Sym}_E$. La igualdad $\ker\mathcal A_m=\mathcal N(E)$ equivale a que el rango de $\mathcal A_m$ sea $\rho(G)$, y ese rango es a lo más $m\,d_E$ (Proposición~\ref{prop:rango-muestral}(a)), de modo que $m^*(G)\,d_E\geq\rho(G)$. Por la definición de $m^*(G)$, ninguna elección de menos de $m^*(G)$ matrices da la igualdad. Sea $m\geq m^*(G)$. En coordenadas fijas, las entradas de la matriz de $\mathcal A_m$ son funciones lineales de $(D_1,\dots,D_m)$, y su rango es $\rho(G)$ si y solo si no se anula alguno de sus menores de orden $\rho(G)$. Una elección de $m^*(G)$ matrices con núcleo $\mathcal N(E)$, completada con $m-m^*(G)$ matrices cualesquiera, tiene el mismo núcleo, porque agregar matrices no agranda $\ker\mathcal A_m$ y este contiene siempre a $\mathcal N(E)$. Algún menor de orden $\rho(G)$ es entonces un polinomio no nulo en $(\operatorname{Sym}_E)^m$, y $\ker\mathcal A_m=\mathcal N(E)$ fuera de su conjunto de ceros, que tiene medida de Lebesgue nula. Bajo el Supuesto~1 la ley conjunta de $(D_1,\dots,D_{T-1})$ es gaussiana y no degenerada en $(\operatorname{Sym}_E)^{T-1}$ (Lema~\ref{lem:ley-incrementos}), luego absolutamente continua, y asigna probabilidad cero a ese conjunto.
+(a) Sea $m^*(G)$ el menor $m$ para el que existe una elección de $D_1,\dots,D_m$ con $\ker\mathcal A_m=\mathcal N(E)$. Existe y es a lo más $d_E$ por la Proposición~\ref{prop:rango-muestral}(b), aplicada a una base de $\operatorname{Sym}_E$. La igualdad $\ker\mathcal A_m=\mathcal N(E)$ equivale a que el rango de $\mathcal A_m$ sea $\rho(G)$, y ese rango es a lo más $m\,d_E$ (Proposición~\ref{prop:rango-muestral}(a)), de modo que $m^*(G)\,d_E\geq\rho(G)$. Por la definición de $m^*(G)$, ninguna elección de menos de $m^*(G)$ matrices da la igualdad.
+
+Sea $m\geq m^*(G)$. En coordenadas fijas de $\operatorname{Sym}_n$ y de $(\operatorname{Sym}_E)^m$, las entradas de la matriz de $\mathcal A_m$ son funciones lineales de las coordenadas de $(D_1,\dots,D_m)$, y su rango es $\rho(G)$ si y solo si no se anula alguno de sus menores de orden $\rho(G)$. Cada menor es un polinomio en $(D_1,\dots,D_m)$. Una elección de $m^*(G)$ matrices con núcleo $\mathcal N(E)$, completada con $m-m^*(G)$ matrices cualesquiera, tiene el mismo núcleo, porque agregar matrices no agranda $\ker\mathcal A_m$ y este contiene siempre a $\mathcal N(E)$. En esa elección algún menor de orden $\rho(G)$ no se anula, de modo que ese menor es un polinomio no nulo, y $\ker\mathcal A_m=\mathcal N(E)$ fuera de su conjunto de ceros. Bajo el Supuesto~1 la ley conjunta de $(D_1,\dots,D_{T-1})$ es gaussiana y no degenerada en $(\operatorname{Sym}_E)^{T-1}$ (Lema~\ref{lem:ley-incrementos}), luego absolutamente continua, y por el Lema~\ref{lem:ceros-polinomio} asigna probabilidad cero a ese conjunto.
 
 (b) Con todos los pares y todos los lazos permitidos, $L_SD=SD+DS$ y $\mathcal N(E)=\{0\}$. La matriz identidad pertenece a $\operatorname{Sym}_E$ y $L_SI_n=2S$, de modo que $D_1=I_n$ da $\ker\mathcal A_1=\{0\}$.
 
-(c) En la red completa sin lazos con $n\geq3$ se tiene $\mathcal N(E)=\{0\}$, $\rho(G)=n(n+1)/2$ y $d_E=n(n-1)/2<\rho(G)$, de modo que la cota de (a) da $m^*(G)\geq2$. Por \eqref{eq:entrada-arista} con $J_i=[n]\setminus\{i\}$, para $i\neq j$,
-\begin{equation}
-\label{eq:entrada-completa}
-(L_SD)_{ij}=(S_{ii}+S_{jj})\,D_{ij}+\sum_{m\neq i,j}\bigl(S_{im}D_{mj}+S_{mj}D_{im}\bigr).
-\end{equation}
+(c) En la red completa sin lazos con $n\geq3$ se tiene $\mathcal N(E)=\{0\}$, $\rho(G)=n(n+1)/2$ y $d_E=n(n-1)/2<\rho(G)$, de modo que la cota de (a) da $m^*(G)\geq2$.
 
-\emph{Caso $n=3$.} Por \eqref{eq:entrada-completa}, en las coordenadas $(D_{12},D_{13},D_{23})$ la matriz de $L_S$ es
+\emph{Caso $n=3$.} Por \eqref{eq:entrada-arista}, en las coordenadas $(D_{12},D_{13},D_{23})$ la matriz de $L_S$ es
 \[
 \begin{pmatrix}
 S_{11}+S_{22} & S_{23} & S_{13}\\
@@ -251,36 +326,16 @@ S_{13} & S_{12} & S_{22}+S_{33}
 \]
 y $S\mapsto L_S$ es una biyección lineal entre $\operatorname{Sym}_3$ y las matrices simétricas de orden tres. Si $m\leq2$, los vectores de coordenadas de $D_1,\dots,D_m$ generan un subespacio propio de $\mathbb R^3$. La proyección ortogonal sobre su complemento es una matriz simétrica no nula que los anula, y es la matriz de $L_S$ para algún $S\neq0$, que pertenece a $\ker\mathcal A_m$. Luego $m^*(G)\geq3=d_E$, y hay igualdad por (a).
 
-\emph{Caso $n\geq5$.} Sea $D_1$ la matriz con todas las entradas fuera de la diagonal iguales a uno, y sea $D_2\in\operatorname{Sym}_E$ la matriz con $(D_2)_{12}=(D_2)_{23}=1$ y las demás entradas sobre la diagonal iguales a cero. Sean $S\in\ker\mathcal A_2$, $r_i=\sum_mS_{im}$ y $R=\sum_ir_i$. Por \eqref{eq:entrada-completa}, $(L_SD_1)_{ij}=r_i+r_j-2S_{ij}$, de modo que $L_SD_1=0$ equivale a $S_{ij}=\tfrac12(r_i+r_j)$ para $i\neq j$. Al sumar sobre $j\neq i$ resulta $r_i-S_{ii}=\tfrac12(n-2)\,r_i+\tfrac12R$, es decir,
-\[
-S_{ij}=\tfrac12(r_i+r_j)\quad(i\neq j),\qquad S_{ii}=\tfrac12(4-n)\,r_i-\tfrac12R .
-\]
-También por \eqref{eq:entrada-completa}, para $k\geq4$,
-\begin{align*}
-(L_SD_2)_{1k}&=S_{2k}, & (L_SD_2)_{2k}&=S_{1k}+S_{3k},\\
-(L_SD_2)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{12}&=S_{11}+S_{22}+S_{13}.
-\end{align*}
-Las tres primeras expresiones, igualadas a cero, dan $r_2+r_k=0$, $r_1+r_3+2r_k=0$ y $r_1+2r_2+r_3=0$. Las dos primeras implican $r_1+r_3=2r_2$, y con la tercera $r_2=0$. Entonces $r_k=0$ para $k\geq4$, $r_3=-r_1$ y $R=0$. La cuarta se reduce a $S_{11}+S_{22}+S_{13}=\tfrac12(4-n)\,r_1$, que se anula solo si $r_1=0$ porque $n\neq4$. Así $r=0$ y $S=0$.
-
-\emph{Caso $n=4$.} El par anterior no sirve: la matriz $S$ con $S_{12}=S_{14}=1$, $S_{23}=S_{34}=-1$ y las demás entradas sobre la diagonal y en ella iguales a cero cumple $L_SD_1=L_SD_2=0$. Se toman en su lugar $D_1$ con $(D_1)_{12}=(D_1)_{23}=1$ y $D_2$ con $(D_2)_{14}=(D_2)_{24}=(D_2)_{23}=1$, en ambos casos con las demás entradas sobre la diagonal iguales a cero. Por \eqref{eq:entrada-completa},
-\begin{align*}
-(L_SD_1)_{12}&=S_{11}+S_{22}+S_{13}, & (L_SD_2)_{12}&=S_{13}+S_{14}+S_{24},\\
-(L_SD_1)_{13}&=S_{12}+S_{23}, & (L_SD_2)_{13}&=S_{12}+S_{34},\\
-(L_SD_1)_{14}&=S_{24}, & (L_SD_2)_{14}&=S_{11}+S_{44}+S_{12},\\
-(L_SD_1)_{23}&=S_{22}+S_{33}+S_{13}, & (L_SD_2)_{23}&=S_{22}+S_{33}+S_{34},\\
-(L_SD_1)_{24}&=S_{14}+S_{34}, & (L_SD_2)_{24}&=S_{22}+S_{44}+S_{12}+S_{34},\\
-(L_SD_1)_{34}&=S_{24}, & (L_SD_2)_{34}&=S_{13}+S_{23}+S_{24}.
-\end{align*}
-Sea $S\in\ker\mathcal A_2$. Las entradas de $L_SD_1$ dan $S_{24}=0$, $S_{23}=-S_{12}$ y $S_{34}=-S_{14}$. La entrada $(1,3)$ de $L_SD_2$ da $S_{34}=-S_{12}$, luego $S_{14}=S_{12}$; la entrada $(1,2)$ da $S_{13}=-S_{12}$, y la entrada $(3,4)$ da $-2S_{12}=0$. Las entradas de $S$ fuera de la diagonal son entonces nulas. Las entradas $(1,2)$ y $(2,3)$ de $L_SD_1$ y $(1,4)$ y $(2,4)$ de $L_SD_2$ dan $S_{11}+S_{22}=S_{22}+S_{33}=S_{11}+S_{44}=S_{22}+S_{44}=0$, de donde $S_{44}=-S_{11}=S_{22}$ y $2S_{22}=0$, y la diagonal de $S$ es nula.
-
-En los dos casos existe una elección de dos matrices con $\ker\mathcal A_2=\{0\}$, y $m^*(G)=2$.
+\emph{Caso $n\geq4$.} Por el Lema~\ref{lem:dos-matrices} existen dos matrices $D_1,D_2\in\operatorname{Sym}_E$ con $\ker\mathcal A_2=\{0\}=\mathcal N(E)$, de modo que $m^*(G)\leq2$.
 
 (d) Por la Proposición~\ref{prop:rango-muestral}(c), $m^*(G)\geq q=d_E$, y hay igualdad por (a).
 \end{proof}
 
 La parte (b) corresponde al caso sin aristas prohibidas de la Proposición~1 de Jalan et alii (2024, p.~8): una sola diferencia, es decir $T=2$, da rango muestral completo con probabilidad uno. En la red completa sin lazos de la aplicación a la OCDE una diferencia aporta $n(n-1)/2$ ecuaciones para $n(n+1)/2$ incógnitas, y el rango completo requiere dos diferencias, es decir $T=3$. La cota inferior de (a) se alcanza en (b) y en (c) con $n\geq4$, y la superior en (d) y en (c) con $n=3$. La Proposición~\ref{prop:diferencias-k2q} da el valor de $m^*$ en la red bipartita completa con un lado de tamaño dos.
 
-Las matrices de la demostración de (c) dan rango $n(n+1)/2$ en aritmética racional exacta para $4\leq n\leq10$. Con diferencias gaussianas simuladas, el menor número de diferencias con que se alcanza el rango máximo coincide con $m^*(G)$ en la red completa con lazos para $2\leq n\leq6$, en la red completa sin lazos para $3\leq n\leq8$ y para $n=46$, en la estrella para $1\leq q\leq5$ y en $K_{2,q}$ para $1\leq q\leq8$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{d1cbc53}).
+Con diferencias gaussianas simuladas, el menor número de diferencias con que se alcanza el rango máximo coincide con $m^*(G)$ en la red completa con lazos para $2\leq n\leq6$, en la red completa sin lazos para $3\leq n\leq8$ y para $n=46$, en la estrella para $1\leq q\leq5$ y en $K_{2,q}$ para $1\leq q\leq8$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{245a601}).
+
+\paragraph{Rango completo y precisión estadística.} El número $m^*(G)$ es un umbral algebraico y no un tamaño de muestra. Si $T-1\geq m^*(G)$, con probabilidad uno el objetivo $S_T$ no tiene direcciones planas fuera de $\mathcal N(E)$. Eso no acota el error de estimación: en la red completa sin lazos dos diferencias bastan para el rango completo, y de ahí no se sigue que dos diferencias permitan estimar $\Sigma$ con precisión estadística. Ningún resultado de esta sección acota ese error en función de $T$. El rango completo tampoco fija el punto al que converge la solución del programa, que es el parámetro seudoverdadero $\Sigma^*$ de la Proposición~\ref{prop:objetivo-limite}. En los datos de la OCDE las dos primeras diferencias ya dan rango completo, con una razón entre el menor y el mayor valor singular de $0{,}0011$ en coordenadas ortonormales para el producto de Frobenius (Observación~\ref{obs:ocde-debil}).
 
 \begin{observacion}[Alcance de la Observación~1 del anexo de Jalan et alii]
 \label{obs:alcance-observacion-1}
@@ -342,15 +397,35 @@ Sean $a$ y $b$ los agentes del lado de tamaño dos e $Y=\{1,\dots,q\}$ el otro l
 \bigl((L_SD)_{ai}\bigr)_{i\in Y}=\tilde Su+\theta v,\qquad\bigl((L_SD)_{bi}\bigr)_{i\in Y}=(\tilde S+\delta I_q)\,v+\theta u,
 \]
 donde $\tilde S\in\operatorname{Sym}_q$ tiene entradas $\tilde S_{ii}=S_{aa}+S_{ii}$ y $\tilde S_{ik}=S_{ik}$ para $i\neq k$ en $Y$, $\delta=S_{bb}-S_{aa}$ y $\theta=S_{ab}$. La aplicación $S\mapsto(\tilde S,\delta,\theta)$ es sobreyectiva sobre $\operatorname{Sym}_q\times\mathbb R^2$ y su núcleo es $\mathcal N(E)$ (Proposición~\ref{prop:bipartitas}(c)). Para diferencias $D_t$ con vectores $(u_t,v_t)$, $\ker\mathcal A_m=\mathcal N(E)$ si y solo si el sistema
-\[
+\begin{equation}
+\label{eq:sistema-k2q}
 \tilde Su_t+\theta v_t=0,\qquad(\tilde S+\delta I_q)\,v_t+\theta u_t=0,\qquad t=1,\dots,m,
-\]
+\end{equation}
 tiene como única solución $(\tilde S,\delta,\theta)=0$.
 
-Si $2m<q$, los vectores $u_t$ y $v_t$ generan un subespacio propio de $\mathbb R^q$, y la proyección ortogonal sobre su complemento, con $\delta=\theta=0$, es una solución no nula. Si $m=1$ y $q\leq2$, el sistema tiene $2q$ ecuaciones y $q(q+1)/2+2>2q$ incógnitas. Luego $m^*(K_{2,q})\geq\max\{2,\lceil q/2\rceil\}$.
+\emph{Cota inferior.} Si $2m<q$, los vectores $u_t$ y $v_t$ generan un subespacio propio de $\mathbb R^q$, y la proyección ortogonal sobre su complemento, con $\delta=\theta=0$, es una solución no nula de \eqref{eq:sistema-k2q}. Si $m=1$ y $q\leq2$, el sistema tiene $2q$ ecuaciones y $q(q+1)/2+2>2q$ incógnitas. Luego $m^*(K_{2,q})\geq\max\{2,\lceil q/2\rceil\}$.
 
-Sea ahora $m\geq2$ con $2m\geq q$, y sean $u_t$, $v_t$ tales que $u_1^\top v_2\neq u_2^\top v_1$ y tales que $u_1,\dots,u_m,v_1,\dots,v_m$ generan $\mathbb R^q$. Cada una de las dos condiciones excluye el conjunto de ceros de un polinomio no nulo, y el producto de dos polinomios no nulos es no nulo, de modo que existen elecciones que cumplen ambas. Sea $(\tilde S,\delta,\theta)$ una solución del sistema. Como $\tilde S$ es simétrica, $u_1^\top\tilde Su_2=u_2^\top\tilde Su_1$, y la primera ecuación da $\theta\,(u_1^\top v_2-u_2^\top v_1)=0$, luego $\theta=0$. Entonces $\tilde Su_t=0$ y $\tilde Sv_t=-\delta v_t$ para todo $t$, de modo que $0=(\tilde Su_1)^\top v_2=u_1^\top\tilde Sv_2=-\delta\,u_1^\top v_2$ y, del mismo modo, $\delta\,u_2^\top v_1=0$. Como $u_1^\top v_2$ y $u_2^\top v_1$ no son ambos nulos, $\delta=0$. Por último, $\tilde S$ anula un conjunto generador de $\mathbb R^q$, y $\tilde S=0$.
+\emph{Cota superior.} Sea $m=\max\{2,\lceil q/2\rceil\}$. Basta exhibir $m$ diferencias para las que \eqref{eq:sistema-k2q} solo tenga la solución nula. Sean $e_1,\dots,e_q$ los vectores canónicos de $\mathbb R^q$, con la convención $e_j=0$ si $j>q$, y
+\[
+(u_1,v_1)=(e_1,\,e_3),\qquad(u_2,v_2)=(e_4,\,e_1+e_2),\qquad(u_t,v_t)=(e_{2t-1},\,e_{2t})\quad(3\leq t\leq m).
+\]
+En términos de las diferencias, $D_1$ vale uno en las aristas $\{a,1\}$ y $\{b,3\}$, $D_2$ en $\{a,4\}$, $\{b,1\}$ y $\{b,2\}$, y $D_t$ en $\{a,2t-1\}$ y $\{b,2t\}$ para $t\geq3$, sin las aristas cuyo extremo en $Y$ tiene índice mayor que $q$. Estos vectores tienen dos propiedades:
+\begin{enumerate}
+\item[(i)] $u_1^\top v_2=e_1^\top(e_1+e_2)=1$ y $u_2^\top v_1=e_4^\top e_3=0$;
+\item[(ii)] generan $\mathbb R^q$, porque la lista contiene $e_1$, $e_1+e_2$, $e_3$, $e_4$ y $e_j$ para $5\leq j\leq2m$, y $2m\geq q$.
+\end{enumerate}
+Sea $(\tilde S,\delta,\theta)$ una solución de \eqref{eq:sistema-k2q}.
+
+\emph{Paso 1: $\theta=0$.} La primera ecuación con $t=1$ y con $t=2$ da $\tilde Su_1=-\theta v_1$ y $\tilde Su_2=-\theta v_2$. Como $\tilde S$ es simétrica, $u_2^\top\tilde Su_1=u_1^\top\tilde Su_2$, es decir $-\theta\,u_2^\top v_1=-\theta\,u_1^\top v_2$, y por (i) eso es $0=-\theta$.
+
+\emph{Paso 2: $\delta=0$.} Con $\theta=0$, el sistema se reduce a $\tilde Su_t=0$ y $\tilde Sv_t=-\delta v_t$ para todo $t$. Entonces $0=(\tilde Su_1)^\top v_2=u_1^\top\tilde Sv_2=-\delta\,u_1^\top v_2$, y por (i) eso es $0=-\delta$.
+
+\emph{Paso 3: $\tilde S=0$.} Con $\theta=\delta=0$, $\tilde S$ anula todos los $u_t$ y $v_t$, que por (ii) generan $\mathbb R^q$.
+
+Luego $\ker\mathcal A_m=\mathcal N(E)$ para esas diferencias, y $m^*(K_{2,q})\leq m$.
 \end{proof}
+
+Con las diferencias de la demostración, el rango de la matriz de $\mathcal A_m$ en aritmética racional exacta es $q(q+1)/2+2$ para $1\leq q\leq10$ (\texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{245a601}).
 
 \paragraph{Red de un programa de crédito de segundo piso.} La red formada por una agencia pública, $q$ intermediarios y una empresa beneficiaria, en la que la agencia y la empresa no pueden contratar entre sí, es $K_{2,q}$ con $X$ formado por la agencia y la empresa. Por la Proposición~\ref{prop:bipartitas}(c), el déficit es $2q+1$ y el rango es $q(q+1)/2+2$ de $(q+2)(q+3)/2$ entradas libres: $3$ de $6$ con un intermediario y $8$ de $15$ con tres. Por la Proposición~\ref{prop:cierre}(c), permitir la arista entre la agencia y la empresa cubre el lado $X$ y lleva el déficit a cero para todo $q$. Esos valores coinciden con los de la tabla de rango que Caballero calculó numéricamente para $q=1,\dots,6$ en la red del programa Crédito Corfo Mipyme (memoria en curso, \texttt{docs/MemoriasTesis/Caballero/chapters/chapter03.tex}, commit \texttt{52ef1f1}, líneas 849--854; la fila de $q=3$ dice «3 \& 5 \& 15 \& 8 \& 7 \& 15 \& 0»). Con $q\geq2$ el déficit también se anula con $\lceil q/2\rceil$ aristas entre intermediarios que los cubran a todos. Sin la arista entre la agencia y la empresa, el rango $q(q+1)/2+2$ se alcanza con probabilidad uno a partir de $\max\{2,\lceil q/2\rceil\}$ diferencias (Proposición~\ref{prop:diferencias-k2q}): dos diferencias bastan si y solo si $q\leq4$.
 
@@ -361,7 +436,7 @@ La Tabla~\ref{tab:deficit-familias} aplica \eqref{eq:deficit} a familias de graf
 
 \begin{table}[htbp]
 \centering
-\caption{Déficit $\dim\mathcal N(E)=b(G)+p_2(G)$ y rango de $S\mapsto L_S$ en familias de grafos de aristas permitidas. Los rangos coinciden con los rangos numéricos de \texttt{code/articuloA/identificacion\_rangos.py} (commit \texttt{d1cbc53}).}
+\caption{Déficit $\dim\mathcal N(E)=b(G)+p_2(G)$ y rango de $S\mapsto L_S$ en familias de grafos de aristas permitidas. Los rangos coinciden con los rangos numéricos de \texttt{code/articuloA/identificacion\_rangos.py} (commit \texttt{245a601}).}
 \label{tab:deficit-familias}
 \small
 \begin{tabular}{lccccc}
@@ -384,18 +459,34 @@ Molino con $k\geq1$ aristas disjuntas & $2k+1$ & $0$ & $0$ & $(2k+1)(k+1)$ & $(2
 
 \begin{observacion}[Rango completo y condicionamiento del objetivo en la red de la OCDE]
 \label{obs:ocde-debil}
-Esta observación trata solo el rango muestral, la propiedad (III) de la Sección~\ref{sec:identificacion-muestral}. La identificación poblacional de $\Sigma$ en la red de la OCDE es exacta (Corolario~\ref{cor:identificacion-traza}), y el rango completo no acota el condicionamiento de $\mathcal A_m$. Los datos son las $49$ diferencias trimestrales de la red de la OCDE del material suplementario de los autores (archivo \texttt{code/data/oecd/oecd\_diffs\_scaled\_1eminus5.npz} de \texttt{opre.2022.0678.sm2.zip}). Ese material no se versiona, de modo que las cifras siguientes no son verificables desde el repositorio sin él; se reproducen con \texttt{code/articuloA/identificacion\_rangos.py}, commit \texttt{d1cbc53}, con la opción \texttt{-{}-material} y la ruta a la carpeta \texttt{code} del material descomprimido.
+Esta observación trata solo el rango muestral, la propiedad (III) de la Sección~\ref{sec:identificacion-muestral}. La identificación poblacional de $\Sigma$ en la red de la OCDE es exacta (Corolario~\ref{cor:identificacion-traza}), y el rango completo no acota el condicionamiento de $\mathcal A_m$. Las cifras que siguen son resultados computacionales de este trabajo y no verificaciones independientes: las calcula \texttt{code/articuloA/identificacion\_rangos.py} (commit \texttt{245a601}) a partir de un archivo de datos de los autores.
 
-Con la primera diferencia el rango de $\mathcal A_1$ es $1035=46\cdot45/2$, y con las dos primeras el rango de $\mathcal A_2$ es $1081$, como indica la Proposición~\ref{prop:numero-diferencias}(c). La matriz de $\mathcal A_{49}$ tiene rango $1081$. Las dos cifras siguientes son razones adimensionales $s_{\min}/s_{\max}$ entre el menor y el mayor valor singular de esa matriz, y ninguna de las dos es un valor singular. Difieren en las coordenadas que se usan en $\operatorname{Sym}_n$:
+\emph{Datos y código.} Los datos son las $49$ diferencias trimestrales de la red de $46$ economías. Provienen del material suplementario de Jalan et alii (2024, DOI 10.1287/opre.2022.0678), que se distribuye como \texttt{opre.2022.0678.sm2.zip}, y dentro de él del archivo
+\begin{center}
+\texttt{data/oecd/oecd\_diffs\_scaled\_1eminus5.npz},
+\end{center}
+cuya huella SHA-256 es
+\begin{center}
+\texttt{7048cd61d4c04330ba3fc204c0945f0b5b7b80630ab6c813542f51041ab9dac3}.
+\end{center}
+El script comprueba esa huella. El archivo contiene $49$ matrices simétricas de $46\times46$ en doble precisión, con diagonal nula, y el script las usa tal como están. El material no se versiona, de modo que las cifras no son verificables desde el repositorio sin él. Con el material, la orden
+\begin{center}
+\texttt{python code/articuloA/identificacion\_rangos.py -{}-material RUTA -{}-salida CARPETA}
+\end{center}
+reproduce todas las cifras, donde \texttt{RUTA} es la carpeta del material descomprimido que contiene \texttt{data/oecd}, y escribe en \texttt{CARPETA} la matriz de $\mathcal A_{49}$, de $50\,715\times1081$, sus $1081$ valores singulares en los dos sistemas de coordenadas, la dirección del menor valor singular y los diagnósticos de estabilidad numérica.
+
+\emph{Rango y valores singulares.} Con la primera diferencia el rango de $\mathcal A_1$ es $1035=46\cdot45/2$, y con las dos primeras el rango de $\mathcal A_2$ es $1081$, como indica la Proposición~\ref{prop:numero-diferencias}(c). La matriz de $\mathcal A_{49}$ tiene rango $1081$. Las dos cifras siguientes son razones adimensionales $s_{\min}/s_{\max}$ entre el menor y el mayor valor singular de esa matriz, y ninguna de las dos es un valor singular. Difieren en las coordenadas que se usan en $\operatorname{Sym}_n$:
 \begin{itemize}
-\item en las coordenadas $(S_{pq})_{p\leq q}$ la razón es $0{,}00165$, es decir, un número de condición $s_{\max}/s_{\min}=605$;
-\item en coordenadas ortonormales para el producto de Frobenius, en las que cada entrada fuera de la diagonal lleva el factor $\sqrt2$, la razón es $0{,}00211$, es decir, $s_{\max}/s_{\min}=474$.
+\item en las coordenadas $(S_{pq})_{p\leq q}$ la razón es $0{,}00165$, es decir, un número de condición $s_{\max}/s_{\min}=605$, con $s_{\max}=6{,}886\cdot10^6$ y $s_{\min}=1{,}137\cdot10^4$ en las unidades del archivo;
+\item en coordenadas ortonormales para el producto de Frobenius, en las que cada entrada fuera de la diagonal lleva el factor $\sqrt2$, la razón es $0{,}00211$, es decir, $s_{\max}/s_{\min}=474$, con $s_{\max}=5{,}377\cdot10^6$ y $s_{\min}=1{,}135\cdot10^4$.
 \end{itemize}
 La segunda razón es la que corresponde a la norma de Frobenius de $\operatorname{Sym}_n$ y a la cota de más abajo. Con las primeras $2$, $10$ y $49$ diferencias, esa razón vale $0{,}0011$, $0{,}0038$ y $0{,}0021$: no crece de forma sostenida con el número de diferencias.
 
-La dirección del menor valor singular no es una covarianza entre economías. En las dos parametrizaciones tiene al menos el $98{,}9$\,\% de su norma de Frobenius al cuadrado en una sola entrada de la diagonal ($99{,}2$\,\% en la primera y $99{,}0$\,\% en la segunda), que es la varianza de la economía de menor $\delta_i=\sum_t\sum_{j\neq i}D_{t,ij}^2$, la de la posición $19$ en el orden del archivo. La razón entre el segundo menor valor singular y el mayor es $0{,}00340$ en la primera parametrización y $0{,}00332$ en la segunda.
+\emph{Dirección débil.} La dirección del menor valor singular no es una covarianza entre economías. En las dos parametrizaciones tiene al menos el $98{,}9$\,\% de su norma de Frobenius al cuadrado en una sola entrada de la diagonal ($99{,}2$\,\% en la primera y $99{,}0$\,\% en la segunda), que es la varianza de la economía de menor $\delta_i=\sum_t\sum_{j\neq i}D_{t,ij}^2$, la de la posición $19$ en el orden del archivo. La razón entre el segundo menor valor singular y el mayor es $0{,}00340$ en la primera parametrización y $0{,}00332$ en la segunda.
 
-La concentración tiene una cota general. Si $G$ no tiene lazos y $S=e_ie_i^\top$, por \eqref{eq:entrada-arista} $L_SD$ es la restricción de $D$ a la fila y la columna $i$, de modo que $\lVert\mathcal A_m(S)\rVert^2=2\delta_i$ con $\lVert S\rVert_F=1$. Los valores singulares extremos de $\mathcal A_m$ respecto de la norma de Frobenius cumplen entonces
+\emph{Estabilidad numérica.} Las razones no dependen de la ruta de cálculo, de la precisión ni de la escala de los datos, dentro de las cotas siguientes, que las pruebas del script verifican; entre paréntesis va el valor obtenido. La descomposición en valores singulares del factor triangular acumulado por bloques y la de la matriz completa, ambas en doble precisión, coinciden en los $1081$ valores singulares con diferencia relativa menor que $10^{-12}$ ($1\cdot10^{-14}$). Los valores propios de $\mathcal A_{49}^\top\mathcal A_{49}$ dan la misma razón con diferencia relativa menor que $10^{-9}$ ($3\cdot10^{-13}$), y la precisión simple con diferencia menor que $10^{-4}$ ($2\cdot10^{-8}$). Para los vectores singulares $v$ del menor y del mayor valor singular, la norma $\lVert\mathcal A_{49}v\rVert$ calculada en precisión extendida de $80$ bits difiere del valor singular en menos de $10^{-12}$ en términos relativos ($9\cdot10^{-16}$ y $5\cdot10^{-16}$). Una perturbación gaussiana multiplicativa de desviación relativa $\varepsilon$ en cada dato, con $\varepsilon=10^{-12}$, $10^{-8}$ y $10^{-4}$, cambia la razón en menos de $10\,\varepsilon$ en términos relativos ($0{,}27\,\varepsilon$ en los tres casos), y multiplicar los datos por $10^5$ la cambia en menos de $10^{-12}$ (sin cambio). El producto de la precisión de máquina por el número de condición es $1\cdot10^{-13}$. El rango $1081$ se decide con un umbral relativo de $10^{-9}$, seis órdenes de magnitud por debajo de la razón. El rango, la razón $0{,}00165$, la del segundo menor valor singular y el peso de la diagonal en la dirección débil coinciden además con los de la celda~17 del cuaderno \texttt{articuloA\_verificacion\_20261221.ipynb} (21-12-2026, no verificable desde el repositorio), que arma la matriz con otro código a partir del mismo archivo.
+
+\emph{Cota.} La concentración tiene una cota general. Si $G$ no tiene lazos y $S=e_ie_i^\top$, por \eqref{eq:entrada-arista} $L_SD$ es la restricción de $D$ a la fila y la columna $i$, de modo que $\lVert\mathcal A_m(S)\rVert^2=2\delta_i$ con $\lVert S\rVert_F=1$. Los valores singulares extremos de $\mathcal A_m$ respecto de la norma de Frobenius cumplen entonces
 \[
 \frac{s_{\min}(\mathcal A_m)}{s_{\max}(\mathcal A_m)}\leq\sqrt{\frac{\min_i\delta_i}{\max_i\delta_i}} .
 \]
