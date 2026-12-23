@@ -296,21 +296,29 @@ def test_concavidad_en_omega(nombre, n, aristas):
                         + inc.criterio_omega(O2, Q, n, aristas)) / 2
 
 
-def test_ejemplo_sin_maximo_en_theta():
-    """Sin lazos, n = 3, D = (B12, B13, B23/3): Σ̂ = diag(0, 1/2, 1/2)."""
-    n, aristas = 3, inc.completa_sin_lazos(3)
-    Q = inc.forma_desde_momento(inc.EJEMPLO_SIN_MAXIMO, n, aristas)
-    Oc = np.sqrt(3) * np.diag([-0.5, 1.5, 1.5])
-    np.testing.assert_allclose(
-        np.linalg.eigvalsh(inc.operador_red(Oc, n, aristas)),
-        np.sqrt(3) * np.array([1, 1, 3]), atol=1e-12)
-    assert np.linalg.norm(inc.gradiente_omega(Oc, Q, n, aristas)) < 1e-12
-    Sd = np.diag([0, 0.5, 0.5])
+@pytest.mark.parametrize("n, m", [(3, 2), (3, 7), (4, 3), (6, 5), (46, 49)])
+def test_certificado_agente1(n, m):
+    """Sin lazos, D_j = B_{1,j+1}: Ψ = (n−1)(n−2)/(2m)·e_1e_1ᵀ en
+    Σ̂ = diag(0, 1/(n−1), …, 1/(n−1)), calculado sin el tensor de la red."""
+    lmin, err, Psi = inc.certificado_agente1(n, m)
+    assert lmin == pytest.approx(1 / (n - 1), rel=1e-12)
+    assert err < 1e-11
+    assert Psi[0, 0] == pytest.approx((n - 1) * (n - 2) / (2 * m), rel=1e-12)
+
+
+@pytest.mark.parametrize("n, m", [(3, 2), (3, 3), (4, 3)])
+def test_muestra_sin_maximo_en_theta(n, m):
+    """La misma muestra con las rutinas generales: el estimador extendido es
+    Σ̂ = diag(0, 1/(n−1), …, 1/(n−1)), singular, con Ψ ≠ 0."""
+    aristas = inc.completa_sin_lazos(n)
+    Q = inc.forma_desde_momento(inc.momento_agente1(n, m), n, aristas)
+    Sd = np.diag([0.0] + [1 / (n - 1)] * (n - 1))
     res, Psi = inc.residuo_emv(Q, Sd, n, aristas)
     assert res < 1e-12
-    np.testing.assert_allclose(Psi, np.diag([5 / 27, 0, 0]), atol=1e-12)
-    s = inc.coordenadas(Sd)
-    assert s @ Q @ s == pytest.approx(11 / 54, abs=1e-14)
+    esperado = np.zeros((n, n))
+    esperado[0, 0] = (n - 1) * (n - 2) / (2 * m)
+    np.testing.assert_allclose(Psi, esperado, atol=1e-12)
+    np.testing.assert_allclose(Psi, inc.certificado_agente1(n, m)[2], atol=1e-12)
     rng = np.random.default_rng(22)
     Sh, res = inc.emv_extendido(
         Q, n, aristas, inc._inicios(np.eye(n) / n, n, rng))

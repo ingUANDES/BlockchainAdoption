@@ -20,7 +20,7 @@ import scipy
 from scipy import sparse
 from scipy.optimize import least_squares, minimize
 
-from modelo import operador, rango_efectivo
+from modelo import operador, pares, rango_efectivo
 from poblacional import optimo_poblacional
 
 RAIZ2 = np.sqrt(2.0)
@@ -1559,7 +1559,7 @@ def residuo_emv(Q, Sigma, n, aristas):
     s = coordenadas(Sigma)
     A = len(aristas) * matriz(Q @ s, n)
     Psi = A - (s @ Q @ s) * gradiente_jacobiano(Sigma, n, aristas)
-    res = max(-np.linalg.eigvalsh(Psi)[0], np.linalg.norm(Psi @ Sigma), 0.0)
+    res = max(0.0, -np.linalg.eigvalsh(Psi)[0], np.linalg.norm(Psi @ Sigma))
     return res / np.linalg.norm(A), Psi
 
 
@@ -1604,11 +1604,50 @@ def emv_extendido(Q, n, aristas, inicios):
     return _pulir_emv(Q, Sh, n, aristas)
 
 
-EJEMPLO_SIN_MAXIMO = np.diag([1.0, 1.0, 1.0 / 9.0]) / 3   # D = B12, B13, B23/3
+def certificado_agente1(n, m=None):
+    """Lema de concavidad (d), red completa sin lazos: D_j = B_{1,j+1}, j = 1..n−1.
+
+    La muestra se completa con ceros hasta m = T−1 diferencias (m = n−1 si se
+    omite). Calcula Ψ = d_E Q̂Σ̂ − q̂(Σ̂)∇φ_E(Σ̂) en Σ̂ = diag(0, 1/(n−1), …, 1/(n−1))
+    con matrices de n×n y el operador de modelo.operador, sin el tensor de la
+    red, de modo que sirve para n = 46. Devuelve λmin(L_Σ̂), la norma de
+    Ψ − (n−1)(n−2)/(2m)·e_1e_1ᵀ y Ψ.
+    """
+    m = m or n - 1
+    i, j = pares(n)
+    dE = len(i)
+    B = np.zeros((dE, n, n))
+    B[np.arange(dE), i, j] = B[np.arange(dE), j, i] = 1 / RAIZ2
+    Sh = np.diag([0.0] + [1 / (n - 1)] * (n - 1))
+    w, V = np.linalg.eigh(operador(Sh))
+    Ba = (V.T @ B.reshape(dE, n * n)).reshape(dE, n, n)
+    G = 2 * np.einsum("a,aij,ajk->ik", 1 / w, Ba, Ba, optimize=True)
+    A, S = np.zeros((n, n)), 0.0
+    for k in range(1, n):
+        D = np.zeros((n, n))
+        D[0, k] = D[k, 0] = 1 / RAIZ2
+        R = Sh @ D + D @ Sh
+        np.fill_diagonal(R, 0.0)                 # R = L_Σ̂ D
+        A += D @ R + R @ D                       # K_D^* K_D Σ̂
+        S += np.sum(R * R)
+    Psi = (dE * A - S * G) / m
+    esperado = np.zeros((n, n))
+    esperado[0, 0] = (n - 1) * (n - 2) / (2 * m)
+    return w[0], np.linalg.norm(Psi - esperado), Psi
+
+
+def momento_agente1(n, m=None):
+    """Segundo momento muestral Ĉ de la muestra de certificado_agente1."""
+    m = m or n - 1
+    return np.diag([1.0 / m if a == 0 else 0.0
+                    for a, _ in completa_sin_lazos(n)])
 
 
 def comprobar_emv_unicidad(replicas=200, semilla=18):
-    """Lema de concavidad en Ω = Σ/σ: identidad, concavidad, ejemplo y frecuencias."""
+    """Lema de concavidad en Ω = Σ/σ: identidad, concavidad, ejemplo y frecuencias.
+
+    Cada bloque usa su propio generador (semilla, semilla+1, semilla+2).
+    """
     rng = np.random.default_rng(semilla)
     print("-- (a) F_T(Σ/σ̂) = log Λ_T(Σ) + cte y concavidad en el punto medio")
     for nombre, n, aristas in REDES_EMV:
@@ -1631,23 +1670,25 @@ def comprobar_emv_unicidad(replicas=200, semilla=18):
                                       + criterio_omega(O2, Q, n, aristas)) / 2)
         print(f"{nombre}: error de la identidad {err:.1e} | mín de "
               f"F((Ω1+Ω2)/2) − (F(Ω1)+F(Ω2))/2 en 50 pares: {peor:.3e}")
-    print("-- (d) ejemplo: completa sin lazos n=3, D = (B12, B13, B23/3)")
-    n, aristas = 3, completa_sin_lazos(3)
-    Q = forma_desde_momento(EJEMPLO_SIN_MAXIMO, n, aristas)
-    Oc = np.sqrt(3) * np.diag([-0.5, 1.5, 1.5])
-    Sh, res = emv_extendido(Q, n, aristas, _inicios(np.eye(n) / n, n, rng))
-    Psi = residuo_emv(Q, np.diag([0, 0.5, 0.5]), n, aristas)[1]
-    s = coordenadas(np.diag([0, 0.5, 0.5]))
-    print(f"punto crítico de F en D_E: Ω° = √3·diag(−1/2, 3/2, 3/2), ‖∇F(Ω°)‖ = "
-          f"{np.linalg.norm(gradiente_omega(Oc, Q, n, aristas)):.1e}, valores "
-          f"propios de L en Ω°: "
-          f"{np.round(np.linalg.eigvalsh(operador_red(Oc, n, aristas)), 6).tolist()}"
-          f" | Σ̂ = diag({', '.join(f'{v:.6f}' for v in np.diag(Sh))}), "
-          f"‖Σ̂−diag(0,1/2,1/2)‖ = "
-          f"{np.linalg.norm(Sh - np.diag([0, 0.5, 0.5])):.1e}, residuo {res:.1e}"
-          f" | en diag(0,1/2,1/2): q̂ = {s @ Q @ s:.6f}, Ψ = diag("
-          f"{', '.join(f'{v:.6f}' for v in np.diag(Psi))}), ‖Ψ − diag(Ψ)‖ = "
-          f"{np.linalg.norm(Psi - np.diag(np.diag(Psi))):.1e}")
+    rng = np.random.default_rng(semilla + 1)
+    print("-- (d) red completa sin lazos, muestra D_j = B_{1,j+1} (j = 1..n-1) y "
+          "ceros hasta m: certificado en Σ̂ = diag(0, 1/(n-1), ..., 1/(n-1))")
+    for n, m in ((3, 2), (3, 3), (4, 3), (5, 4), (10, 9), (46, 45), (46, 49)):
+        lmin, err, Psi = certificado_agente1(n, m)
+        texto = (f"n={n}, m={m}: λmin(L) = {lmin:.6f} | Ψ[1,1] = {Psi[0, 0]:.6f}"
+                 f", (n-1)(n-2)/(2m) = {(n - 1) * (n - 2) / (2 * m):.6f}, "
+                 f"‖Ψ − (n-1)(n-2)/(2m)·e1e1ᵀ‖ = {err:.1e}")
+        if n <= 5:
+            aristas = completa_sin_lazos(n)
+            Q = forma_desde_momento(momento_agente1(n, m), n, aristas)
+            Sd = np.diag([0.0] + [1 / (n - 1)] * (n - 1))
+            Sh, res = emv_extendido(Q, n, aristas,
+                                    _inicios(np.eye(n) / n, n, rng))
+            texto += (f" | estimador calculado: ‖Σ̂ − diag‖ = "
+                      f"{np.linalg.norm(Sh - Sd):.1e}, residuo {res:.1e}, "
+                      f"residuo en diag {residuo_emv(Q, Sd, n, aristas)[0]:.1e}")
+        print(texto)
+    rng = np.random.default_rng(semilla + 2)
     print("-- frecuencia de estimador extendido singular (sin máximo en Θ)")
     casos = [("completa sin lazos n=3, Σ0 = diag(1/2,1/3,1/6)", 3,
               completa_sin_lazos(3), np.diag([1 / 2, 1 / 3, 1 / 6])),
