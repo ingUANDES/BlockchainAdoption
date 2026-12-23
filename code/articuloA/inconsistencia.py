@@ -1335,6 +1335,209 @@ def comprobar_identidad_n4():
     return fallas
 
 
+# ------------------------- criterio del gradiente y máxima verosimilitud
+
+CADENA = [(0, 1), (1, 2)]                    # tres agentes sin lazos: N(E) ≠ {0}
+BIPARTITA = [(0, 2), (0, 3), (1, 2), (1, 3)]  # K_{2,2}: N(E) ≠ {0}
+
+
+def cota_gradiente(Sigma0, n, aristas):
+    """(d_E − g_min, β0, cota explícita, Q_0), con σ0 = 1.
+
+    g_min es el menor valor propio de ∇φ_E(Σ0), β0 = (d_E − g_min)/(√5 ‖Q_0‖op)
+    y la cota explícita es λmin(Σ0)² (1 − g_min/d_E)/√5.
+    """
+    dE = len(aristas)
+    Q = forma_limite(Sigma0, n, aristas)
+    gmin = np.linalg.eigvalsh(gradiente_jacobiano(Sigma0, n, aristas))[0]
+    beta = (dE - gmin) / (np.sqrt(5) * np.linalg.norm(Q, 2))
+    explicita = (np.linalg.eigvalsh(Sigma0)[0] ** 2 / np.sqrt(5)
+                 * (1 - gmin / dE))
+    return dE - gmin, beta, explicita, Q
+
+
+def distancia_a_minimizadores(Sigma0, Q, n):
+    """Distancia de Σ0 al conjunto de minimizadores de <Σ,QΣ> en Θ̄.
+
+    Dos minimizadores difieren en un elemento del núcleo de Q, de modo que el
+    conjunto es {Σ ∈ Θ̄ : V'σ = V'σ'}, con V una base de la imagen de Q y σ' las
+    coordenadas de un minimizador.
+    """
+    w, V = np.linalg.eigh(Q)
+    V = V[:, w > 1e-10 * w[-1]]
+    if V.shape[1] == len(Q):
+        return np.linalg.norm(minimo_en_theta(Q, n, forzar_sdp=True) - Sigma0)
+    objetivo = V.T @ coordenadas(minimo_en_theta(Q, n, forzar_sdp=True))
+    P = base_red(n, completa_lazos(n)).reshape(len(Q), -1)
+    X = cp.Variable((n, n), PSD=True)
+    problema = cp.Problem(
+        cp.Minimize(cp.sum_squares(X - Sigma0)),
+        [cp.trace(X) == 1, V.T @ (P @ cp.vec(X, order="C")) == objetivo])
+    # tolerancias por defecto: la distancia solo se compara con una cota
+    problema.solve(solver=cp.CLARABEL)
+    return float(np.sqrt(max(problema.value, 0.0)))
+
+
+def comprobar_criterio_gradiente(replicas=60, semilla=16):
+    """Teorema del criterio del gradiente: identidad, descenso y cota."""
+    rng = np.random.default_rng(semilla)
+    redes = redes_prueba() + [
+        ("completa sin lazos n=6", 6, completa_sin_lazos(6)),
+        ("cadena de tres sin lazos", 3, CADENA),
+        ("bipartita K22", 4, BIPARTITA)]
+    for nombre, n, aristas in redes:
+        dE = len(aristas)
+        identificada = _identificada(n, aristas)
+        e_id, e_des, e_der, mayores, c_op = 0.0, 0.0, 0.0, 0, 0.0
+        r_beta, r_exp, brecha = np.inf, np.inf, np.inf
+        for r in range(replicas if identificada else 15):
+            S0 = covarianza_aleatoria(n, rng, gl=n + 2 * (r % 4))
+            hueco, beta, explicita, Q = cota_gradiente(S0, n, aristas)
+            G = gradiente_jacobiano(S0, n, aristas)
+            s0 = coordenadas(S0)
+            e_id = max(e_id, np.linalg.norm(matriz(Q @ s0, n) - G)
+                       / np.linalg.norm(G))
+            H = simetrica(n, rng) * np.linalg.eigvalsh(S0)[0]
+            h = coordenadas(H)
+            directo = (s0 + h) @ Q @ (s0 + h)
+            e_des = max(e_des, abs(directo - (dE + 2 * np.sum(G * H)
+                                              + h @ Q @ h)) / directo)
+            mayores += hueco < -1e-9 * dE
+            brecha = min(brecha, hueco)
+            v = np.linalg.eigh(G)[1][:, 0]
+            d = coordenadas(np.outer(v, v) - S0)
+            derivada = ((s0 + d) @ Q @ (s0 + d) - (s0 - d) @ Q @ (s0 - d)) / 2
+            e_der = max(e_der, abs(derivada + 2 * hueco) / (2 * hueco))
+            c_op = max(c_op, np.linalg.norm(Q, 2)
+                       * np.linalg.eigvalsh(S0)[0] ** 2 / dE)
+            if identificada:
+                dist = np.linalg.norm(limite_programa(S0, n, aristas) - S0)
+            else:
+                dist = distancia_a_minimizadores(S0, Q, n)
+            r_beta = min(r_beta, dist / beta)
+            r_exp = min(r_exp, beta / explicita)
+        texto = (f"{nombre} (d_E={dE}, N(E)={{0}}: {identificada}): ‖Q0Σ0−∇φ_E(Σ0)‖"
+                 f" rel. {e_id:.1e} | desarrollo de q0(Σ0+H) rel. {e_des:.1e} | "
+                 f"g_min > d_E en {mayores} | mín (d_E−g_min) {brecha:.3e} | "
+                 f"derivada hacia vvᵀ rel. {e_der:.1e} | mín dist/β0 "
+                 f"{r_beta:.3f} | mín β0/cota explícita {r_exp:.3f} | máx "
+                 f"‖Q0‖op λmin(Σ0)²/d_E {c_op:.3f}")
+        s = punto_consistencia(n, aristas) if identificada else None
+        if s is not None and s.min() > 1e-8:
+            texto += (f" | en Σ°: d_E−g_min = "
+                      f"{cota_gradiente(np.diag(s), n, aristas)[0]:.1e}")
+        print(texto)
+    # ejemplo en forma cerrada: triángulo sin lazos, riesgos no correlacionados
+    aristas = completa_sin_lazos(3)
+    s = np.array([1 / 2, 1 / 3, 1 / 6])
+    S0 = np.diag(s)
+    hueco, beta, explicita, _ = cota_gradiente(S0, 3, aristas)
+    g = np.diag(gradiente_jacobiano(S0, 3, aristas))
+    limite = limite_programa(S0, 3, aristas)
+    print(f"ejemplo sin lazos n=3, Σ0 = diag(1/2,1/3,1/6): ∇φ_E(Σ0) = diag("
+          f"{g[0]:.6f}, {g[1]:.6f}, {g[2]:.6f}) | d_E−g_min = {hueco:.6f} | "
+          f"Σ* = diag({limite[0, 0]:.6f}, {limite[1, 1]:.6f}, "
+          f"{limite[2, 2]:.6f}) | ‖Σ*−diag(16/25,9/25,0)‖ = "
+          f"{np.linalg.norm(limite - np.diag([16 / 25, 9 / 25, 0])):.1e} | "
+          f"‖Σ*−Σ0‖ = {np.linalg.norm(limite - S0):.4f} | β0 = {beta:.5f} | "
+          f"cota explícita = {explicita:.5f}")
+    peor, usados = 0.0, 0
+    for _ in range(200):
+        s = rng.dirichlet(np.full(3, 2.0))
+        x = 1 - 2 * (1 - s) ** 2 / np.sum((1 - s) ** 2)
+        if x.min() >= 0:
+            usados += 1
+            peor = max(peor, np.linalg.norm(
+                limite_programa(np.diag(s), 3, aristas) - np.diag(x)))
+    print(f"forma cerrada sin lazos n=3, Σ0 = diag(s): Σ* = diag(x) con x_k = "
+          f"1 − 2(1−s_k)²/Σ_l(1−s_l)² en los {usados} de 200 sorteos con x ≥ 0, "
+          f"error máx {peor:.1e}")
+
+
+def _nucleo_red(n, aristas):
+    """Base ortonormal de N(E), como matrices."""
+    T = tensor_red(n, aristas)
+    A = T.reshape(-1, T.shape[2])
+    sv, vt = np.linalg.svd(A)[1:]
+    return [matriz(k, n) for k in vt[int(np.sum(sv > 1e-10)):]]
+
+
+def comprobar_emv(replicas=20, semilla=17):
+    """Teorema de lo que estima la máxima verosimilitud (σ0 = 1).
+
+    log Λ_0 = log det L_Σ − (d_E/2) log q_0 es log_lambda con Q_0 y m = 1.
+    """
+    rng = np.random.default_rng(semilla)
+    print("-- (a) criterio poblacional: Λ_0(Σ) ≤ Λ_0(Σ0)")
+    redes = redes_prueba() + [("cadena de tres sin lazos", 3, CADENA),
+                              ("bipartita K22", 4, BIPARTITA)]
+    for nombre, n, aristas in redes:
+        dE = len(aristas)
+        identificada = _identificada(n, aristas)
+        peor, grad, cerrado, plano, recupera = -np.inf, 0.0, 0.0, 0.0, 0.0
+        for r in range(replicas):
+            S0 = covarianza_aleatoria(n, rng)
+            Q = forma_limite(S0, n, aristas)
+            f0 = log_lambda(S0, Q, 1, n, aristas)
+            cerrado = max(cerrado, abs(
+                f0 - (logdet_red(S0, n, aristas) - dE / 2 * np.log(dE))))
+            for _ in range(200):
+                S = covarianza_aleatoria(n, rng, gl=int(rng.integers(1, n + 3)))
+                peor = max(peor, log_lambda(S, Q, 1, n, aristas) - f0)
+            lmin = np.linalg.eigvalsh(S0)[0]
+            for eps in (1e-1, 1e-2, 1e-3):
+                S = S0 + eps * lmin * _traza_nula(n, rng)
+                if identificada:
+                    peor = max(peor, log_lambda(S, Q, 1, n, aristas) - f0)
+            s0 = coordenadas(S0)
+            G = gradiente_jacobiano(S0, n, aristas)
+            grad = max(grad, np.linalg.norm(
+                G - dE * matriz(Q @ s0, n) / (s0 @ Q @ s0)))
+            for N in _nucleo_red(n, aristas):
+                for eps in (0.2, 0.5):
+                    c = 1 - eps * lmin * np.trace(N)
+                    S = c * S0 + eps * lmin * N
+                    plano = max(plano, abs(
+                        log_lambda(S, Q, 1, n, aristas) - f0))
+            if identificada and r < 5:
+                inicios = [np.eye(n) / n, covarianza_aleatoria(n, rng),
+                           covarianza_aleatoria(n, rng)]
+                Sh = maximizar_lambda(Q, 1, n, aristas, inicios)[0]
+                recupera = max(recupera, np.linalg.norm(Sh - S0))
+        texto = (f"{nombre} (N(E)={{0}}: {identificada}): máx log Λ0(Σ) − "
+                 f"log Λ0(Σ0) {peor:.3e} | ‖∇log Λ0(Σ0)‖ {grad:.1e} | error de "
+                 f"log Λ0(Σ0) = φ_E(Σ0) − (d_E/2) log d_E: {cerrado:.1e}")
+        if identificada:
+            texto += f" | máx‖argmax Λ0 − Σ0‖ en 5 Σ0: {recupera:.1e}"
+        else:
+            texto += (f" | dim N(E) = {len(_nucleo_red(n, aristas))}, máx "
+                      f"|log Λ0(cΣ0+N) − log Λ0(Σ0)| {plano:.1e}")
+        print(texto)
+    print("-- (b) estimador extendido frente a la solución del programa")
+    for nombre, n, aristas in REDES_EMV:
+        S0 = covarianza_aleatoria(n, np.random.default_rng(semilla + 1))
+        limite = np.linalg.norm(limite_programa(S0, n, aristas) - S0)
+        print(f"{nombre}: ‖Σ*−Σ0‖ = {limite:.4f}, λmin(Σ0) = "
+              f"{np.linalg.eigvalsh(S0)[0]:.4f}")
+        dE = len(aristas)
+        for m in (50, 500, 5000, 50000):
+            emv, sdp, escala, singulares = [], [], [], 0
+            for _ in range(replicas):
+                Q = forma_desde_momento(
+                    muestra_momento(S0, n, aristas, m, rng), n, aristas)
+                St = minimo_en_theta(Q, n)
+                Sh = maximizar_lambda(Q, m, n, aristas, _inicios(St, n, rng))[0]
+                emv.append(np.linalg.norm(Sh - S0))
+                sdp.append(np.linalg.norm(St - S0))
+                sh = coordenadas(Sh)
+                escala.append(abs(sh @ Q @ sh / dE - 1))
+                singulares += np.linalg.eigvalsh(Sh)[0] < 1e-8
+            print(f"  m={m}: {replicas} muestras | ‖Σ̂−Σ0‖ media {np.mean(emv):.4f}"
+                  f", máx {max(emv):.4f}, √m·media {np.sqrt(m) * np.mean(emv):.3f}"
+                  f" | |σ̂²−1| media {np.mean(escala):.4f} | ‖Σ̃−Σ0‖ media "
+                  f"{np.mean(sdp):.4f} | Σ̂ singulares {singulares}")
+
+
 SECCIONES = [
     ("Tabla poblacional n = 46", tabla_poblacional),
     ("Teorema óptimo poblacional (a),(b): fórmula de q0 y programa",
@@ -1358,6 +1561,9 @@ SECCIONES = [
     ("Teorema asintótico (a),(b),(c)", comprobar_asintotica),
     ("Teorema programa y máxima verosimilitud", comprobar_diferencia_emv),
     ("Observación: corrango y det L_Σ = 0", comprobar_corrango),
+    ("Teorema criterio del gradiente del jacobiano",
+     comprobar_criterio_gradiente),
+    ("Teorema lo que estima la máxima verosimilitud", comprobar_emv),
 ]
 
 

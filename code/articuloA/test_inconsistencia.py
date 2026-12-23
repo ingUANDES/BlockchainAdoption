@@ -154,3 +154,121 @@ def test_contraejemplo_mayorizacion():
 
 def test_identidad_n4():
     assert inc.comprobar_identidad_n4() == 0
+
+
+@pytest.mark.parametrize("nombre", NOMBRES)
+def test_criterio_gradiente(nombre):
+    """Q0Σ0 = ∇φ_E(Σ0), g_min ≤ d_E y ‖Σ*−Σ0‖ ≥ β0 ≥ cota explícita (σ0 = 1)."""
+    n, aristas = REDES[nombre]
+    dE = len(aristas)
+    rng = np.random.default_rng(5)
+    for _ in range(5):
+        S0 = inc.covarianza_aleatoria(n, rng)
+        hueco, beta, explicita, Q = inc.cota_gradiente(S0, n, aristas)
+        G = inc.gradiente_jacobiano(S0, n, aristas)
+        np.testing.assert_allclose(
+            inc.matriz(Q @ inc.coordenadas(S0), n), G,
+            atol=1e-7 * np.linalg.norm(G))
+        assert hueco > 0
+        assert np.linalg.norm(Q, 2) <= dE / np.linalg.eigvalsh(S0)[0] ** 2
+        distancia = np.linalg.norm(inc.limite_programa(S0, n, aristas) - S0)
+        assert distancia >= beta >= explicita > 0
+
+
+@pytest.mark.parametrize("nombre, aristas", [
+    ("cadena", inc.CADENA), ("bipartita", inc.BIPARTITA)])
+def test_criterio_gradiente_sin_identificacion(nombre, aristas):
+    """Con N(E) ≠ {0} la cota vale para la distancia al conjunto de mínimos."""
+    n = 1 + max(max(par) for par in aristas)
+    assert not inc._identificada(n, aristas)
+    rng = np.random.default_rng(6)
+    for _ in range(3):
+        S0 = inc.covarianza_aleatoria(n, rng)
+        hueco, beta, _, Q = inc.cota_gradiente(S0, n, aristas)
+        assert hueco > 0
+        assert inc.distancia_a_minimizadores(S0, Q, n) >= beta
+
+
+@pytest.mark.parametrize("n", (3, 4, 5, 6))
+def test_sin_lazos_gradiente_diagonal(n):
+    """Sin lazos y Σ0 = diag(s): g_i − g_k tiene el signo de s_k − s_i."""
+    aristas = inc.completa_sin_lazos(n)
+    s = np.random.default_rng(7).dirichlet(np.full(n, 2.0))
+    g = np.diag(inc.gradiente_jacobiano(np.diag(s), n, aristas))
+    for i in range(n):
+        for k in range(n):
+            if i != k:
+                suma = sum(1 / ((s[i] + s[j]) * (s[k] + s[j]))
+                           for j in range(n) if j not in (i, k))
+                assert g[i] - g[k] == pytest.approx((s[k] - s[i]) * suma,
+                                                    abs=1e-9)
+    assert np.argmin(g) == np.argmax(s)
+    assert inc.cota_gradiente(np.eye(n) / n, n, aristas)[0] == pytest.approx(
+        0, abs=1e-12)
+
+
+@pytest.mark.parametrize("nombre", NOMBRES)
+def test_emv_poblacional(nombre):
+    """Λ_0 tiene su máximo en Σ0 cuando N(E) = {0}."""
+    n, aristas = REDES[nombre]
+    dE = len(aristas)
+    rng = np.random.default_rng(8)
+    S0 = inc.covarianza_aleatoria(n, rng)
+    Q = inc.forma_limite(S0, n, aristas)
+    f0 = inc.log_lambda(S0, Q, 1, n, aristas)
+    assert f0 == pytest.approx(
+        inc.logdet_red(S0, n, aristas) - dE / 2 * np.log(dE), abs=1e-9)
+    for _ in range(100):
+        S = inc.covarianza_aleatoria(n, rng, gl=int(rng.integers(1, n + 3)))
+        assert inc.log_lambda(S, Q, 1, n, aristas) < f0
+    s0 = inc.coordenadas(S0)
+    gradiente = (inc.gradiente_jacobiano(S0, n, aristas)
+                 - dE * inc.matriz(Q @ s0, n) / (s0 @ Q @ s0))
+    assert np.linalg.norm(gradiente) < 1e-7 * dE
+
+
+def test_emv_plano_en_el_nucleo():
+    """Sin identificación, Λ_0 es constante en (cΣ0 + N(E)) ∩ Θ."""
+    n, aristas = 3, inc.CADENA
+    S0 = inc.covarianza_aleatoria(n, np.random.default_rng(9))
+    Q = inc.forma_limite(S0, n, aristas)
+    f0 = inc.log_lambda(S0, Q, 1, n, aristas)
+    nucleo = inc._nucleo_red(n, aristas)
+    assert len(nucleo) == 3
+    for N in nucleo:
+        eps = 0.3 * np.linalg.eigvalsh(S0)[0]
+        S = (1 - eps * np.trace(N)) * S0 + eps * N
+        assert np.linalg.eigvalsh(S)[0] > 0
+        assert np.trace(S) == pytest.approx(1)
+        assert inc.log_lambda(S, Q, 1, n, aristas) == pytest.approx(f0, abs=1e-12)
+
+
+def test_emv_consistente():
+    """Sin lazos, n = 3: Σ̂ se acerca a Σ0 y Σ̃ se queda cerca de Σ* ≠ Σ0."""
+    n, aristas = 3, inc.completa_sin_lazos(3)
+    S0 = inc.covarianza_aleatoria(n, np.random.default_rng(18))
+    limite = np.linalg.norm(inc.limite_programa(S0, n, aristas) - S0)
+    assert limite > 0.2
+    rng = np.random.default_rng(10)
+    m = 20000
+    Q = inc.forma_desde_momento(
+        inc.muestra_momento(S0, n, aristas, m, rng), n, aristas)
+    St = inc.minimo_en_theta(Q, n)
+    Sh = inc.maximizar_lambda(Q, m, n, aristas, inc._inicios(St, n, rng))[0]
+    assert np.linalg.norm(Sh - S0) < 0.03
+    assert abs(np.linalg.norm(St - S0) - limite) < 0.03
+
+
+def test_ejemplo_triangulo_sin_lazos():
+    """Sin lazos, n = 3, Σ0 = diag(1/2,1/3,1/6): Σ* = diag(16/25, 9/25, 0)."""
+    aristas = inc.completa_sin_lazos(3)
+    s = np.array([1 / 2, 1 / 3, 1 / 6])
+    S0 = np.diag(s)
+    np.testing.assert_allclose(
+        np.diag(inc.gradiente_jacobiano(S0, 3, aristas)), [2.7, 3.2, 3.5],
+        atol=1e-12)
+    np.testing.assert_allclose(
+        inc.limite_programa(S0, 3, aristas), np.diag([16 / 25, 9 / 25, 0]),
+        atol=1e-8)
+    x = 1 - 2 * (1 - s) ** 2 / np.sum((1 - s) ** 2)
+    np.testing.assert_allclose(x, [16 / 25, 9 / 25, 0], atol=1e-12)
