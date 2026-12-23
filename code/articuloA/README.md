@@ -33,6 +33,7 @@ Las salidas de `resultados/` se generaron con el código del commit 441a616.
 | `montecarlo.py` | Monte Carlo con todas las aristas | `montecarlo_prop1_jalan.csv` |
 | `simulacion_ocde.py <ruta>` | Diseño OCDE, dos réplicas | `bootstrap_oecd_design_sdp_vs_mle.csv` |
 | `deteccion.py <ruta>` | Detección de fuente | `source_detection_oecd_recheck.csv` |
+| `identificacion_rangos.py [--material <ruta>] [--salida <carpeta>]` | Rangos de identificación por familia de grafos; con el material, operador muestral de la OCDE, valores singulares y estabilidad numérica | Ninguna: imprime en pantalla, y `--salida` escribe datos derivados del material, que no se versionan |
 
 `modelo.py`, `estimadores.py` y `material.py` son los módulos comunes.
 

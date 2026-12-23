@@ -155,6 +155,40 @@ def test_molino_y_estrella():
         assert n * (n + 1) // 2 - ir.rango_exacto(n, aristas) == q + 1
 
 
+@pytest.mark.parametrize("n", range(4, 8))
+def test_comprobacion_simbolica(n):
+    pytest.importorskip("sympy")
+    resultado = ir.comprobacion_simbolica(n)
+    comunes = {"solucion_unica_nula"}
+    if n == 4:
+        esperadas = comunes | {"entradas_D1_D2", "par_general_en_cuatro"}
+    else:
+        esperadas = comunes | {"identidad_D1", "parametrizacion_D1",
+                               "dimension_nucleo_D1", "entradas_D2"}
+    assert set(resultado) == esperadas
+    for clave, valor in resultado.items():
+        if clave == "dimension_nucleo_D1":
+            assert valor == n
+        else:
+            assert valor is True, clave
+
+
+@pytest.mark.parametrize("q", range(1, 11))
+def test_diferencias_explicitas_programa(q):
+    n, aristas = ir.red_programa(q)
+    permitidas = ir._mascara(n, aristas)
+    diferencias = ir.diferencias_explicitas_programa(q)
+    assert len(diferencias) == max(2, (q + 1) // 2)
+    for D in diferencias:
+        assert D.shape == (n, n)
+        assert np.issubdtype(D.dtype, np.integer)
+        np.testing.assert_array_equal(D, D.T)
+        assert not np.any(D[~permitidas])
+    M = ir.matriz_informacion(n, aristas, diferencias)
+    assert ir.rango_racional(M) == ir.rango_teorico(n, aristas)
+    assert ir.rango_teorico(n, aristas) == q * (q + 1) // 2 + 2
+
+
 def test_red_ocde(material):
     diferencias = ir.carga_diferencias_ocde(material)
     assert len(diferencias) == 49
@@ -182,3 +216,75 @@ def test_red_ocde(material):
     assert r["rango_por_diferencias"][49] == 1081
     assert r["razon_frobenius_por_diferencias"] == pytest.approx(
         {2: 0.0011052, 10: 0.0037520, 49: 0.0021103}, rel=1e-3)
+
+
+def test_huella_datos_ocde(material):
+    huella = ir.huella_datos_ocde(material)
+    assert huella["sha256"] == ir.SHA256_DIFERENCIAS_OCDE
+    assert huella["coincide"]
+    assert huella["diferencias"] == 49
+    assert huella["n"] == 46
+    assert huella["simetricas"]
+
+
+@pytest.fixture(scope="module")
+def diferencias_ocde(material):
+    return ir.carga_diferencias_ocde(material)
+
+
+@pytest.fixture(scope="module")
+def estabilidad(diferencias_ocde):
+    return ir.estabilidad_ocde(diferencias_ocde)
+
+
+def test_estabilidad_ocde(estabilidad):
+    r = estabilidad
+    rutas = r["rutas"]
+    for ruta in ("qr", "directa", "gram"):
+        assert rutas[ruta]["razon"] == pytest.approx(
+            0.00211026029, rel=1e-6), ruta
+    # Cotas que cita la Observación de la red de la OCDE.
+    assert r["diferencia_relativa_maxima_qr_directa"] < 1e-12
+    assert r["diferencia_relativa_razon"]["directa"] < 1e-12
+    assert r["diferencia_relativa_razon"]["gram"] < 1e-9
+    assert r["diferencia_relativa_razon"]["simple"] < 1e-4
+    for eps, cambio in r["perturbaciones"].items():
+        assert cambio < 10 * eps, eps
+    assert r["escala"] < 1e-12
+    assert r["residuos_precision_extendida"]["dif_rel_min"] < 1e-12
+    assert r["residuos_precision_extendida"]["dif_rel_max"] < 1e-12
+    assert r["epsilon_por_condicion"] < 1e-12
+
+
+def test_guarda_ocde(material, diferencias_ocde, estabilidad, tmp_path):
+    rutas = ir.guarda_ocde(material, tmp_path, estabilidad=estabilidad)
+    nombres = {"ocde_datos.json", "ocde_resumen.json", "ocde_operador.npz",
+               "ocde_valores_singulares.csv", "ocde_direccion_debil.csv",
+               "ocde_estabilidad.json"}
+    assert {ruta.name for ruta in rutas} == nombres
+    assert all(ruta.is_file() for ruta in rutas)
+
+    with np.load(tmp_path / "ocde_operador.npz", allow_pickle=False) as z:
+        fila, columna, valor = z["fila"], z["columna"], z["valor"]
+        forma = tuple(z["forma"])
+        pares = z["pares_columna"]
+        indices = z["filas_t_i_j"]
+    assert forma == (50715, 1081)
+    assert pares.shape == (1081, 2) and indices.shape == (50715, 3)
+    n, aristas = ir.red_completa(46)
+    for t in (0, 24, 48):
+        inicio = t * len(aristas)
+        reconstruida = np.zeros((len(aristas), forma[1]))
+        en_bloque = (fila >= inicio) & (fila < inicio + len(aristas))
+        reconstruida[fila[en_bloque] - inicio, columna[en_bloque]] = (
+            valor[en_bloque])
+        np.testing.assert_array_equal(
+            reconstruida,
+            ir.matriz_informacion(n, aristas, [diferencias_ocde[t]]))
+        np.testing.assert_array_equal(
+            indices[inicio:inicio + len(aristas)],
+            [(t, i, j) for i, j in aristas])
+
+    lineas = (tmp_path / "ocde_valores_singulares.csv").read_text().splitlines()
+    assert lineas[0] == "indice,entradas_libres,frobenius"
+    assert len(lineas) == 1 + 1081
