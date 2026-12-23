@@ -1538,6 +1538,157 @@ def comprobar_emv(replicas=20, semilla=17):
                   f"{np.mean(sdp):.4f} | Σ̂ singulares {singulares}")
 
 
+# ---- concavidad en Ω = Σ/σ y unicidad del estimador extendido
+def criterio_omega(Omega, Q, n, aristas):
+    """F_T(Ω)/(T−1) = log det L_Ω − <Ω, Q̂Ω>/2, salvo la constante; −inf fuera de D_E."""
+    o = coordenadas(Omega)
+    return logdet_red(Omega, n, aristas, umbral=0.0) - o @ Q @ o / 2
+
+
+def gradiente_omega(Omega, Q, n, aristas):
+    """∇F_T(Ω)/(T−1) = ∇φ_E(Ω) − Q̂Ω."""
+    return (gradiente_jacobiano(Omega, n, aristas)
+            - matriz(Q @ coordenadas(Omega), n))
+
+
+def residuo_emv(Q, Sigma, n, aristas):
+    """Lema de concavidad (b): Ψ = d_E Q̂Σ − q̂(Σ)∇φ_E(Σ) ⪰ 0, y entonces ΨΣ = 0.
+
+    Devuelve max(−λmin Ψ, ‖ΨΣ‖)/‖d_E Q̂Σ‖ (0 en el estimador extendido) y Ψ.
+    """
+    s = coordenadas(Sigma)
+    A = len(aristas) * matriz(Q @ s, n)
+    Psi = A - (s @ Q @ s) * gradiente_jacobiano(Sigma, n, aristas)
+    res = max(-np.linalg.eigvalsh(Psi)[0], np.linalg.norm(Psi @ Sigma), 0.0)
+    return res / np.linalg.norm(A), Psi
+
+
+def _pulir_emv(Q, Sigma, n, aristas):
+    """Refina Σ̂ con rango fijo: (∇φ_E(Ω) − Q̂Ω)Y = 0 con Ω = YYᵀ."""
+    dE = len(aristas)
+    s = coordenadas(Sigma)
+    Omega = Sigma * np.sqrt(dE / (s @ Q @ s))     # Ω = Σ/σ̂, σ̂² = q̂(Σ)/d_E
+    w, V = np.linalg.eigh(Omega)
+    mejor, res_mejor = Sigma, residuo_emv(Q, Sigma, n, aristas)[0]
+    rangos = {int(np.sum(w > t * w[-1])) for t in (1e-3, 1e-5, 1e-7)}
+    for r in sorted(rangos):
+        Y0 = V[:, -r:] * np.sqrt(np.clip(w[-r:], 0, None))
+
+        def f(y):
+            Y = y.reshape(n, r)
+            Om = Y @ Y.T
+            if np.linalg.eigvalsh(operador_red(Om, n, aristas))[0] <= 0:
+                return np.full(n * r, 1e6)
+            return (gradiente_omega(Om, Q, n, aristas) @ Y).ravel()
+
+        sol = least_squares(f, Y0.ravel(), method="lm", xtol=1e-15,
+                            ftol=1e-15, gtol=1e-15, max_nfev=400)
+        Y = sol.x.reshape(n, r)
+        M = Y @ Y.T
+        M /= np.trace(M)
+        if np.linalg.eigvalsh(operador_red(M, n, aristas))[0] <= 0:
+            continue
+        res = residuo_emv(Q, M, n, aristas)[0]
+        if res < res_mejor:
+            mejor, res_mejor = M, res
+    return mejor, res_mejor
+
+
+def emv_extendido(Q, n, aristas, inicios):
+    """Estimador de máxima verosimilitud extendido y su residuo del Lema (b).
+
+    Q es la matriz de S_T/(T−1). Parte del mejor punto de maximizar_lambda y lo
+    refina; por la concavidad de F_T, un punto con residuo nulo es el máximo.
+    """
+    Sh = maximizar_lambda(Q, 1, n, aristas, inicios)[0]
+    return _pulir_emv(Q, Sh, n, aristas)
+
+
+EJEMPLO_SIN_MAXIMO = np.diag([1.0, 1.0, 1.0 / 9.0]) / 3   # D = B12, B13, B23/3
+
+
+def comprobar_emv_unicidad(replicas=200, semilla=18):
+    """Lema de concavidad en Ω = Σ/σ: identidad, concavidad, ejemplo y frecuencias."""
+    rng = np.random.default_rng(semilla)
+    print("-- (a) F_T(Σ/σ̂) = log Λ_T(Σ) + cte y concavidad en el punto medio")
+    for nombre, n, aristas in REDES_EMV:
+        dE = len(aristas)
+        err, peor = 0.0, np.inf
+        for _ in range(50):
+            S0 = covarianza_aleatoria(n, rng)
+            Q = forma_desde_momento(
+                muestra_momento(S0, n, aristas, 2 * dE, rng), n, aristas)
+            S = covarianza_aleatoria(n, rng)
+            s = coordenadas(S)
+            Om = S * np.sqrt(dE / (s @ Q @ s))
+            err = max(err, abs(criterio_omega(Om, Q, n, aristas)
+                               - log_lambda(S, Q, 1, n, aristas)
+                               - dE / 2 * (np.log(dE) - 1)))
+            O1 = covarianza_aleatoria(n, rng) * rng.uniform(0.5, 5)
+            O2 = covarianza_aleatoria(n, rng) * rng.uniform(0.5, 5)
+            medio = criterio_omega((O1 + O2) / 2, Q, n, aristas)
+            peor = min(peor, medio - (criterio_omega(O1, Q, n, aristas)
+                                      + criterio_omega(O2, Q, n, aristas)) / 2)
+        print(f"{nombre}: error de la identidad {err:.1e} | mín de "
+              f"F((Ω1+Ω2)/2) − (F(Ω1)+F(Ω2))/2 en 50 pares: {peor:.3e}")
+    print("-- (d) ejemplo: completa sin lazos n=3, D = (B12, B13, B23/3)")
+    n, aristas = 3, completa_sin_lazos(3)
+    Q = forma_desde_momento(EJEMPLO_SIN_MAXIMO, n, aristas)
+    Oc = np.sqrt(3) * np.diag([-0.5, 1.5, 1.5])
+    Sh, res = emv_extendido(Q, n, aristas, _inicios(np.eye(n) / n, n, rng))
+    Psi = residuo_emv(Q, np.diag([0, 0.5, 0.5]), n, aristas)[1]
+    s = coordenadas(np.diag([0, 0.5, 0.5]))
+    print(f"punto crítico de F en D_E: Ω° = √3·diag(−1/2, 3/2, 3/2), ‖∇F(Ω°)‖ = "
+          f"{np.linalg.norm(gradiente_omega(Oc, Q, n, aristas)):.1e}, valores "
+          f"propios de L en Ω°: "
+          f"{np.round(np.linalg.eigvalsh(operador_red(Oc, n, aristas)), 6).tolist()}"
+          f" | Σ̂ = diag({', '.join(f'{v:.6f}' for v in np.diag(Sh))}), "
+          f"‖Σ̂−diag(0,1/2,1/2)‖ = "
+          f"{np.linalg.norm(Sh - np.diag([0, 0.5, 0.5])):.1e}, residuo {res:.1e}"
+          f" | en diag(0,1/2,1/2): q̂ = {s @ Q @ s:.6f}, Ψ = diag("
+          f"{', '.join(f'{v:.6f}' for v in np.diag(Psi))}), ‖Ψ − diag(Ψ)‖ = "
+          f"{np.linalg.norm(Psi - np.diag(np.diag(Psi))):.1e}")
+    print("-- frecuencia de estimador extendido singular (sin máximo en Θ)")
+    casos = [("completa sin lazos n=3, Σ0 = diag(1/2,1/3,1/6)", 3,
+              completa_sin_lazos(3), np.diag([1 / 2, 1 / 3, 1 / 6])),
+             ("completa sin lazos n=3, Σ0 = I/3", 3, completa_sin_lazos(3),
+              np.eye(3) / 3),
+             ("completa sin lazos n=4, Σ0 = I/4", 4, completa_sin_lazos(4),
+              np.eye(4) / 4),
+             ("completa con lazos n=3, Σ0 = diag(1/2,1/3,1/6)", 3,
+              completa_lazos(3), np.diag([1 / 2, 1 / 3, 1 / 6]))]
+    for nombre, n, aristas, S0 in casos:
+        partes = []
+        for m in (3, 10, 50, 500):
+            sing, dudosos, peor, holgura = 0, 0, 0.0, np.inf
+            for _ in range(replicas):
+                Q = forma_desde_momento(
+                    muestra_momento(S0, n, aristas, m, rng), n, aristas)
+                Sh, res = emv_extendido(
+                    Q, n, aristas, _inicios(np.eye(n) / n, n, rng))
+                lmin = np.linalg.eigvalsh(Sh)[0]
+                if res > 1e-8 or 1e-12 < lmin < 1e-6:
+                    dudosos += 1
+                    continue
+                peor = max(peor, res)
+                if lmin <= 1e-12:
+                    sing += 1
+                    Psi = residuo_emv(Q, Sh, n, aristas)[1]
+                    w, V = np.linalg.eigh(Sh)
+                    nucleo = V[:, w <= 1e-12]
+                    s = coordenadas(Sh)
+                    holgura = min(holgura, np.linalg.eigvalsh(
+                        nucleo.T @ Psi @ nucleo)[0] / (len(aristas) * (s @ Q @ s)))
+            texto = f"m={m}: {sing} de {replicas}"
+            if dudosos:
+                texto += f" ({dudosos} sin clasificar)"
+            texto += f", residuo máx {peor:.1e}"
+            if sing:
+                texto += f", holgura mín {holgura:.1e}"
+            partes.append(texto)
+        print(f"{nombre} | " + " | ".join(partes))
+
+
 SECCIONES = [
     ("Tabla poblacional n = 46", tabla_poblacional),
     ("Teorema óptimo poblacional (a),(b): fórmula de q0 y programa",
@@ -1564,6 +1715,8 @@ SECCIONES = [
     ("Teorema criterio del gradiente del jacobiano",
      comprobar_criterio_gradiente),
     ("Teorema lo que estima la máxima verosimilitud", comprobar_emv),
+    ("Lema concavidad en Ω y unicidad del estimador extendido",
+     comprobar_emv_unicidad),
 ]
 
 

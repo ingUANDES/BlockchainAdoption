@@ -272,3 +272,69 @@ def test_ejemplo_triangulo_sin_lazos():
         atol=1e-8)
     x = 1 - 2 * (1 - s) ** 2 / np.sum((1 - s) ** 2)
     np.testing.assert_allclose(x, [16 / 25, 9 / 25, 0], atol=1e-12)
+
+
+@pytest.mark.parametrize("nombre, n, aristas", inc.REDES_EMV)
+def test_concavidad_en_omega(nombre, n, aristas):
+    """F_T(Σ/σ̂) = log Λ_T(Σ) + cte, y F_T es cóncava en Ω."""
+    rng = np.random.default_rng(21)
+    dE = len(aristas)
+    S0 = inc.covarianza_aleatoria(n, rng)
+    Q = inc.forma_desde_momento(
+        inc.muestra_momento(S0, n, aristas, 2 * dE, rng), n, aristas)
+    for _ in range(20):
+        S = inc.covarianza_aleatoria(n, rng)
+        s = inc.coordenadas(S)
+        Om = S * np.sqrt(dE / (s @ Q @ s))
+        assert inc.criterio_omega(Om, Q, n, aristas) == pytest.approx(
+            inc.log_lambda(S, Q, 1, n, aristas) + dE / 2 * (np.log(dE) - 1),
+            abs=1e-10)
+        O1 = inc.covarianza_aleatoria(n, rng) * rng.uniform(0.5, 5)
+        O2 = inc.covarianza_aleatoria(n, rng) * rng.uniform(0.5, 5)
+        medio = inc.criterio_omega((O1 + O2) / 2, Q, n, aristas)
+        assert medio > (inc.criterio_omega(O1, Q, n, aristas)
+                        + inc.criterio_omega(O2, Q, n, aristas)) / 2
+
+
+def test_ejemplo_sin_maximo_en_theta():
+    """Sin lazos, n = 3, D = (B12, B13, B23/3): Σ̂ = diag(0, 1/2, 1/2)."""
+    n, aristas = 3, inc.completa_sin_lazos(3)
+    Q = inc.forma_desde_momento(inc.EJEMPLO_SIN_MAXIMO, n, aristas)
+    Oc = np.sqrt(3) * np.diag([-0.5, 1.5, 1.5])
+    np.testing.assert_allclose(
+        np.linalg.eigvalsh(inc.operador_red(Oc, n, aristas)),
+        np.sqrt(3) * np.array([1, 1, 3]), atol=1e-12)
+    assert np.linalg.norm(inc.gradiente_omega(Oc, Q, n, aristas)) < 1e-12
+    Sd = np.diag([0, 0.5, 0.5])
+    res, Psi = inc.residuo_emv(Q, Sd, n, aristas)
+    assert res < 1e-12
+    np.testing.assert_allclose(Psi, np.diag([5 / 27, 0, 0]), atol=1e-12)
+    s = inc.coordenadas(Sd)
+    assert s @ Q @ s == pytest.approx(11 / 54, abs=1e-14)
+    rng = np.random.default_rng(22)
+    Sh, res = inc.emv_extendido(
+        Q, n, aristas, inc._inicios(np.eye(n) / n, n, rng))
+    np.testing.assert_allclose(Sh, Sd, atol=1e-8)
+    assert res < 1e-10
+
+
+def test_emv_extendido_certificado():
+    """Muestras pequeñas: el estimador extendido cumple la condición del Lema (b),
+    es singular en parte de las muestras sin lazos y nunca con todos los pares."""
+    rng = np.random.default_rng(23)
+    S0 = np.diag([1 / 2, 1 / 3, 1 / 6])
+    singulares = {}
+    for clave, aristas in (("sin lazos", inc.completa_sin_lazos(3)),
+                           ("con lazos", inc.completa_lazos(3))):
+        singulares[clave] = 0
+        for _ in range(15):
+            Q = inc.forma_desde_momento(
+                inc.muestra_momento(S0, 3, aristas, 3, rng), 3, aristas)
+            inicios = inc._inicios(np.eye(3) / 3, 3, rng)
+            Sh, res = inc.emv_extendido(Q, 3, aristas, inicios)
+            assert res < 1e-8
+            otro = inc.maximizar_lambda(Q, 1, 3, aristas, inicios)
+            assert inc.log_lambda(Sh, Q, 1, 3, aristas) >= otro[1] - 1e-9
+            singulares[clave] += np.linalg.eigvalsh(Sh)[0] < 1e-12
+    assert singulares["sin lazos"] >= 5
+    assert singulares["con lazos"] == 0
