@@ -3,8 +3,7 @@
 \chapter{Conclusiones y Recomendaciones}
 \label{c5} % la etiqueta para referencias
 
-Este capítulo cierra el trabajo en tres pasos. Primero responde las tres preguntas de investigación de la Sección~\ref{c1:preguntas}, con el alcance
-que el análisis del Capítulo~\ref{c4} permite y no con más. Enseguida reúne lo
+Este capítulo cierra el trabajo en tres pasos. Primero responde las tres preguntas de investigación de la Sección~\ref{c1:preguntas}, cada una con la condición de la que depende. Enseguida reúne lo
 que el ejercicio deja establecido, separando lo que se aprendió sobre el modelo
 de lo que se aprendió sobre el caso chileno, puesto que son dos conjuntos de
 conclusiones con destinatarios distintos. Cierra con las recomendaciones que se desprenden de ellas.
@@ -12,9 +11,8 @@ conclusiones con destinatarios distintos. Cierra con las recomendaciones que se 
 Estas conclusiones se redactan con un criterio explícito. Una parte sustantiva de lo que el modelo necesita no proviene de ninguna fuente y
 queda fijada por supuesto, según declara la Sección~\ref{c3:supuestos}. Por esa
 razón cada afirmación que sigue viene acompañada de su condición, y las que
-descansan sobre supuestos se distinguen de las que no. Esa distinción es más útil
-que una conclusión uniforme, dado que permite saber cuáles sobreviven a un cambio
-de supuestos y cuáles no.
+descansan sobre supuestos se distinguen de las que no. Esa distinción permite saber
+cuáles conclusiones se mantienen si cambian los supuestos y cuáles no.
 
 \section{Respuesta a las preguntas de investigación}
 \label{c5:preguntas}
@@ -30,7 +28,7 @@ publicados, y se cumplió, ya que el motor de red única reproduce el Ejemplo~5 
 utilidades duales se reproducen al cuarto decimal, según la
 Sección~\ref{c3:auditoria}. La segunda es que la estructura del caso cumpla la
 condición bajo la cual opera el mecanismo de recuperación de la extensión dual.
-Su respuesta es precisa y se extiende más allá de este caso.
+La respuesta es afirmativa, y la condición que la decide vale para cualquier aplicación del modelo.
 
 \paragraph{La condición.} El mecanismo opera cuando la red Alternativa vuelve a
 conectar exactamente al par que la restricción separa, según establece la
@@ -106,8 +104,8 @@ que el modelo predice con uno observado, y la razón no se resuelve con más dat
 \subsection{Segunda pregunta. Parámetros que admiten estimación}
 \label{c5:pregunta3-identificacion}
 
-La segunda pregunta era qué parámetros de entrada del modelo pueden estimarse con la información que el programa genera, cuáles no, y por qué. Esta respuesta es la que más se aleja de lo esperado al inicio del trabajo, y es también la más sólida, dado que no descansa sobre
-ningún supuesto de calibración.
+La segunda pregunta era qué parámetros de entrada del modelo pueden estimarse con la información que el programa genera, cuáles no, y por qué. Esta respuesta no descansa sobre
+ningún supuesto de calibración, ya que depende solo de la forma de la red.
 
 \paragraph{Parámetros que admiten estimación.} La información del programa permite estimar muy pocos parámetros. De las seis entradas libres que
 tiene la matriz de covarianzas sobre tres agentes, el estimador de la
@@ -162,7 +160,7 @@ correlaciones dentro de lo que los datos permiten.
 Esa coincidencia, sin embargo, no debe sobreinterpretarse, según advierte la
 Sección~\ref{c4:comparacion-venegas-lectura}. El costo se expresa como fracción
 del bienestar de referencia, de modo que el nivel de las tasas se cancela en el
-cociente y lo que queda depende sobre todo de la estructura de la red y de la
+cociente y lo que queda depende solo de la estructura de la red y de la
 matriz de covarianzas, que los datos respaldan solo en parte. Por lo tanto, la coincidencia establece que la
 estructura chilena se comporta como la ilustrativa, y no que las tasas chilenas
 confirmen los parámetros de dicha tesis.
@@ -172,8 +170,8 @@ tesis obtiene que la red Alternativa devuelve exactamente el bienestar perdido,
 mientras que este trabajo obtiene una recuperación incompleta en el valor central de la fricción del tramo Micro. Esa recuperación es de $73{,}5$ por ciento con la identidad, y queda entre $71{,}9$ y $73{,}5$ por ciento al mover las correlaciones dentro de lo que
 los datos permiten, según la Sección~\ref{c4:sensibilidad-sigma}. Ese nivel no depende de la escala de $\Sigma$, porque la fricción se mide en unidades del costo de riesgo, según la Sección~\ref{c4:escala-sigma}. La diferencia no proviene de las tasas sino de un solo parámetro, la fricción de acceso. El escenario de recuperación completa de esa tesis la fija en cero, aunque sus barridos sí la recorren, mientras que en este trabajo queda acotada por la adopción digital del tramo Micro, según la Sección~\ref{c3:supuesto-lambda}.
 
-Esa divergencia admite una lectura más fuerte y es la conclusión principal del trabajo. Con fricción nula este trabajo también obtiene exactamente cien por ciento. La Sección~\ref{c4:prediccion-contrafactual} establece que ese valor no es un resultado del modelo sino una identidad algebraica del supuesto de portafolio fijo, evaluado con la contabilidad del riesgo que reproduce las cifras publicadas por la fuente según el Anexo~\ref{c3:venegas-dual-tension}. Bajo esa contabilidad, el bienestar depende solo de la posición de referencia, que no cambia entre escenarios. Por lo tanto la
-recuperación completa que da título a la tesis de referencia es esa identidad y
+La razón de esa diferencia aparece al fijar la fricción en cero. Con fricción nula este trabajo también obtiene exactamente cien por ciento. La Sección~\ref{c4:prediccion-contrafactual} establece que ese valor no es un resultado del modelo sino una identidad algebraica del supuesto de portafolio fijo, evaluado con la contabilidad del riesgo que reproduce las cifras publicadas por la fuente según el Anexo~\ref{c3:venegas-dual-tension}. Bajo esa contabilidad, el bienestar depende solo de la posición de referencia, que no cambia entre escenarios. Por lo tanto la
+recuperación completa que la tesis de referencia presenta como su resultado central es esa identidad y
 no una propiedad que la red Alternativa produzca, y se cumple cualquiera sea el conjunto de pares que esa red habilite. Este trabajo agrega un rango para el parámetro que la reduce.
 
 \paragraph{Una precisión sobre el alcance de la respuesta.} Las cifras anteriores
@@ -235,14 +233,13 @@ Una partición que conecte a otro par distinto reproduce la forma de las
 ecuaciones sin reproducir el mecanismo, y el Capítulo~\ref{c4} documenta las
 consecuencias cuantitativas de hacerlo. En consecuencia, la topología debe verificarse antes de calibrar el modelo, orden que la fuente no declara.
 
-\paragraph{El costo de la prohibición no depende de las tasas.} El enunciado
-anterior admite una forma más fuerte, que este trabajo establece por cálculo. Una
+\paragraph{El costo de la prohibición no depende de las tasas.} Una
 vez fijada la estructura contable del programa, el costo relativo del mandato y
 la fracción que la red Alternativa recupera resultan invariantes al nivel y a la
 razón de las tres tasas. Recorriendo un rectángulo mucho más ancho que el
 declarado, con la tasa mayorista entre 0,1\% y 30\% anual y la tasa cobrada a la
-MiPyME entre 4,2\% y 95\%, ambas cifras se mueven menos de un cuarto de punto,
-según documenta la Sección~\ref{c4:prediccion-contrafactual}. Ambas cifras dependen de la matriz de covarianzas y de la forma de la red.
+MiPyME entre 4,2\% y 95\%, la solución exacta del punto estable entrega las
+mismas dos cifras en todo el rectángulo, según documenta la Sección~\ref{c4:prediccion-contrafactual}. Ambas cifras dependen de la matriz de covarianzas y de la forma de la red.
 
 De lo anterior se desprenden dos consecuencias, que van en direcciones opuestas. La primera
 favorece al resultado, dado que lo vuelve robusto a la elección entre las dos agregaciones de la tasa cobrada a la MiPyME, 18,36 y 28,34 por ciento, que la Sección~\ref{c3:supuesto-w23} documenta. La segunda lo acota,
@@ -258,8 +255,9 @@ supuesto de portafolio total fijo, y con la contabilidad del riesgo que reproduc
 las cifras de la fuente, con fricción y transparencia nulas, el
 bienestar agregado no depende de qué pares habilite la red Alternativa. La recuperación es de cien por ciento por construcción. Este trabajo lo verifica
 numéricamente y lo documenta en la Sección~\ref{c4:prediccion-contrafactual}. Por
-lo tanto el resultado central de la fuente es menos fuerte de lo que su enunciado
-sugiere, y lo que le da contenido empírico es incorporar una fricción positiva.
+lo tanto la recuperación completa de la fuente se obtiene por construcción del
+supuesto de portafolio fijo, y lo que le da contenido empírico es incorporar una
+fricción positiva.
 
 \paragraph{La recuperación cae donde la prohibición cuesta más.} Este
 hallazgo no está en la fuente y surge de recorrer la covarianza entre los dos
@@ -282,7 +280,7 @@ intermediarios cobran a la empresa beneficiaria. Según cuáles intermediarios s
 agreguen, esa tasa va de 18,36\% a 28,34\% anual. La mediana de mercado que la
 ELE-7 reporta para los tramos Micro y Pequeña~1, en cambio, va de 12,68\% a
 14,03\%. Con esas cifras el subsidio observado resulta negativo, entre $-4{,}33$ y
-$-15{,}66$ puntos porcentuales, según la Sección~\ref{c3:supuesto-w23}.
+$-15{,}66$ puntos porcentuales, según la Sección~\ref{c3:tasa-mercado}.
 
 Esa comparación se lee con dos cautelas. La primera es que compara años
 distintos, ya que el informe del programa es de 2021, un año todavía afectado por
@@ -364,7 +362,9 @@ de una evaluación del programa, de modo que su lectura requiere dos precaucione
     \item Tratar la cifra del costo del mandato como una cota superior y no como
     una estimación de la ganancia de levantarlo. El ejercicio supone nulo el costo de originación minorista de CORFO, costo que el mandato busca evitar y que el episodio anterior a 1990 muestra que no es nulo.
     \item Considerar que, en el modelo, el valor de un canal alternativo no crece
-    con el costo de la restricción sino que cae, según la Sección~\ref{c5:pregunta2}.
+    con el costo de la restricción sino que cae, cuando ese costo proviene de la
+    covarianza entre los agentes que la restricción separa, según la
+    Sección~\ref{c5:pregunta2}.
     Por eso la fricción de acceso requiere un tratamiento propio en cualquier
     aplicación del modelo y no debe suponerse nula.
 \end{enumerate}
@@ -374,17 +374,18 @@ de una evaluación del programa, de modo que su lectura requiere dos precaucione
 
 El trabajo comenzó con la pregunta de si el resultado de
 \textcite{venegas_dual_network_2024} se sostiene al llevarlo a un programa real. La
-respuesta es que una parte se sostiene y otra no, y la frontera entre ambas
-resultó más informativa que cualquiera de las dos por separado.
+respuesta es que el costo de la prohibición se sostiene y la recuperación
+completa no.
 
 El costo que el modelo atribuye a la prohibición resulta del mismo orden que en
 la fuente, aunque esa cifra la deciden los supuestos de riesgo y no las tasas
 medidas. La recuperación completa no se sostiene, ya que resultó ser una identidad del supuesto de portafolio fijo antes que una propiedad de la red Alternativa. Con una fricción acotada por la adopción digital de las
-microempresas queda incompleta, menor que para las empresas más grandes, y es más baja donde la prohibición cuesta más.
+microempresas queda incompleta, menor que para las empresas más grandes, y es más baja cuanto más se aleja de cero la covarianza entre CORFO y la MiPyME, que es también cuando la prohibición cuesta más.
 
-Queda además una lección sobre el método que excede a este caso. El mecanismo del
+Queda además una conclusión sobre el método que vale fuera de este caso. El mecanismo del
 modelo exige habilitar un contrato prohibido, y un contrato prohibido no se
 observa, de modo que la especificación que reproduce el mecanismo es la que no
 admite contraste y la que admite contraste es la que no lo reproduce. Esa
-disyuntiva acompañará a cualquier aplicación del modelo a una restricción
-vigente, y reconocerla es parte de lo que este trabajo deja establecido.
+disyuntiva se presenta en cualquier aplicación del modelo a una restricción
+vigente, ya que el contrato que la red Alternativa habilita es el mismo que la
+restricción impide observar.

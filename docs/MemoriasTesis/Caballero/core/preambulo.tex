@@ -82,6 +82,10 @@
             maxbibnames=99, uniquelist=false, uniquename=false, dashed=false,
             giveninits=true, isbn=false, eprint=false, date=year, urldate=long]{biblatex}
 \addbibresource{referencias.bib}
+% Permite cortar las URL largas de la bibliografía para que no salgan del margen
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
 \DefineBibliographyStrings{spanish}{urlseen = {consultado el}, january = {enero}, february = {febrero}, march = {marzo}, april = {abril}, may = {mayo}, june = {junio}, july = {julio}, august = {agosto}, september = {septiembre}, october = {octubre}, november = {noviembre}, december = {diciembre}}
 \renewcommand*{\nameyeardelim}{\addcomma\space}
 \DeclareNameAlias{sortname}{family-given}

@@ -86,7 +86,7 @@ donde el factor $2$ proviene de derivar el término cuadrático de riesgo. La ma
 \paragraph{Función del precio.}
 La Ecuación~\eqref{eq:optimo} entrega lo que cada agente querría por separado, y en general esos deseos no coinciden, ya que el tamaño que $i$ quiere con $j$ no tiene por qué ser el que $j$ quiere con $i$. El precio $P_{ij}$ es la variable que concilia ambos. El ejemplo más sencillo de \textcite{jalan_incentive-aware_2024} lo ilustra con dos firmas.
 
-La Figura~\ref{fig:dos-firmas} representa ese ejemplo y muestra que el precio no es un detalle contable sino la variable que permite que el contrato
+La Figura~\ref{fig:dos-firmas} representa ese ejemplo y muestra que el precio es la variable que permite que el contrato
 exista. Cada firma tiene un tamaño preferido que depende del precio, puesto que
 la firma que recibe el pago prefiere un contrato mayor mientras mayor sea el pago, y la que paga prefiere uno menor. Ambas preferencias se mueven en
 sentidos opuestos, por lo tanto se cruzan en un único punto, y ese cruce es el
@@ -184,9 +184,9 @@ donde $F$ es el conjunto de pares $i<j$ cuya arista está permitida y $\mathrm{u
 Las dos matrices que intervienen en la Ecuación~\eqref{eq:teorema1} se definen a partir de las matrices de sensibilidad $Q_i$ de la Ecuación~\eqref{eq:optimo}. La matriz $A$ tiene por entradas
 \begin{equation}
 \label{eq:matrizA}
-    A_{ij} = e_i^\top Q_j M e_j ,
+    A_{ij} = e_i^\top Q_j M e_j .
 \end{equation}
-La Ecuación~\eqref{eq:matrizA} admite una lectura económica directa, ya que $A_{ij}$ es el tamaño de contrato que el agente $j$ querría mantener con el agente $i$ si no hubiese pagos, lo que se obtiene de evaluar la Ecuación~\eqref{eq:optimo} en $P=0$. En consecuencia, la entrada $(A-A^\top)_{ij}$ mide el desacuerdo entre las dos partes de la arista $(i,j)$ sobre el tamaño del contrato que cada una preferiría, y es ese desacuerdo el que el precio $P_{ij}$ debe reconciliar. La matriz $Z_F$, por su parte, recoge cuánto cierra ese desacuerdo cada precio de la red. Se construye en dos pasos. Primero se define $B^{(i,j)} = e_i e_j^\top Q_i$, que aísla cómo responde la posición del agente $i$ hacia $j$ ante un cambio de precios. Después se combinan las de ambos lados del par en
+En la Ecuación~\eqref{eq:matrizA}, $A_{ij}$ es el tamaño de contrato que el agente $j$ querría mantener con el agente $i$ si no hubiese pagos, lo que se obtiene de evaluar la Ecuación~\eqref{eq:optimo} en $P=0$. En consecuencia, la entrada $(A-A^\top)_{ij}$ mide el desacuerdo entre las dos partes de la arista $(i,j)$ sobre el tamaño del contrato que cada una preferiría, y es ese desacuerdo el que el precio $P_{ij}$ debe reconciliar. La matriz $Z_F$, por su parte, recoge cuánto cierra ese desacuerdo cada precio de la red. Se construye en dos pasos. Primero se define $B^{(i,j)} = e_i e_j^\top Q_i$, que aísla cómo responde la posición del agente $i$ hacia $j$ ante un cambio de precios. Después se combinan las de ambos lados del par en
 \begin{equation}
 \label{eq:matrizC}
     C^{(i,j)} = \bigl(B^{(i,j)} - B^{(j,i)}\bigr) - \bigl(B^{(i,j)} - B^{(j,i)}\bigr)^\top ,
@@ -306,9 +306,9 @@ La relevancia de este ejemplo para el presente trabajo es doble. Primero, es la 
 \subsection{La aplicación empírica sobre la red de comercio de la OCDE}
 \label{c24:ocde}
 
-\textcite{jalan_incentive-aware_2024} no se limitan a ejemplos construidos. Aplican el modelo a una red construida con datos observados, la del comercio entre economías de la OCDE, y a una red simulada entre gestores de cartera. La primera se documenta aquí porque es el precedente directo de la estimación desde datos que este trabajo evalúa y el término de comparación que el Capítulo~\ref{c4} retoma.
+\textcite{jalan_incentive-aware_2024} no se limitan a ejemplos construidos. Aplican el modelo a una red construida con datos observados, la del comercio entre economías de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), y a una red simulada entre gestores de cartera. La primera se documenta aquí porque es el precedente directo de la estimación desde datos que este trabajo evalúa y el término de comparación que el Capítulo~\ref{c4} retoma.
 
-El conjunto de datos son las estadísticas de comercio internacional de la Organización para la Cooperación y el Desarrollo Económicos (OCDE). Los autores miden el comercio bilateral entre 46 economías grandes, entre ellas las quince mayores del mundo por producto, con frecuencia trimestral desde el primer trimestre de 2010 hasta el segundo de 2022. Cada país es un agente y el peso de la arista entre dos países es la suma de los flujos de comercio en ambas direcciones, de modo que hay una sola cifra por par, como exige el punto estable. Como no hay dato de comercio de un país consigo mismo, la red no tiene lazos propios, es decir $W_{ii}=0$, y los autores tratan esa ausencia como una arista prohibida. El comercio bilateral resulta adecuado para este fin porque es una magnitud entre dos partes, se mide repetidamente sobre los mismos agentes y existe para casi todos los pares posibles.
+El conjunto de datos son las estadísticas de comercio internacional de la OCDE. Los autores miden el comercio bilateral entre 46 economías grandes, entre ellas las quince mayores del mundo por producto, con frecuencia trimestral desde el primer trimestre de 2010 hasta el segundo de 2022. Cada país es un agente y el peso de la arista entre dos países es la suma de los flujos de comercio en ambas direcciones, de modo que hay una sola cifra por par, como exige el punto estable. Como no hay dato de comercio de un país consigo mismo, la red no tiene lazos propios, es decir $W_{ii}=0$, y los autores tratan esa ausencia como una arista prohibida. El comercio bilateral resulta adecuado para este fin porque es una magnitud entre dos partes, se mide repetidamente sobre los mismos agentes y existe para casi todos los pares posibles.
 
 Con 50 trimestres se obtienen 49 matrices de diferencias sobre 1.035 pares, es decir cerca de 47 observaciones por cada uno de los 1.081 parámetros de $\Sigma$. Los autores publican esas diferencias y su código como material suplementario, y su revisión en el marco de este trabajo confirma lo que el modelo supone. Las 49 matrices son simétricas y de diagonal nula, el 98,50\% de las entradas fuera de la diagonal es distinto de cero y solo un par permanece en cero durante todo el horizonte, de modo que la red es, en la práctica, completa.
 

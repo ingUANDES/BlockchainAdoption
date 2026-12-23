@@ -58,46 +58,83 @@ La Tabla~\ref{tab:fuentes} detalla las fuentes revisadas durante el
 levantamiento descrito en la Sección~\ref{c3:datos}, el régimen de acceso de
 cada una y el insumo que aporta a la aplicación del modelo.
 
-\begin{table}[htbp]
-\centering
+{\small
+\begin{longtable}{L{0.30\textwidth}L{0.09\textwidth}L{0.51\textwidth}}
 \caption{Fuentes de datos consultadas}
-\label{tab:fuentes}
-\small
-\begin{tabular}{L{0.26\textwidth}L{0.12\textwidth}L{0.50\textwidth}}
+\label{tab:fuentes} \\
 \hline
 Fuente & Acceso & Insumo que aporta \\
 \hline
-Cuentas Públicas Participativas de CORFO, colección 2014--2024 & Público &
+\endfirsthead
+\hline
+Fuente & Acceso & Insumo que aporta \\
+\hline
+\endhead
+\hline
+\endfoot
+Informes Públicos del programa Crédito Corfo Mipyme, 2018 a 2024 \parencite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024} & Público &
+Saldos y flujos de las aristas $W_{12}$ y $W_{23}$, crédito colocado por cada
+intermediario y composición por tamaño de empresa. El de 2021 entrega además la
+tasa que cada intermediario cobra a la empresa, de la que salen las dos
+agregaciones ponderadas por monto que fijan $r_s$, que son 18,36\% con los seis
+intermediarios no microfinancieros y 28,34\% con los nueve que publican tasa. El
+de 2020 entrega los ajustes transitorios por la pandemia \\
+Cuentas Públicas Participativas de CORFO, 2014 a 2024 \parencite{corfo_cuentas_publicas} & Público &
 Monto de préstamos de CORFO a los IFNB ($W_{12}$) para 2019, 2020 y 2024, y
 cifra de colocaciones del programa antecesor Microcrédito para 2016 \\
-DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 & Público &
+DIPRES, Fichas de Monitoreo y Seguimiento de la Oferta Pública, 2019 a 2024 \parencite{dipres_monitoreo_2019,dipres_monitoreo_2020,dipres_monitoreo_2021,dipres_monitoreo_2022,dipres_monitoreo_2023,dipres_monitoreo_2024} & Público &
+Monto de CORFO a los intermediarios entre 2017 y 2024, separado en crédito,
+leasing y factoring \\
+DIPRES, Informe de Detalle de Programas Sociales, cierre 2021 \parencite{dipres_detalle_2021} & Público &
 Tasa de interés mayorista CORFO$\to$IFNB ($r_w$), 4,23\% anual en crédito \\
-Informe Público 2021 del programa Crédito Corfo Mipyme & Público &
-Tasa que cada intermediario cobra a la empresa beneficiaria, de la que salen las
-dos agregaciones ponderadas por monto que fijan $r_s$, que son 18,36\% con los
-seis intermediarios no microfinancieros y 28,34\% con los nueve que publican
-tasa \\
-Informe Público 2020 del programa Crédito Corfo Mipyme & Público &
-Composición del monto colocado por tamaño de empresa en 2019 y 2020, y ajustes
-transitorios por la pandemia \\
-ELE-7, microdatos \texttt{ele7-full.csv} & Público &
-Tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por
-tamaño de empresa, empleada como $r_m$, la tasa de mercado con que se compara
-lo que cobra el programa \\
-ELE-7, informe oficial de resultados & Público &
-Tasa de rechazo condicional a la solicitud de crédito por tamaño de empresa,
-que respalda de forma cualitativa que $\lambda_A$ es positiva \\
-ELE-5, boletín de tecnologías de la información & Público &
-Fracción de empresas sin internet y sin trámites financieros en línea, por
-tamaño, que acota el rango de $\lambda_A$ \\
-Reglamento operativo del programa Crédito Corfo Mipyme, Texto Refundido, punto 19 & Público &
+DIPRES, Evaluación Focalizada de Ámbito de 2019 \parencite{dipres_efa_2019} & Público &
+Volumen de colocación y alcance del programa, sin medición de ventas ni de
+ganancias de las empresas beneficiarias \\
+BID, informe de terminación del proyecto CH-L1098 \parencite{bid_pcr_2022} & Público &
+Préstamo del BID a CORFO que financió el programa entre 2016 y 2021, y constancia
+de que el proyecto no disponía de un análisis de costo y beneficio \\
+Normas del programa, Resolución N.\textsuperscript{o} 20 de 2023, y certificados de tasa máxima convencional de la CMF de 2021 \parencite{corfo_normas_ccm_2023,cmf_tmc_2021_02,cmf_tmc_2021_09} & Público &
+Tope legal de las tasas que cobran los intermediarios, que se compara con las
+tasas de la Tabla~\ref{tab:cifras-ifnb} \\
+Reglamento operativo del programa Crédito Corfo Mipyme, Texto Refundido, punto 19 \parencite{corfo_reglamento_credito_mipyme} & Público &
 Establece que los intermediarios rinden mensualmente a CORFO la tasa de interés y
 el saldo de capital vigente por operación, información que no es pública y que
 resolvería directamente el vacío de $W_{23}$ \\
-\hline
-\end{tabular}
+Ley N.\textsuperscript{o} 20.416 \parencite{ley_20416_2010} & Público &
+Clasificación de las empresas por tamaño según sus ventas anuales en UF \\
+ELE-7, microdatos \texttt{ele7-full.csv} \parencite{ele7_microdatos_2024} & Público &
+Tasa de interés anualizada del crédito de mayor monto aprobado en 2022, por
+tamaño de empresa, empleada como $r_m$, la tasa de mercado con que se compara
+lo que cobra el programa \\
+ELE-7, informe oficial de resultados \parencite{ele7_informe_2024} & Público &
+Tasa de rechazo condicional a la solicitud de crédito por tamaño de empresa,
+que respalda de forma cualitativa que $\lambda_A$ es positiva \\
+ELE-7, documento metodológico \parencite{ele7_metodologia_2024} & Público &
+Tramos de tamaño de empresa que usa la encuesta \\
+ELE-5, boletín de tecnologías de la información \parencite{ele5_tic_2019} & Público &
+Fracción de empresas sin internet y sin trámites financieros en línea, por
+tamaño, que acota el rango de $\lambda_A$ \\
+ELE-5, microdatos \parencite{ele5_microdatos_2019} & Público &
+Fracción de microempresas que no hace trámites financieros por internet,
+calculada sobre todas las microempresas \\
+CMF, índices de provisiones de cooperativas y de bancos \parencite{cmf_provisiones_cooperativas,cmf_provisiones_bancos} & Público &
+Series mensuales con que se estiman las correlaciones de riesgo del
+intermediario y de la MiPyME \\
+Estados financieros auditados de CORFO, 2016 a 2023 \parencite{corfo_estados_financieros} & Público &
+Índice de provisiones de la cartera de intermediación de CORFO, con que se
+estiman sus correlaciones con el intermediario y con la MiPyME \\
+\textcite{foxley_segundo_piso_1998} & Público &
+Cartera y pérdidas de CORFO como prestamista de primer piso hasta 1990, y origen
+del mandato de segundo piso \\
+Decreto con Fuerza de Ley 211 de 1960 \parencite{chile_dfl211_1960} & Público &
+Facultad legal de CORFO para conceder préstamos sin exigir intermediación \\
+\textcite{henriquez_2009} & Público &
+Efecto de los microcréditos sobre las ventas de microempresas chilenas entre
+2000 y 2005 \\
+\end{longtable}
+\vspace{-0.4cm}
 \fuente{Elaboración propia.}
-\end{table}
+}
 
 \clearpage
 \section{Entradas de $\Sigma$ recuperables por el estimador}
@@ -112,7 +149,7 @@ La Tabla~\ref{tab:entradas-sigma} clasifica las entradas de $\Sigma$ según su t
 \small
 \begin{tabular}{lcccc}
 \hline
- & \multicolumn{2}{c}{Cadena, $k=1$} & \multicolumn{2}{c}{Tres intermediarios, $k=3$} \\
+ & \multicolumn{2}{c}{Cadena, $q=1$} & \multicolumn{2}{c}{Tres intermediarios, $q=3$} \\
 Tipo de entrada & Total & Determinadas & Total & Determinadas \\
 \hline
 Varianzas propias                        & 3 & 0 & 5 & 0 \\
@@ -159,14 +196,14 @@ obtuvieron al implementar la parte del modelo que une ambas redes que la tesis d
 \subsection{La revisión del código publicado}
 \label{anexo:dual-revision}
 
-De las 32 unidades de resultado inventariadas en la tesis de
-\textcite{venegas_dual_network_2024}, 7 son reproducibles con el código versionado,
+De los 32 resultados que se inventariaron en la tesis de
+\textcite{venegas_dual_network_2024}, 7 son reproducibles con el código que la acompaña,
 16 requieren código que no acompaña al documento, 5 no tienen ni código ni
 derivación asociados y 4 no admiten reproducción por su naturaleza. El núcleo de
 red única reproduce el Ejemplo~5 de \textcite{jalan_incentive-aware_2024}, y su
 solución cerrada coincide con la negociación iterada a precisión de máquina. Se
-verificaron también los escenarios 3F-WITH, 3F-WITHOUT, 4F-WITH y 4F-WITHOUT que
-declara la tesis, sin detectar ningún error que invalide un resultado publicado.
+verificaron también los cuatro escenarios de red única que declara la tesis, con
+tres y cuatro agentes y con y sin restricción, sin detectar ningún error que invalide un resultado publicado.
 Las derivaciones del modelo dual tienen bien obtenidos el término lineal y el
 término cuadrático del problema del agente.
 
@@ -176,8 +213,8 @@ término cuadrático del problema del agente.
 
 En el modelo dual cada agente reparte un portafolio total $w_i^{*}$, dado de
 antemano, entre la red Tradicional y la Alternativa, de manera que
-$w_i^{*} = w_i^{T} + w_i^{A}$. La pregunta que decide todo lo demás es sobre qué
-objeto se evalúa el término de riesgo de la utilidad.
+$w_i^{*} = w_i^{T} + w_i^{A}$. El reparto entre redes y el bienestar dependen de
+sobre qué objeto se evalúa el término de riesgo de la utilidad.
 
 Si el riesgo se evalúa por separado en cada red, la utilidad del agente incluye
 los dos términos $w_i^{T\top}\Sigma_i w_i^{T}$ y $w_i^{A\top}\Sigma_i w_i^{A}$.
@@ -221,8 +258,7 @@ elige cuando la transparencia y la fricción son nulas. En el escenario simétri
 de tres agentes la expresión entrega $0,7169$, cifra que coincide con la
 diferencia observada entre $2,1507$ y $1,4339$.
 
-La lectura económica de la Ecuación~\eqref{eq:brecha-fragmentacion} es directa.
-Al partir un contrato en dos y cobrarle riesgo a cada parte por separado se
+En términos económicos, al partir un contrato en dos y cobrarle riesgo a cada parte por separado se
 omite el término cruzado, que es el que recoge que ambas partes dependen del
 mismo riesgo subyacente. Esa omisión aparece como una ganancia de bienestar
 que no proviene de ninguna mejora en la asignación sino de la mera división del
