@@ -727,12 +727,11 @@ y los resultados se reportan además en los dos extremos.
 
 La ELE-7 apunta en la misma dirección. Según su informe de resultados, a las MiPyME que piden crédito se lo rechazan en el 15\% de los casos, y a las empresas grandes en el 3\% \parencite[pp.~11--12]{ele7_informe_2024}. Las empresas más pequeñas enfrentan, por lo tanto, más barreras para acceder al crédito, lo que es consistente con una fricción mayor para la MiPyME.
 
-El porcentaje de la ELE-5 no puede usarse directamente como valor de $\lambda_A$. En la Ecuación~\eqref{eq:utilidad-dual} la fricción entra como $\lambda_A\lVert w_i^A\rVert^2$, en las mismas unidades que el término de riesgo $\gamma_i (w_i^A)^\top\Sigma_i w_i^A$, de modo que $\lambda_A$ tiene las unidades de $\gamma\sigma^2$, el costo de riesgo por cada unidad de contrato. Por eso este trabajo expresa la fricción como una fracción $d$ de ese costo,
+El porcentaje de la ELE-5 no puede usarse directamente como valor de $\lambda_A$. En la Ecuación~\eqref{eq:utilidad-dual} la fricción entra como $\lambda_A\lVert w_i^A\rVert^2$, en las mismas unidades que el término de riesgo $\gamma_i (w_i^A)^\top\Sigma_i w_i^A$, de modo que $\lambda_A$ tiene las unidades de $\gamma\sigma^2$, el costo de riesgo por cada unidad de contrato. Por eso este trabajo expresa la fricción como una fracción $d$ de ese costo, y toma $d$ de la ELE-5.
 \begin{equation}
 \label{eq:lambda-kappa}
 \lambda_A = d\,\kappa, \qquad \kappa = \gamma\sigma^2,
 \end{equation}
-y toma $d$ de la ELE-5.
 
 La fracción $d$ corresponde a la proporción de microempresas sin adopción digital, lo que se sigue de comparar la MiPyME representativa del modelo con un conjunto de microempresas iguales, en el que una fracción $d$ no puede operar en la red Alternativa y el resto opera en ella sin fricción. Las empresas que no pueden operar siguen en la red Tradicional y no recuperan el costo del mandato, mientras que las demás lo recuperan por completo, porque sin fricción la red Alternativa recupera el cien por ciento, según la Sección~\ref{c4:prediccion-contrafactual}. La recuperación del conjunto es entonces $1-d$. La de la MiPyME representativa es $1 - \lambda_A/(\gamma\sigma^2)$ cuando $\Sigma = \sigma^2 I$, según la Sección~\ref{c4:escala-sigma}, y las dos coinciden cuando $\lambda_A = d\,\gamma\sigma^2$. Con la identidad la coincidencia es exacta, porque los contratos de cada par no dependen de los demás, y con covarianzas entre las empresas es una aproximación. Así leídas, las dos cifras de la ELE-5 son la menor y la mayor fracción de microempresas que quedaría fuera de la red Alternativa.
 
