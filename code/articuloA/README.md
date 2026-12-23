@@ -24,7 +24,7 @@ El cuaderno corrió con numpy 2.5.3 y pandas 3.0.5; `entorno.txt` fija las
 versiones con que se generaron las salidas de aquí.
 
 Las salidas de `resultados/` se generaron con el código del commit 441a616,
-salvo `inconsistencia.txt`, que se generó con el del commit 69e78bd.
+salvo `inconsistencia.txt`, que se generó con el del commit 77764bc.
 
 | Script | Qué calcula | Salida en `resultados/` |
 |---|---|---|

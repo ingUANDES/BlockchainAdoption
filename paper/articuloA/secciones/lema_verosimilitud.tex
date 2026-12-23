@@ -3,7 +3,8 @@
 % lema, teorema, observacion y proof. No define macros.
 % Notación compartida con secciones/identificacion.tex (issue #14).
 % Cita de secciones/inconsistencia.tex (issue #12): sec:inconsistencia,
-% thm:punto-consistencia y thm:difiere-emv.
+% thm:criterio-gradiente, thm:punto-consistencia, cor:sin-lazos-inconsistencia,
+% thm:emv-consistente, thm:difiere-emv y obs:caso-abierto.
 
 \section{La Proposición 1 no es el estimador de máxima verosimilitud de $\Sigma$}
 \label{sec:lema-verosimilitud}
@@ -19,9 +20,16 @@ probabilidad uno ninguna de sus soluciones maximiza la verosimilitud
 programa como estimación conjunta de $(M,\Sigma)$ entrega el mismo estimador, y este
 no converge a la covarianza verdadera $\Sigma_0$ salvo cuando
 $\Sigma_0 = I_n/n$, si todos los pares están permitidos
-(Teorema~\ref{thm:lectura-conjunta}). Con aristas prohibidas la sección prueba la
-omisión del jacobiano y un criterio para los otros dos hechos, pero no esos hechos
-(Sección~\ref{sec:lema-aristas}). En toda la sección, ``Proposición~1'' y
+(Teorema~\ref{thm:lectura-conjunta}). Con aristas prohibidas esta sección prueba
+la omisión del jacobiano y un criterio para los otros dos hechos
+(Sección~\ref{sec:lema-aristas}). Los hechos mismos se establecen en la
+Sección~\ref{sec:inconsistencia} para las redes en que $\Sigma$ está
+identificada: el límite del programa es un parámetro seudoverdadero $\Sigma^*$
+que coincide con $\Sigma_0$ a lo más en una covarianza
+(Teorema~\ref{thm:punto-consistencia}), que en la red completa sin lazos con
+$n\ge3$ es $I_n/n$ (Corolario~\ref{cor:sin-lazos-inconsistencia}), y con
+probabilidad uno ninguna solución del programa maximiza la verosimilitud en el
+espacio de parámetros (Teorema~\ref{thm:difiere-emv}). En toda la sección, ``Proposición~1'' y
 ``Proposición~5'' designan los resultados de esos autores; los resultados propios
 se numeran como lemas y teoremas.
 
@@ -471,6 +479,9 @@ Sea $\widetilde\Sigma_T$ la componente en $\Sigma$ de una solución de
   $\mathbb{E}\,\nabla_\Sigma\ell_T(\Sigma_0,\sigma_0^2)
   =(T-1)\bigl[\nabla\varphi_E(\Sigma_0)-\nabla q_0(\Sigma_0)/(2\sigma_0^2)\bigr]=0$.
 \end{enumerate}
+Los elementos de $\mathcal{A}_0$, y en particular el límite $\Sigma^*$ de (d), son
+\emph{parámetros seudoverdaderos}: son lo que el programa estima, y coinciden con
+la covarianza $\Sigma_0$ que generó los datos solo bajo la condición de (c).
 \end{teorema}
 
 \begin{proof}
@@ -554,7 +565,11 @@ mayor y el menor pasa de $3$ a $179/19$. La identidad
 $\nabla q_0(\Sigma_0)=2\sigma_0^2\nabla\varphi_E(\Sigma_0)$ indica el origen del sesgo: el
 gradiente del objetivo poblacional en el valor verdadero es el gradiente del
 jacobiano omitido, el mismo término que en (e) anula el puntaje de la
-verosimilitud.
+verosimilitud. El Teorema~\ref{thm:criterio-gradiente} desarrolla esa identidad
+para cualquier conjunto de pares permitidos y acota la distancia entre
+$\Sigma_0$ y el parámetro seudoverdadero, y el
+Corolario~\ref{cor:sin-lazos-inconsistencia} la aplica a la red completa sin
+lazos.
 
 La lectura tampoco convierte a \eqref{eq:problema-conjunto} en un problema de
 máxima verosimilitud, por tres razones.
@@ -578,12 +593,25 @@ máxima verosimilitud, por tres razones.
 \item[(iii)] Maximizar sobre la trayectoria latente en vez de integrarla agrega
   $d_E$ incógnitas por cada diferencia observada, que aporta $d_E$ coordenadas. La
   proporción de cantidades no observadas no disminuye con $T$. Little y Rubin
-  (1983) tratan este procedimiento, la maximización de la verosimilitud de datos
-  completos sobre parámetros y datos faltantes, y según su resumen ``it does not
-  share the optimal properties of maximum likelihood estimation, except under the
-  trivial asymptotics in which the proportion of missing data goes to zero as the
-  sample size increases''. El resumen se leyó en el registro de OpenAlex; el texto
-  completo no se consultó.
+  (1983) dan el fundamento general para distinguir los dos procedimientos. Según
+  su resumen, tratan el enfoque que consiste en ``to treat the missing data as
+  parameters and to maximize the complete-data likelihood over the missing data
+  and parameters'', y señalan que ``it is not a generally reliable approach to
+  the analysis of incomplete data'' y que ``it does not share the optimal
+  properties of maximum likelihood estimation, except under the trivial
+  asymptotics in which the proportion of missing data goes to zero as the sample
+  size increases''. Esa referencia no trata el modelo de este artículo ni
+  establece la inconsistencia del programa de la Proposición~1, y ninguna
+  demostración de este artículo se apoya en ella. Que la lectura conjunta
+  entrega el estimador del programa es el inciso (a); que ese estimador no es el
+  de máxima verosimilitud es el Teorema~\ref{thm:no-emv}; y que no converge a
+  $\Sigma_0$ es el resultado de los incisos (c) y (d), que la
+  Sección~\ref{sec:inconsistencia} extiende a las redes con aristas prohibidas
+  (Teorema~\ref{thm:criterio-gradiente} y
+  Corolario~\ref{cor:sin-lazos-inconsistencia}). El resumen se leyó en el
+  registro de OpenAlex el 21-12-2026 y de nuevo el 23-12-2026; el texto completo
+  no se consultó, de modo que lo que el artículo demuestra más allá de su resumen
+  está sin verificar.
 \end{enumerate}
 
 Una lectura bayesiana tampoco recupera el programa. Con una densidad a priori
@@ -598,9 +626,14 @@ singulares.
 En resumen, como máxima verosimilitud de $\Sigma$ la Proposición~1 omite el
 jacobiano (Teorema~\ref{thm:no-emv}), y como estimación conjunta de
 $(M,\Sigma)$ define el mismo estimador, que con todos los pares permitidos no es
-consistente salvo en $\Sigma_0=I_n/n$ (Teorema~\ref{thm:lectura-conjunta}). La caracterización de
-$\Sigma^*$ para $n$ general está en la Sección~\ref{sec:inconsistencia}, y la
-consistencia del estimador de máxima verosimilitud corresponde al issue~\#13.
+consistente salvo en $\Sigma_0=I_n/n$ (Teorema~\ref{thm:lectura-conjunta}). La
+caracterización del parámetro seudoverdadero $\Sigma^*$ para $n$ general y la
+extensión a las redes con aristas prohibidas están en la
+Sección~\ref{sec:inconsistencia}, que también prueba que, cuando $\Sigma$ está
+identificada, los maximizadores de la verosimilitud convergen a $\Sigma_0$
+(Teorema~\ref{thm:emv-consistente}). La existencia del estimador de máxima
+verosimilitud para un $T$ fijo cuando hay aristas prohibidas, su ley límite y su
+cálculo corresponden al issue~\#13.
 
 \subsection{Aristas prohibidas con dos y tres agentes}
 \label{sec:lema-aristas}
@@ -656,9 +689,15 @@ Lema~\ref{lem:operador-restringido}(c) da solo con todos los pares permitidos. E
 particular, esta sección no los demuestra para el diseño sin lazos de la OCDE.
 Cuando $S\mapsto L_S$ es inyectiva en $\operatorname{Sym}_n$, lo que ese diseño
 cumple, la Sección~\ref{sec:inconsistencia} responde la primera y la última de
-esas preguntas (Teorema~\ref{thm:punto-consistencia}) y la segunda en los
-términos del Teorema~\ref{thm:difiere-emv}; la existencia del estimador de
-máxima verosimilitud con aristas prohibidas sigue sin demostrar. Qué parte de
+esas preguntas (Teorema~\ref{thm:punto-consistencia}): en la red completa sin
+lazos con $n\ge3$ la única covarianza con $\nabla\varphi_E(\Sigma)=d_E\,I_n$ es
+$I_n/n$, de modo que el programa es inconsistente para toda otra $\Sigma_0$
+(Corolario~\ref{cor:sin-lazos-inconsistencia}). Responde la segunda en los
+términos del Teorema~\ref{thm:difiere-emv}, con el caso abierto que delimita la
+Observación~\ref{obs:caso-abierto}. Sobre la tercera, prueba que con
+probabilidad uno la verosimilitud alcanza su máximo en $\Theta$ para todo $T$
+suficientemente grande (Teorema~\ref{thm:emv-consistente}(b)); la existencia
+para un $T$ fijo sigue sin demostrar. Qué parte de
 $\Sigma$ identifican los datos en cada diseño corresponde al issue~\#14.
 
 \subsection{Verificación simbólica y fuentes}
@@ -708,5 +747,7 @@ demostraciones del texto.
 \item Little, R. J. A. y Rubin, D. B. (1983). On Jointly Estimating Parameters and
   Missing Data by Maximizing the Complete-Data Likelihood. \emph{The American
   Statistician} 37(3), 218--220. \texttt{doi:10.1080/00031305.1983.10483106}.
-  Referencia y resumen tomados del registro de OpenAlex el 21-12-2026.
+  Fuente externa, no verificable desde el repositorio. Referencia y resumen
+  tomados del registro de OpenAlex (\texttt{W2017305885}) el 21-12-2026 y
+  releídos el 23-12-2026; el texto completo no se consultó.
 \end{itemize}
