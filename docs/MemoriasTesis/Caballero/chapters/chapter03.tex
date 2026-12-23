@@ -345,6 +345,31 @@ que son exactamente las de la Ecuación~\eqref{eq:psi-venegas}, y lo mismo vale 
 
 El intermediario es el agregado de los IFNB que operan el programa, y hay tres razones para no separarlos. La primera es que separarlos agrega más entradas de $\Sigma$ que las que los datos permiten fijar, según la Sección~\ref{c3:identificabilidad}. La segunda es que la elección del intermediario no cambia los resultados, ya que el costo del mandato y la fracción recuperada no dependen de las tasas, según la Sección~\ref{c4:prediccion-contrafactual}. La tercera es que el modelo asigna un solo tamaño a cada contrato y no registra el número de operaciones, de modo que no distingue a un intermediario que otorga muchos créditos pequeños de otro que otorga pocos créditos grandes. Por eso el saldo con que se calibra $\kappa$ y las dos lecturas de $r_s$ se toman del conjunto de los intermediarios. Tampoco se modela a un intermediario concreto, como Fondo Esperanza, que es el mayor del programa, ya que su participación cambia mucho de un año a otro. Fondo Esperanza colocó el 73,6\% del crédito de los diez intermediarios que informa \textcite[p.~10]{corfo_informe_publico_2020} para 2020, y el 39,3\% en 2021, según la Tabla~\ref{tab:cifras-ifnb}, año en que financieras y sociedades agropecuarias ganaron peso durante los ajustes transitorios por la pandemia. Un agente calibrado solo con él representaría una fracción variable del programa, mientras que el agregado lo cubre completo en cada año.
 
+La Tabla~\ref{tab:ifnb-anios} extiende esa comparación a todos los años con informe público. Fondo Esperanza es el mayor intermediario en seis de los siete años, pero su participación en el monto colocado varía entre 39,3\% y 92,6\%, y en 2024 Copeval lo supera con el 51,0\%. El número de intermediarios activos varía además entre 5 y 13. La fracción del programa que cubre cada intermediario cambia entonces de un año a otro durante todo el período.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Crédito del programa por intermediario y año}
+\label{tab:ifnb-anios}
+\vspace{0.25cm}
+\begin{tabular}{lrrrrl}
+\toprule
+Año & Intermediarios & Monto & Fondo Esperanza, & Fondo Esperanza, & Mayor por monto \\
+    &                &       & \% del monto     & \% de operaciones &  \\
+\midrule
+2018 &  8 &  26,3 & 64,3 & 93,4 & Fondo Esperanza \\
+2019 &  5 &  32,3 & 92,6 & 98,5 & Fondo Esperanza \\
+2020 & 10 &  45,2 & 73,6 & 86,9 & Fondo Esperanza \\
+2021 & 12 & 159,6 & 39,3 & 70,7 & Fondo Esperanza \\
+2022 & 13 & 113,8 & 57,3 & 77,7 & Fondo Esperanza \\
+2023 & 11 & 170,6 & 57,9 & 74,5 & Fondo Esperanza \\
+2024 &  9 & 240,4 & 44,3 & 64,8 & Copeval (51,0\%) \\
+\bottomrule
+\end{tabular}
+\fuente{Elaboración propia a partir de las tablas de colocaciones de crédito de \textcite{corfo_informe_publico_2018,corfo_informe_publico_2019,corfo_informe_publico_2020,corfo_informe_publico_2021,corfo_informe_publico_2022,corfo_informe_publico_2023,corfo_informe_publico_2024}. Monto colocado en el año, en miles de millones de pesos.}
+\end{table}
+
 La MiPyME es una microempresa. El tramo Micro reúne casi todas las empresas beneficiarias y la mayoría de las operaciones del programa, y concentró la mayor parte del monto antes de los ajustes por la pandemia, según la Sección~\ref{c3:supuesto-w23}. Es además el de menor adopción digital, por lo que es el caso en que la fricción de acceso pesa más. Los tramos Pequeña y Mediana no se modelan como empresas adicionales, sino como otros valores de la fracción $d$ con que se fija $\lambda_A$, y la Sección~\ref{c4:prediccion-contrafactual} los reporta como sensibilidad. Ponerlos juntos en una sola red no cambiaría los contratos, porque con la identidad cada contrato depende solo de lo que ganan las dos partes de su propio par.
 
 \paragraph{La condición en una red con banco.} Una alternativa sería representar al programa con cuatro agentes, agregando un banco de mercado como agente 4 y situándolo en la red Alternativa, que tendría solo el par de la MiPyME con el banco. Las matrices de CORFO pasan a ser

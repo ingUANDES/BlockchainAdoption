@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-23 · Caballero: la Sección 3.5 agrega la Tabla 3.5 con el crédito del programa por intermediario de 2018 a 2024, tomada de los Informes Públicos de CORFO, y un párrafo que la comenta. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-23 · Caballero: la Sección 3.5 da las tres razones para el intermediario agregado en orden identificación, tasas y operaciones; sale la razón de que las fuentes solo publican el agregado. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-22 · Caballero: el cap. 2 (2.4.9) define el bienestar como la utilidad total del sistema, la suma de las utilidades g_i en el punto estable, como en Venegas. Ver `docs/MemoriasTesis/Caballero/chapters/chapter02.tex`.
 - 2026-12-22 · Caballero: el cap. 3 agrega la tasa máxima convencional de 2021 como referencia para el piso de la ganancia g de la MiPyME (punto 10 del correo del profesor), y el cap. 5 agrega la separación por intermediario como quinto punto del trabajo futuro (5.4.1). Tres entradas nuevas en `referencias.bib`. Ver `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` y `chapter05.tex`.
