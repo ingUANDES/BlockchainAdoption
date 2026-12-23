@@ -23,13 +23,15 @@ Los `.txt` de `resultados/` son la salida en pantalla redirigida
 El cuaderno corrió con numpy 2.5.3 y pandas 3.0.5; `entorno.txt` fija las
 versiones con que se generaron las salidas de aquí.
 
-Las salidas de `resultados/` se generaron con el código del commit 441a616.
+Las salidas de `resultados/` se generaron con el código del commit 441a616,
+salvo `inconsistencia.txt`, que se generó con el del commit 6b131f8.
 
 | Script | Qué calcula | Salida en `resultados/` |
 |---|---|---|
 | `reproducir.py <ruta>` | Σ publicada, programa de la Proposición 1, máxima verosimilitud | `reproducir.txt` |
 | `sensibilidad.py <ruta>` | El óptimo de la Proposición 1 bajo tres formulaciones | `sensibilidad.txt` |
 | `poblacional.py` | Óptimo poblacional, n = 46 | `poblacional.txt` |
+| `inconsistencia.py` | Límite del programa de la Proposición 1: condiciones de Karush-Kuhn-Tucker exactas, tabla n = 46 y contraste de la [sección de inconsistencia](../../paper/articuloA/secciones/inconsistencia.tex) (issue #12) | `inconsistencia.txt` |
 | `montecarlo.py` | Monte Carlo con todas las aristas | `montecarlo_prop1_jalan.csv` |
 | `simulacion_ocde.py <ruta>` | Diseño OCDE, dos réplicas | `bootstrap_oecd_design_sdp_vs_mle.csv` |
 | `deteccion.py <ruta>` | Detección de fuente | `source_detection_oecd_recheck.csv` |
@@ -53,3 +55,8 @@ Convenciones y advertencias sobre las cifras:
   ([salida](resultados/sensibilidad.txt)).
 - En la máxima verosimilitud, el valor propio mínimo depende de dónde se detiene
   el optimizador: no es una cifra citable.
+- En `poblacional.txt`, la razón estimada depende de la precisión del solver
+  cuando el óptimo tiene valores propios nulos, lo que ocurre con las razones
+  verdaderas 100 y 4228: las cifras exactas están en la sección «Tabla
+  poblacional con n = 46» de
+  [`inconsistencia.tex`](../../paper/articuloA/secciones/inconsistencia.tex).

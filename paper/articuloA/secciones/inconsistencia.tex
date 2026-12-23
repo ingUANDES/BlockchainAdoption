@@ -1,0 +1,2370 @@
+% Artículo A, sección de inconsistencia del estimador de la Proposición 1
+% (issue #12 de ingUANDES/BlockchainAdoption).
+% Fragmento sin preámbulo. Requiere amsmath, amssymb y amsthm, con los entornos
+% teorema, lema, corolario, observacion y proof. No define macros.
+% Etiquetas externas que cita. De secciones/lema_verosimilitud.tex (issue #11):
+% sec:lema-fuente, sec:lema-modelo, sec:lema-verosimilitud,
+% sec:lema-lectura-conjunta, sec:lema-aristas, lem:operador-restringido,
+% lem:ley-incrementos, lem:verosimilitud, thm:no-emv y thm:lectura-conjunta. De
+% secciones/identificacion.tex (issue #14, PR 26, aún sin fusionar):
+% sec:identificacion, thm:conjunto-identificado, cor:criterio-contraparte-comun,
+% cor:identificacion-traza y prop:objetivo-limite.
+% De ese fragmento las demostraciones usan el criterio de la contraparte común,
+% para comprobar la hipótesis (CC) en las redes de ejemplo y en el caso n = 2
+% del Teorema thm:difiere-emv(a), y el Teorema thm:conjunto-identificado, para
+% describir los maximizadores de Lambda_0 en el Teorema thm:emv-consistente(a).
+% Cifras: salvo las de la muestra de la OCDE, que se citan de
+% code/articuloA/resultados/reproducir.txt y sensibilidad.txt, y las del solver
+% de punto interior, que se citan de resultados/poblacional.txt, toda cifra de
+% esta sección sale de code/articuloA/inconsistencia.py; el archivo, el commit y
+% las líneas se indican junto a cada cifra o en la tabla de la Sección
+% sec:inc-verificacion.
+
+\section{Límite del programa de la Proposición 1: inconsistencia y diferencia con la máxima verosimilitud}
+\label{sec:inconsistencia}
+
+Esta sección caracteriza el límite $\Sigma^*$ al que converge la solución del
+programa semidefinido de la Proposición~1 de Jalan, Chakrabarti y Sarkar (2024,
+p.~8) cuando $T\to\infty$, y compara esa solución con el estimador de máxima
+verosimilitud. Ese límite es el \emph{parámetro seudoverdadero} del programa: la
+covarianza que el programa estima, que coincide con la covarianza $\Sigma_0$ que
+generó los datos solo bajo una condición adicional. La sección responde cinco
+preguntas, que el Teorema~\ref{thm:identificacion-inconsistencia} reúne en un
+enunciado: qué identifican los datos, qué estima el criterio cuadrático, cuándo
+coincide con $\Sigma_0$, qué ocurre en la red completa sin lazos y qué estima la
+máxima verosimilitud.
+
+Con todos los pares permitidos, $\Sigma^*$ tiene los vectores
+propios de $\Sigma_0$ y sus valores propios resuelven un programa cuadrático
+convexo, cuyas condiciones de Karush--Kuhn--Tucker se escriben en forma cerrada
+(Teorema~\ref{thm:optimo-poblacional}). Esas condiciones implican que el límite
+amplifica las razones entre valores propios y que su espectro mayoriza al de
+$\Sigma_0$ (Teorema~\ref{thm:concentracion}). El límite es definido positivo si
+$n\le4$ (Teorema~\ref{thm:concentracion}(e)) y puede ser singular, aunque
+$\Sigma_0$ sea definida positiva, desde $n=5$
+(Corolario~\ref{cor:dos-regimenes}(a)).
+
+Para las redes con aristas prohibidas el resultado central es el criterio del
+gradiente del jacobiano (Teorema~\ref{thm:criterio-gradiente}), que vale para
+todo conjunto de pares permitidos: en $\Sigma_0$, la derivada del objetivo
+límite en cualquier dirección es $2\sigma_0^2$ veces la derivada del logaritmo
+del jacobiano $\det L_\Sigma$ que el programa omite. En consecuencia $\Sigma_0$
+minimiza el objetivo límite si y solo si maximiza ese jacobiano entre las
+covarianzas de traza uno. En caso contrario la distancia entre $\Sigma_0$ y todo
+minimizador del objetivo límite tiene una cota inferior explícita, y el programa
+no es consistente. Bajo la hipótesis (CC) de la
+Sección~\ref{sec:inc-previos}, que equivale a que $\Sigma$ esté identificada, el
+programa es consistente a lo más en una covarianza, que es diagonal
+(Teorema~\ref{thm:punto-consistencia}). En la red completa sin lazos con
+$n\ge3$, que es el diseño del ejercicio con datos de la OCDE, esa covarianza es
+$I_n/n$: el programa es inconsistente salvo cuando los riesgos de los agentes no
+están correlacionados y tienen la misma varianza
+(Corolario~\ref{cor:sin-lazos-inconsistencia}). Fuera del punto de consistencia
+el jacobiano del límite es estrictamente menor que el de $\Sigma_0$
+(Teorema~\ref{thm:jacobiano-menor}). El Teorema~\ref{thm:asintotica} da la tasa
+de convergencia a $\Sigma^*$, la ley límite cuando $\Sigma^*$ es definida
+positiva y, en las redes en que todos los agentes tienen el mismo número de
+pares permitidos, el sesgo de primer orden cerca de $I_n/n$: el límite duplica
+la desviación de $\Sigma_0$.
+
+El criterio de máxima verosimilitud, que conserva el jacobiano, tiene su máximo
+poblacional en las covarianzas que dan a los datos la misma ley que $\Sigma_0$,
+y bajo (CC) sus maximizadores convergen a $\Sigma_0$
+(Teorema~\ref{thm:emv-consistente}). La verosimilitud es cóncava en
+$\Omega=\Sigma/\sigma$: bajo (CC) su maximizador en la clausura del espacio de
+parámetros es único, y con aristas prohibidas puede ser singular para un $T$
+fijo, caso en el que la verosimilitud no alcanza su máximo en $\Theta$
+(Lema~\ref{lem:emv-concavidad}). El Teorema~\ref{thm:difiere-emv} prueba que,
+bajo (CC) y con probabilidad uno, ninguna solución del programa maximiza la
+verosimilitud en el espacio de parámetros, y extiende la comparación a las
+soluciones singulares cuando hay al menos tantas diferencias como aristas
+permitidas. La Observación~\ref{obs:caso-abierto} delimita lo que queda sin
+demostrar, la Sección~\ref{sec:inc-sintesis} contiene la síntesis y la
+Sección~\ref{sec:inc-tabla} la tabla poblacional con $n=46$.
+
+\subsection{Notación y hechos previos}
+\label{sec:inc-previos}
+
+Se usan la notación y el modelo de la Sección~\ref{sec:lema-modelo}:
+$\operatorname{Sym}_n$, el conjunto $E$ de pares permitidos,
+$\operatorname{Sym}_E$, $d_E$, la base ortonormal $(B_e)_{e\in E}$, la proyección
+$P_E$, el operador $L_\Sigma(D)=P_E(\Sigma D+D\Sigma)$, los conjuntos $\Theta$ y
+$\overline\Theta$, la función $\varphi_E(\Sigma)=\log\det L_\Sigma$, el objetivo
+$S_T(\Sigma)=\sum_{t=1}^{T-1}\|L_\Sigma D_t\|_F^2$ y el valor verdadero
+$(\Sigma_0,\sigma_0)$ con $\Sigma_0\in\Theta$. Se supone $E\neq\emptyset$, es
+decir, $d_E\ge1$. El objetivo límite es
+$q_0(\Sigma)=\mathbb{E}\|L_\Sigma D_1\|_F^2=\sigma_0^2\|L_\Sigma L_{\Sigma_0}^{-1}\|_{HS}^2$
+(Teorema~\ref{thm:lectura-conjunta}(c)), definido para todo
+$\Sigma\in\operatorname{Sym}_n$. Se escribe $J_i=\{j:\{i,j\}\in E\}$ para el
+conjunto de contrapartes permitidas del agente $i$, con $i\in J_i$ si el lazo
+$\{i,i\}$ está permitido, y $\Delta_n=\{x\in\mathbb{R}^n:x\ge0,\ \sum_kx_k=1\}$.
+
+Para toda $S\in\operatorname{Sym}_n$ el operador $L_S$ es autoadjunto en
+$\operatorname{Sym}_E$ y $\langle D,L_SD\rangle=2\operatorname{tr}(DSD)$; es la
+cuenta de la demostración del Lema~\ref{lem:operador-restringido}(a), que no usa
+$S\succ0$. En particular $L_S$ es semidefinido positivo si $S\succeq0$. Se
+definen
+\[
+  \mathcal N(E)=\{S\in\operatorname{Sym}_n:L_S=0\},\qquad
+  \mathcal D_E=\{\Sigma\in\operatorname{Sym}_n:L_\Sigma\succ0\}.
+\]
+$\mathcal D_E$ es un cono convexo y abierto que contiene a las matrices definidas
+positivas (Lema~\ref{lem:operador-restringido}(a)) y, si hay aristas prohibidas,
+puede contener matrices singulares de $\overline\Theta$: en la red completa sin
+lazos con $n=3$, $L_\Sigma$ es diagonal con valores propios $(1,\tfrac12,\tfrac12)$
+para $\Sigma=\operatorname{diag}(\tfrac12,\tfrac12,0)$. En $\mathcal D_E$ la función
+$\varphi_E$ es analítica y su gradiente cumple
+\[
+  \langle\nabla\varphi_E(\Sigma),H\rangle=\operatorname{tr}\bigl(L_\Sigma^{-1}L_H\bigr)
+  \qquad(H\in\operatorname{Sym}_n),
+\]
+fórmula que resulta de la linealidad de $\Sigma\mapsto L_\Sigma$, como en la
+demostración del Teorema~\ref{thm:no-emv}(c).
+
+\paragraph{Hipótesis de la contraparte común (CC).} $\mathcal N(E)=\{0\}$.
+
+\medskip
+Por el Corolario~\ref{cor:criterio-contraparte-comun}, (CC) equivale a que todo par
+de agentes distintos tenga una contraparte común, es decir, a que
+$J_i\cap J_k\neq\emptyset$ para $i\neq k$, y por el
+Corolario~\ref{cor:identificacion-traza} es la condición para que la ley de las
+diferencias identifique a $\Sigma$. La cumplen la red completa con lazos, que es
+el caso de la Proposición~1, y la red completa sin lazos con $n\ge3$, que es el
+diseño del ejercicio con datos de la OCDE (Sección~\ref{sec:lema-aristas}). Bajo
+(CC) todo agente tiene algún par permitido, porque si $J_i=\emptyset$ entonces
+$De_i=0$ para toda $D\in\operatorname{Sym}_E$ y $e_ie_i^T\in\mathcal N(E)$.
+
+Para $D\in\operatorname{Sym}_E$ se define la aplicación lineal
+$\mathcal K_D:\operatorname{Sym}_n\to\operatorname{Sym}_E$,
+$\mathcal K_D(S)=L_SD$, cuya adjunta es $\mathcal K_D^*(Y)=DY+YD$, porque
+$\langle Y,P_E(SD+DS)\rangle=\operatorname{tr}(YSD)+\operatorname{tr}(YDS)
+=\langle S,DY+YD\rangle$ para $Y\in\operatorname{Sym}_E$. Con
+\[
+  \widehat{\mathcal Q}_T=\frac{1}{T-1}\sum_{t=1}^{T-1}\mathcal K_{D_t}^*\mathcal K_{D_t},
+  \qquad
+  \mathcal Q_0=\mathbb{E}\bigl[\mathcal K_{D_1}^*\mathcal K_{D_1}\bigr],
+\]
+operadores autoadjuntos y semidefinidos positivos de $\operatorname{Sym}_n$, se
+tiene
+\begin{gather*}
+  S_T(\Sigma)=(T-1)\,\langle\Sigma,\widehat{\mathcal Q}_T\Sigma\rangle,\qquad
+  q_0(\Sigma)=\langle\Sigma,\mathcal Q_0\Sigma\rangle,\\
+  \nabla S_T(\Sigma)=2\sum_{t=1}^{T-1}\bigl(D_tR_t+R_tD_t\bigr),\qquad
+  R_t=L_\Sigma D_t ,
+\end{gather*}
+y $\nabla q_0(\Sigma)=2\mathcal Q_0\Sigma$. La fórmula
+$q_0(S)=\sigma_0^2\|L_SL_{\Sigma_0}^{-1}\|_{HS}^2$ muestra que $q_0(S)=0$ si y solo
+si $L_S=0$. Bajo (CC) se tiene entonces $q_0(S)>0$ para $S\neq0$
+(Proposición~\ref{prop:objetivo-limite}(a) y (b)), y $\mathcal Q_0$ es definido
+positivo;
+$\varrho_0>0$ denota su menor valor propio y $\|\cdot\|_{\mathrm{op}}$ la norma de
+operador.
+
+\paragraph{Parámetro seudoverdadero.} Bajo (CC) la forma cuadrática $q_0$ tiene
+un único minimizador $\Sigma^*$ en $\overline\Theta$, al que convergen las
+soluciones del programa con probabilidad uno
+(Proposición~\ref{prop:objetivo-limite}(b);
+Teorema~\ref{thm:punto-consistencia}(a)). En esta sección $\Sigma^*$ se llama
+\emph{parámetro seudoverdadero} del programa: es la covarianza que el programa
+estima cuando los datos provienen de $(\Sigma_0,\sigma_0)$. Depende de
+$\Sigma_0$ y de $E$, y no de $\sigma_0$, porque $q_0/\sigma_0^2$ no depende de
+$\sigma_0$. El programa es consistente en $\Sigma_0$ cuando $\Sigma^*=\Sigma_0$.
+Sin (CC) el minimizador de $q_0$ en $\overline\Theta$ puede no ser único
+(Proposición~\ref{prop:objetivo-limite}(c)), y los enunciados que no suponen
+(CC) se formulan para el conjunto de minimizadores.
+
+\begin{lema}[Gradiente y concavidad del jacobiano]
+\label{lem:jacobiano}
+Sea $\Sigma\in\mathcal D_E$ y sean $(\eta_a,B_a)$, $a=1,\dots,d_E$, pares propios
+de $L_\Sigma$ con $(B_a)$ base ortonormal de $\operatorname{Sym}_E$.
+\begin{enumerate}
+\item[(a)] $\nabla\varphi_E(\Sigma)=2\sum_a\eta_a^{-1}B_a^2\succeq0$,
+  $\langle \nabla\varphi_E(\Sigma),\Sigma\rangle=d_E$ y
+  $\nabla\varphi_E(c\Sigma)=\nabla\varphi_E(\Sigma)/c$ para $c>0$.
+\item[(b)] Para $H\in\operatorname{Sym}_n$, la segunda derivada de
+  $s\mapsto\varphi_E(\Sigma+sH)$ en $s=0$ es
+  $-\|L_\Sigma^{-1/2}L_HL_\Sigma^{-1/2}\|_{HS}^2$, que es negativa salvo si
+  $H\in\mathcal N(E)$. En consecuencia $\varphi_E$ es cóncava en $\mathcal D_E$, y
+  bajo (CC) es estrictamente cóncava.
+\item[(c)] Si $\Sigma=\operatorname{diag}(s)$, entonces
+  $L_\Sigma B_{ij}=(s_i+s_j)B_{ij}$ para todo $\{i,j\}\in E$, incluidos los lazos,
+  $\det L_\Sigma=\prod_{\{i,j\}\in E}(s_i+s_j)$ y
+  $\nabla\varphi_E(\Sigma)=\operatorname{diag}\bigl(g_1(s),\dots,g_n(s)\bigr)$ con
+  \[
+    g_i(s)=\sum_{j\in J_i\setminus\{i\}}\frac{1}{s_i+s_j}+\frac{\mathbf{1}\{i\in J_i\}}{s_i}.
+  \]
+  En particular $\nabla\varphi_E(I_n/n)=\tfrac n2\operatorname{diag}(m_1,\dots,m_n)$, donde
+  $m_i=|J_i\setminus\{i\}|+2\cdot\mathbf{1}\{i\in J_i\}$ cuenta los pares permitidos
+  que contienen a $i$, con el lazo contado dos veces.
+\item[(d)] Si $\Xi$ es una matriz diagonal con entradas $\pm1$, entonces
+  $\Xi\Sigma\Xi\in\mathcal D_E$ y $\det L_{\Xi\Sigma\Xi}=\det L_\Sigma$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+(a) Como $\langle B,L_HB\rangle=2\operatorname{tr}(HB^2)$,
+\[
+  \operatorname{tr}(L_\Sigma^{-1}L_H)=\sum_a\eta_a^{-1}\langle B_a,L_HB_a\rangle
+  =\Bigl\langle H,\ 2\sum_a\eta_a^{-1}B_a^2\Bigr\rangle,
+\]
+y cada $B_a^2$ es semidefinida positiva.
+Con $H=\Sigma$ resulta $\operatorname{tr}(L_\Sigma^{-1}L_\Sigma)=d_E$, y
+$L_{c\Sigma}=cL_\Sigma$ da la homogeneidad.
+(b) Para $s$ pequeño, la derivada de
+$s\mapsto\log\det(L_\Sigma+sL_H)$ es $\operatorname{tr}((L_\Sigma+sL_H)^{-1}L_H)$, y
+la de esta en $s=0$ es
+$-\operatorname{tr}(L_\Sigma^{-1}L_HL_\Sigma^{-1}L_H)
+=-\|L_\Sigma^{-1/2}L_HL_\Sigma^{-1/2}\|_{HS}^2$, que se anula solo si $L_H=0$. Dados
+$\Sigma\neq\Sigma'$ en el convexo $\mathcal D_E$, la fórmula aplicada en cada punto
+del segmento que los une, con $H=\Sigma'-\Sigma$, muestra que $\varphi_E$ es
+cóncava sobre el segmento, y estrictamente cóncava si
+$\Sigma'-\Sigma\notin\mathcal N(E)$.
+(c) Si $\Sigma=\operatorname{diag}(s)$, $(\Sigma D+D\Sigma)_{ij}=(s_i+s_j)D_{ij}$,
+de modo que cada $B_{ij}$ es vector propio con valor propio $s_i+s_j$, que para
+un lazo es $2s_i$. Por (a), con $B_{ii}^2=e_ie_i^T$ y
+$B_{ij}^2=(e_ie_i^T+e_je_j^T)/2$, el lazo de $i$ aporta $2/(2s_i)$ a la entrada
+$(i,i)$ de $\nabla\varphi_E(\Sigma)$ y el par $\{i,j\}$ aporta $1/(s_i+s_j)$ a las entradas
+$(i,i)$ y $(j,j)$. Con $s_i=1/n$ resulta $g_i=\tfrac n2m_i$.
+(d) La aplicación $\tau(D)=\Xi D\Xi$ es una isometría de $\operatorname{Sym}_E$
+con $\tau^2=\mathrm{Id}$, y $P_E(\Xi X\Xi)=\Xi P_E(X)\Xi$. Entonces
+$L_{\Xi\Sigma\Xi}(D)=P_E\bigl(\Xi[\Sigma(\Xi D\Xi)+(\Xi D\Xi)\Sigma]\Xi\bigr)
+=\Xi\,L_\Sigma(\Xi D\Xi)\,\Xi$, es decir, $L_{\Xi\Sigma\Xi}=\tau L_\Sigma\tau$, que es
+definido positivo y tiene el mismo determinante que $L_\Sigma$.
+\end{proof}
+
+\begin{lema}[Matrices semidefinidas y condiciones de optimalidad]
+\label{lem:optimalidad}
+\begin{enumerate}
+\item[(a)] Si $\Sigma\succeq0$ y $D\in\operatorname{Sym}_E$, entonces
+  $L_\Sigma D=0$ si y solo si $\Sigma D=0$.
+\item[(b)] Para $D_1,\dots,D_{T-1}\in\operatorname{Sym}_E$, son equivalentes:
+  $S_T(\Sigma)>0$ para todo $\Sigma\in\overline\Theta$;
+  $\bigcap_t\ker D_t=\{0\}$; $\det\bigl(\sum_tD_t^2\bigr)\neq0$. Bajo el modelo,
+  la condición se cumple con probabilidad uno si se cumple para alguna elección
+  de las $D_t$, y con probabilidad cero si no. Se cumple con probabilidad uno
+  para todo $T\ge2$ en la red completa con lazos y en la red completa sin lazos,
+  y para $T-1\ge d_E$ en toda red que cumpla (CC).
+\item[(c)] Sea $\mathcal Q$ un operador autoadjunto y semidefinido positivo de
+  $\operatorname{Sym}_n$ y $Q(\Sigma)=\langle\Sigma,\mathcal Q\Sigma\rangle$. Un
+  punto $\bar\Sigma\in\overline\Theta$ minimiza $Q$ en $\overline\Theta$ si y solo
+  si
+  \[
+    \Psi:=\mathcal Q\bar\Sigma-Q(\bar\Sigma)\,I_n\succeq0,
+  \]
+  y en ese caso $\Psi\bar\Sigma=0$. En particular, toda solución
+  $\widetilde\Sigma$ del programa de la Proposición~1 cumple
+  $\nabla S_T(\widetilde\Sigma)-2S_T(\widetilde\Sigma)I_n\succeq0$ y
+  $\nabla S_T(\widetilde\Sigma)\,\widetilde\Sigma=2S_T(\widetilde\Sigma)\,\widetilde\Sigma$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+(a) Si $L_\Sigma D=0$, entonces
+$0=\langle D,L_\Sigma D\rangle=2\|\Sigma^{1/2}D\|_F^2$ y $\Sigma D=0$.
+Recíprocamente, $\Sigma D=0$ implica $D\Sigma=(\Sigma D)^T=0$ y $L_\Sigma D=0$.
+
+(b) Sea $\Sigma\in\overline\Theta$. Por (a), $S_T(\Sigma)=0$ equivale a
+$\Sigma D_t=0$ para todo $t$. Si $v\neq0$ pertenece a $\bigcap_t\ker D_t$, la
+matriz $vv^T/\|v\|^2\in\overline\Theta$ cumple esa condición. Recíprocamente, si
+$\Sigma D_t=0$ para todo $t$ y $v$ es tal que $\Sigma v\neq0$, entonces
+$D_t\Sigma v=0$ para todo $t$. Además $\bigcap_t\ker D_t=\ker\sum_tD_t^2$, porque
+$v^T\bigl(\sum_tD_t^2\bigr)v=\sum_t\|D_tv\|^2$. La función
+$\det\bigl(\sum_tD_t^2\bigr)$ es un polinomio en $(D_1,\dots,D_{T-1})$; su conjunto
+de ceros es todo el espacio o tiene medida de Lebesgue nula, y la ley de las
+diferencias es gaussiana y no degenerada en $(\operatorname{Sym}_E)^{T-1}$
+(Lema~\ref{lem:ley-incrementos}). En la red completa con lazos basta $D_1=I_n$, y
+en la red completa sin lazos $D_1=\mathbf{1}\mathbf{1}^T-I_n$, cuyos valores
+propios son $n-1$ y $-1$. Si $T-1\ge d_E$, las diferencias generan
+$\operatorname{Sym}_E$ con probabilidad uno, y un vector $v$ con $Dv=0$ para toda
+$D\in\operatorname{Sym}_E$ cumple $B_{ij}v=0$ para cada par permitido, lo que da
+$v_i=v_j=0$; bajo (CC) todo agente tiene un par permitido y $v=0$.
+
+(c) $Q$ es convexa y diferenciable con $\nabla Q(\Sigma)=2\mathcal Q\Sigma$, y
+$\overline\Theta$ es convexo. Entonces $\bar\Sigma$ minimiza $Q$ en
+$\overline\Theta$ si y solo si
+$\langle\mathcal Q\bar\Sigma,\Sigma-\bar\Sigma\rangle\ge0$ para todo
+$\Sigma\in\overline\Theta$. Como
+$\langle\mathcal Q\bar\Sigma,\bar\Sigma\rangle=Q(\bar\Sigma)$ y
+$\operatorname{tr}\Sigma=1$, la condición es $\langle\Psi,\Sigma\rangle\ge0$ para
+todo $\Sigma\in\overline\Theta$, y como $\overline\Theta$ contiene las matrices
+$vv^T$ con $\|v\|=1$ y es su envoltura convexa, equivale a $\Psi\succeq0$. Además
+$\langle\Psi,\bar\Sigma\rangle=Q(\bar\Sigma)-Q(\bar\Sigma)=0$ con $\Psi$ y
+$\bar\Sigma$ semidefinidas positivas, de donde
+$\|\Psi^{1/2}\bar\Sigma^{1/2}\|_F^2=0$ y $\Psi\bar\Sigma=0$. Para $S_T$ se toma
+$\mathcal Q=(T-1)\widehat{\mathcal Q}_T$, con
+$\mathcal Q\widetilde\Sigma=\tfrac12\nabla S_T(\widetilde\Sigma)$.
+\end{proof}
+
+\subsection{Todos los pares permitidos: condiciones de Karush--Kuhn--Tucker sobre los valores propios}
+\label{sec:inc-todos-los-pares}
+
+En esta subsección $E$ contiene todos los pares, de modo que $d_E=n(n+1)/2$ y se
+cumple (CC), porque $L_S(I_n)=2S$. Por el Teorema~\ref{thm:lectura-conjunta}(d),
+$q_0$ tiene un único minimizador $\Sigma^*$ en $\overline\Theta$ y las soluciones
+del programa convergen a él con probabilidad uno.
+
+\begin{teorema}[Óptimo poblacional con todos los pares permitidos]
+\label{thm:optimo-poblacional}
+Sea $\Sigma_0=\sum_k\lambda_kv_kv_k^T\in\Theta$ con $(v_k)$ ortonormal. Para
+$x\in\mathbb{R}^n$ se definen
+\[
+  f_\lambda(x)=\sum_{1\le i\le j\le n}\frac{(x_i+x_j)^2}{(\lambda_i+\lambda_j)^2},
+  \qquad
+  h_k(x)=\frac{x_k}{\lambda_k^2}+\sum_{j\neq k}\frac{x_k+x_j}{(\lambda_k+\lambda_j)^2}
+  \quad(k=1,\dots,n),
+\]
+de modo que $\partial f_\lambda/\partial x_k=2h_k$ y
+$\sum_kx_kh_k(x)=f_\lambda(x)$.
+\begin{enumerate}
+\item[(a)] Para $\Sigma=\sum_{a,b}x_{ab}\,v_av_b^T\in\operatorname{Sym}_n$,
+  \[
+    \frac{q_0(\Sigma)}{\sigma_0^2}=f_\lambda(x_{11},\dots,x_{nn})+\sum_{a<b}\omega_{ab}\,x_{ab}^2,
+  \]
+  con
+  $\omega_{ab}=\dfrac{1}{2\lambda_a^2}+\dfrac{1}{2\lambda_b^2}+\dfrac{4}{(\lambda_a+\lambda_b)^2}
+  +\sum_{k\neq a,b}\Bigl[\dfrac{1}{(\lambda_a+\lambda_k)^2}+\dfrac{1}{(\lambda_b+\lambda_k)^2}\Bigr]>0$.
+\item[(b)] $\Sigma^*=\sum_kx^*_kv_kv_k^T$, donde $x^*$ es el único minimizador de
+  $f_\lambda$ en $\Delta_n$. En particular $\Sigma^*$ conmuta con $\Sigma_0$.
+\item[(c)] Un punto $x\in\Delta_n$ es igual a $x^*$ si y solo si
+  \[
+    h_k(x)\ge f_\lambda(x)\quad\text{para todo }k,
+  \]
+  y entonces $h_k(x)=f_\lambda(x)$ para todo $k$ con $x_k>0$.
+\item[(d)] Sea $A_\lambda$ la matriz simétrica con entradas
+  $(A_\lambda)_{kk}=\lambda_k^{-2}+\sum_{j\neq k}(\lambda_k+\lambda_j)^{-2}$ y
+  $(A_\lambda)_{kj}=(\lambda_k+\lambda_j)^{-2}$ para $k\neq j$, de modo que
+  $h(x)=A_\lambda x$ y $f_\lambda(x)=x^TA_\lambda x$. Entonces $\Sigma^*\succ0$ si y
+  solo si todas las componentes de $z=A_\lambda^{-1}\mathbf{1}$ son positivas, y
+  en ese caso $x^*=z/\sum_kz_k$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Sea $B^0_{ii}=v_iv_i^T$ y $B^0_{ij}=(v_iv_j^T+v_jv_i^T)/\sqrt2$ para $i<j$. Por
+el Lema~\ref{lem:operador-restringido}(c),
+$L_{\Sigma_0}^{-1}B^0_{ij}=B^0_{ij}/(\lambda_i+\lambda_j)$, de modo que
+$q_0(\Sigma)/\sigma_0^2=\sum_{i\le j}\|L_\Sigma B^0_{ij}\|_F^2/(\lambda_i+\lambda_j)^2$.
+Sea $X=(x_{ab})$ la matriz de $\Sigma$ en la base $(v_k)$. Para matrices
+simétricas, $\|XB+BX\|_F^2=2\operatorname{tr}(XBXB)+2\operatorname{tr}(X^2B^2)$,
+y en esa base
+\[
+  \|L_\Sigma B^0_{ii}\|_F^2=2x_{ii}^2+2(X^2)_{ii},\qquad
+  \|L_\Sigma B^0_{ij}\|_F^2=2x_{ij}^2+2x_{ii}x_{jj}+(X^2)_{ii}+(X^2)_{jj}\quad(i<j).
+\]
+Con $(X^2)_{ii}=\sum_kx_{ik}^2$, los términos que solo contienen entradas
+diagonales son $4x_{ii}^2$ y $(x_{ii}+x_{jj})^2$, que divididos por
+$(\lambda_i+\lambda_j)^2$ suman $f_\lambda(x_{11},\dots,x_{nn})$. No hay productos
+entre una entrada diagonal y una no diagonal. El cuadrado $x_{ab}^2$, $a<b$,
+aparece en $(X^2)_{aa}$ y en $(X^2)_{bb}$: recibe $2/(4\lambda_a^2)$ y
+$2/(4\lambda_b^2)$ de los términos $i=j$, $4/(\lambda_a+\lambda_b)^2$ del par
+$\{a,b\}$ y $1/(\lambda_a+\lambda_k)^2+1/(\lambda_b+\lambda_k)^2$ de los pares
+$\{a,k\}$ y $\{b,k\}$ con $k\neq a,b$.
+
+(b) Si $\Sigma\in\overline\Theta$, la matriz $\Sigma^{d}=\sum_ax_{aa}v_av_a^T$
+pertenece a $\overline\Theta$, porque $x_{aa}=v_a^T\Sigma v_a\ge0$ y
+$\sum_ax_{aa}=1$, y por (a) $q_0(\Sigma^{d})\le q_0(\Sigma)$ con igualdad solo si
+$\Sigma=\Sigma^{d}$. El minimizador tiene entonces la forma $\sum_kx_kv_kv_k^T$
+con $x\in\Delta_n$, y $x$ minimiza $f_\lambda$ en $\Delta_n$. La forma cuadrática
+$f_\lambda$ es definida positiva, porque $f_\lambda(x)=0$ exige $2x_i=0$ para todo
+$i$, y por tanto es estrictamente convexa y su minimizador en $\Delta_n$ es
+único.
+
+(c) $f_\lambda$ es convexa y $\Delta_n$ es convexo, de modo que $x\in\Delta_n$ es
+el minimizador si y solo si $\langle\nabla f_\lambda(x),y-x\rangle\ge0$ para todo
+$y\in\Delta_n$, es decir, si y solo si
+$\min_k2h_k(x)\ge\langle\nabla f_\lambda(x),x\rangle=2f_\lambda(x)$. En ese caso
+$\sum_kx_k\bigl(h_k(x)-f_\lambda(x)\bigr)=0$ con todos los sumandos no negativos.
+
+(d) La matriz $A_\lambda$ es definida positiva, porque
+$f_\lambda(x)=x^TA_\lambda x$ lo es por (b), y por tanto es invertible. Si
+$z=A_\lambda^{-1}\mathbf{1}$ tiene componentes positivas y
+$x=z/\sum_kz_k$, entonces $h(x)=A_\lambda x$ es un vector constante y (c) se
+cumple, luego $x=x^*$. Recíprocamente, si $x^*$ tiene componentes positivas, (c)
+da $A_\lambda x^*=f_\lambda(x^*)\mathbf{1}$ y
+$A_\lambda^{-1}\mathbf{1}=x^*/f_\lambda(x^*)$.
+\end{proof}
+
+Si $\Sigma_0$ tiene valores propios repetidos la base $(v_k)$ no es única, y el
+teorema vale para cualquier elección: por el Teorema~\ref{thm:concentracion}(a),
+a valores propios iguales de $\Sigma_0$ corresponden valores propios iguales de
+$\Sigma^*$.
+
+\begin{teorema}[Amplificación, mayorización y rango]
+\label{thm:concentracion}
+En las condiciones del Teorema~\ref{thm:optimo-poblacional}, sean
+$\lambda_1\ge\dots\ge\lambda_n>0$ y $y_k=x^*_k/\lambda_k$.
+\begin{enumerate}
+\item[(a)] Si $\lambda_a=\lambda_b$, entonces $x^*_a=x^*_b$.
+\item[(b)] Si $\lambda_a>\lambda_b$, entonces $x^*_b=0$ o bien $y_a>y_b$. En
+  consecuencia $x^*_1\ge\dots\ge x^*_n$, $y_1\ge\dots\ge y_n$, $x^*_1>0$ y, si
+  $x^*_b>0$,
+  \[
+    \frac{x^*_a}{x^*_b}>\frac{\lambda_a}{\lambda_b}.
+  \]
+\item[(c)] $\sum_{k\le m}x^*_k\ge\sum_{k\le m}\lambda_k$ para $m=1,\dots,n$, con
+  igualdad para $m=n$: el espectro de $\Sigma^*$ mayoriza al de $\Sigma_0$. Además
+  \[
+    \|\Sigma^*\|_F^2-\|\Sigma_0\|_F^2\ \ge\ \|\Sigma^*-\Sigma_0\|_F^2 .
+  \]
+\item[(d)] Si $\Sigma_0\neq I_n/n$, entonces $x^*_1>\lambda_1$ y
+  $x^*_n<\lambda_n$: el mayor valor propio del límite es mayor que el de
+  $\Sigma_0$, el menor es menor y el número de condición aumenta.
+\item[(e)] Si $\Sigma^*$ es singular, entonces $n\ge5$ y su rango $k$ cumple
+  $2k\ge n+2$. En particular $\Sigma^*\succ0$ para $n\le4$, y $\Sigma^*$ tiene a
+  lo más $\lfloor(n-2)/2\rfloor$ valores propios nulos.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Se escribe $x=x^*$, $f=f_\lambda(x^*)$, $h_k=h_k(x^*)$ y
+$c_{ij}=(\lambda_i+\lambda_j)^{-2}$.
+
+(a) La transposición de las coordenadas $a$ y $b$ deja invariantes a $f_\lambda$
+y a $\Delta_n$, y el minimizador es único.
+
+(b) Supóngase que existen $a$ y $b$ con $\lambda_a>\lambda_b$, $x_b>0$ e
+$y_a\le y_b$. Con ese $b$ fijo, se elige $a$ entre los índices que minimizan
+$y_j$ sobre $\{j:\lambda_j>\lambda_b\}$; se sigue teniendo $y_a\le y_b$. Por el
+Teorema~\ref{thm:optimo-poblacional}(c), $h_b=f\le h_a$. Se mostrará que
+$h_a<h_b$, lo que es una contradicción. Se tiene
+\[
+  h_a=\frac{y_a}{\lambda_a}+(x_a+x_b)c_{ab}+\sum_{j\neq a,b}(x_a+x_j)c_{aj},\qquad
+  h_b=\frac{y_b}{\lambda_b}+(x_a+x_b)c_{ab}+\sum_{j\neq a,b}(x_b+x_j)c_{bj}.
+\]
+Como $y_b>0$, $y_a/\lambda_a\le y_b/\lambda_a<y_b/\lambda_b$. Para $j\neq a,b$ sea
+$\psi_j(t)=(y_at+x_j)/(t+\lambda_j)^2$, de modo que
+$(x_a+x_j)c_{aj}=\psi_j(\lambda_a)$ y, como $x_b=y_b\lambda_b\ge y_a\lambda_b$,
+$(x_b+x_j)c_{bj}\ge\psi_j(\lambda_b)$. La derivada es
+\[
+  \psi_j'(t)=\frac{y_a(\lambda_j-t)-2x_j}{(t+\lambda_j)^3}.
+\]
+Si $\lambda_j\le\lambda_b$, el numerador es no positivo para $t\ge\lambda_b$. Si
+$\lambda_j>\lambda_b$, la elección de $a$ da $y_j\ge y_a$, es decir,
+$x_j\ge y_a\lambda_j$, y el numerador es a lo más $-y_a(\lambda_j+t)\le0$. En
+ambos casos $\psi_j(\lambda_a)\le\psi_j(\lambda_b)$, y al sumar resulta $h_a<h_b$.
+
+Las consecuencias: si $\lambda_a>\lambda_b$ y $x_b>0$, entonces $y_a>y_b>0$ y
+$x_a/x_b>\lambda_a/\lambda_b>1$; si $x_b=0$, entonces $x_a\ge x_b$ e
+$y_a\ge y_b=0$. Con (a), $x$ e $y$ son no crecientes, y $x_1>0$ porque
+$\sum_kx_k=1$.
+
+(c) Sea $P_m=\sum_{k\le m}(x_k-\lambda_k)=\sum_{k\le m}\lambda_k(y_k-1)$, con
+$P_0=P_n=0$. Como $y_k-1$ es no creciente en $k$ y $\lambda_k>0$, los incrementos
+de $P_m$ son no negativos hasta cierto índice y negativos después, de modo que
+$P_m\ge0$ para todo $m$. Por sumación de Abel,
+$\sum_k\lambda_k(x_k-\lambda_k)=\sum_{m<n}P_m(\lambda_m-\lambda_{m+1})\ge0$, y
+$\|x\|^2-\|\lambda\|^2=\|x-\lambda\|^2+2\sum_k\lambda_k(x_k-\lambda_k)$. Como
+$\Sigma^*$ y $\Sigma_0$ tienen los mismos vectores propios, las tres normas del
+enunciado son $\|x\|$, $\|\lambda\|$ y $\|x-\lambda\|$.
+
+(d) Si $y$ fuese constante, $x=\lambda$ por la igualdad de las sumas, todas las
+componentes de $x$ serían positivas y (b) daría $y_a>y_b$ para un par con
+$\lambda_a>\lambda_b$, que existe porque $\Sigma_0\neq I_n/n$. Entonces $y$ es
+no creciente y no constante, y $\sum_k\lambda_k(y_k-1)=0$ con $\lambda_k>0$
+implica $y_1>1>y_n$.
+
+(e) Por (a) y (b), el soporte de $x$ es $\{1,\dots,k\}$ con
+$\lambda_k>\lambda_{k+1}$. Si $k<n$, el Teorema~\ref{thm:optimo-poblacional}(c) da
+$h_i=f$ para $i\le k$ y $h_{k+1}\ge f$, luego $k\,h_{k+1}-\sum_{i\le k}h_i\ge0$.
+Con $x_j=0$ para $j>k$,
+\[
+  k\,h_{k+1}-\sum_{i\le k}h_i=\sum_{i\le k}x_i\Bigl[k\,c_{i,k+1}-\frac{1}{\lambda_i^2}
+  -2\sum_{j\le k,\,j\neq i}c_{ij}-\sum_{j>k}c_{ij}\Bigr].
+\]
+Para $j>k$ se tiene $\lambda_j\le\lambda_{k+1}$ y $c_{ij}\ge c_{i,k+1}$, y además
+$\lambda_i^{-2}>c_{i,k+1}$. Cada corchete es entonces menor que
+$(2k-n-1)\,c_{i,k+1}$, y como algún $x_i$ es positivo, $2k-n-1>0$. Para $n\le3$
+no hay entero $k<n$ con $2k\ge n+2$, y para $n=4$ el único es $k=3$.
+
+Sea $n=4$ y supóngase que el soporte es $\{1,2,3\}$. El corchete de índice $i$
+vale $2c_{i4}-\lambda_i^{-2}-2\sum_{j\le3,\,j\neq i}c_{ij}$, y como
+$c_{i4}<\lambda_i^{-2}$ es menor que $\lambda_i^{-2}-2\sum_{j\le3,\,j\neq i}c_{ij}$.
+Al repartir $\lambda_i^{-2}$ por mitades entre los dos pares de $\{1,2,3\}$ que
+contienen a $i$,
+\[
+  0\le3h_4-\sum_{i\le3}h_i<-\sum_{i<j\le3}
+  \Bigl[x_i\Bigl(2c_{ij}-\frac{1}{2\lambda_i^2}\Bigr)
+  +x_j\Bigl(2c_{ij}-\frac{1}{2\lambda_j^2}\Bigr)\Bigr].
+\]
+Basta probar que cada corchete del lado derecho es no negativo, porque entonces
+se llega a $0<0$. Sean $i<j\le3$ y $t=\lambda_j/\lambda_i\le1$. Si $t=1$, entonces
+$x_i=x_j$ por (a), $2c_{ij}=1/(2\lambda_i^2)$ y el corchete es nulo. Si $t<1$,
+\[
+  2c_{ij}-\frac{1}{2\lambda_i^2}=\frac{(1-t)(3+t)}{2\lambda_i^2(1+t)^2},\qquad
+  2c_{ij}-\frac{1}{2\lambda_j^2}=-\frac{(1-t)(1+3t)}{2\lambda_i^2\,t^2(1+t)^2},
+\]
+de modo que el corchete es no negativo si y solo si
+\[
+  \frac{x_i}{x_j}\ge R(t):=\frac{1+3t}{t^2(3+t)} .
+\]
+Por otra parte, la igualdad $h_i=h_j$ se escribe
+\[
+  x_i\Bigl[\frac{1}{\lambda_i^2}+\sum_{l\neq i,j}c_{il}\Bigr]
+  -x_j\Bigl[\frac{1}{\lambda_j^2}+\sum_{l\neq i,j}c_{jl}\Bigr]
+  =\sum_{l\neq i,j}x_l\,(c_{jl}-c_{il})\ \ge0 ,
+\]
+porque $\lambda_j\le\lambda_i$ implica $c_{jl}\ge c_{il}$. Con
+$u_l=\lambda_l/\lambda_i$ para los dos índices $l\neq i,j$, resulta
+\[
+  \frac{x_i}{x_j}\ge
+  \frac{t^{-2}+\sum_l(t+u_l)^{-2}}{1+\sum_l(1+u_l)^{-2}} .
+\]
+Como $t^{-2}-R(t)=2(1-t)/(t^2(3+t))$, la diferencia
+$t^{-2}+\sum_l(t+u_l)^{-2}-R(t)\bigl[1+\sum_l(1+u_l)^{-2}\bigr]$ es la suma, sobre
+los dos índices $l$, de
+\[
+  \frac{1-t}{t^2(3+t)}+\frac{1}{(t+u)^2}-\frac{R(t)}{(1+u)^2}
+  =\frac{(1-t)\bigl(u^4+2(1+t)u^3+3t^2\bigr)}{t^2(3+t)(t+u)^2(1+u)^2}\ \ge0
+\]
+con $u=u_l>0$; la igualdad resulta de desarrollar los numeradores. Entonces
+$x_i/x_j\ge R(t)$ y el corchete es no negativo. Luego $\Sigma^*\succ0$ si $n=4$.
+\end{proof}
+
+\begin{corolario}[Dos regímenes]
+\label{cor:dos-regimenes}
+En las condiciones del Teorema~\ref{thm:optimo-poblacional}:
+\begin{enumerate}
+\item[(a)] \emph{Un valor propio menor que los demás.} Si
+  $\lambda_1=\dots=\lambda_{n-1}=a>\lambda_n=b>0$, entonces
+  $x^*_1=\dots=x^*_{n-1}$ y
+  \[
+    \frac{x^*_n}{x^*_1}=\max\Bigl\{0,\
+    \frac{\dfrac{n}{2a^2}-\dfrac{n-2}{(a+b)^2}}{\dfrac{1}{b^2}+\dfrac{n-2}{(a+b)^2}}\Bigr\}.
+  \]
+  $\Sigma^*$ es singular si y solo si $(1+b/a)^2\le2(n-2)/n$, lo que es posible
+  si y solo si $n\ge5$. Para $n=2$ la fórmula da $x^*_2/x^*_1=b^2/a^2$.
+\item[(b)] \emph{Espectro separado.} Sea $(\lambda^{(m)})_m$ una sucesión de
+  espectros con $\lambda^{(m)}_{k+1}/\lambda^{(m)}_k\to0$ para $k=1,\dots,n-1$.
+  Entonces, para $m$ grande, $\Sigma^*\succ0$ y
+  \[
+    \frac{x^*_k/\lambda_k^2}{x^*_1/\lambda_1^2}\longrightarrow1\qquad(k=1,\dots,n),
+  \]
+  donde $x^*$ y $\lambda$ dependen de $m$: en el límite el programa eleva al
+  cuadrado los valores propios, como en el caso $n=2$ del
+  Teorema~\ref{thm:lectura-conjunta}(d).
+\end{enumerate}
+\end{corolario}
+
+\begin{proof}
+(a) Por el Teorema~\ref{thm:concentracion}(a) y (b),
+$x^*_1=\dots=x^*_{n-1}=u>0$; sea $v=x^*_n$. Se tiene
+$h_1=\tfrac{n}{2a^2}u+\tfrac{u+v}{(a+b)^2}$ y
+$h_n=\tfrac{v}{b^2}+\tfrac{(n-1)(u+v)}{(a+b)^2}$. Si $v>0$, la igualdad $h_1=h_n$
+del Teorema~\ref{thm:optimo-poblacional}(c) da
+$v\bigl[b^{-2}+(n-2)(a+b)^{-2}\bigr]=u\bigl[\tfrac n2a^{-2}-(n-2)(a+b)^{-2}\bigr]$,
+lo que exige que el segundo corchete sea positivo. Si $v=0$, la condición
+$h_n\ge h_1$ es $(n-2)(a+b)^{-2}\ge\tfrac n2a^{-2}$. Así $v=0$ si y solo si
+$(1+b/a)^2\le2(n-2)/n$, y como $(1+b/a)^2>1$ eso requiere $2(n-2)>n$.
+
+(b) Sea $\widetilde A$ la matriz con entradas
+$\widetilde A_{kj}=(A_\lambda)_{kj}\lambda_j^2$. Cuando las razones
+$\lambda_{k+1}/\lambda_k$ tienden a cero,
+$\widetilde A_{kj}=\lambda_j^2/(\lambda_k+\lambda_j)^2$ tiende a $1$ si $j<k$ y a
+$0$ si $j>k$, y
+$\widetilde A_{kk}=1+\sum_{j\neq k}\lambda_k^2/(\lambda_k+\lambda_j)^2$ tiende a
+$n-k+1$. La matriz límite es triangular inferior con diagonal positiva, y lleva
+el vector $\tfrac1n\mathbf{1}$ en $\mathbf{1}$, porque
+$(k-1)/n+(n-k+1)/n=1$. Para $m$ grande $\widetilde A$ es entonces invertible y
+$\tilde z=\widetilde A^{-1}\mathbf{1}\to\tfrac1n\mathbf{1}$, de modo que
+$z_j=\lambda_j^2\tilde z_j>0$ cumple $A_\lambda z=\mathbf{1}$. Por el
+Teorema~\ref{thm:optimo-poblacional}(d), $x^*_k$ es proporcional a
+$\lambda_k^2\tilde z_k$, y $\tilde z_k/\tilde z_1\to1$.
+\end{proof}
+
+El umbral de (a) para $b/a$ es $\sqrt{2(n-2)/n}-1$: vale $0{,}0954$ para $n=5$ y
+$0{,}3831$ para $n=46$, y crece hacia $\sqrt2-1$. Con $n=46$ y $45$ valores
+propios iguales, basta que el restante sea menor que $0{,}3831$ veces los demás
+para que el límite del programa tenga un valor propio nulo. Como (a) da límites
+singulares para todo $n\ge5$, la conclusión $\Sigma^*\succ0$ para $n\le4$ del
+Teorema~\ref{thm:concentracion}(e) no se puede extender a $n$ mayores.
+
+\subsection{Redes con aristas prohibidas: criterio del gradiente del jacobiano y punto de consistencia}
+\label{sec:inc-restringidas}
+
+Los resultados de esta subsección no suponen que todos los pares estén
+permitidos. El Teorema~\ref{thm:criterio-gradiente} vale para cualquier conjunto
+$E$, con o sin (CC), y los que le siguen suponen (CC). Se escribe
+$\lambda_{\min}(\Sigma_0)$ para el menor valor propio de $\Sigma_0$.
+
+\begin{teorema}[Criterio del gradiente del jacobiano]
+\label{thm:criterio-gradiente}
+Sea $E$ un conjunto cualquiera de pares permitidos, $(\Sigma_0,\sigma_0)$ el
+valor verdadero, con $\Sigma_0\in\Theta$, y $g_{\min}$ el menor valor propio de
+$\nabla\varphi_E(\Sigma_0)$.
+\begin{enumerate}
+\item[(a)] \emph{Desarrollo exacto.} Para toda $H\in\operatorname{Sym}_n$,
+  \[
+    q_0(\Sigma_0+H)=\sigma_0^2\,d_E
+    +2\sigma_0^2\,\langle\nabla\varphi_E(\Sigma_0),H\rangle+q_0(H).
+  \]
+  En particular $q_0(\Sigma_0)=\sigma_0^2d_E$,
+  $\mathcal Q_0\Sigma_0=\sigma_0^2\,\nabla\varphi_E(\Sigma_0)$ y
+  \[
+    \mathcal Q_0\Sigma_0-q_0(\Sigma_0)\,I_n
+    =\sigma_0^2\,\bigl(\nabla\varphi_E(\Sigma_0)-d_E\,I_n\bigr).
+  \]
+  Además $0\le g_{\min}\le d_E$.
+\item[(b)] \emph{Criterio.} Son equivalentes:
+  \begin{enumerate}
+  \item[(i)] $\Sigma_0$ minimiza $q_0$ en $\overline\Theta$;
+  \item[(ii)] $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$;
+  \item[(iii)] $g_{\min}=d_E$;
+  \item[(iv)] $\Sigma_0$ maximiza $\det L_\Sigma$ en $\overline\Theta$.
+  \end{enumerate}
+\item[(c)] \emph{Dirección de descenso y cota.} Supóngase $g_{\min}<d_E$ y sea
+  $v$ un vector propio unitario de $\nabla\varphi_E(\Sigma_0)$ con valor propio
+  $g_{\min}$. Entonces $\Sigma_0+s\,(vv^T-\Sigma_0)\in\overline\Theta$ para
+  $0\le s\le1$ y
+  \[
+    \frac{d}{ds}\,q_0\bigl(\Sigma_0+s\,(vv^T-\Sigma_0)\bigr)\Big|_{s=0}
+    =-2\sigma_0^2\,(d_E-g_{\min})<0 .
+  \]
+  Todo minimizador $\Sigma'$ de $q_0$ en $\overline\Theta$ cumple
+  \[
+    \|\Sigma'-\Sigma_0\|_F\ \ge\ \beta_0
+    :=\frac{\sigma_0^2\,(d_E-g_{\min})}{\sqrt5\,\|\mathcal Q_0\|_{\mathrm{op}}}
+    \ \ge\ \frac{\lambda_{\min}(\Sigma_0)^2}{\sqrt5}\Bigl(1-\frac{g_{\min}}{d_E}\Bigr)>0 ,
+  \]
+  y, con probabilidad uno,
+  $\liminf_{T\to\infty}\|\widetilde\Sigma_T-\Sigma_0\|_F\ge\beta_0$ para toda
+  sucesión de soluciones $\widetilde\Sigma_T$ del programa.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Como $S\mapsto L_S$ es lineal,
+$L_{\Sigma_0+H}L_{\Sigma_0}^{-1}=\mathrm{Id}+L_HL_{\Sigma_0}^{-1}$, y con
+$q_0(S)=\sigma_0^2\|L_SL_{\Sigma_0}^{-1}\|_{HS}^2$,
+\[
+  q_0(\Sigma_0+H)=\sigma_0^2\bigl[d_E+2\operatorname{tr}(L_HL_{\Sigma_0}^{-1})
+  +\|L_HL_{\Sigma_0}^{-1}\|_{HS}^2\bigr],
+\]
+que es la cuenta de la demostración del Teorema~\ref{thm:lectura-conjunta}(c). El
+último término es $q_0(H)$, y
+$\operatorname{tr}(L_HL_{\Sigma_0}^{-1})=\operatorname{tr}(L_{\Sigma_0}^{-1}L_H)
+=\langle\nabla\varphi_E(\Sigma_0),H\rangle$ (Sección~\ref{sec:inc-previos}). Por
+otra parte, como $\mathcal Q_0$ es autoadjunto,
+$q_0(\Sigma_0+H)=q_0(\Sigma_0)+2\langle\mathcal Q_0\Sigma_0,H\rangle+q_0(H)$. Al
+comparar las dos expresiones, $H=0$ da $q_0(\Sigma_0)=\sigma_0^2d_E$, y entonces
+$\langle\mathcal Q_0\Sigma_0,H\rangle=\sigma_0^2\langle\nabla\varphi_E(\Sigma_0),H\rangle$
+para toda $H$. Por el Lema~\ref{lem:jacobiano}(a),
+$\nabla\varphi_E(\Sigma_0)\succeq0$ y
+$\langle\nabla\varphi_E(\Sigma_0),\Sigma_0\rangle=d_E$. Como
+$\nabla\varphi_E(\Sigma_0)-g_{\min}I_n\succeq0$ y $\operatorname{tr}\Sigma_0=1$,
+\[
+  d_E-g_{\min}=\bigl\langle\nabla\varphi_E(\Sigma_0)-g_{\min}I_n,\ \Sigma_0\bigr\rangle\ \ge0 .
+\]
+
+(b) Si $g_{\min}=d_E$, el producto interno anterior es nulo entre una matriz
+semidefinida positiva y $\Sigma_0\succ0$, lo que obliga a
+$\nabla\varphi_E(\Sigma_0)=g_{\min}I_n=d_E\,I_n$; la recíproca es inmediata, de
+modo que (ii) equivale a (iii). Por el Lema~\ref{lem:optimalidad}(c) con
+$\mathcal Q=\mathcal Q_0$, (i) equivale a
+$\Psi_0:=\mathcal Q_0\Sigma_0-q_0(\Sigma_0)I_n\succeq0$. Por (a),
+$\Psi_0=\sigma_0^2(\nabla\varphi_E(\Sigma_0)-d_EI_n)$, cuyo menor valor propio es
+$\sigma_0^2(g_{\min}-d_E)\le0$; entonces $\Psi_0\succeq0$ si y solo si
+$g_{\min}=d_E$, y (i) equivale a (iii).
+
+Supóngase (ii). Si $\Sigma\in\overline\Theta\cap\mathcal D_E$, la concavidad de
+$\varphi_E$ en el convexo $\mathcal D_E$ (Lema~\ref{lem:jacobiano}(b)) da
+\[
+  \varphi_E(\Sigma)\le\varphi_E(\Sigma_0)
+  +\langle\nabla\varphi_E(\Sigma_0),\Sigma-\Sigma_0\rangle
+  =\varphi_E(\Sigma_0)+d_E\,(\operatorname{tr}\Sigma-\operatorname{tr}\Sigma_0)
+  =\varphi_E(\Sigma_0),
+\]
+y si $\Sigma\in\overline\Theta\setminus\mathcal D_E$, el operador $L_\Sigma$ es
+semidefinido positivo y singular, de modo que
+$\det L_\Sigma=0<\det L_{\Sigma_0}$. Esto prueba (iv). Recíprocamente, si
+$\Sigma_0$ maximiza $\det L_\Sigma$ en $\overline\Theta$, es un máximo de
+$\varphi_E$ en $\Theta$, que es abierto en el hiperplano de traza uno; entonces
+$\nabla\varphi_E(\Sigma_0)$ es ortogonal a las matrices de traza nula, es decir,
+múltiplo de $I_n$, y $\langle\nabla\varphi_E(\Sigma_0),\Sigma_0\rangle=d_E$ fija
+el múltiplo en $d_E$.
+
+(c) El punto $\Sigma_0+s\,(vv^T-\Sigma_0)=(1-s)\Sigma_0+s\,vv^T$ es una
+combinación convexa de dos elementos de $\overline\Theta$. Por (a) con
+$H=s\,(vv^T-\Sigma_0)$, y como
+$\langle\nabla\varphi_E(\Sigma_0),vv^T\rangle=g_{\min}$ y
+$\langle\nabla\varphi_E(\Sigma_0),\Sigma_0\rangle=d_E$,
+\[
+  q_0\bigl(\Sigma_0+s\,(vv^T-\Sigma_0)\bigr)
+  =\sigma_0^2d_E-2s\,\sigma_0^2\,(d_E-g_{\min})+s^2\,q_0(vv^T-\Sigma_0),
+\]
+lo que da la derivada.
+
+Sea $\Sigma'$ un minimizador de $q_0$ en $\overline\Theta$ y
+$\delta=\Sigma_0-\Sigma'$. Por el Lema~\ref{lem:optimalidad}(c),
+$\mathcal Q_0\Sigma'-q_0(\Sigma')I_n\succeq0$, y en particular
+$\langle\mathcal Q_0\Sigma',vv^T\rangle\ge q_0(\Sigma')$. Por (a),
+$\langle\mathcal Q_0\Sigma',vv^T\rangle=\sigma_0^2g_{\min}-\langle\mathcal Q_0\delta,vv^T\rangle$,
+y como $\mathcal Q_0$ es autoadjunto,
+$q_0(\Sigma')=q_0(\Sigma_0)-\langle\mathcal Q_0\delta,\Sigma_0+\Sigma'\rangle
+=\sigma_0^2d_E-\langle\mathcal Q_0\delta,\Sigma_0+\Sigma'\rangle$. Entonces
+\[
+  \sigma_0^2\,(d_E-g_{\min})\le\bigl\langle\mathcal Q_0\delta,\ \Sigma_0+\Sigma'-vv^T\bigr\rangle
+  \le\|\mathcal Q_0\|_{\mathrm{op}}\,\|\delta\|_F\,\|\Sigma_0+\Sigma'-vv^T\|_F .
+\]
+Como $\|\Sigma\|_F\le\operatorname{tr}\Sigma=1$ en $\overline\Theta$ y
+$v^T(\Sigma_0+\Sigma')v\ge0$,
+\[
+  \|\Sigma_0+\Sigma'-vv^T\|_F^2=\|\Sigma_0+\Sigma'\|_F^2-2\,v^T(\Sigma_0+\Sigma')v+1\le5 ,
+\]
+lo que da $\|\delta\|_F\ge\beta_0$; el denominador de $\beta_0$ es positivo
+porque $\langle\Sigma_0,\mathcal Q_0\Sigma_0\rangle=\sigma_0^2d_E>0$.
+
+Para la segunda cota se acota $\|\mathcal Q_0\|_{\mathrm{op}}$, que es el máximo
+de $q_0(S)$ sobre $\|S\|_F=1$. Si $\|B\|_F=1$, entonces
+$\|P_E(SB+BS)\|_F\le\|SB+BS\|_F\le2\|S\|_F$, de modo que
+$\|L_S\|_{HS}^2=\sum_{e\in E}\|L_SB_e\|_F^2\le4d_E\|S\|_F^2$. Además
+$\langle D,L_{\Sigma_0}D\rangle=2\operatorname{tr}(D\Sigma_0D)
+\ge2\lambda_{\min}(\Sigma_0)\|D\|_F^2$, y la norma de operador de
+$L_{\Sigma_0}^{-1}$ es a lo más $1/(2\lambda_{\min}(\Sigma_0))$. Entonces
+\[
+  q_0(S)=\sigma_0^2\,\|L_SL_{\Sigma_0}^{-1}\|_{HS}^2
+  \le\frac{\sigma_0^2\,d_E}{\lambda_{\min}(\Sigma_0)^2}\,\|S\|_F^2
+  \qquad\text{y}\qquad
+  \|\mathcal Q_0\|_{\mathrm{op}}\le\frac{\sigma_0^2\,d_E}{\lambda_{\min}(\Sigma_0)^2}.
+\]
+Por último, sea
+$\varepsilon_T=\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{\mathrm{op}}$, que tiende
+a cero con probabilidad uno por la ley fuerte de los grandes números. Como
+$\|\Sigma\|_F\le1$ en $\overline\Theta$, se tiene
+$|S_T(\Sigma)/(T-1)-q_0(\Sigma)|\le\varepsilon_T$ en $\overline\Theta$, y toda
+solución $\widetilde\Sigma_T$ del programa cumple
+$q_0(\widetilde\Sigma_T)\le\min_{\overline\Theta}q_0+2\varepsilon_T$. Para cada
+$r>0$, el mínimo de $q_0$ sobre los puntos de $\overline\Theta$ que distan al
+menos $r$ del conjunto de minimizadores es mayor que $\min_{\overline\Theta}q_0$,
+por continuidad y compacidad. Entonces, en el suceso $\{\varepsilon_T\to0\}$,
+que no depende de la elección de las soluciones, la distancia de
+$\widetilde\Sigma_T$ al conjunto de minimizadores tiende a cero; es el argumento
+de la demostración del Teorema~\ref{thm:lectura-conjunta}(c). Todo punto de ese
+conjunto dista de $\Sigma_0$ al menos $\beta_0$.
+\end{proof}
+
+El inciso (a) contiene el argumento del gradiente del logaritmo del jacobiano.
+En $\Sigma_0$, la derivada del objetivo límite en una dirección $H$ es
+$2\sigma_0^2\langle\nabla\varphi_E(\Sigma_0),H\rangle$, es decir, $2\sigma_0^2$
+veces la derivada de $\varphi_E=\log\det L_\Sigma$ en esa dirección, y esto vale
+para cualquier conjunto de pares permitidos porque solo usa la linealidad de
+$\Sigma\mapsto L_\Sigma$. Las direcciones factibles en que la derivada del
+jacobiano es negativa son entonces direcciones de descenso del objetivo límite,
+y bajo (CC) el
+jacobiano del límite $\Sigma^*$ es menor que el de $\Sigma_0$ siempre que
+$\Sigma^*\neq\Sigma_0$ (Teorema~\ref{thm:jacobiano-menor}(a)). El programa solo es consistente cuando
+$\Sigma_0$ es un punto crítico del jacobiano en $\Theta$, que por concavidad es
+su máximo.
+La verosimilitud conserva el término $(T-1)\varphi_E$, cuyo gradiente cancela,
+en esperanza, el del objetivo en el valor verdadero
+(Teorema~\ref{thm:lectura-conjunta}(e)). La
+identidad de gradientes y la equivalencia entre (i) y (ii) están en el
+Teorema~\ref{thm:lectura-conjunta}(c); este teorema agrega el desarrollo como
+identidad exacta, la equivalencia con (iv) y la cota de (c).
+
+La cota $\beta_0$ se calcula a partir de $\Sigma_0$ y de $E$ y no depende de
+$\sigma_0$. La desigualdad $\|\Sigma'-\Sigma_0\|_F\ge\beta_0$ es estricta,
+porque en la demostración $v^T\Sigma_0v\ge\lambda_{\min}(\Sigma_0)>0$, y en las
+redes de prueba de la Sección~\ref{sec:inc-verificacion} la distancia de
+$\Sigma_0$ al conjunto de minimizadores es al menos $7$ veces $\beta_0$. La cota
+no requiere (CC): en la
+cadena de tres agentes sin lazos y en la red bipartita $K_{2,2}$, donde $\Sigma$
+no está identificada y el minimizador de $q_0$ puede no ser único, acota la
+distancia de $\Sigma_0$ a cualquier minimizador.
+
+\begin{teorema}[Único punto de consistencia]
+\label{thm:punto-consistencia}
+Supóngase (CC).
+\begin{enumerate}
+\item[(a)] $q_0$ tiene un único minimizador $\Sigma^*$ en $\overline\Theta$, las
+  soluciones $\widetilde\Sigma_T$ del programa convergen a $\Sigma^*$ con
+  probabilidad uno, y $\Sigma^*$ es el único punto de $\overline\Theta$ con
+  $\mathcal Q_0\Sigma^*-q_0(\Sigma^*)\,I_n\succeq0$.
+\item[(b)] La función $\Sigma\mapsto\det L_\Sigma$ tiene un único maximizador
+  $\Sigma^{\max}$ en $\overline\Theta$, que es diagonal:
+  $\Sigma^{\max}=\operatorname{diag}(s^{\circ})$, donde $s^{\circ}$ es el único
+  maximizador en $\Delta_n$ de $\sum_{\{i,j\}\in E}\log(s_i+s_j)$.
+\item[(c)] Existe a lo más una matriz $\Sigma^{\circ}\in\Theta$ con
+  $\nabla\varphi_E(\Sigma^{\circ})=d_E\,I_n$. Existe si y solo si todas las componentes de
+  $s^{\circ}$ son positivas, y entonces
+  $\Sigma^{\circ}=\operatorname{diag}(s^{\circ})$ y $s^{\circ}$ es la única
+  solución en el interior de $\Delta_n$ de $g_i(s)=d_E$, $i=1,\dots,n$.
+\item[(d)] $\Sigma^*=\Sigma_0$ si y solo si $\Sigma_0=\Sigma^{\circ}$. Para todo
+  otro valor verdadero $\Sigma_0\in\Theta$, y para todo $\Sigma_0\in\Theta$ si
+  $\Sigma^{\circ}$ no existe, $\widetilde\Sigma_T\to\Sigma^*$ con probabilidad
+  uno y $\|\Sigma^*-\Sigma_0\|_F\ge\beta_0>0$, con $\beta_0$ la cota del
+  Teorema~\ref{thm:criterio-gradiente}(c).
+\item[(e)] $\Sigma^{\circ}=I_n/n$ si y solo si $m_i$ no depende de $i$. Es el caso
+  de la red completa con lazos, donde $m_i=n+1$, y de la red completa sin lazos
+  con $n\ge3$, donde $m_i=n-1$. Si $m_i$ no es constante, el programa no es
+  consistente en $\Sigma_0=I_n/n$.
+\item[(f)] En la estrella con centro $0$, hojas $1,\dots,q$ y un lazo en el
+  centro, $E=\{\{0,0\}\}\cup\{\{0,i\}:1\le i\le q\}$ con $q\ge1$, se cumple (CC),
+  $\Sigma^{\max}=e_0e_0^T$ es singular y $\Sigma^{\circ}$ no existe: el programa
+  no es consistente para ningún $\Sigma_0\in\Theta$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Bajo (CC) la forma cuadrática $q_0$ es definida positiva
+(Sección~\ref{sec:inc-previos}), luego estrictamente convexa, y su minimizador en
+el convexo compacto $\overline\Theta$ es único. Por el
+Teorema~\ref{thm:lectura-conjunta}(c), la distancia de $\widetilde\Sigma_T$ al
+conjunto de minimizadores tiende a cero con probabilidad uno. Es el enunciado de
+la Proposición~\ref{prop:objetivo-limite}(b). La caracterización es el
+Lema~\ref{lem:optimalidad}(c) con $\mathcal Q=\mathcal Q_0$, cuyo minimizador es
+único.
+
+(b) En $\overline\Theta$ se tiene $L_\Sigma\succeq0$, y $\det L_\Sigma>0$
+exactamente en $\overline\Theta\cap\mathcal D_E$, que es convexo y contiene a
+$\Theta$. La función es continua en el compacto $\overline\Theta$, de modo que
+alcanza su máximo, que es positivo, en puntos de $\overline\Theta\cap\mathcal D_E$,
+y por la concavidad estricta de $\varphi_E$
+(Lema~\ref{lem:jacobiano}(b)) el maximizador es único. Por el
+Lema~\ref{lem:jacobiano}(d), $\Xi\Sigma^{\max}\Xi$ es también un maximizador para
+toda matriz diagonal $\Xi$ de entradas $\pm1$, luego
+$\Xi\Sigma^{\max}\Xi=\Sigma^{\max}$ para todas ellas y $\Sigma^{\max}$ es
+diagonal. Sobre las matrices diagonales,
+$\log\det L_{\operatorname{diag}(s)}=\sum_{\{i,j\}\in E}\log(s_i+s_j)$ por el
+Lema~\ref{lem:jacobiano}(c).
+
+(c) Sea $\Sigma^{\circ}\in\Theta$ con
+$\nabla\varphi_E(\Sigma^{\circ})=d_E\,I_n$. Para
+$\Sigma\in\overline\Theta\cap\mathcal D_E$ distinta de $\Sigma^{\circ}$, la
+concavidad estricta da
+$\varphi_E(\Sigma)<\varphi_E(\Sigma^{\circ})
++\langle \nabla\varphi_E(\Sigma^{\circ}),\Sigma-\Sigma^{\circ}\rangle
+=\varphi_E(\Sigma^{\circ})+d_E(\operatorname{tr}\Sigma-\operatorname{tr}\Sigma^{\circ})
+=\varphi_E(\Sigma^{\circ})$, de modo que $\Sigma^{\circ}=\Sigma^{\max}$. Esto prueba
+la unicidad y que $s^{\circ}$ tiene componentes positivas. Recíprocamente, si
+$\Sigma^{\max}\succ0$, es un máximo de $\varphi_E$ en $\Theta$, que es abierto en
+el hiperplano de traza uno; entonces $\nabla\varphi_E(\Sigma^{\max})$ es
+múltiplo de $I_n$, y
+$\langle \nabla\varphi_E(\Sigma^{\max}),\Sigma^{\max}\rangle=d_E$ fija el
+múltiplo. Por el Lema~\ref{lem:jacobiano}(c), para $s$ en el interior de
+$\Delta_n$ la igualdad $\nabla\varphi_E(\operatorname{diag}(s))=d_E\,I_n$ es
+$g_i(s)=d_E$ para todo $i$, y por la unicidad de $\Sigma^{\circ}$ ese sistema
+tiene a lo más una solución.
+
+(d) Por el Teorema~\ref{thm:criterio-gradiente}(b), $\Sigma_0$ minimiza $q_0$ en
+$\overline\Theta$ si y solo si $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$, es decir, si
+y solo si $\Sigma_0=\Sigma^{\circ}$ por (c). En otro caso $g_{\min}<d_E$ y el
+Teorema~\ref{thm:criterio-gradiente}(c) da la cota. La convergencia es (a).
+
+(e) Por el Lema~\ref{lem:jacobiano}(c),
+$\nabla\varphi_E(I_n/n)=\tfrac n2\operatorname{diag}(m_i)$, que es múltiplo de
+$I_n$ si y solo si $m_i$ es constante, y en ese caso el múltiplo es $d_E$ por el
+Lema~\ref{lem:jacobiano}(a). Las dos redes completas cumplen (CC)
+(Sección~\ref{sec:inc-previos}).
+
+(f) Dos hojas tienen al centro como contraparte común, y una hoja y el centro
+también, porque $0\in J_0$. Para $s\in\Delta_n$,
+$\prod_{\{i,j\}\in E}(s_i+s_j)=2s_0\prod_{i\ge1}(s_0+s_i)\le2$, con igualdad solo
+si $s_0=1$, porque $s_0\le1$ y $s_0+s_i\le1$. Entonces $s^{\circ}=e_0$ y, por (c),
+$\Sigma^{\circ}$ no existe.
+\end{proof}
+
+Bajo (CC), el teorema responde a dos de las preguntas que la
+Sección~\ref{sec:lema-aristas} dejó abiertas para las redes con aristas
+prohibidas: qué covarianzas cumplen $\nabla\varphi_E(\Sigma)=d_E\,I_n$ y si el
+límite del programa es único. El programa solo puede ser consistente cuando los
+riesgos de los agentes no están correlacionados y sus varianzas toman los
+valores $s^{\circ}$ que determina el grafo. En el triángulo con un único lazo,
+$E=\{\{1,2\},\{1,3\},\{2,3\},\{1,1\}\}$, se tiene $m=(4,2,2)$ y el sistema
+$g_i(s)=4$ da
+$s^{\circ}=\bigl(\tfrac{1+\sqrt{17}}{8},\tfrac{7-\sqrt{17}}{16},\tfrac{7-\sqrt{17}}{16}\bigr)$,
+aproximadamente $(0{,}640,\,0{,}180,\,0{,}180)$.
+
+\begin{corolario}[Red completa sin lazos con $n\ge3$: inconsistencia salvo en $I_n/n$]
+\label{cor:sin-lazos-inconsistencia}
+Sea $E$ el conjunto de pares de la red completa sin lazos con $n\ge3$ agentes,
+de modo que $d_E=n(n-1)/2$, y sea $\Sigma_0\in\Theta$ el valor verdadero.
+\begin{enumerate}
+\item[(a)] Se cumple (CC): $\Sigma$ está identificada, $q_0$ tiene un único
+  minimizador $\Sigma^*$ en $\overline\Theta$ y las soluciones
+  $\widetilde\Sigma_T$ del programa convergen a $\Sigma^*$ con probabilidad uno.
+\item[(b)] $\det L_\Sigma\le(2/n)^{d_E}$ para todo $\Sigma\in\overline\Theta$,
+  con igualdad solo en $\Sigma=I_n/n$, y
+  $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$ si y solo si $\Sigma_0=I_n/n$.
+\item[(c)] $\Sigma^*=\Sigma_0$ si y solo si $\Sigma_0=I_n/n$. Para toda otra
+  covarianza $\Sigma_0\in\Theta$, con probabilidad uno,
+  \[
+    \lim_{T\to\infty}\|\widetilde\Sigma_T-\Sigma_0\|_F=\|\Sigma^*-\Sigma_0\|_F
+    \ \ge\ \beta_0\ \ge\ \frac{\lambda_{\min}(\Sigma_0)^2}{\sqrt5}\Bigl(1-\frac{g_{\min}}{d_E}\Bigr)>0 ,
+  \]
+  donde $g_{\min}<d_E$ es el menor valor propio de $\nabla\varphi_E(\Sigma_0)$ y
+  $\beta_0$ la cota del Teorema~\ref{thm:criterio-gradiente}(c).
+\item[(d)] Si $\Sigma_0=\operatorname{diag}(s)$, entonces
+  $\nabla\varphi_E(\Sigma_0)=\operatorname{diag}\bigl(g_1(s),\dots,g_n(s)\bigr)$ con
+  $g_i(s)=\sum_{j\neq i}(s_i+s_j)^{-1}$, y para $i\neq k$
+  \[
+    g_i(s)-g_k(s)=(s_k-s_i)\sum_{j\neq i,k}\frac{1}{(s_i+s_j)(s_k+s_j)} .
+  \]
+  En consecuencia $g_{\min}$ se alcanza en los agentes de varianza máxima y
+  $g_{\min}<d_E$ salvo si todas las varianzas son iguales. Con $v=e_i$, para un
+  agente $i$ de varianza máxima, la dirección de descenso del
+  Teorema~\ref{thm:criterio-gradiente}(c) traslada varianza hacia ese agente.
+\end{enumerate}
+\end{corolario}
+
+\begin{proof}
+(a) Dos agentes distintos tienen como contraparte común a cualquier tercero,
+que existe porque $n\ge3$. Entonces se cumple (CC)
+(Corolario~\ref{cor:criterio-contraparte-comun}) y $\Sigma$ está identificada
+(Corolario~\ref{cor:identificacion-traza}); el resto es el
+Teorema~\ref{thm:punto-consistencia}(a).
+
+(b) Cada agente pertenece a $n-1$ pares permitidos y no hay lazos, de modo que
+$m_i=n-1$ para todo $i$ y $\Sigma^{\circ}=I_n/n$
+(Teorema~\ref{thm:punto-consistencia}(e)). Por el
+Teorema~\ref{thm:punto-consistencia}(b) y (c), $I_n/n$ es el único maximizador
+de $\det L_\Sigma$ en $\overline\Theta$ y la única matriz de $\Theta$ con
+$\nabla\varphi_E=d_E\,I_n$, y $\det L_{I_n/n}=\prod_{i<j}(2/n)=(2/n)^{d_E}$ por
+el Lema~\ref{lem:jacobiano}(c).
+
+(c) Por (b) y el Teorema~\ref{thm:criterio-gradiente}(b), $\Sigma_0$ minimiza
+$q_0$ en $\overline\Theta$ si y solo si $\Sigma_0=I_n/n$. Si
+$\Sigma_0\neq I_n/n$, entonces $g_{\min}<d_E$ y el
+Teorema~\ref{thm:criterio-gradiente}(c) da las dos cotas; el límite es el del
+Teorema~\ref{thm:asintotica}(b).
+
+(d) La fórmula de $g_i$ es la del Lema~\ref{lem:jacobiano}(c) con
+$J_i=\{j:j\neq i\}$. El sumando $j=k$ de $g_i$ y el sumando $j=i$ de $g_k$ son
+iguales, y para $j\neq i,k$,
+$(s_i+s_j)^{-1}-(s_k+s_j)^{-1}=(s_k-s_i)/\bigl((s_i+s_j)(s_k+s_j)\bigr)$. La suma
+tiene al menos un término, porque $n\ge3$, y todos sus términos son positivos,
+de modo que $g_i<g_k$ si y solo si $s_i>s_k$. Los valores propios de
+$\nabla\varphi_E(\Sigma_0)$ son los $g_i(s)$, y $e_i$ es un vector propio de
+$g_{\min}$ cuando $s_i$ es máxima; la dirección del
+Teorema~\ref{thm:criterio-gradiente}(c) es entonces $e_ie_i^T-\Sigma_0$. Si
+$g_{\min}=d_E$, (b) da $s_i=1/n$ para todo $i$.
+\end{proof}
+
+El corolario responde, para el diseño del ejercicio con datos de la OCDE, a la
+pregunta de cuándo el programa es consistente: solo cuando los riesgos de los
+$n$ agentes no están correlacionados y tienen la misma varianza. Esa condición
+define un punto del espacio de parámetros $\Theta$, que tiene dimensión
+$n(n+1)/2-1$; para toda otra covarianza la solución del programa converge a un
+límite que dista de $\Sigma_0$ al menos $\beta_0$. La condición excepcional es
+la misma que con todos los pares permitidos
+(Teorema~\ref{thm:lectura-conjunta}(d)), aunque el límite $\Sigma^*$ no es, en
+general, el mismo en los dos diseños. Con $n=2$ la red sin lazos tiene un solo
+par y no cumple (CC): $L_\Sigma D=(\operatorname{tr}\Sigma)D$, de modo que $S_T$
+es constante en $\overline\Theta$ y el programa no selecciona ninguna covarianza
+(Sección~\ref{sec:lema-aristas}).
+
+Con $n=3$ y $\Sigma_0=\operatorname{diag}(s)$ el límite tiene forma cerrada; el
+orden de las varianzas es indiferente, porque la red completa es invariante por
+permutaciones de los agentes. En
+$\Delta_3$ se tiene $x_i+x_j=1-x_k$, y $s_i+s_j=1-s_k$, de modo que la función
+del Corolario~\ref{cor:sin-lazos-diagonal} es
+$f^{\circ}_s(x)=\sum_k(1-x_k)^2/(1-s_k)^2$. Su minimizador en el hiperplano
+$\sum_kx_k=1$ es
+\[
+  x_k=1-\frac{2\,(1-s_k)^2}{\sum_l(1-s_l)^2}\qquad(k=1,2,3),
+\]
+que es $x^*$ cuando sus tres componentes son no negativas. Para
+$\Sigma_0=\operatorname{diag}(\tfrac12,\tfrac13,\tfrac16)$ resulta
+$\nabla\varphi_E(\Sigma_0)=\operatorname{diag}(\tfrac{27}{10},\tfrac{16}{5},\tfrac72)$,
+con $g_{\min}=\tfrac{27}{10}<3=d_E$, y
+\[
+  \Sigma^*=\operatorname{diag}\bigl(\tfrac{16}{25},\tfrac{9}{25},0\bigr),
+  \qquad
+  \|\Sigma^*-\Sigma_0\|_F=\sqrt{\tfrac{541}{11250}}\approx0{,}2193 .
+\]
+El programa asigna varianza nula al agente de menor varianza. Con todos los
+pares permitidos y los mismos valores propios, el límite tiene valores propios
+$(358/563,\,167/563,\,38/563)$ (Sección~\ref{sec:lema-lectura-conjunta}). En este
+ejemplo $\beta_0=0{,}0124$ y la cota explícita vale $0{,}0012$. Las cifras
+están en la línea~248 de la salida \texttt{inconsistencia.txt} de la
+Sección~\ref{sec:inc-verificacion} (commit \texttt{6b131f8}), que dice
+``\texttt{diag(0.640000, 0.360000, 0.000000)}'', ``\texttt{0.01238}'' en el
+campo de $\beta_0$ y ``\texttt{cota explícita = 0.00124}''.
+
+\begin{teorema}[El programa reduce el jacobiano]
+\label{thm:jacobiano-menor}
+\begin{enumerate}
+\item[(a)] Bajo (CC), $\det L_{\Sigma^*}\le\det L_{\Sigma_0}$, con igualdad si y solo
+  si $\Sigma^*=\Sigma_0$.
+\item[(b)] Sean $D_1,\dots,D_{T-1}\in\operatorname{Sym}_E$ con $S_T>0$ en
+  $\overline\Theta$, y $\Lambda_T(\Sigma)=\det(L_\Sigma)\,S_T(\Sigma)^{-d_E/2}$ para
+  $\Sigma\in\overline\Theta$. Si $\widetilde\Sigma$ es una solución del programa y
+  $\Sigma\in\overline\Theta$ cumple $\Lambda_T(\Sigma)\ge\Lambda_T(\widetilde\Sigma)$,
+  entonces $\det L_\Sigma\ge\det L_{\widetilde\Sigma}$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Por la desigualdad de Cauchy--Schwarz para el producto de Hilbert--Schmidt,
+\[
+  \langle \nabla\varphi_E(\Sigma_0),\Sigma^*\rangle
+  =\operatorname{tr}\bigl(L_{\Sigma^*}L_{\Sigma_0}^{-1}\bigr)
+  \le\sqrt{d_E}\,\bigl\|L_{\Sigma^*}L_{\Sigma_0}^{-1}\bigr\|_{HS}
+  =\sqrt{d_E\,q_0(\Sigma^*)}/\sigma_0
+  \le\sqrt{d_E\,q_0(\Sigma_0)}/\sigma_0=d_E ,
+\]
+porque $q_0(\Sigma^*)\le q_0(\Sigma_0)=\sigma_0^2d_E$. Si $L_{\Sigma^*}$ es singular,
+$\det L_{\Sigma^*}=0<\det L_{\Sigma_0}$. Si no, $\Sigma^*\in\mathcal D_E$ y la
+concavidad de $\varphi_E$ da
+$\varphi_E(\Sigma^*)\le\varphi_E(\Sigma_0)+\langle \nabla\varphi_E(\Sigma_0),\Sigma^*\rangle-d_E
+\le\varphi_E(\Sigma_0)$, con la primera desigualdad estricta si
+$\Sigma^*\neq\Sigma_0$ (Lema~\ref{lem:jacobiano}(a) y (b)).
+
+(b) $\det L_\Sigma=\Lambda_T(\Sigma)\,S_T(\Sigma)^{d_E/2}
+\ge\Lambda_T(\widetilde\Sigma)\,S_T(\widetilde\Sigma)^{d_E/2}=\det L_{\widetilde\Sigma}$,
+porque $S_T(\Sigma)\ge S_T(\widetilde\Sigma)>0$.
+\end{proof}
+
+En $\Theta$, $\Lambda_T$ es una transformación creciente de la verosimilitud
+concentrada: $\ell_T^p=(T-1)\log\Lambda_T+c_T$ (Lema~\ref{lem:verosimilitud}(b)).
+La parte (b) dice entonces que toda covarianza con verosimilitud al menos tan
+alta como la de la solución del programa tiene un jacobiano mayor o igual, y la
+parte (a) es la versión poblacional. Con todos los pares permitidos
+$\log\det L_\Sigma=\sum_{i\le j}\log(\lambda_i+\lambda_j)$
+(Lema~\ref{lem:operador-restringido}(c)) es una función simétrica y cóncava de
+los valores propios, de modo que la mayorización del
+Teorema~\ref{thm:concentracion}(c) implica la reducción del jacobiano. Con
+aristas prohibidas la reducción del jacobiano no implica la mayorización: en el
+ejemplo \eqref{eq:contraejemplo-mayorizacion}, en la red completa sin lazos, el
+jacobiano baja sin que el espectro del límite mayorice al de $\Sigma_0$.
+
+\begin{corolario}[Red completa sin lazos con $\Sigma_0$ diagonal]
+\label{cor:sin-lazos-diagonal}
+Sea $E$ el conjunto de pares de la red completa sin lazos con $n\ge3$, y
+$\Sigma_0=\operatorname{diag}(s)$ con $s_1\ge\dots\ge s_n>0$ y $\sum_is_i=1$.
+Entonces $\Sigma^*=\operatorname{diag}(x^*)$, donde $x^*$ es el único minimizador
+en $\Delta_n$ de
+\[
+  f^{\circ}_s(x)=\sum_{i<j}\frac{(x_i+x_j)^2}{(s_i+s_j)^2},
+\]
+caracterizado por $h^{\circ}_k(x)\ge f^{\circ}_s(x)$ para todo $k$, con
+$h^{\circ}_k(x)=\sum_{j\neq k}(x_k+x_j)/(s_k+s_j)^2$. Las conclusiones (a) a (d) del
+Teorema~\ref{thm:concentracion} valen con $s$ en lugar de $\lambda$, y si
+$\Sigma^*$ es singular su rango $k$ cumple $2k\ge n+1$. Si
+$s_1=\dots=s_{n-1}=a>s_n=b$,
+\[
+  \frac{x^*_n}{x^*_1}=\max\Bigl\{0,\ \frac{(1+b/a)^2}{2}-1\Bigr\},
+\]
+de modo que $\Sigma^*$ es singular si y solo si $b/a\le\sqrt2-1$, para todo
+$n\ge3$. Por ejemplo, para $\Sigma_0=\operatorname{diag}(5,5,2)/12$ el límite es
+$\Sigma^*=\operatorname{diag}(\tfrac12,\tfrac12,0)$.
+\end{corolario}
+
+\begin{proof}
+Por el Lema~\ref{lem:jacobiano}(c), $L_{\Sigma_0}^{-1}B_{ij}=B_{ij}/(s_i+s_j)$ para
+$i<j$, de modo que
+$q_0(\Sigma)/\sigma_0^2=\sum_{i<j}\|L_\Sigma B_{ij}\|_F^2/(s_i+s_j)^2$. La matriz
+$\Sigma B_{ij}+B_{ij}\Sigma$ tiene entradas $(\Sigma_{ii}+\Sigma_{jj})/\sqrt2$ en
+las posiciones $(i,j)$ y $(j,i)$, $\Sigma_{ai}/\sqrt2$ en $(a,j)$ y $(j,a)$, y
+$\Sigma_{aj}/\sqrt2$ en $(a,i)$ y $(i,a)$, para $a\neq i,j$; sus entradas
+restantes fuera de la diagonal son nulas, y $P_E$ anula la diagonal. Entonces
+\[
+  \|L_\Sigma B_{ij}\|_F^2=(\Sigma_{ii}+\Sigma_{jj})^2+\sum_{a\neq i,j}\bigl(\Sigma_{ai}^2+\Sigma_{aj}^2\bigr),
+\]
+y $q_0(\Sigma)/\sigma_0^2$ es la suma de
+$f^{\circ}_s(\Sigma_{11},\dots,\Sigma_{nn})$ y de los cuadrados $\Sigma_{ab}^2$,
+$a<b$, con coeficientes $\sum_{k\neq a,b}\bigl[(s_a+s_k)^{-2}+(s_b+s_k)^{-2}\bigr]$,
+positivos porque $n\ge3$. Como en el Teorema~\ref{thm:optimo-poblacional}(b) y
+(c), el minimizador es diagonal y su diagonal minimiza $f^{\circ}_s$ en
+$\Delta_n$, con la condición de optimalidad indicada; $f^{\circ}_s$ es definida
+positiva porque $x_i+x_j=0$ para todo $i<j$ implica $x=0$ cuando $n\ge3$.
+
+La demostración del Teorema~\ref{thm:concentracion}(a)--(d) se repite con
+$h^{\circ}_k$ en lugar de $h_k$, salvo en un punto: $h^{\circ}_k$ no contiene el
+término $y_k/\lambda_k$ que daba la desigualdad estricta en (b). Aquí la da
+cualquier índice $j\neq a,b$, que existe porque $n\ge3$. Si $y_a=0$, entonces
+$x_b>0=y_as_b$ y $(x_b+x_j)c_{bj}>\psi_j(s_b)$. Si $y_a>0$, el numerador de
+$\psi_j'$ es negativo en el interior del intervalo $[s_b,s_a]$ en los dos casos
+de aquella demostración, y $\psi_j(s_a)<\psi_j(s_b)$.
+
+Para la cota del rango, sea $\{1,\dots,k\}$ el soporte de $x^*$ con $k<n$. Como
+en el Teorema~\ref{thm:concentracion}(e),
+$0\le k\,h^{\circ}_{k+1}-\sum_{i\le k}h^{\circ}_i=\sum_{i\le k}x^*_i\bigl[k\,c_{i,k+1}
+-2\sum_{j\le k,\,j\neq i}c_{ij}-\sum_{j>k}c_{ij}\bigr]$, ahora con
+$c_{ij}=(s_i+s_j)^{-2}$, y cada corchete es a lo más $(2k-n)\,c_{i,k+1}$, con
+desigualdad estricta si $k\ge2$. Si $2k\le n$ todos los corchetes serían
+negativos, porque $k=1$ y $n\ge3$ dan $2k-n<0$. Luego $2k\ge n+1$.
+
+Para el ejemplo de dos niveles, con $x^*_1=\dots=x^*_{n-1}=u$ y $x^*_n=v$ se
+tiene $h^{\circ}_1=\tfrac{(n-2)u}{2a^2}+\tfrac{u+v}{(a+b)^2}$ y
+$h^{\circ}_n=\tfrac{(n-1)(u+v)}{(a+b)^2}$. Si $v>0$, la igualdad
+$h^{\circ}_1=h^{\circ}_n$ da $(u+v)/u=(a+b)^2/(2a^2)$. Si $v=0$, la condición
+$h^{\circ}_n\ge h^{\circ}_1$ es $(a+b)^2\le2a^2$.
+\end{proof}
+
+Con $\Sigma_0$ diagonal los valores propios son las varianzas de los agentes. En
+el diseño sin lazos y con $\Sigma_0$ diagonal, el límite del programa conserva
+la ausencia de correlación, amplifica las razones entre varianzas y asigna
+varianza nula a un agente cuya varianza sea menor que $0{,}4142$ veces la de los
+demás, cuando estas son iguales.
+
+Con $\Sigma_0$ no diagonal esas conclusiones no se extienden. En la red completa
+sin lazos con $n=4$, sea
+\begin{equation}
+\label{eq:contraejemplo-mayorizacion}
+  \Sigma_0=\frac{1}{301}
+  \begin{pmatrix}100&60&60&0\\60&100&60&0\\60&60&100&0\\0&0&0&1\end{pmatrix},
+  \qquad
+  \Sigma^*=\frac{1}{608139611}
+  \begin{pmatrix}a&b&b&0\\b&a&b&0\\b&b&a&0\\0&0&0&c\end{pmatrix},
+\end{equation}
+con $a=201731600$, $b=189999600$ y $c=2944811$. La matriz $\Sigma^*$ es la
+solución exacta de $\mathcal Q_0\Sigma=\nu I_n$ con traza uno y es definida
+positiva, de modo que es el límite del programa
+(Teorema~\ref{thm:asintotica}(c)). Los valores propios de $\Sigma_0$ son
+$(220,40,40,1)/301$, es decir, $(0{,}7309;\ 0{,}1329;\ 0{,}1329;\ 0{,}0033)$, y los
+de $\Sigma^*$ son $(a+2b,\ a-b,\ a-b,\ c)/608139611$, es decir,
+$(0{,}9566;\ 0{,}0193;\ 0{,}0193;\ 0{,}0048)$. La suma de los tres mayores baja
+de $0{,}9967$ a $0{,}9952$, de modo que el espectro de $\Sigma^*$ no mayoriza al
+de $\Sigma_0$. El menor valor propio aumenta, y la razón entre la varianza de
+los tres primeros agentes y la del cuarto baja de $100$ a $68{,}5$. El jacobiano
+sí se reduce, de $3{,}13\cdot10^{-3}$ a $8{,}89\cdot10^{-5}$, como exige el
+Teorema~\ref{thm:jacobiano-menor}(a). En las $160$ covarianzas no diagonales
+sorteadas con $n\in\{4,5,6,8\}$ y en una con $n=46$
+(Sección~\ref{sec:inc-verificacion}) el espectro del límite mayoriza al de
+$\Sigma_0$, y el límite no conmuta con $\Sigma_0$: la norma de Frobenius del
+conmutador llega a $4{,}3\cdot10^{-2}$.
+
+\subsection{Comportamiento asintótico}
+\label{sec:inc-asintotica}
+
+\begin{teorema}[Tasa, ley límite y sesgo de primer orden]
+\label{thm:asintotica}
+Supóngase (CC) y el modelo con valor verdadero $(\Sigma_0,\sigma_0)$.
+\begin{enumerate}
+\item[(a)] \emph{Cota de estabilidad.} Para todo $T\ge2$, toda muestra y toda
+  solución $\widetilde\Sigma_T$ del programa,
+  \[
+    \|\widetilde\Sigma_T-\Sigma^*\|_F\le
+    \frac{\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{\mathrm{op}}}{\varrho_0}.
+  \]
+\item[(b)] \emph{Tasa.} Con
+  $C_0=\mathbb{E}\,\|\mathcal K_{D_1}^*\mathcal K_{D_1}-\mathcal Q_0\|_{HS}^2<\infty$,
+  \[
+    \mathbb{E}\,\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{\mathrm{op}}^2\le\frac{C_0}{T-1},
+  \]
+  de modo que
+  $\mathbb{E}\,\|\widetilde\Sigma_T-\Sigma^*\|_F^2\le C_0/\bigl(\varrho_0^2(T-1)\bigr)$
+  para toda selección medible de la solución. Además
+  $\|\widetilde\Sigma_T-\Sigma_0\|_F\to\|\Sigma^*-\Sigma_0\|_F$ con probabilidad
+  uno, y este límite es positivo salvo si $\Sigma_0=\Sigma^{\circ}$.
+\item[(c)] \emph{Forma cerrada y ley límite.} El minimizador de $q_0$ en el
+  hiperplano $\{\operatorname{tr}\Sigma=1\}$ es
+  $\Sigma^{\sharp}=\mathcal Q_0^{-1}I_n/\operatorname{tr}(\mathcal Q_0^{-1}I_n)$, y
+  $\Sigma^*=\Sigma^{\sharp}$ si y solo si $\Sigma^{\sharp}\succeq0$. Si
+  $\Sigma^*\succ0$, con probabilidad uno
+  $\widetilde\Sigma_T=\widehat{\mathcal Q}_T^{-1}I_n/\operatorname{tr}(\widehat{\mathcal Q}_T^{-1}I_n)$
+  para todo $T$ suficientemente grande, y
+  \[
+    \sqrt{T-1}\,\bigl(\widetilde\Sigma_T-\Sigma^*\bigr)\ \Longrightarrow\
+    N\bigl(0,\ \Pi\,\mathcal Q_0^{-1}\operatorname{Cov}(\xi_1)\,\mathcal Q_0^{-1}\Pi^*\bigr),
+  \]
+  donde $\Pi X=X-\operatorname{tr}(X)\,\Sigma^*$, $\xi_1=D_1R_1+R_1D_1$ y
+  $R_1=L_{\Sigma^*}D_1$.
+\item[(d)] \emph{Sesgo de primer orden cerca de $I_n/n$.} Si $m_i$ no depende de
+  $i$, el límite $\Sigma^*=\Sigma^*(\Sigma_0)$ cumple, cuando $\Sigma_0\to I_n/n$
+  en $\Theta$,
+  \[
+    \Sigma^*(\Sigma_0)=\frac{I_n}{n}+2\Bigl(\Sigma_0-\frac{I_n}{n}\Bigr)
+    +O\Bigl(\bigl\|\Sigma_0-\tfrac{I_n}{n}\bigr\|_F^2\Bigr).
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Por la condición de primer orden usada en el Lema~\ref{lem:optimalidad}(c),
+$\langle\mathcal Q_0\Sigma^*,\Sigma-\Sigma^*\rangle\ge0$ y
+$\langle\widehat{\mathcal Q}_T\widetilde\Sigma_T,\Sigma-\widetilde\Sigma_T\rangle\ge0$
+para todo $\Sigma\in\overline\Theta$. Con $\Sigma=\widetilde\Sigma_T$ en la
+primera, $\Sigma=\Sigma^*$ en la segunda y $\delta=\widetilde\Sigma_T-\Sigma^*$, la
+suma es
+$\langle\mathcal Q_0\Sigma^*-\widehat{\mathcal Q}_T\widetilde\Sigma_T,\delta\rangle\ge0$,
+es decir,
+\[
+  \varrho_0\|\delta\|_F^2\le\langle\mathcal Q_0\delta,\delta\rangle
+  \le-\bigl\langle(\widehat{\mathcal Q}_T-\mathcal Q_0)\widetilde\Sigma_T,\delta\bigr\rangle
+  \le\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{\mathrm{op}}\,\|\delta\|_F ,
+\]
+porque $\|\widetilde\Sigma_T\|_F\le\operatorname{tr}\widetilde\Sigma_T=1$.
+
+(b) $\widehat{\mathcal Q}_T-\mathcal Q_0$ es el promedio de $T-1$ operadores
+aleatorios independientes, centrados y con la misma ley, cuyas entradas en una
+base fija son polinomios de grado dos en $D_t$, que es gaussiana; tienen
+entonces segundo momento finito, y
+$\mathbb{E}\,\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{HS}^2=C_0/(T-1)$. La norma de
+operador es a lo más la de Hilbert--Schmidt, y (a) da la cota para
+$\widetilde\Sigma_T$. Por la ley fuerte de los grandes números
+$\widehat{\mathcal Q}_T\to\mathcal Q_0$ con probabilidad uno, y por (a)
+$\widetilde\Sigma_T\to\Sigma^*$; el límite de $\|\widetilde\Sigma_T-\Sigma_0\|_F$
+resulta de la desigualdad triangular, y es positivo salvo si
+$\Sigma_0=\Sigma^{\circ}$ por el Teorema~\ref{thm:punto-consistencia}(d).
+
+(c) $q_0$ es estrictamente convexa, y en el hiperplano su único punto
+estacionario cumple $2\mathcal Q_0\Sigma=\nu I_n$, es decir,
+$\Sigma=\tfrac\nu2\mathcal Q_0^{-1}I_n$; la traza fija $\nu$, y
+$\operatorname{tr}(\mathcal Q_0^{-1}I_n)=\langle I_n,\mathcal Q_0^{-1}I_n\rangle>0$.
+Si $\Sigma^{\sharp}\succeq0$, pertenece a $\overline\Theta$, que está contenido en
+el hiperplano, y es el minimizador en $\overline\Theta$; la recíproca es
+inmediata. Si $\Sigma^*\succ0$, es un mínimo local de $q_0$ en el hiperplano,
+porque $\Theta$ es abierto en él, y por convexidad $\Sigma^*=\Sigma^{\sharp}$. Con
+probabilidad uno $\widehat{\mathcal Q}_T\to\mathcal Q_0$, de modo que para $T$
+grande $\widehat{\mathcal Q}_T$ es definido positivo y
+$\widehat{\mathcal Q}_T^{-1}I_n/\operatorname{tr}(\widehat{\mathcal Q}_T^{-1}I_n)$
+está tan cerca de $\Sigma^{\sharp}=\Sigma^*$ que es definida positiva; por el
+mismo argumento aplicado a $S_T$, es entonces la única solución del programa.
+Sea $\Phi(\mathcal Q)=\mathcal Q^{-1}I_n/\operatorname{tr}(\mathcal Q^{-1}I_n)$,
+definida en un entorno de $\mathcal Q_0$ en los operadores autoadjuntos. Con
+$w=\mathcal Q_0^{-1}I_n=\operatorname{tr}(w)\,\Sigma^*$, la derivada de
+$\mathcal Q\mapsto\mathcal Q^{-1}I_n$ en $\mathcal Q_0$ en la dirección $\Xi$ es
+$-\mathcal Q_0^{-1}\Xi\,w$, y la de $\Phi$ es
+\[
+  D\Phi(\mathcal Q_0)[\Xi]
+  =\frac{-\mathcal Q_0^{-1}\Xi w+\operatorname{tr}(\mathcal Q_0^{-1}\Xi w)\,\Sigma^*}{\operatorname{tr}(w)}
+  =-\Pi\,\mathcal Q_0^{-1}\,\Xi\,\Sigma^* .
+\]
+Además
+$\mathcal K_{D}^*\mathcal K_{D}\Sigma^*=\mathcal K_D^*(L_{\Sigma^*}D)=DR+RD$ con
+$R=L_{\Sigma^*}D$, de modo que
+$(\widehat{\mathcal Q}_T-\mathcal Q_0)\Sigma^*$ es el promedio de las variables
+$\xi_t-\mathbb{E}\xi_t$, independientes y con segundo momento finito. El teorema
+central del límite y el método delta (van der Vaart, 1998, Teorema~3.1) dan la
+ley límite de $\sqrt{T-1}\,\bigl(\Phi(\widehat{\mathcal Q}_T)-\Sigma^*\bigr)$, con
+$\Phi$ extendida de cualquier forma medible fuera de ese entorno. Con
+probabilidad uno esa variable coincide con
+$\sqrt{T-1}\,(\widetilde\Sigma_T-\Sigma^*)$ para todo $T$ suficientemente grande,
+de modo que las dos tienen la misma ley límite.
+
+(d) Si $m_i$ es constante, $\Sigma^{\circ}=I_n/n$
+(Teorema~\ref{thm:punto-consistencia}(e)) y $\Sigma^*(I_n/n)=I_n/n\succ0$. El
+operador $\mathcal Q_0$ depende de $\Sigma_0$ de forma analítica, porque
+$\langle K,\mathcal Q_0\Sigma\rangle=\sigma_0^2\operatorname{tr}(L_KL_{\Sigma_0}^{-2}L_\Sigma)$,
+de modo que $\Sigma^{\sharp}(\Sigma_0)$ es analítica, es definida positiva cerca
+de $I_n/n$ y allí coincide con $\Sigma^*(\Sigma_0)$ por (c). La condición de
+estacionariedad es
+$\operatorname{tr}\bigl(L_KL_{\Sigma_0}^{-2}L_{\Sigma^*}\bigr)=0$ para toda
+$K\in\operatorname{Sym}_n$ de traza nula. Sea $H$ de traza nula y $\dot\Sigma$ la
+derivada de $\Sigma^*(\Sigma_0)$ en $I_n/n$ en la dirección $H$, que tiene traza
+nula. En $\Sigma_0=I_n/n$ se tiene $L_{\Sigma_0}=\tfrac2n\mathrm{Id}$ y
+$L_{\Sigma^*}=\tfrac2n\mathrm{Id}$, y la derivada de $L_{\Sigma_0}^{-2}$ en la
+dirección $H$ es
+$-L_{\Sigma_0}^{-1}L_HL_{\Sigma_0}^{-2}-L_{\Sigma_0}^{-2}L_HL_{\Sigma_0}^{-1}=-\tfrac{n^3}{4}L_H$.
+Al derivar la condición de estacionariedad,
+\[
+  -\frac{n^3}{4}\cdot\frac2n\operatorname{tr}(L_KL_H)+\frac{n^2}{4}\operatorname{tr}(L_KL_{\dot\Sigma})=0,
+  \qquad\text{es decir,}\qquad
+  \operatorname{tr}\bigl(L_K\,L_{\dot\Sigma-2H}\bigr)=0 ,
+\]
+para toda $K$ de traza nula. Con $K=\dot\Sigma-2H$ resulta
+$\|L_{\dot\Sigma-2H}\|_{HS}^2=0$, luego $\dot\Sigma-2H\in\mathcal N(E)=\{0\}$.
+\end{proof}
+
+Por (b), la solución del programa converge a $\Sigma^*$ a la tasa paramétrica, y
+su error respecto de $\Sigma_0$ no tiende a cero: tiende a
+$\|\Sigma^*-\Sigma_0\|_F$. Por (d), en las dos redes completas ese error
+asintótico es, a primer orden, igual a la distancia entre $\Sigma_0$ e $I_n/n$.
+Si $\Sigma^*$ es singular, (a) y (b) mantienen la tasa; la ley límite, que en ese
+caso no tiene por qué ser gaussiana, no se caracteriza aquí.
+
+\subsection{Máxima verosimilitud: qué estima y en qué difiere de la solución del programa}
+\label{sec:inc-emv}
+
+Sean $D_1,\dots,D_{T-1}$ tales que $S_T>0$ en $\overline\Theta$. La función
+\[
+  \Lambda_T(\Sigma)=\det(L_\Sigma)\,S_T(\Sigma)^{-d_E/2},\qquad\Sigma\in\overline\Theta,
+\]
+es continua, y en $\Theta$ cumple $\ell_T^p=(T-1)\log\Lambda_T+c_T$
+(Lema~\ref{lem:verosimilitud}(b)). La familia de leyes
+$N(0,\sigma^2L_\Sigma^{-2})$ del Lema~\ref{lem:ley-incrementos} está definida para
+todo $\Sigma\in\overline\Theta\cap\mathcal D_E$, y $\Lambda_T$ es su verosimilitud
+concentrada, salvo una transformación creciente; en el resto de
+$\overline\Theta$ vale cero. Se llama \emph{estimador de máxima verosimilitud
+extendido} a todo elemento de
+\[
+  \mathcal V_T=\arg\max_{\overline\Theta}\Lambda_T ,
+\]
+conjunto no vacío porque $\overline\Theta$ es compacto. Como $\Theta$ es denso en
+$\overline\Theta$, todo maximizador de la verosimilitud en $\Theta$ pertenece a
+$\mathcal V_T$. Para $\sigma^2>0$ fijo, $\ell_T(\cdot,\sigma^2)$ se extiende del
+mismo modo a $\overline\Theta$, por la fórmula del Lema~\ref{lem:verosimilitud}
+en $\overline\Theta\cap\mathcal D_E$ y por $-\infty$ en el resto. La función
+extendida es continua con valores en $[-\infty,\infty)$, y $\mathcal V_T^{\sigma}$
+denota el conjunto, no vacío, de sus maximizadores en $\overline\Theta$. Con
+todos los pares permitidos $\mathcal V_T\subset\Theta$, porque
+$\det L_\Sigma=\prod_{i\le j}(\lambda_i+\lambda_j)$ se anula en las matrices
+singulares de $\overline\Theta$; la cuenta es la del
+Lema~\ref{lem:operador-restringido}(c), que vale para toda matriz simétrica. Con
+aristas prohibidas $\det L_\Sigma$ no se anula en todas las matrices singulares
+y un elemento de $\mathcal V_T$ puede ser singular: el
+Lema~\ref{lem:emv-concavidad}(d) da un ejemplo, en el que la verosimilitud no
+alcanza su máximo en $\Theta$. El Teorema~\ref{thm:emv-consistente}(b) prueba
+que, bajo (CC) y con probabilidad uno, eso deja de ocurrir para $T$
+suficientemente grande.
+
+\begin{lema}[Concavidad en $\Omega=\Sigma/\sigma$ y estimador extendido]
+\label{lem:emv-concavidad}
+Sean $D_1,\dots,D_{T-1}\in\operatorname{Sym}_E$ tales que $S_T>0$ en
+$\overline\Theta$ y, para $\Omega\in\mathcal D_E$,
+\[
+  F_T(\Omega)=(T-1)\,\varphi_E(\Omega)-\tfrac12\,S_T(\Omega),
+  \qquad S_T(\Omega)=\sum_{t=1}^{T-1}\|L_\Omega D_t\|_F^2 .
+\]
+\begin{enumerate}
+\item[(a)] \emph{Reparametrización.} Para $\Sigma\in\Theta$ y $\sigma>0$,
+  $\ell_T(\Sigma,\sigma^2)=F_T(\Sigma/\sigma)-\tfrac{d_E(T-1)}{2}\log(2\pi)$. La
+  función $F_T$ es cóncava en el convexo $\mathcal D_E$, y bajo (CC) es
+  estrictamente cóncava. Para $\Sigma\in\overline\Theta\cap\mathcal D_E$,
+  \[
+    \max_{\sigma>0}F_T(\Sigma/\sigma)=(T-1)\log\Lambda_T(\Sigma)
+    +\tfrac{d_E(T-1)}{2}\bigl(\log\bigl(d_E(T-1)\bigr)-1\bigr),
+  \]
+  y el máximo se alcanza solo en $\sigma^2=S_T(\Sigma)/(d_E(T-1))$.
+\item[(b)] \emph{Condición de optimalidad.} Un punto
+  $\widehat\Sigma\in\overline\Theta$ pertenece a $\mathcal V_T$ si y solo si
+  $\widehat\Sigma\in\mathcal D_E$ y
+  \[
+    \Psi^{\Lambda}:=d_E\,\widehat{\mathcal Q}_T\widehat\Sigma
+    -\langle\widehat\Sigma,\widehat{\mathcal Q}_T\widehat\Sigma\rangle\,
+    \nabla\varphi_E(\widehat\Sigma)\succeq0,
+  \]
+  y en ese caso $\Psi^{\Lambda}\widehat\Sigma=0$.
+\item[(c)] \emph{Existencia y unicidad.} La verosimilitud alcanza su máximo en
+  $\Theta\times(0,\infty)$ si y solo si $\mathcal V_T\cap\Theta\neq\emptyset$.
+  Bajo (CC), $\mathcal V_T$ tiene un único elemento $\widehat\Sigma_T$; la
+  verosimilitud alcanza su máximo en $\Theta\times(0,\infty)$ si y solo si
+  $\widehat\Sigma_T\succ0$, y en ese caso su único maximizador es
+  $\bigl(\widehat\Sigma_T,\hat\sigma^2(\widehat\Sigma_T)\bigr)$. También
+  $\mathcal V_T^{\sigma}$ tiene un único elemento bajo (CC), para cada
+  $\sigma>0$.
+\item[(d)] \emph{La verosimilitud puede no alcanzar su máximo en $\Theta$.}
+  Supóngase (CC). Si $\Psi^{\Lambda}\neq0$ en $\widehat\Sigma_T$, entonces
+  $\widehat\Sigma_T$ es singular y la verosimilitud no alcanza su máximo en
+  $\Theta\times(0,\infty)$, ni para $(D_1,\dots,D_{T-1})$ ni para ninguna
+  muestra de un entorno suyo en $\operatorname{Sym}_E^{T-1}$. En la red completa
+  sin lazos con $n\ge3$ y $T\ge n$, la muestra $D_j=B_{1,j+1}$ para
+  $j=1,\dots,n-1$ y $D_t=0$ para $t\ge n$ cumple esa condición, con
+  \[
+    \widehat\Sigma_T=\operatorname{diag}\bigl(0,\tfrac1{n-1},\dots,\tfrac1{n-1}\bigr),
+    \qquad
+    \Psi^{\Lambda}=\frac{(n-1)(n-2)}{2\,(T-1)}\,e_1e_1^T .
+  \]
+  En consecuencia, en esa red, para todo $T\ge n$ y bajo el modelo con
+  cualquier valor verdadero $(\Sigma_0,\sigma_0)$, la probabilidad de que la
+  verosimilitud no alcance su máximo en $\Theta\times(0,\infty)$ es positiva.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+(a) Como $L_{\Sigma/\sigma}=L_\Sigma/\sigma$, se tiene
+$\varphi_E(\Sigma/\sigma)=\varphi_E(\Sigma)-d_E\log\sigma$ y
+$S_T(\Sigma/\sigma)=S_T(\Sigma)/\sigma^2$, y la primera igualdad es la fórmula
+del Lema~\ref{lem:verosimilitud}. La función $\varphi_E$ es cóncava en
+$\mathcal D_E$, estrictamente bajo (CC) (Lema~\ref{lem:jacobiano}(b)), y $S_T$ es
+una forma cuadrática semidefinida positiva. Para
+$\Sigma\in\overline\Theta\cap\mathcal D_E$, la función
+$\sigma\mapsto F_T(\Sigma/\sigma)=(T-1)\varphi_E(\Sigma)-d_E(T-1)\log\sigma
+-S_T(\Sigma)/(2\sigma^2)$ tiene un único punto crítico, que es su máximo porque
+$S_T(\Sigma)>0$, y el valor en él es el indicado, con
+$\log\Lambda_T=\varphi_E-\tfrac{d_E}{2}\log S_T$.
+
+(b) Sea $\mathcal C=\{\Omega\in\mathcal D_E:\Omega\succeq0\}$. Es un convexo que
+contiene a las matrices definidas positivas, y sus elementos son las matrices
+$\Sigma/\sigma$ con $\Sigma\in\overline\Theta\cap\mathcal D_E$ y $\sigma>0$. Como
+$\Lambda_T$ es positiva en $\overline\Theta\cap\mathcal D_E$ y nula en el resto
+de $\overline\Theta$, por (a) un punto $\widehat\Sigma\in\overline\Theta$
+pertenece a $\mathcal V_T$ si y solo si $\widehat\Sigma\in\mathcal D_E$ y
+$\widehat\Omega=\widehat\Sigma/\hat\sigma$ maximiza $F_T$ en $\mathcal C$, con
+$\hat\sigma^2=S_T(\widehat\Sigma)/(d_E(T-1))$. Como $F_T$ es cóncava y
+diferenciable en el abierto $\mathcal D_E$, $\widehat\Omega$ maximiza $F_T$ en
+$\mathcal C$ si y solo si
+$\langle\nabla F_T(\widehat\Omega),\Omega-\widehat\Omega\rangle\le0$ para todo
+$\Omega\in\mathcal C$, y por continuidad para todo $\Omega\succeq0$, porque las
+matrices definidas positivas son densas en las semidefinidas positivas. Con
+$\Omega=0$, $\Omega=2\widehat\Omega$ y $\Omega=\widehat\Omega+H$, $H\succeq0$,
+esa condición equivale a
+$\langle\nabla F_T(\widehat\Omega),\widehat\Omega\rangle=0$ y
+$-\nabla F_T(\widehat\Omega)\succeq0$. Se tiene
+$\nabla F_T(\Omega)=(T-1)\bigl[\nabla\varphi_E(\Omega)-\widehat{\mathcal Q}_T\Omega\bigr]$
+y $\nabla\varphi_E(\widehat\Sigma/\hat\sigma)=\hat\sigma\,\nabla\varphi_E(\widehat\Sigma)$
+(Lema~\ref{lem:jacobiano}(a)), de modo que, con
+$\hat\sigma^2=\langle\widehat\Sigma,\widehat{\mathcal Q}_T\widehat\Sigma\rangle/d_E$,
+\[
+  -\nabla F_T(\widehat\Omega)
+  =\frac{T-1}{\hat\sigma}\Bigl[\widehat{\mathcal Q}_T\widehat\Sigma
+  -\hat\sigma^2\,\nabla\varphi_E(\widehat\Sigma)\Bigr]
+  =\frac{T-1}{d_E\,\hat\sigma}\,\Psi^{\Lambda}.
+\]
+Por el Lema~\ref{lem:jacobiano}(a),
+$\langle\nabla\varphi_E(\widehat\Sigma),\widehat\Sigma\rangle=d_E$, luego
+$\langle\Psi^{\Lambda},\widehat\Sigma\rangle=0$ para todo
+$\widehat\Sigma\in\overline\Theta\cap\mathcal D_E$: la primera condición se
+cumple siempre y la segunda es $\Psi^{\Lambda}\succeq0$. Si
+$\Psi^{\Lambda}\succeq0$, de $\langle\Psi^{\Lambda},\widehat\Sigma\rangle=0$ y
+$\widehat\Sigma\succeq0$ resulta $\Psi^{\Lambda}\widehat\Sigma=0$.
+
+(c) Por (a), un par $(\Sigma,\sigma)\in\Theta\times(0,\infty)$ maximiza la
+verosimilitud si y solo si $\Sigma/\sigma$ maximiza $F_T$ sobre las matrices
+definidas positivas. En ese caso $\Sigma/\sigma$ maximiza $F_T$ en $\mathcal C$,
+porque $F_T$ es continua en $\mathcal C$ y las matrices definidas positivas son
+densas en $\mathcal C$, y entonces $\Sigma\in\mathcal V_T$ por la equivalencia de
+(b). Recíprocamente, si $\widehat\Sigma\in\mathcal V_T\cap\Theta$, el par
+$\bigl(\widehat\Sigma,\hat\sigma^2(\widehat\Sigma)\bigr)$ maximiza la
+verosimilitud. Bajo (CC), $F_T$ es estrictamente cóncava en el convexo
+$\mathcal C$ y tiene a lo más un maximizador en él; dos elementos distintos de
+$\mathcal V_T$ darían dos maximizadores distintos, y $\mathcal V_T$ no es vacío.
+Para $\sigma>0$ fijo, la extensión de $\ell_T(\cdot,\sigma^2)$ es
+$\Sigma\mapsto F_T(\Sigma/\sigma)$ más una constante en
+$\overline\Theta\cap\mathcal D_E$, que es convexo, y $-\infty$ en el resto; bajo
+(CC) es estrictamente cóncava y tiene un único maximizador.
+
+(d) Por (b), $\Psi^{\Lambda}\widehat\Sigma_T=0$, de modo que si
+$\Psi^{\Lambda}\neq0$ la matriz $\widehat\Sigma_T$ es singular, y por (c) la
+verosimilitud no alcanza su máximo en $\Theta\times(0,\infty)$. Sea $m=T-1$ y
+supóngase que la conclusión sobre el entorno es falsa: existen muestras
+$D^{(k)}\to(D_1,\dots,D_m)$ para las que la verosimilitud alcanza su máximo en
+$\Theta\times(0,\infty)$. Sean $F_T^{(k)}$ y $S_T^{(k)}$ las funciones
+correspondientes y $\Omega^{(k)}\succ0$ los maximizadores de $F_T^{(k)}$ sobre
+las matrices definidas positivas, que cumplen
+$\nabla F_T^{(k)}(\Omega^{(k)})=0$. El producto interno de esa igualdad con
+$\Omega^{(k)}$ da $S_T^{(k)}(\Omega^{(k)})=d_E\,m$. Como $S_T^{(k)}$ converge a
+$S_T$ uniformemente en el compacto $\overline\Theta$, donde $S_T>0$, existe
+$c_0>0$ con $S_T^{(k)}(\Omega)\ge c_0\,(\operatorname{tr}\Omega)^2$ para
+$\Omega\succeq0$ y $k$ grande, y la sucesión $\Omega^{(k)}$ está acotada. Además
+$m\,\varphi_E(\Omega^{(k)})\ge F_T^{(k)}(\Omega^{(k)})\ge F_T^{(k)}(I_n)$, que
+converge a $F_T(I_n)$, de modo que $\det L_{\Omega^{(k)}}$ está acotado
+inferiormente por una constante positiva. Un punto de acumulación
+$\Omega^{\infty}$ es entonces semidefinido positivo, pertenece a $\mathcal D_E$
+y, por continuidad, cumple $\nabla F_T(\Omega^{\infty})=0$. Como $F_T$ es
+cóncava, $\Omega^{\infty}$ la maximiza en $\mathcal D_E$, y en particular en
+$\mathcal C$. Por (b) y (c), $\Omega^{\infty}=\widehat\Sigma_T/\hat\sigma$ con
+$\hat\sigma^2=\hat\sigma^2(\widehat\Sigma_T)$, y la expresión de
+$-\nabla F_T(\widehat\Omega)$ de la demostración de (b) da $\Psi^{\Lambda}=0$
+en $\widehat\Sigma_T$: es una contradicción.
+
+En la red completa sin lazos se cumple (CC)
+(Corolario~\ref{cor:sin-lazos-inconsistencia}(a)). Para la muestra indicada,
+$\bigcap_t\ker D_t=\{0\}$, porque $B_{1j}v=0$ obliga a $v_1=v_j=0$, de modo que
+$S_T>0$ en $\overline\Theta$ (Lema~\ref{lem:optimalidad}(b)). Sea
+$\widehat\Sigma=\operatorname{diag}(s)$ con $s_1=0$ y $s_j=1/(n-1)$ para
+$j\ge2$. Por el Lema~\ref{lem:jacobiano}(c),
+$L_{\widehat\Sigma}B_{ij}=(s_i+s_j)B_{ij}$, con $s_1+s_j=1/(n-1)$ y
+$s_i+s_j=2/(n-1)$ para $2\le i<j$, de modo que $L_{\widehat\Sigma}\succ0$, y
+\[
+  \nabla\varphi_E(\widehat\Sigma)
+  =\operatorname{diag}\bigl((n-1)^2,\ \tfrac{n(n-1)}2,\ \dots,\ \tfrac{n(n-1)}2\bigr).
+\]
+Como $B_{1j}^2=(e_1e_1^T+e_je_j^T)/2$ y
+$\mathcal K_D^*\mathcal K_D\Sigma=D\,(L_\Sigma D)+(L_\Sigma D)\,D$,
+\[
+  m\,\widehat{\mathcal Q}_T\widehat\Sigma
+  =\sum_{j=2}^{n}(s_1+s_j)\,(e_1e_1^T+e_je_j^T)
+  =\operatorname{diag}\bigl(1,\ \tfrac1{n-1},\ \dots,\ \tfrac1{n-1}\bigr),
+  \qquad
+  \langle\widehat\Sigma,\widehat{\mathcal Q}_T\widehat\Sigma\rangle=\frac{1}{m\,(n-1)} .
+\]
+Con $d_E=n(n-1)/2$,
+\[
+\begin{aligned}
+  \Psi^{\Lambda}
+  &=\frac1m\Bigl[\tfrac{n(n-1)}2\operatorname{diag}\bigl(1,\tfrac1{n-1},\dots,\tfrac1{n-1}\bigr)
+  -\tfrac1{n-1}\operatorname{diag}\bigl((n-1)^2,\tfrac{n(n-1)}2,\dots,\tfrac{n(n-1)}2\bigr)\Bigr]\\
+  &=\frac{(n-1)(n-2)}{2m}\,e_1e_1^T ,
+\end{aligned}
+\]
+que es semidefinida positiva, y no nula porque $n\ge3$. Por (b) y (c),
+$\mathcal V_T=\{\widehat\Sigma\}$. Bajo el modelo
+la ley de $(D_1,\dots,D_m)$ tiene densidad positiva en
+$\operatorname{Sym}_E^{m}$ (Lema~\ref{lem:ley-incrementos}), de modo que el
+entorno de la primera parte tiene probabilidad positiva.
+\end{proof}
+
+La condición de (b) es el análogo, para la máxima verosimilitud, de la del
+Lema~\ref{lem:optimalidad}(c): la solución del programa cumple
+$\widehat{\mathcal Q}_T\widetilde\Sigma
+-\langle\widetilde\Sigma,\widehat{\mathcal Q}_T\widetilde\Sigma\rangle\,I_n\succeq0$,
+y el estimador extendido cumple la misma desigualdad con
+$\nabla\varphi_E(\widehat\Sigma)/d_E$ en lugar de $I_n$. Las dos condiciones son
+la misma en los puntos con $\nabla\varphi_E(\Sigma)=d_E\,I_n$, que es la
+igualdad del Teorema~\ref{thm:criterio-gradiente}(b). El inciso (a) muestra
+además que calcular el estimador extendido es maximizar una función cóncava
+sobre un cono convexo.
+
+El inciso (d) incluye las dimensiones del ejercicio con datos de la OCDE,
+$n=46$ y $T-1=49$ (Observación~\ref{obs:caso-abierto}): con ese diseño y ese
+número de redes, la probabilidad de que la verosimilitud no alcance su máximo en
+$\Theta$ es positiva para cualquier valor verdadero. El lema no da el valor de
+esa probabilidad, y para $n=46$ no se simuló. En las simulaciones de la
+Sección~\ref{sec:inc-verificacion}, en la red completa sin lazos con $n=3$ y
+$\Sigma_0=\operatorname{diag}(\tfrac12,\tfrac13,\tfrac16)$, el estimador
+extendido es singular en $188$ de $200$ muestras con $T-1=3$, en $88$ con
+$T-1=10$, en $2$ con $T-1=50$ y en ninguna con $T-1=500$, y con todos los
+pares permitidos en ninguna (líneas~306 y~309 de la salida
+\texttt{inconsistencia.txt}, commit \texttt{6b131f8}; la línea~306 dice
+``\texttt{m=3: 188 de 200}'', ``\texttt{m=10: 88 de 200}'',
+``\texttt{m=50: 2 de 200}'' y ``\texttt{m=500: 0 de 200}''). Para la muestra de
+la OCDE no se comprobó si el estimador es singular: la condición de (b) no se
+evaluó en ese cálculo, y el menor valor propio del punto que entrega el
+optimizador depende de dónde se detiene
+(\texttt{code/articuloA/\allowbreak README.md}, líneas~54 y~55, commit
+\texttt{4cbf157}: ``el valor propio mínimo depende de dónde se detiene el
+optimizador: no es una cifra citable'').
+
+El análogo poblacional de $\Lambda_T$ es la función
+\[
+  \Lambda_0(\Sigma)=
+  \begin{cases}
+    \det(L_\Sigma)\,q_0(\Sigma)^{-d_E/2}, & \Sigma\in\overline\Theta\cap\mathcal D_E,\\
+    0, & \Sigma\in\overline\Theta\setminus\mathcal D_E .
+  \end{cases}
+\]
+Para $\Sigma\in\overline\Theta\cap\mathcal D_E$ y $\sigma^2>0$, la densidad $f$
+del Lema~\ref{lem:ley-incrementos} cumple, con la esperanza tomada bajo el valor
+verdadero,
+\[
+  \mathbb{E}\log f(D_1;\Sigma,\sigma^2)
+  =\varphi_E(\Sigma)-\frac{d_E}{2}\log(2\pi\sigma^2)-\frac{q_0(\Sigma)}{2\sigma^2},
+\]
+cuyo máximo en $\sigma^2$ se alcanza en $\sigma^2=q_0(\Sigma)/d_E$ y vale
+$\log\Lambda_0(\Sigma)+\tfrac{d_E}{2}\bigl(\log d_E-\log(2\pi)-1\bigr)$. La función
+$\log\Lambda_0=\varphi_E-\tfrac{d_E}{2}\log q_0$ es entonces el criterio
+poblacional de la verosimilitud concentrada, como $q_0$ lo es del programa.
+
+\begin{teorema}[Lo que estima la máxima verosimilitud]
+\label{thm:emv-consistente}
+Sea $E$ un conjunto de pares permitidos y $(\Sigma_0,\sigma_0)$ el valor
+verdadero, con $\Sigma_0\in\Theta$.
+\begin{enumerate}
+\item[(a)] \emph{Criterio poblacional.} Para todo $\Sigma\in\overline\Theta$,
+  \[
+    \Lambda_0(\Sigma)\le\Lambda_0(\Sigma_0)=\det(L_{\Sigma_0})\,(\sigma_0^2d_E)^{-d_E/2},
+  \]
+  con igualdad si y solo si $L_\Sigma=c\,L_{\Sigma_0}$ para algún $c>0$, es
+  decir, si y solo si $\Sigma-c\,\Sigma_0\in\mathcal N(E)$. Los maximizadores de
+  $\Lambda_0$ en $\Theta$ son las covarianzas $\Sigma$ para las que
+  $(\Sigma,c\,\sigma_0)$ da a las diferencias la misma ley que
+  $(\Sigma_0,\sigma_0)$ para algún $c>0$. Bajo (CC), $\Sigma_0$ es el único
+  maximizador de $\Lambda_0$ en $\overline\Theta$.
+\item[(b)] \emph{Consistencia.} Supóngase (CC). Con probabilidad uno, $S_T>0$
+  en $\overline\Theta$ para todo $T$ suficientemente grande,
+  $(T-1)^{d_E/2}\Lambda_T\to\Lambda_0$ uniformemente en $\overline\Theta$, y
+  \[
+    \sup_{\widehat\Sigma\in\mathcal V_T}\|\widehat\Sigma-\Sigma_0\|_F\longrightarrow0,
+    \qquad
+    \sup_{\widehat\Sigma\in\mathcal V_T}\Bigl|\frac{S_T(\widehat\Sigma)}{d_E\,(T-1)}-\sigma_0^2\Bigr|\longrightarrow0 .
+  \]
+  En particular, con probabilidad uno $\mathcal V_T\subset\Theta$ para todo $T$
+  suficientemente grande: la verosimilitud concentrada $\ell_T^p$ alcanza
+  entonces su máximo en $\Theta$, sus maximizadores son los elementos de
+  $\mathcal V_T$ y convergen a $\Sigma_0$, y la escala estimada
+  $\hat\sigma^2(\widehat\Sigma)$ del Lema~\ref{lem:verosimilitud}(b) converge a
+  $\sigma_0^2$. Lo mismo vale con $\sigma=\sigma_0$ conocida:
+  $\sup_{\widehat\Sigma\in\mathcal V_T^{\sigma_0}}\|\widehat\Sigma-\Sigma_0\|_F\to0$.
+\item[(c)] \emph{Contraste con el programa.} Supóngase (CC). Con probabilidad
+  uno, para toda sucesión de soluciones $\widetilde\Sigma_T$ del programa,
+  \[
+    \sup_{\widehat\Sigma\in\mathcal V_T}
+    \Bigl|\,\|\widetilde\Sigma_T-\widehat\Sigma\|_F-\|\Sigma^*-\Sigma_0\|_F\,\Bigr|\longrightarrow0 .
+  \]
+  Si $\Sigma_0\neq\Sigma^{\circ}$, el límite $\|\Sigma^*-\Sigma_0\|_F$ es
+  positivo y no menor que $\beta_0$
+  (Teorema~\ref{thm:punto-consistencia}(d)): la solución del programa y los
+  estimadores de máxima verosimilitud quedan separados por una distancia que no
+  tiende a cero.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) El valor de $\Lambda_0(\Sigma_0)$ resulta de $q_0(\Sigma_0)=\sigma_0^2d_E$
+(Teorema~\ref{thm:criterio-gradiente}(a)). Si
+$\Sigma\in\overline\Theta\setminus\mathcal D_E$,
+$\Lambda_0(\Sigma)=0<\Lambda_0(\Sigma_0)$. Sea
+$\Sigma\in\overline\Theta\cap\mathcal D_E$, sea $A=L_\Sigma L_{\Sigma_0}^{-1}$ y
+sean $\zeta_1,\dots,\zeta_{d_E}>0$ los valores propios del operador autoadjunto y
+definido positivo $A^*A=L_{\Sigma_0}^{-1}L_\Sigma^2L_{\Sigma_0}^{-1}$. Entonces
+$\prod_a\zeta_a=(\det L_\Sigma/\det L_{\Sigma_0})^2$ y
+$\sum_a\zeta_a=\|A\|_{HS}^2=q_0(\Sigma)/\sigma_0^2$, de modo que
+\[
+  \log\frac{\Lambda_0(\Sigma)}{\Lambda_0(\Sigma_0)}
+  =\frac{d_E}{2}\Bigl[\frac{1}{d_E}\sum_a\log\zeta_a
+  -\log\Bigl(\frac{1}{d_E}\sum_a\zeta_a\Bigr)\Bigr]\le0
+\]
+por la concavidad estricta del logaritmo, con igualdad si y solo si todos los
+$\zeta_a$ son iguales, es decir, si y solo si $L_\Sigma^2=c^2L_{\Sigma_0}^2$ para
+algún $c>0$. Como $L_\Sigma$ y $c\,L_{\Sigma_0}$ son autoadjuntos y definidos
+positivos y la raíz cuadrada definida positiva es única, esa igualdad equivale
+a $L_\Sigma=c\,L_{\Sigma_0}$, es decir, a $L_{\Sigma-c\Sigma_0}=0$. Por el
+Teorema~\ref{thm:conjunto-identificado}, $(\Sigma,c\,\sigma_0)$ y
+$(\Sigma_0,\sigma_0)$ dan la misma ley si y solo si
+$\Sigma/(c\,\sigma_0)-\Sigma_0/\sigma_0\in\mathcal N(E)$, que es la misma
+condición porque $\mathcal N(E)$ es un subespacio. Bajo (CC) resulta
+$\Sigma=c\,\Sigma_0$, y la traza da $c=1$.
+
+(b) Por la ley fuerte de los grandes números,
+$\varepsilon_T:=\|\widehat{\mathcal Q}_T-\mathcal Q_0\|_{\mathrm{op}}\to0$ con
+probabilidad uno, como en la demostración del
+Teorema~\ref{thm:asintotica}(b). Para $\Sigma\in\overline\Theta$ se tiene
+$\tfrac1n\le\|\Sigma\|_F^2\le1$, de modo que
+\[
+  \Bigl|\frac{S_T(\Sigma)}{T-1}-q_0(\Sigma)\Bigr|
+  =\bigl|\langle\Sigma,(\widehat{\mathcal Q}_T-\mathcal Q_0)\Sigma\rangle\bigr|\le\varepsilon_T,
+  \qquad
+  q_0(\Sigma)\ge\varrho_0\,\|\Sigma\|_F^2\ge\frac{\varrho_0}{n} .
+\]
+Cuando $\varepsilon_T<\varrho_0/(2n)$ se tiene $S_T/(T-1)\ge\varrho_0/(2n)$ en
+$\overline\Theta$. La función $x\mapsto x^{-d_E/2}$ es lipschitziana en
+$[\varrho_0/(2n),\infty)$ y $\det L_\Sigma$ es continua y acotada en el compacto
+$\overline\Theta$, de modo que
+$(T-1)^{d_E/2}\Lambda_T(\Sigma)=\det(L_\Sigma)\,\bigl(S_T(\Sigma)/(T-1)\bigr)^{-d_E/2}$
+converge uniformemente en $\overline\Theta$ a
+$\det(L_\Sigma)\,q_0(\Sigma)^{-d_E/2}$, que coincide con $\Lambda_0(\Sigma)$
+también fuera de $\mathcal D_E$, donde las dos funciones se anulan. En
+particular $\Lambda_0$ es continua en $\overline\Theta$. Sea $\vartheta_T$ el
+supremo en $\overline\Theta$ de $|(T-1)^{d_E/2}\Lambda_T-\Lambda_0|$. Para
+$\widehat\Sigma\in\mathcal V_T$,
+\[
+  \Lambda_0(\widehat\Sigma)\ge(T-1)^{d_E/2}\Lambda_T(\widehat\Sigma)-\vartheta_T
+  \ge(T-1)^{d_E/2}\Lambda_T(\Sigma_0)-\vartheta_T\ge\Lambda_0(\Sigma_0)-2\vartheta_T .
+\]
+Por (a), el único maximizador de $\Lambda_0$ en el compacto $\overline\Theta$ es
+$\Sigma_0$. Entonces, para cada $r>0$, el supremo de $\Lambda_0$ sobre
+$\{\Sigma\in\overline\Theta:\|\Sigma-\Sigma_0\|_F\ge r\}$ es menor que
+$\Lambda_0(\Sigma_0)$, y para $T$ grande todos los elementos de $\mathcal V_T$
+distan de $\Sigma_0$ menos que $r$. La segunda convergencia resulta de la
+primera, de la convergencia uniforme de $S_T/(T-1)$ a $q_0$, de la continuidad
+de $q_0$ y de $q_0(\Sigma_0)=\sigma_0^2d_E$. Como $\Sigma_0\succ0$, los puntos de
+$\overline\Theta$ a distancia menor que $\lambda_{\min}(\Sigma_0)$ de $\Sigma_0$
+son definidos positivos, y $\mathcal V_T\subset\Theta$ para $T$ grande. En
+$\Theta$, $\ell_T^p=(T-1)\log\Lambda_T+c_T$ (Lema~\ref{lem:verosimilitud}(b)), de
+modo que los elementos de $\mathcal V_T$ maximizan entonces $\ell_T^p$ en
+$\Theta$, y todo maximizador de $\ell_T^p$ en $\Theta$ pertenece a
+$\mathcal V_T$.
+
+Con $\sigma=\sigma_0$ conocida, la función
+$\exp\bigl(\ell_T(\Sigma,\sigma_0^2)/(T-1)\bigr)$ es, salvo un factor constante,
+\[
+  \det(L_\Sigma)\exp\Bigl(-\frac{S_T(\Sigma)}{2\sigma_0^2\,(T-1)}\Bigr)
+  \ \longrightarrow\
+  \det(L_\Sigma)\exp\Bigl(-\frac{q_0(\Sigma)}{2\sigma_0^2}\Bigr),
+\]
+con convergencia uniforme en $\overline\Theta$. Con la notación de
+(a), el logaritmo del cociente entre el valor de esta función en
+$\Sigma\in\overline\Theta\cap\mathcal D_E$ y su valor en $\Sigma_0$ es
+$\tfrac12\sum_a(\log\zeta_a-\zeta_a+1)\le0$, con igualdad si y solo si
+$\zeta_a=1$ para todo $a$, es decir, si y solo si $L_\Sigma=L_{\Sigma_0}$, lo que
+bajo (CC) es $\Sigma=\Sigma_0$. El argumento anterior se repite con esta
+función.
+
+(c) Para $\widehat\Sigma\in\mathcal V_T$,
+$\bigl|\,\|\widetilde\Sigma_T-\widehat\Sigma\|_F-\|\Sigma^*-\Sigma_0\|_F\bigr|
+\le\|\widetilde\Sigma_T-\Sigma^*\|_F+\|\widehat\Sigma-\Sigma_0\|_F$. El primer
+término es a lo más $\varepsilon_T/\varrho_0$ para toda solución del programa
+(Teorema~\ref{thm:asintotica}(a)), y el segundo tiende a cero, uniformemente en
+$\widehat\Sigma\in\mathcal V_T$, por (b).
+\end{proof}
+
+Los dos criterios poblacionales difieren en el término del jacobiano: el
+programa minimiza $q_0$, y la máxima verosimilitud maximiza
+$\varphi_E-\tfrac{d_E}{2}\log q_0$. Con ese término el óptimo en $\Theta$ está
+en $\Sigma_0$, o en las covarianzas que dan la misma ley si $\Sigma$ no está
+identificada, para todo $E$ y todo $\Sigma_0$. Sin él, el óptimo está en
+$\Sigma_0$ solo cuando $\Sigma_0$ maximiza el jacobiano
+(Teorema~\ref{thm:criterio-gradiente}(b)). Bajo (CC) el conjunto
+$\mathcal V_T$ tiene un solo elemento (Lema~\ref{lem:emv-concavidad}(c)), de
+modo que los supremos del teorema se toman sobre un punto. Para un $T$ fijo ese
+punto puede ser singular, y entonces la verosimilitud no alcanza su máximo en
+$\Theta$ (Lema~\ref{lem:emv-concavidad}(d)); el inciso (b) dice que eso deja de
+ocurrir para $T$ suficientemente grande. La tasa y la ley límite del estimador
+de máxima verosimilitud y el algoritmo para calcularlo corresponden al
+issue~\#13.
+
+Para $1\le r\le n$ sea $\mathcal M^r=\{\Sigma\in\overline\Theta:\operatorname{rango}\Sigma=r\}$.
+Es una subvariedad analítica de $\operatorname{Sym}_n$, conexa si $r<n$, con
+\[
+  \dim\mathcal M^r=nr-\frac{r(r-1)}{2}-1,\qquad
+  T_\Sigma\mathcal M^r=\bigl\{\Sigma Z+Z^T\Sigma:\ Z\in\mathbb{R}^{n\times n},\ \operatorname{tr}(\Sigma Z)=0\bigr\}.
+\]
+En efecto, las matrices semidefinidas positivas de rango $r$ cuyo bloque
+principal de índices $R$, con $|R|=r$, es definido positivo son las de la forma
+$\bigl(\begin{smallmatrix}A&B\\B^T&B^TA^{-1}B\end{smallmatrix}\bigr)$ con
+$A\succ0$ y $B$ arbitraria, y toda matriz semidefinida positiva de rango $r$
+tiene un bloque principal de orden $r$ definido positivo; la traza corta
+transversalmente porque la variedad es un cono. Las curvas
+$s\mapsto(I+sZ)^T\Sigma(I+sZ)$, normalizadas a traza uno, permanecen en
+$\mathcal M^r$ y tienen velocidad $\Sigma Z+Z^T\Sigma$ cuando
+$\operatorname{tr}(\Sigma Z)=0$, y esas matrices forman un espacio de la dimensión
+indicada. $\mathcal M^r$ es la imagen de las matrices $Y\in\mathbb{R}^{n\times r}$
+de rango $r$ por $Y\mapsto YY^T/\|Y\|_F^2$, y ese conjunto es conexo si $r<n$.
+
+\begin{teorema}[La solución del programa y la máxima verosimilitud]
+\label{thm:difiere-emv}
+Supóngase $n\ge2$, (CC) y el modelo con valor verdadero $(\Sigma_0,\sigma_0)$, y
+sea $T\ge2$. Con probabilidad uno:
+\begin{enumerate}
+\item[(a)] \emph{Soluciones definidas positivas.} Ninguna solución
+  $\widetilde\Sigma\succ0$ del programa es punto estacionario en $\Theta$ de
+  $\ell_T^p$, ni de $\ell_T(\cdot,\sigma^2)$ para ningún $\sigma^2>0$. En
+  particular, ninguna solución del programa maximiza la verosimilitud en
+  $\Theta$, con $\sigma$ conocida o desconocida.
+\item[(b)] \emph{Condición necesaria.} Supóngase que $S_T>0$ en $\overline\Theta$
+  con probabilidad uno (Lema~\ref{lem:optimalidad}(b)). Si una solución
+  $\widetilde\Sigma$ del programa pertenece a $\mathcal V_T$, o a
+  $\mathcal V_T^{\sigma}$ para algún $\sigma^2>0$, entonces $\widetilde\Sigma$ es
+  singular, $L_{\widetilde\Sigma}\succ0$ y
+  \[
+    \nabla\varphi_E(\widetilde\Sigma)\,\widetilde\Sigma=d_E\,\widetilde\Sigma .
+  \]
+  Para $r<n$, el conjunto
+  $\mathcal C^r=\{\Sigma\in\mathcal M^r\cap\mathcal D_E:\nabla\varphi_E(\Sigma)\Sigma=d_E\Sigma\}$
+  es el de los puntos críticos de la restricción de $\det L_\Sigma$ a
+  $\mathcal M^r$ que pertenecen a $\mathcal D_E$; depende solo de $E$, es cerrado
+  en $\mathcal M^r\cap\mathcal D_E$ y tiene medida nula en $\mathcal M^r$.
+\item[(c)] \emph{Al menos tantas diferencias como aristas permitidas.} Si
+  $T-1\ge d_E$, ninguna solución del programa pertenece a $\mathcal V_T$, ni a
+  $\mathcal V_T^{\sigma}$ para ningún $\sigma^2>0$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Por el Lema~\ref{lem:optimalidad}(b), o bien $S_T>0$ en $\overline\Theta$ con
+probabilidad uno, o bien $S_T$ se anula en algún punto de $\overline\Theta$ con
+probabilidad uno.
+
+(a) En el segundo caso el mínimo de $S_T$ en $\overline\Theta$ es cero, y toda
+solución $\widetilde\Sigma$ del programa cumple $\widetilde\Sigma D_t=0$ para todo
+$t$ (Lema~\ref{lem:optimalidad}(a)). Como $D_1\neq0$ con probabilidad uno,
+$\widetilde\Sigma$ es singular: no hay soluciones definidas positivas y ninguna
+solución pertenece a $\Theta$. En el primer caso, sea $\widetilde\Sigma\succ0$ una
+solución. Por el Teorema~\ref{thm:no-emv}(b), $\widetilde\Sigma$ es estacionaria
+si y solo si
+$\nabla\varphi_E(\widetilde\Sigma)=d_E\,I_n$, es decir, si y solo si
+$\widetilde\Sigma=\Sigma^{\circ}$ (Teorema~\ref{thm:punto-consistencia}(c)). Si
+$\Sigma^{\circ}$ no existe no hay nada que probar. Si existe y es solución del
+programa, el Lema~\ref{lem:optimalidad}(c) da $\Psi\Sigma^{\circ}=0$ con
+$\Sigma^{\circ}$ invertible, luego $\nabla S_T(\Sigma^{\circ})$ es múltiplo de
+$I_n$. Sea
+$\Omega(D_1,\dots,D_{T-1})=\sum_t(D_tR_t+R_tD_t)$ con $R_t=L_{\Sigma^{\circ}}D_t$,
+que es $\tfrac12\nabla S_T(\Sigma^{\circ})$. La condición
+$\Omega-\tfrac1n\operatorname{tr}(\Omega)I_n=0$ es polinomial en las diferencias, y basta
+exhibir una elección que no la cumpla, porque entonces su conjunto de soluciones
+tiene medida de Lebesgue nula y la ley de las diferencias es gaussiana no
+degenerada (Lema~\ref{lem:ley-incrementos}). Sean $e$ un par permitido y $k$ un
+agente que no pertenece a $e$: existen si $n\ge3$, y si $n=2$ porque la
+contraparte común de los dos agentes que exige (CC)
+(Corolario~\ref{cor:criterio-contraparte-comun}) obliga a que $E$ contenga el par
+$\{1,2\}$ y un lazo, y se toma $e$ igual a ese lazo. Con
+$D_1=B_e$ y $D_t=0$ para $t\ge2$, la fila $k$ de $B_e$ es nula, de modo que
+$\Omega_{kk}=2(B_eR_1)_{kk}=0$, mientras que
+$\operatorname{tr}\Omega=2\langle B_e,L_{\Sigma^{\circ}}B_e\rangle
+=4\operatorname{tr}(B_e\Sigma^{\circ}B_e)>0$.
+Entonces $\Omega$ no es múltiplo de $I_n$. La última afirmación resulta de que un
+maximizador de la verosimilitud en el abierto $\Theta$ es un punto
+estacionario.
+
+(b) En el suceso de probabilidad uno en que $S_T>0$ en $\overline\Theta$, la
+función $\Lambda_T$ está definida y $\max_{\overline\Theta}\Lambda_T>0$. Sea
+$\widetilde\Sigma\in\mathcal V_T$ una solución del programa. Como
+$\Lambda_T(\widetilde\Sigma)>0$, $\det L_{\widetilde\Sigma}>0$ y
+$\widetilde\Sigma\in\mathcal D_E$. Si $\widetilde\Sigma$ fuese definida positiva
+maximizaría $\ell_T^p$ en $\Theta$ y sería estacionaria, contra (a). La función
+$F=\log\Lambda_T=\varphi_E-\tfrac{d_E}{2}\log S_T$ es diferenciable en un entorno
+de $\widetilde\Sigma$ en $\operatorname{Sym}_n$, con
+$\nabla F(\widetilde\Sigma)=\nabla\varphi_E(\widetilde\Sigma)-\tfrac{d_E}{2\widetilde S}\nabla S_T(\widetilde\Sigma)$
+y $\widetilde S=S_T(\widetilde\Sigma)$. Para $\Sigma\in\overline\Theta$ el segmento
+de $\widetilde\Sigma$ a $\Sigma$ está en $\overline\Theta$ y $F$ es máxima en su
+extremo $\widetilde\Sigma$, de modo que
+$\langle\nabla F(\widetilde\Sigma),\Sigma-\widetilde\Sigma\rangle\le0$. Las
+identidades de Euler dan
+$\langle\nabla F(\widetilde\Sigma),\widetilde\Sigma\rangle=d_E-d_E=0$. Entonces
+$\langle\nabla F(\widetilde\Sigma),\Sigma\rangle\le0$ para todo
+$\Sigma\in\overline\Theta$, es decir, $-\nabla F(\widetilde\Sigma)\succeq0$, y
+como su producto interno con $\widetilde\Sigma\succeq0$ es nulo,
+$\nabla F(\widetilde\Sigma)\,\widetilde\Sigma=0$. Con
+$\nabla S_T(\widetilde\Sigma)\widetilde\Sigma=2\widetilde S\,\widetilde\Sigma$
+(Lema~\ref{lem:optimalidad}(c)) resulta
+$\nabla\varphi_E(\widetilde\Sigma)\widetilde\Sigma=d_E\widetilde\Sigma$.
+
+Si $\widetilde\Sigma\in\mathcal V_T^{\sigma}$, el máximo de la verosimilitud
+extendida es finito, de modo que también $\widetilde\Sigma\in\mathcal D_E$, y
+$\widetilde\Sigma$ es singular por (a). El argumento anterior se aplica a
+$F_\sigma=(T-1)\varphi_E-S_T/(2\sigma^2)$: ahora
+$\langle\nabla F_\sigma(\widetilde\Sigma),\widetilde\Sigma\rangle=\kappa$ con
+$\kappa=(T-1)d_E-\widetilde S/\sigma^2$, de modo que
+$\kappa I_n-\nabla F_\sigma(\widetilde\Sigma)\succeq0$ tiene producto interno nulo
+con $\widetilde\Sigma$ y
+$\nabla F_\sigma(\widetilde\Sigma)\widetilde\Sigma=\kappa\widetilde\Sigma$. Con
+$\nabla S_T(\widetilde\Sigma)\widetilde\Sigma=2\widetilde S\,\widetilde\Sigma$
+resulta de nuevo $\nabla\varphi_E(\widetilde\Sigma)\widetilde\Sigma=d_E\widetilde\Sigma$.
+
+Sea ahora $\Sigma\in\mathcal M^r\cap\mathcal D_E$ con $r<n$. La derivada de
+$\varphi_E$ en la dirección tangente $\Sigma Z+Z^T\Sigma$ es
+$2\operatorname{tr}(\nabla\varphi_E(\Sigma)\Sigma Z)$. Se anula para toda $Z$ con
+$\operatorname{tr}(\Sigma Z)=0$ si y solo si
+$\nabla\varphi_E(\Sigma)\Sigma=c\,\Sigma$ para algún $c$, y
+$\operatorname{tr}(\nabla\varphi_E(\Sigma)\Sigma)=d_E$ fija $c=d_E$. Como
+$\det L_\Sigma=e^{\varphi_E(\Sigma)}>0$ en $\mathcal D_E$, $\mathcal C^r$ es el
+conjunto de puntos críticos de $\det L_\Sigma$ restringida a $\mathcal M^r$ que
+pertenecen a $\mathcal D_E$, y es cerrado en $\mathcal M^r\cap\mathcal D_E$ porque
+$\nabla\varphi_E$ es continua en $\mathcal D_E$. Esa restricción es una función
+analítica en una variedad analítica conexa. Si su conjunto de puntos críticos tuviese medida
+positiva, en alguna carta conexa sus derivadas parciales, que son analíticas, se
+anularían en un conjunto de medida positiva y por tanto en toda la carta
+(Mityagin, 2020), y por analiticidad y conexidad la función sería constante en
+$\mathcal M^r$. No lo es cuando $\mathcal M^r\cap\mathcal D_E\neq\emptyset$. Si
+$r\ge2$, sean $\Sigma_a\neq\Sigma_b$ en $\mathcal M^r\cap\mathcal D_E$ con la misma
+imagen, que existen porque $\mathcal D_E$ es abierto y las matrices de
+$\overline\Theta$ con una imagen dada de dimensión $r\ge2$ forman un convexo de
+dimensión positiva; el segmento que las une está en
+$\mathcal M^r\cap\mathcal D_E$, y $\varphi_E$ es estrictamente cóncava sobre él
+(Lema~\ref{lem:jacobiano}(b)). Si $r=1$, sean $e$ y $k$ como en (a): entonces
+$L_{e_ke_k^T}B_e=P_E(e_ke_k^TB_e+B_ee_ke_k^T)=0$, de modo que $\det L_\Sigma$ se
+anula en $e_ke_k^T\in\mathcal M^1$ y es positiva en
+$\mathcal M^1\cap\mathcal D_E$. Si $\mathcal M^r\cap\mathcal D_E=\emptyset$,
+$\mathcal C^r$ es vacío.
+
+(c) Sea $\mathcal S_E$ el espacio de los operadores autoadjuntos de
+$\operatorname{Sym}_E$, con el producto $\langle A,C\rangle=\operatorname{tr}(AC)$
+y dimensión $p_E=d_E(d_E+1)/2$, y sea
+$\widehat C=\sum_tD_t\otimes D_t\in\mathcal S_E$, el operador
+$D\mapsto\sum_t\langle D_t,D\rangle D_t$. Entonces
+$S_T(\Sigma)=\sum_t\langle D_t,L_\Sigma^2D_t\rangle=\langle L_\Sigma^2,\widehat C\rangle$,
+y para $H\in\operatorname{Sym}_n$ la derivada de $S_T$ en la dirección $H$ es
+$\langle \Upsilon^\Sigma_H,\widehat C\rangle$ con
+\[
+  \Upsilon^\Sigma_H=L_HL_\Sigma+L_\Sigma L_H\in\mathcal S_E .
+\]
+Si $\Sigma\in\mathcal D_E$, la aplicación $H\mapsto \Upsilon^\Sigma_H$ es inyectiva en
+$\operatorname{Sym}_n$: la ecuación de Lyapunov $XL_\Sigma+L_\Sigma X=0$ con
+$L_\Sigma\succ0$ solo tiene la solución $X=0$, de modo que $\Upsilon^\Sigma_H=0$ implica
+$L_H=0$ y, por (CC), $H=0$.
+
+Sea $r<n$ y $\mathcal M^r_+=\mathcal M^r\cap\mathcal D_E$, que es abierto en
+$\mathcal M^r$. Para $\Sigma\in\mathcal M^r_+$ sea
+$\mathcal T_\Sigma=\{\Upsilon^\Sigma_H:H\in T_\Sigma\mathcal M^r\}$, subespacio de
+$\mathcal S_E$ de dimensión $\dim\mathcal M^r$. Como $\Upsilon^\Sigma_H$ es bilineal en
+$(\Sigma,H)$ e inyectiva en $H$, los subespacios $\mathcal T_\Sigma$ forman un
+subfibrado diferenciable del fibrado trivial $\mathcal M^r_+\times\mathcal S_E$, y
+lo mismo vale para sus complementos ortogonales. Entonces
+\[
+  \mathcal B^r=\bigl\{(\Sigma,C):\Sigma\in\mathcal M^r_+,\ C\in\mathcal S_E,\
+  C\perp\mathcal T_\Sigma\bigr\}
+\]
+es una variedad diferenciable de dimensión
+$\dim\mathcal M^r+(p_E-\dim\mathcal M^r)=p_E$, y la proyección
+$\pi(\Sigma,C)=C$ es una aplicación diferenciable de $\mathcal B^r$ en
+$\mathcal S_E$, entre variedades de la misma dimensión.
+
+Si $\widetilde\Sigma\in\mathcal M^r_+$ es una solución del programa, minimiza
+$S_T$ sobre $\mathcal M^r\subset\overline\Theta$, de modo que la derivada de $S_T$
+se anula en las direcciones de $T_{\widetilde\Sigma}\mathcal M^r$ y
+$(\widetilde\Sigma,\widehat C)\in\mathcal B^r$. Por (b), si además
+$\widetilde\Sigma$ pertenece a $\mathcal V_T$, o a $\mathcal V_T^{\sigma}$ para algún
+$\sigma^2>0$, entonces $\widetilde\Sigma\in\mathcal C^r$ para
+$r=\operatorname{rango}\widetilde\Sigma<n$, y por tanto
+\[
+  \widehat C\in Z^r:=\pi\bigl(\{(\Sigma,C)\in\mathcal B^r:\Sigma\in\mathcal C^r\}\bigr).
+\]
+Como $\mathcal C^r$ es cerrado en $\mathcal M^r_+$, el conjunto
+$\{(\Sigma,C)\in\mathcal B^r:\Sigma\in\mathcal C^r\}$ es cerrado en $\mathcal B^r$,
+luego unión numerable de compactos, y $Z^r$ es un boreliano de $\mathcal S_E$. Ese
+conjunto tiene medida nula en $\mathcal B^r$, porque en cada trivialización local
+del fibrado es el producto de un subconjunto de $\mathcal C^r$, que es nulo por
+(b), por un espacio vectorial. Una aplicación de clase $C^1$ entre variedades de
+la misma dimensión es localmente lipschitziana en cartas, y por eso lleva
+conjuntos de medida nula en conjuntos de medida nula (Lee, 2012, Teorema~6.9).
+Entonces $Z^r$ tiene medida nula en $\mathcal S_E$.
+
+Queda ver que $\mathbb{P}(\widehat C\in Z^r)=0$. En la base $(B_e)$ las
+diferencias forman una matriz $X$ de $d_E\times(T-1)$ y $\widehat C=XX^T$. Si
+$T-1\ge d_E$, la aplicación $X\mapsto XX^T$ es una sumersión en el abierto de las
+matrices de rango $d_E$, porque su derivada $Y\mapsto YX^T+XY^T$ alcanza toda
+matriz simétrica $W$ con $Y=\tfrac12W(XX^T)^{-1}X$, y el complemento de ese
+abierto tiene medida nula. La preimagen de un conjunto de medida nula por una
+sumersión tiene medida nula, por el teorema de la función implícita y el de
+Fubini, y la ley de $X$ es gaussiana no degenerada. Entonces
+$\mathbb{P}(\widehat C\in Z^r)=0$ para cada $r<n$, y la unión sobre $r$ es finita.
+\end{proof}
+
+\begin{observacion}[Alcance del Teorema~\ref{thm:difiere-emv} y caso abierto]
+\label{obs:caso-abierto}
+La parte (a) vale para todo $T\ge2$ y cubre la comparación con el estimador de
+máxima verosimilitud en el espacio de parámetros $\Theta$ del Supuesto~1: con
+probabilidad uno, la solución del programa no lo es. Si la solución del programa
+es singular, tampoco es un elemento de $\Theta$, y la comparación pertinente es
+con el estimador extendido. Si además $\det L_{\widetilde\Sigma}=0$, su
+verosimilitud extendida es nula. En la red completa sin lazos eso ocurre siempre
+que el núcleo de $\widetilde\Sigma$ tiene dimensión $c$ con $c(c+1)/2>n$, porque
+las matrices simétricas con imagen en ese núcleo forman un espacio de dimensión
+$c(c+1)/2$ y anular su diagonal impone $n$ condiciones lineales, de modo que
+alguna $D\neq0$ de $\operatorname{Sym}_E$ cumple $\widetilde\Sigma D=0$
+(Lema~\ref{lem:optimalidad}(a)); para $n=46$ basta $c\ge10$.
+
+Queda abierto el caso de una solución singular con
+$L_{\widetilde\Sigma}\succ0$ cuando $T-1<d_E$. Por (b), para que esa solución
+maximice la verosimilitud extendida debe ser un punto crítico de
+$\det L_\Sigma$ sobre las matrices de su mismo rango, y el conjunto
+$\mathcal C^r$ de esos puntos tiene medida nula. La demostración de (c) usa
+$T-1\ge d_E$ en un solo paso: que la ley de $\widehat C$ no cargue conjuntos de
+medida nula de $\mathcal S_E$. Con menos diferencias $\widehat C$ tiene rango
+$T-1$ y ese paso falla. El argumento se puede repetir con las diferencias en
+lugar de $\widehat C$. Sea $(\Sigma,D_1,\dots,D_{T-1})$ tal que $\Sigma$ es un
+punto estacionario de $S_T$ sobre $\mathcal M^r$ y ninguna dirección tangente
+$H\neq0$ de $\mathcal M^r$ en $\Sigma$ cumple $\Upsilon^{\Sigma}_HD_t=0$ para todo
+$t$. Por el teorema de la función implícita, cerca de ese punto el conjunto de
+los pares formados por una matriz de $\mathcal M^r$ y unas diferencias para las
+que es estacionaria es una variedad de dimensión $(T-1)\,d_E$, que se proyecta
+por una sumersión sobre $\mathcal M^r$, y el razonamiento de (c) muestra que las
+muestras de ese tipo cuya solución está en $\mathcal C^r$ forman un conjunto de
+medida nula. Falta probar que, con probabilidad uno, la solución del programa
+cumple esa condición sobre las direcciones tangentes. La condición solo puede
+cumplirse si $\dim\mathcal M^r\le(T-1)\,d_E$, porque
+$H\mapsto(\Upsilon^{\Sigma}_HD_t)_t$ es una aplicación lineal del espacio tangente
+en $(\operatorname{Sym}_E)^{T-1}$. Esa desigualdad se cumple con holgura en el
+ejercicio con datos de la OCDE, donde $\dim\mathcal M^r\le1079$ y
+$(T-1)\,d_E=50715$, y falla, por ejemplo, en la red completa sin lazos con $n=3$,
+$T=2$ y $r=2$, donde $\dim\mathcal M^2=4>3$; en casos así haría falta otro
+argumento. Se conjetura que (c) vale para todo $T\ge2$ que cumpla la hipótesis de
+(b). En las simulaciones de la Sección~\ref{sec:inc-verificacion} con $T-1<d_E$,
+ninguna solución cumplió la condición necesaria de (b).
+
+El ejercicio con datos de la OCDE no está cubierto por (c): tiene $n=46$,
+$d_E=1035$ y $49$ diferencias (\texttt{code/articuloA/\allowbreak README.md}, línea~41,
+commit \texttt{4cbf157}: ``N = 50.715'', que es $1035\cdot49$). La solución
+numérica del programa tiene valores propios menores que $10^{-6}$, y el cálculo
+no decide si la solución exacta es singular: si es definida positiva se aplica
+(a), y si es singular con $L_{\widetilde\Sigma}\succ0$ queda en el caso abierto.
+Para esa muestra la diferencia entre los dos criterios se observa en un cálculo,
+que no es una demostración ni una verificación independiente: las cifras que
+siguen son salidas de los scripts del repositorio ejecutados sobre el material
+de los autores, que no se versiona, y solo se pueden regenerar con ese material.
+El optimizador
+de la verosimilitud entrega un punto con log-verosimilitud $-410070{,}9$
+(\texttt{code/articuloA/\allowbreak resultados/\allowbreak reproducir.txt}, línea~5, commit
+\texttt{4cbf157}, fila ``Máxima verosimilitud'': ``log-verosimilitud
+-410070.9'').
+En la solución del programa la log-verosimilitud vale $-464817{,}5$,
+$-465024{,}1$ o $-457782{,}3$ según la formulación con que se resuelva
+(\texttt{code/articuloA/\allowbreak resultados/\allowbreak sensibilidad.txt}, líneas~1 a~3, commit
+\texttt{9ca4f67}: ``log-verosimilitud -464817.5'', ``-465024.1'' y
+``-457782.3''). La cifra depende de la formulación porque el jacobiano es
+sensible a los valores propios casi nulos, y la diferencia con el punto del
+optimizador supera $47700$ en las tres.
+
+En resumen, para la red completa sin lazos con $n\ge3$ está demostrado que el
+programa es inconsistente salvo en $\Sigma_0=I_n/n$
+(Corolario~\ref{cor:sin-lazos-inconsistencia}). También está demostrado que,
+con probabilidad uno, para cada $T\ge2$ su solución no maximiza la
+verosimilitud en $\Theta$ (Teorema~\ref{thm:difiere-emv}(a)) y, cuando
+$T-1\ge d_E$, tampoco es el estimador de máxima verosimilitud extendido
+(Teorema~\ref{thm:difiere-emv}(c)); y que, con probabilidad uno, la distancia
+entre la solución del programa y el estimador de máxima verosimilitud extendido
+converge a $\|\Sigma^*-\Sigma_0\|_F$ cuando $T\to\infty$
+(Teorema~\ref{thm:emv-consistente}(c)). Sigue abierto si, con $T-1<d_E$, una
+solución singular del programa con $L_{\widetilde\Sigma}\succ0$ puede ser el
+estimador de máxima verosimilitud extendido con probabilidad positiva, y el
+ejercicio con datos de la OCDE está en ese rango de tamaños de muestra. El
+Teorema~\ref{thm:emv-consistente}(c) es asintótico y no decide ese caso. La
+inconsistencia del programa es un enunciado sobre el límite cuando
+$T\to\infty$, que resulta del objetivo poblacional $q_0$, y no depende de él.
+\end{observacion}
+
+\subsection{Síntesis: identificación, parámetro seudoverdadero y máxima verosimilitud}
+\label{sec:inc-sintesis}
+
+El teorema siguiente reúne, para un conjunto cualquiera de pares permitidos, los
+resultados de la Sección~\ref{sec:identificacion}, de la
+Sección~\ref{sec:lema-verosimilitud} y de esta sección en el orden de las cinco
+preguntas de la introducción. No contiene afirmaciones nuevas: su demostración
+indica dónde está probado cada inciso.
+
+\begin{teorema}[Identificación e inconsistencia en redes con aristas prohibidas]
+\label{thm:identificacion-inconsistencia}
+Supóngase el modelo del Supuesto~1 de Jalan et alii (2024, p.~8) con conjunto de
+pares permitidos $E$, $n\ge2$, $T\ge2$ redes observadas y valor verdadero
+$(\Sigma_0,\sigma_0)$, con $\Sigma_0\in\Theta$.
+\begin{enumerate}
+\item[(i)] \emph{Qué identifican los datos.} Las diferencias son independientes
+  con ley $N(0,\sigma_0^2L_{\Sigma_0}^{-2})$ en $\operatorname{Sym}_E$, y dos
+  valores $(\Sigma,\sigma)$ y $(\Sigma',\sigma')$ del parámetro les dan la misma
+  ley si y solo si $\Sigma'/\sigma'-\Sigma/\sigma\in\mathcal N(E)$. El par
+  $(\Sigma,\sigma)$ está identificado si y solo si $\mathcal N(E)=\{0\}$, es
+  decir, si y solo si todo par de agentes distintos tiene una contraparte común:
+  es la hipótesis (CC).
+\item[(ii)] \emph{Qué estima el criterio cuadrático.} Con probabilidad uno,
+  $S_T/(T-1)$ converge a $q_0$ uniformemente en $\overline\Theta$ y la distancia
+  de las soluciones $\widetilde\Sigma_T$ del programa al conjunto de
+  minimizadores de $q_0$ en $\overline\Theta$ tiende a cero. Bajo (CC) ese
+  conjunto se reduce al parámetro seudoverdadero $\Sigma^*$, que depende de
+  $\Sigma_0$ y de $E$ y no de $\sigma_0$; además $\widetilde\Sigma_T\to\Sigma^*$
+  con probabilidad uno y, para toda selección medible de la solución,
+  $\mathbb{E}\,\|\widetilde\Sigma_T-\Sigma^*\|_F^2\le C_0/\bigl(\varrho_0^2(T-1)\bigr)$,
+  con la constante $C_0$ del Teorema~\ref{thm:asintotica}(b).
+\item[(iii)] \emph{Cuándo coincide con la verdad.} $\Sigma_0$ minimiza $q_0$ en
+  $\overline\Theta$ si y solo si $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$, es decir,
+  si y solo si $\Sigma_0$ maximiza el jacobiano $\det L_\Sigma$ en
+  $\overline\Theta$. Si no, todo minimizador de $q_0$ en $\overline\Theta$ dista
+  de $\Sigma_0$ al menos $\beta_0>0$ y
+  $\liminf_T\|\widetilde\Sigma_T-\Sigma_0\|_F\ge\beta_0$ con probabilidad uno.
+  Bajo (CC) la igualdad se cumple a lo más en una covarianza,
+  $\Sigma^{\circ}=\operatorname{diag}(s^{\circ})$, que es diagonal, está
+  determinada por el grafo de pares permitidos y puede no existir.
+\item[(iv)] \emph{Red completa sin lazos.} Con $n\ge3$ se cumple (CC) y
+  $\Sigma^{\circ}=I_n/n$: el programa es consistente si y solo si
+  $\Sigma_0=I_n/n$, y para toda otra covarianza
+  $\widetilde\Sigma_T\to\Sigma^*\neq\Sigma_0$ con probabilidad uno, con
+  $\|\Sigma^*-\Sigma_0\|_F\ge\beta_0$. Con $n=2$ no se cumple (CC) y $S_T$ es
+  constante en $\overline\Theta$.
+\item[(v)] \emph{Qué estima la máxima verosimilitud.} El criterio poblacional
+  $\Lambda_0$ de la verosimilitud concentrada alcanza su máximo en $\Theta$
+  exactamente en las covarianzas $\Sigma$ para las que algún valor de la escala
+  da a las diferencias la misma ley que $(\Sigma_0,\sigma_0)$. Bajo (CC) su
+  único maximizador en $\overline\Theta$ es $\Sigma_0$; el estimador de máxima
+  verosimilitud extendido es único cuando $S_T>0$ en $\overline\Theta$, y con
+  probabilidad uno converge a $\Sigma_0$, es definido positivo para $T$
+  suficientemente grande, y su distancia a la solución del programa converge a
+  $\|\Sigma^*-\Sigma_0\|_F$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(i) Lema~\ref{lem:ley-incrementos}, Teorema~\ref{thm:conjunto-identificado} y
+Corolarios~\ref{cor:criterio-contraparte-comun} y~\ref{cor:identificacion-traza}.
+(ii) Teorema~\ref{thm:lectura-conjunta}(c),
+Proposición~\ref{prop:objetivo-limite}(b), Teorema~\ref{thm:punto-consistencia}(a)
+y Teorema~\ref{thm:asintotica}(b); $\Sigma^*$ no depende de $\sigma_0$ porque
+$q_0/\sigma_0^2$ no depende de $\sigma_0$.
+(iii) Teorema~\ref{thm:criterio-gradiente}(b) y (c) y
+Teorema~\ref{thm:punto-consistencia}(b), (c) y (f).
+(iv) Corolario~\ref{cor:sin-lazos-inconsistencia}; con $n=2$,
+$L_\Sigma D=(\operatorname{tr}\Sigma)D$ (Sección~\ref{sec:lema-aristas}).
+(v) Lema~\ref{lem:emv-concavidad}(c) y Teorema~\ref{thm:emv-consistente}.
+\end{proof}
+
+La identificación del inciso (i) asegura que cada criterio tenga un único
+óptimo, y no que los dos óptimos coincidan. Bajo (CC) el programa tiene un
+límite único $\Sigma^*$, que es $\Sigma_0$ solo si $\Sigma_0=\Sigma^{\circ}$,
+mientras que el máximo de $\Lambda_0$ es $\Sigma_0$ para toda covarianza
+verdadera. Sin (CC) los maximizadores de $\Lambda_0$ en $\Theta$ forman el
+conjunto identificado, y el programa conserva el sesgo siempre que
+$\nabla\varphi_E(\Sigma_0)\neq d_E\,I_n$
+(Teorema~\ref{thm:criterio-gradiente}(c)). En la cadena de tres agentes sin
+lazos eso ocurre para toda $\Sigma_0\in\Theta$: con traza uno,
+$\det L_\Sigma=(1-\Sigma_{11})(1-\Sigma_{33})-\Sigma_{13}^2$
+(Sección~\ref{sec:lema-aristas}), que es menor que $1$ en $\Theta$ y vale $1$ en
+$e_2e_2^T$, de modo que ninguna covarianza de $\Theta$ maximiza el jacobiano en
+$\overline\Theta$. En la red bipartita $K_{2,2}$ hay covarianzas de $\Theta$ que
+cumplen la igualdad, por ejemplo $I_4/4$, porque cada agente pertenece a dos
+pares (Lema~\ref{lem:jacobiano}(c)); en ellas $\Sigma_0$ minimiza $q_0$ sin ser
+el único minimizador, y forman un conjunto de medida nula en $\Theta$. En las
+covarianzas sorteadas en esas dos redes la distancia de $\Sigma_0$ al conjunto
+de minimizadores de $q_0$ es positiva (Sección~\ref{sec:inc-verificacion}).
+
+En el diseño del ejercicio con datos de la OCDE, que es la red completa sin
+lazos con $n=46$, el inciso (iv) dice que el programa de la Proposición~1 estima
+$\Sigma_0$ de forma consistente solo si los riesgos de los $46$ agentes no están
+correlacionados y tienen la misma varianza; para cualquier otra covarianza
+converge a un parámetro seudoverdadero distinto de $\Sigma_0$. Esa conclusión
+resulta del objetivo poblacional $q_0$ y se refiere al límite $T\to\infty$. No
+depende de la comparación, muestra a muestra, entre la solución del programa y
+el estimador de máxima verosimilitud, cuyo caso abierto describe la
+Observación~\ref{obs:caso-abierto}. En ese diseño el estimador de máxima
+verosimilitud extendido es único y converge a $\Sigma_0$, pero para cada
+$T\ge46$ es singular con probabilidad positiva, y entonces la verosimilitud no
+alcanza su máximo en $\Theta$ (Lema~\ref{lem:emv-concavidad}(c) y (d)); el valor
+de esa probabilidad no se conoce. Quedan fuera de esta sección la tasa y
+la ley límite del estimador de máxima verosimilitud y el algoritmo para
+calcularlo, que corresponden al issue~\#13.
+
+\subsection{Tabla poblacional con $n=46$}
+\label{sec:inc-tabla}
+
+La tabla da el límite $\Sigma^*$ para $n=46$, el número de agentes del ejercicio
+con datos de la OCDE, cuando los valores propios de $\Sigma_0$ forman una
+progresión geométrica de traza uno con razón $c$ entre el mayor y el menor,
+$\lambda_k\propto c^{-(k-1)/(n-1)}$. Con todos los pares permitidos las cifras son
+los valores propios $x^*$ del Teorema~\ref{thm:optimo-poblacional}, que no
+dependen de los vectores propios de $\Sigma_0$. En la red completa sin lazos son
+las varianzas $x^*$ del Corolario~\ref{cor:sin-lazos-diagonal} para
+$\Sigma_0=\operatorname{diag}(\lambda)$. En los dos diseños las componentes
+positivas de $x^*$ son las $k$ primeras (Teorema~\ref{thm:concentracion}(b)) y se
+obtienen del sistema lineal $(A_\lambda)_{SS}\,z=\mathbf{1}$, donde
+$(A_\lambda)_{SS}$ es la submatriz principal de $A_\lambda$ con índices en
+$S=\{1,\dots,k\}$, con $x^*_i=z_i/\sum_{j\le k}z_j$ para $i\le k$; en la red sin
+lazos la diagonal de la matriz no lleva el término $\lambda_k^{-2}$. El cálculo se repite con aritmética
+de 50 dígitos, que da componentes positivas en $S$ y
+$h_j(x^*)>f_\lambda(x^*)$ para $j>k$, la condición del
+Teorema~\ref{thm:optimo-poblacional}(c). Los valores nulos de la tabla son, por
+tanto, ceros del óptimo y no valores bajo una tolerancia. La columna $r$ es el
+rango efectivo $(\operatorname{tr}\Sigma)^2/\|\Sigma\|_F^2$.
+
+\begin{center}
+\begin{tabular}{rrrlllrr}
+\hline
+$c$ & $k$ & nulos & mayor & menor positivo & razón & $r(\Sigma_0)$ & $r(\Sigma^*)$ \\
+\hline
+\multicolumn{8}{l}{Todos los pares permitidos: valores propios de $\Sigma^*$} \\
+$1$ & $46$ & $0$ & $2{,}1739\cdot10^{-2}$ & $2{,}1739\cdot10^{-2}$ & $1$ & $46{,}000$ & $46{,}000$ \\
+$3$ & $46$ & $0$ & $5{,}0720\cdot10^{-2}$ & $5{,}1191\cdot10^{-3}$ & $9{,}908$ & $41{,}708$ & $33{,}669$ \\
+$10$ & $46$ & $0$ & $9{,}0039\cdot10^{-2}$ & $3{,}7094\cdot10^{-4}$ & $242{,}7$ & $32{,}311$ & $20{,}557$ \\
+$100$ & $44$ & $2$ & $1{,}7458\cdot10^{-1}$ & $1{,}5675\cdot10^{-6}$ & $1{,}114\cdot10^{5}$ & $19{,}210$ & $10{,}432$ \\
+$4228$ & $44$ & $2$ & $3{,}0195\cdot10^{-1}$ & $5{,}1206\cdot10^{-9}$ & $5{,}897\cdot10^{7}$ & $10{,}806$ & $5{,}618$ \\
+\hline
+\multicolumn{8}{l}{Red completa sin lazos con $\Sigma_0$ diagonal: varianzas de $\Sigma^*$} \\
+$1$ & $46$ & $0$ & $2{,}1739\cdot10^{-2}$ & $2{,}1739\cdot10^{-2}$ & $1$ & $46{,}000$ & $46{,}000$ \\
+$3$ & $46$ & $0$ & $5{,}0573\cdot10^{-2}$ & $4{,}9872\cdot10^{-3}$ & $10{,}14$ & $41{,}708$ & $33{,}691$ \\
+$10$ & $46$ & $0$ & $8{,}9683\cdot10^{-2}$ & $2{,}0018\cdot10^{-4}$ & $448$ & $32{,}311$ & $20{,}621$ \\
+$100$ & $42$ & $4$ & $1{,}7424\cdot10^{-1}$ & $1{,}0935\cdot10^{-5}$ & $1{,}593\cdot10^{4}$ & $19{,}210$ & $10{,}455$ \\
+$4228$ & $43$ & $3$ & $3{,}0174\cdot10^{-1}$ & $4{,}5059\cdot10^{-9}$ & $6{,}697\cdot10^{7}$ & $10{,}806$ & $5{,}623$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Las cifras son las líneas~4 a~18 de
+\texttt{code/articuloA/\allowbreak resultados/\allowbreak inconsistencia.txt} (commit \texttt{6b131f8}), que
+produce la función \texttt{tabla\_poblacional} de
+\texttt{code/articuloA/\allowbreak inconsistencia.py} (mismo commit). La línea~13, por
+ejemplo, dice ``\texttt{n=46 c=100 | todos los pares | soporte 44 | nulos 2 |
+máx 1.7458e-01 | mín>0 1.5675e-06 | razón 1.114e+05}''. En las cuatro filas con
+valores nulos, el mínimo de $h_j(x^*)-f_\lambda(x^*)$ sobre $j>k$ está entre
+$0{,}72$ y $10{,}5$ (campo ``\texttt{holgura}'' de las líneas~13, 15, 16 y~18).
+
+Con $c\le10$ el límite es definido positivo y amplifica la razón entre valores
+propios extremos: de $3$ a $9{,}9$ y de $10$ a $242{,}7$ con todos los pares, y a
+$10{,}1$ y $448$ en la red sin lazos. Con $c=100$ y $c=4228$ el límite es
+singular en los dos diseños. Los rangos $k=44$, con todos los pares, y $k=42$ y
+$k=43$, sin lazos, cumplen las cotas $2k\ge n+2$ del
+Teorema~\ref{thm:concentracion}(e) y $2k\ge n+1$ del
+Corolario~\ref{cor:sin-lazos-diagonal}. El rango efectivo baja en todas las
+filas con $c>1$: de $19{,}2$ a $10{,}4$ con $c=100$ y de $10{,}8$ a $5{,}6$ con
+$c=4228$.
+
+El issue~\#12 cita, de un cálculo del 21-12-2026 que no es verificable desde el
+repositorio, las razones entre valores propios extremos ``10 $\to$ 243'' y
+``100 $\to$ 2,64e7, con 2 valores propios bajo 1e-6''. Coinciden con la salida de
+\texttt{code/articuloA/\allowbreak poblacional.py}, que resuelve el mismo programa con un
+solver de punto interior (\texttt{code/articuloA/\allowbreak resultados/\allowbreak poblacional.txt},
+commit \texttt{9ca4f67}, líneas~4 y~5: ``\texttt{razón verdadera 10: razón
+estimada 243 | mín 3.71e-04 | \#<1e-6 0}'' y ``\texttt{razón verdadera 100: razón
+estimada 2.64e+07 | mín 6.60e-09 | \#<1e-6 2}''). La primera cifra es la de la
+tabla. En la segunda, $6{,}60\cdot10^{-9}$ es la aproximación del solver a un
+valor propio que en el óptimo es nulo: con $c=100$ el límite tiene dos valores
+propios nulos, y la razón entre el mayor y el menor de los positivos es
+$1{,}114\cdot10^{5}$ (\texttt{inconsistencia.txt}, línea~14: ``\texttt{exacto:
+razón max/min>0 1.11e+05, ceros exactos 2, \#<1e-6 2}''). Con $c=4228$ el solver
+da la razón $3{,}02\cdot10^{15}$ y once valores propios bajo $10^{-6}$
+(\texttt{poblacional.txt}, línea~6: ``\texttt{razón estimada 3.02e+15 | mín
+0.00e+00 | \#<1e-6 11}''), y el óptimo tiene dos valores propios nulos y otros
+nueve positivos menores que $10^{-6}$ (\texttt{inconsistencia.txt}, línea~17:
+``\texttt{ceros exactos 2, \#<1e-6 11}''). El número de valores propios bajo
+$10^{-6}$ coincide en los dos cálculos; la razón entre extremos que entrega el
+solver depende de su precisión cuando el límite es singular. La razón $c=4228$
+es la última de las que usa \texttt{poblacional.py} (línea~24, commit
+\texttt{1a4ba07}), que no documenta su origen. Es cercana a la razón entre los
+valores propios extremos de la matriz publicada por los autores,
+$0{,}2748/(6{,}545\cdot10^{-5})\approx4199$
+(\texttt{code/articuloA/\allowbreak resultados/\allowbreak reproducir.txt}, línea~1, commit
+\texttt{4cbf157}: ``\texttt{máx 0.2748 | mín 6.545e-05}''); que ese sea su origen
+es una inferencia.
+
+Con $\Sigma_0$ no diagonal en la red sin lazos, el límite depende también de los
+vectores propios de $\Sigma_0$. En una matriz con $n=46$, el espectro geométrico
+de razón $10$ y vectores propios sorteados con semilla fija, $\Sigma^{\sharp}$ es
+definida positiva, de modo que $\Sigma^*=\Sigma^{\sharp}$
+(Teorema~\ref{thm:asintotica}(c)), y sus valores propios extremos son
+$8{,}9403\cdot10^{-2}$ y $4{,}2424\cdot10^{-5}$ (\texttt{inconsistencia.txt},
+línea~146: ``\texttt{máx 8.9403e-02, mín 4.2424e-05, nulos (<1e-8) 0}''). El
+cociente de esas dos cifras es $2107$, frente a $448$ con $\Sigma_0$ diagonal y
+el mismo espectro.
+
+\subsection{Verificación numérica y fuentes}
+\label{sec:inc-verificacion}
+
+El script \texttt{code/articuloA/\allowbreak inconsistencia.py} (commit
+\texttt{6b131f8}) contrasta numéricamente los enunciados de esta sección. No usa
+el material de los autores, fija las semillas e imprime lo observado en cada
+comprobación, incluidas las violaciones. Su salida es
+\texttt{code/articuloA/\allowbreak resultados/\allowbreak inconsistencia.txt} (mismo commit), generada con
+python~3.13.18, numpy~2.5.5, scipy~1.18.1, cvxpy~1.10.0 y mpmath~1.3.0 (línea~1
+de la salida). Las comprobaciones con tolerancia se repiten con
+\begin{center}
+\texttt{python -m pytest code/articuloA/test\_inconsistencia.py}
+\end{center}
+La tabla indica, para cada resultado, la función del script y las líneas de la
+salida.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Resultado & Función del script & Líneas \\
+\hline
+Tabla de la Sección~\ref{sec:inc-tabla} & \texttt{tabla\_poblacional} & 4--18 \\
+Teorema~\ref{thm:optimo-poblacional}(a)--(b) & \texttt{comprobar\_formula\_q0} & 22--24 \\
+Teorema~\ref{thm:concentracion} y su versión sin lazos & \texttt{comprobar\_espectro} & 30--51 \\
+Teorema~\ref{thm:concentracion}(e), $n=4$ & \texttt{buscar\_singular\_n4} & 56--57 \\
+Identidad de la demostración con $n=4$ & \texttt{comprobar\_identidad\_n4} & 62--63 \\
+Corolarios~\ref{cor:dos-regimenes}(a) y~\ref{cor:sin-lazos-diagonal}, dos niveles & \texttt{comprobar\_dos\_niveles} & 67--75 \\
+Corolario~\ref{cor:dos-regimenes}(b) & \texttt{comprobar\_espectro\_separado} & 79--84 \\
+Lema~\ref{lem:jacobiano} & \texttt{comprobar\_jacobiano} & 88--97 \\
+Teorema~\ref{thm:punto-consistencia} & \texttt{comprobar\_punto\_consistencia} & 101--110 \\
+Teorema~\ref{thm:jacobiano-menor} & \texttt{comprobar\_jacobiano\_menor} & 115--129 \\
+Corolario~\ref{cor:sin-lazos-diagonal} & \texttt{comprobar\_sin\_lazos\_diagonal} & 134--137 \\
+Red sin lazos con $\Sigma_0$ no diagonal & \texttt{comprobar\_sin\_lazos\_no\_diagonal} & 142--146 \\
+Ecuación~\eqref{eq:contraejemplo-mayorizacion} & \texttt{contraejemplo\_mayorizacion} & 151--157 \\
+Teorema~\ref{thm:asintotica}(d) & \texttt{comprobar\_duplicacion} & 161--164 \\
+Teorema~\ref{thm:asintotica}(a)--(c) & \texttt{comprobar\_asintotica} & 168--192 \\
+Teorema~\ref{thm:difiere-emv} & \texttt{comprobar\_diferencia\_emv} & 197--221 \\
+Observación~\ref{obs:caso-abierto}, corrango & \texttt{comprobar\_corrango} & 226--231 \\
+Teorema~\ref{thm:criterio-gradiente} & \texttt{comprobar\_criterio\_gradiente} & 235--247 \\
+Corolario~\ref{cor:sin-lazos-inconsistencia}, ejemplo con $n=3$ & \texttt{comprobar\_criterio\_gradiente} & 248--249 \\
+Teorema~\ref{thm:emv-consistente}(a) & \texttt{comprobar\_emv} & 255--266 \\
+Teorema~\ref{thm:emv-consistente}(b)--(c) & \texttt{comprobar\_emv} & 268--287 \\
+Lema~\ref{lem:emv-concavidad} & \texttt{comprobar\_emv\_unicidad} & 293--309 \\
+\hline
+\end{tabular}
+\end{center}
+
+Cada programa semidefinido resuelto se certifica con el
+Lema~\ref{lem:optimalidad}(c): el residuo relativo de $\Psi\succeq0$ y
+$\Psi\bar\Sigma=0$ es a lo más $10^{-16}$ en todas las secciones de la salida
+(líneas~25, 111, 130, 138, 147, 193, 222, 250 y~288). Las identidades exactas se cumplen
+hasta el redondeo: la fórmula de $q_0$ del Teorema~\ref{thm:optimo-poblacional}(a)
+difiere del cálculo directo en a lo más $3{,}5\cdot10^{-14}$ en términos
+relativos, y la solución del programa difiere de la del sistema de
+Karush--Kuhn--Tucker en a lo más $2{,}6\cdot10^{-14}$ (líneas~22 a~24). En $1200$
+espectros por cada $n$ entre $2$ y $12$ no se observa ninguna violación de las
+partes (a) a (e) del Teorema~\ref{thm:concentracion} ni de su versión sin lazos, y
+los límites singulares aparecen desde $n=5$ con todos los pares y desde $n=3$ sin
+lazos (líneas~30 a~51). Para $n=4$, la búsqueda sobre $40000$ espectros y $300$
+optimizaciones locales no encuentra un límite singular: el menor valor de
+$\min_kw_k/\max_k|w_k|$, con $w_k=z_k/\lambda_k^2$ y $z=A_\lambda^{-1}\mathbf{1}$
+como en el Teorema~\ref{thm:optimo-poblacional}(d), es $2{,}5\cdot10^{-5}>0$, y el
+control con $n=5$ da $-0{,}49996$ (líneas~56 y~57). En las redes de prueba el
+punto $s^{\circ}$ coincide con sus formas cerradas, y sobre $100$ covarianzas
+$\Sigma_0$ sorteadas por red la distancia $\|\Sigma^*-\Sigma_0\|_F$ es al menos
+$0{,}0459$ (líneas~101 a~110); el cociente
+$\det L_{\Sigma^*}/\det L_{\Sigma_0}$ es a lo más $0{,}981$ sobre $200$
+covarianzas por red, y la parte (b) del Teorema~\ref{thm:jacobiano-menor} no
+tiene violaciones (líneas~116 a~129). En la cota de estabilidad del
+Teorema~\ref{thm:asintotica}(a) el cociente entre los dos lados es a lo más
+$0{,}5261$ (líneas~169 a~189); la covarianza empírica de
+$\sqrt{T-1}\,(\widetilde\Sigma_T-\Sigma^*)$ con $T-1=2000$ y $2000$ réplicas
+difiere de la del Teorema~\ref{thm:asintotica}(c) en $0{,}041$ y $0{,}070$ en
+norma de Frobenius relativa (líneas~174 y~190), y el error de la aproximación
+de primer orden de la parte (d) es proporcional a
+$\|\Sigma_0-I_n/n\|_F^2$ (líneas~161 a~164). En las $400$ muestras de la
+comparación con la máxima verosimilitud, el máximo hallado de $\Lambda_T$ supera
+al valor en la solución del programa en todas las muestras en que este es
+positivo, con diferencia mínima de logaritmos $6{,}9\cdot10^{-3}$, y las
+soluciones singulares con $L_{\widetilde\Sigma}\succ0$ incumplen la condición
+necesaria del Teorema~\ref{thm:difiere-emv}(b), con
+$\|(\nabla\varphi_E(\widetilde\Sigma)-d_EI_n)\widetilde\Sigma\|_F\ge0{,}174$
+(líneas~197 a~216). Con $n=46$ en la red sin lazos, las matrices sorteadas con
+núcleo de dimensión $9$ tienen $L_\Sigma\succ0$ y las de dimensión $10$ tienen
+nueve valores propios nulos en $L_\Sigma$, que es $55-46$ (líneas~226 a~231).
+
+La comprobación del Teorema~\ref{thm:criterio-gradiente} usa trece redes: once
+que cumplen (CC), entre ellas la completa sin lazos con $n$ de $3$ a $6$, con
+$60$ covarianzas $\Sigma_0$ sorteadas por red, y dos que no la cumplen, la
+cadena de tres agentes sin lazos y la bipartita $K_{2,2}$, con $15$ por red. La
+identidad $\mathcal Q_0\Sigma_0=\sigma_0^2\nabla\varphi_E(\Sigma_0)$ se cumple
+con error relativo a lo más $1{,}1\cdot10^{-11}$, y el desarrollo de
+$q_0(\Sigma_0+H)$ con error relativo a lo más $8{,}1\cdot10^{-9}$. En ningún
+sorteo $g_{\min}$ supera a $d_E$, y la derivada de $q_0$ en la dirección de
+descenso coincide con $-2\sigma_0^2(d_E-g_{\min})$ con error relativo a lo más
+$7{,}3\cdot10^{-9}$. La distancia de $\Sigma_0$ al conjunto de minimizadores es
+al menos $7{,}05$ veces $\beta_0$, y $\beta_0$ es al menos $1{,}55$ veces la
+cota explícita (líneas~235 a~247). En la red completa sin lazos con $n=3$ el
+menor valor de $d_E-g_{\min}$ es $0{,}125$ y el menor cociente entre la
+distancia y $\beta_0$ es $11{,}19$ (línea~236: ``\texttt{1.251e-01}'' y
+``\texttt{11.193}''). En las dos redes sin (CC) la distancia al conjunto de
+minimizadores sale de un programa auxiliar resuelto con las tolerancias por
+defecto del solver, que no se certifica con el Lema~\ref{lem:optimalidad}(c) y
+solo se compara con la cota. El ejemplo
+$\operatorname{diag}(\tfrac12,\tfrac13,\tfrac16)$ está en la línea~248, y la
+forma cerrada con $n=3$ coincide con la solución del programa, con error a lo
+más $4{,}2\cdot10^{-16}$, en los $105$ de $200$ sorteos en que sus componentes
+son no negativas (línea~249).
+
+Para el Teorema~\ref{thm:emv-consistente}(a) se sortean $20$ covarianzas
+$\Sigma_0$ por red y, por cada una, $200$ covarianzas $\Sigma$, además de tres
+perturbaciones locales en las redes con (CC). La mayor diferencia
+$\log\Lambda_0(\Sigma)-\log\Lambda_0(\Sigma_0)$ es negativa en las doce redes.
+En las diez que cumplen (CC) el maximizador numérico de $\Lambda_0$ dista de
+$\Sigma_0$ a lo más $2{,}6\cdot10^{-9}$. En la cadena y en $K_{2,2}$, donde
+$\mathcal N(E)$ tiene dimensión $3$ y $5$, $\Lambda_0$ es constante sobre los
+puntos $c\,\Sigma_0+N$ con $N\in\mathcal N(E)$, con diferencias de a lo más
+$3{,}6\cdot10^{-15}$ (líneas~255 a~266). Para los incisos (b) y (c) se simulan
+$20$ muestras por tamaño en cuatro redes con (CC), con $m=T-1$ entre $50$ y
+$50000$ diferencias y $\sigma_0=1$. En la red completa sin lazos con $n=3$,
+donde $\|\Sigma^*-\Sigma_0\|_F=0{,}2454$, el error medio
+$\|\widehat\Sigma-\Sigma_0\|_F$ del estimador extendido baja de $0{,}1279$ a
+$0{,}0043$, y el de la solución del programa pasa de $0{,}2601$ a $0{,}2455$
+(líneas~268 a~272; la línea~272 dice ``\texttt{media 0.0043, máx 0.0075}'' y
+``\texttt{media 0.2455}''). El producto de $\sqrt m$ por el error medio del
+estimador extendido queda entre $0{,}82$ y $0{,}97$ en esa red, lo que es
+compatible con una tasa $m^{-1/2}$ que esta sección no demuestra. En la red
+completa sin lazos con $n=4$, donde el menor valor propio de $\Sigma_0$ es
+$0{,}0062$, el número de estimadores extendidos singulares entre las $20$
+muestras baja de $8$ con $m=50$ a $0$ con $m=50000$ (líneas~273 a~277). El error
+medio de la escala, $|\hat\sigma^2-1|$, baja en las cuatro redes de entre
+$0{,}07$ y $0{,}09$ con $m=50$ a menos de $0{,}004$ con $m=50000$ (líneas~269
+a~287).
+
+Para el Lema~\ref{lem:emv-concavidad}, la identidad de (a) entre
+$F_T(\Sigma/\hat\sigma)$ y $\log\Lambda_T(\Sigma)$ se cumple con error de a lo
+más $4{,}4\cdot10^{-14}$ en cuatro redes, y $F_T$ supera en el punto medio al
+promedio de sus valores en los $50$ pares de matrices sorteados por red
+(líneas~293 a~296). Para la muestra de (d), la matriz $\Psi^{\Lambda}$ en
+$\operatorname{diag}(0,\tfrac1{n-1},\dots,\tfrac1{n-1})$ se calcula con la
+matriz de $L_\Sigma$ y sus pares propios, sin usar las fórmulas para matrices
+diagonales, y dista de $\tfrac{(n-1)(n-2)}{2m}\,e_1e_1^T$, con $m=T-1$, a lo más
+$1{,}5\cdot10^{-14}$ para $n$ igual a $3$, $4$, $5$, $10$ y $46$. Con $n=46$ y
+$m=49$ su única entrada no nula es $20{,}204082$, que es $990/49$ (líneas~298
+a~304; la línea~304 dice ``\texttt{n=46, m=49}'' y ``\texttt{20.204082}''). Con
+$n\le5$ el estimador extendido calculado dista de ese punto a lo más
+$1{,}1\cdot10^{-16}$ (líneas~298 a~301).
+Las líneas~306 a~309 cuentan, sobre $200$ muestras por tamaño con $T-1$ igual a
+$3$, $10$, $50$ y $500$, las muestras cuyo estimador extendido es singular. En
+la red completa sin lazos con $n=3$ son $188$, $88$, $2$ y $0$ con
+$\Sigma_0=\operatorname{diag}(\tfrac12,\tfrac13,\tfrac16)$ y $181$, $38$, $0$ y
+$0$ con $\Sigma_0=I_3/3$; con $n=4$ y $\Sigma_0=I_4/4$ son $77$, $3$, $0$ y $0$;
+en la red completa con lazos con $n=3$ no hay ninguna. Cada estimador se
+certifica con la condición del Lema~\ref{lem:emv-concavidad}(b): el residuo
+relativo de $\Psi^{\Lambda}\succeq0$ y $\Psi^{\Lambda}\widehat\Sigma=0$ es a lo
+más $2{,}4\cdot10^{-15}$, ninguna muestra queda sin clasificar, y en las
+muestras con estimador singular el menor valor propio de $\Psi^{\Lambda}$ sobre
+el núcleo de $\widehat\Sigma$, dividido por $d_E\,S_T(\widehat\Sigma)/(T-1)$, es
+al menos $2{,}0\cdot10^{-3}$, de modo que en todas ellas $\Psi^{\Lambda}\neq0$.
+
+El script no cubre las afirmaciones de probabilidad uno, las de medida nula del
+Teorema~\ref{thm:difiere-emv} ni los límites cuando $T\to\infty$; esos pasos
+descansan en las demostraciones del texto. En particular, la consistencia del
+Teorema~\ref{thm:emv-consistente}(b) es un enunciado de límite, que las
+simulaciones de las líneas~268 a~287 ilustran y no prueban; tampoco cubre el
+argumento de entorno del Lema~\ref{lem:emv-concavidad}(d), del que las
+frecuencias de las líneas~306 a~309 son solo una ilustración. La ley límite no se caracteriza
+cuando $\Sigma^*$ es singular (línea~183). La conjetura de la
+Observación~\ref{obs:caso-abierto} solo tiene el respaldo de las muestras con
+$T-1<d_E$ de esa comparación (líneas~197, 202, 203 y~212), en las que ninguna
+solución singular con $L_{\widetilde\Sigma}\succ0$ cumple la condición necesaria.
+
+\paragraph{Fuentes.}
+\begin{itemize}
+\item Jalan, A., Chakrabarti, D. y Sarkar, P. (2024). Incentive-Aware Models of
+  Financial Networks. \emph{Operations Research}, Articles in Advance, pp.~1--16.
+  \texttt{doi:10.1287/opre.2022.0678}. El archivo no se versiona; los enunciados
+  citados están copiados en la Sección~\ref{sec:lema-fuente}.
+\item Mityagin, B. S. (2020). The Zero Set of a Real Analytic Function.
+  \emph{Mathematical Notes}, 107(3--4), 529--530.
+  \texttt{doi:10.1134/\allowbreak S0001434620030189}; preimpreso \texttt{arXiv:1512.07276}.
+  Fuente externa, no verificable desde el repositorio. Referencia y resumen
+  comprobados en OpenAlex el 22-12-2026; el resumen dice ``the zero-set of a
+  nontrivial real-analytic function in $d$-dimensional space has zero measure''.
+\item Lee, J. M. (2012). \emph{Introduction to Smooth Manifolds}, 2.ª ed.
+  Graduate Texts in Mathematics, Springer.
+  \texttt{doi:10.1007/\allowbreak 978-1-4419-9982-5}. Fuente externa, no verificable desde
+  el repositorio. Referencia comprobada en OpenAlex el 22-12-2026; el número del
+  teorema citado (6.9) está sin verificar contra el libro.
+\item van der Vaart, A. W. (1998). \emph{Asymptotic Statistics}. Cambridge
+  University Press. \texttt{doi:10.1017/\allowbreak CBO9780511802256}. Fuente externa, no
+  verificable desde el repositorio. Referencia comprobada en OpenAlex el
+  22-12-2026; el número del teorema citado (3.1, método delta) está sin
+  verificar contra el libro.
+\end{itemize}
