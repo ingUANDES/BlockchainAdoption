@@ -4,7 +4,7 @@
 % Notación compartida con secciones/identificacion.tex (issue #14).
 % Cita de secciones/inconsistencia.tex (issue #12): sec:inconsistencia,
 % thm:criterio-gradiente, thm:punto-consistencia, cor:sin-lazos-inconsistencia,
-% thm:emv-consistente, thm:difiere-emv y obs:caso-abierto.
+% lem:emv-concavidad, thm:emv-consistente, thm:difiere-emv y obs:caso-abierto.
 
 \section{La Proposición 1 no es el estimador de máxima verosimilitud de $\Sigma$}
 \label{sec:lema-verosimilitud}
@@ -479,9 +479,10 @@ Sea $\widetilde\Sigma_T$ la componente en $\Sigma$ de una solución de
   $\mathbb{E}\,\nabla_\Sigma\ell_T(\Sigma_0,\sigma_0^2)
   =(T-1)\bigl[\nabla\varphi_E(\Sigma_0)-\nabla q_0(\Sigma_0)/(2\sigma_0^2)\bigr]=0$.
 \end{enumerate}
-Los elementos de $\mathcal{A}_0$, y en particular el límite $\Sigma^*$ de (d), son
-\emph{parámetros seudoverdaderos}: son lo que el programa estima, y coinciden con
-la covarianza $\Sigma_0$ que generó los datos solo bajo la condición de (c).
+Cuando $\mathcal{A}_0$ se reduce a un punto $\Sigma^*$, como en (d), ese punto es
+el \emph{parámetro seudoverdadero} del programa: es lo que el programa estima, y
+coincide con la covarianza $\Sigma_0$ que generó los datos solo bajo la condición
+de (c).
 \end{teorema}
 
 \begin{proof}
@@ -563,9 +564,10 @@ valores propios $(16/17,\,1/17)$. Con $n=3$ y valores propios $(1/2,\,1/3,\,1/6)
 límite tiene valores propios $(358/563,\,167/563,\,38/563)$, y la razón entre el
 mayor y el menor pasa de $3$ a $179/19$. La identidad
 $\nabla q_0(\Sigma_0)=2\sigma_0^2\nabla\varphi_E(\Sigma_0)$ indica el origen del sesgo: el
-gradiente del objetivo poblacional en el valor verdadero es el gradiente del
-jacobiano omitido, el mismo término que en (e) anula el puntaje de la
-verosimilitud. El Teorema~\ref{thm:criterio-gradiente} desarrolla esa identidad
+gradiente del objetivo poblacional en el valor verdadero es, salvo el factor
+$2\sigma_0^2$, el gradiente del logaritmo del jacobiano omitido, el mismo término
+que en (e) anula el puntaje esperado de la verosimilitud. El
+Teorema~\ref{thm:criterio-gradiente} desarrolla esa identidad
 para cualquier conjunto de pares permitidos y acota la distancia entre
 $\Sigma_0$ y el parámetro seudoverdadero, y el
 Corolario~\ref{cor:sin-lazos-inconsistencia} la aplica a la red completa sin
@@ -590,8 +592,10 @@ máxima verosimilitud, por tres razones.
   referencia $\det(L_\Sigma)\,dW$ sobre los datos, que depende del parámetro. Comparar
   su valor en dos covarianzas distintas compara densidades respecto de medidas
   distintas.
-\item[(iii)] Maximizar sobre la trayectoria latente en vez de integrarla agrega
-  $d_E$ incógnitas por cada diferencia observada, que aporta $d_E$ coordenadas. La
+\item[(iii)] Maximizar sobre la trayectoria latente en vez de integrarla trata
+  como incógnitas las $n^2$ entradas de cada incremento de $M$, sujetas a las
+  $d_E$ ecuaciones de la restricción, por cada diferencia observada, que aporta
+  $d_E$ coordenadas. La
   proporción de cantidades no observadas no disminuye con $T$. Little y Rubin
   (1983) dan el fundamento general para distinguir los dos procedimientos. Según
   su resumen, tratan el enfoque que consiste en ``to treat the missing data as
@@ -603,12 +607,15 @@ máxima verosimilitud, por tres razones.
   size increases''. Esa referencia no trata el modelo de este artículo ni
   establece la inconsistencia del programa de la Proposición~1, y ninguna
   demostración de este artículo se apoya en ella. Que la lectura conjunta
-  entrega el estimador del programa es el inciso (a); que ese estimador no es el
-  de máxima verosimilitud es el Teorema~\ref{thm:no-emv}; y que no converge a
-  $\Sigma_0$ es el resultado de los incisos (c) y (d), que la
-  Sección~\ref{sec:inconsistencia} extiende a las redes con aristas prohibidas
-  (Teorema~\ref{thm:criterio-gradiente} y
-  Corolario~\ref{cor:sin-lazos-inconsistencia}). El resumen se leyó en el
+  entrega el estimador del programa es el inciso (a). Que ese estimador no es el
+  de máxima verosimilitud es el Teorema~\ref{thm:no-emv}(d) con todos los pares
+  permitidos y, con aristas prohibidas y $\Sigma$ identificada, el
+  Teorema~\ref{thm:difiere-emv}. Que no converge a $\Sigma_0$, salvo si
+  $\nabla\varphi_E(\Sigma_0)=d_E\,I_n$, es el inciso (c), que el
+  Teorema~\ref{thm:criterio-gradiente} completa con una cota para la distancia;
+  el inciso (d) da el caso de todos los pares permitidos y el
+  Corolario~\ref{cor:sin-lazos-inconsistencia} el de la red completa sin lazos.
+  El resumen se leyó en el
   registro de OpenAlex el 21-12-2026 y de nuevo el 23-12-2026; el texto completo
   no se consultó, de modo que lo que el artículo demuestra más allá de su resumen
   está sin verificar.
@@ -631,15 +638,16 @@ caracterización del parámetro seudoverdadero $\Sigma^*$ para $n$ general y la
 extensión a las redes con aristas prohibidas están en la
 Sección~\ref{sec:inconsistencia}, que también prueba que, cuando $\Sigma$ está
 identificada, los maximizadores de la verosimilitud convergen a $\Sigma_0$
-(Teorema~\ref{thm:emv-consistente}). La existencia del estimador de máxima
-verosimilitud para un $T$ fijo cuando hay aristas prohibidas, su ley límite y su
-cálculo corresponden al issue~\#13.
+(Teorema~\ref{thm:emv-consistente}). Con aristas prohibidas y un $T$ fijo la
+verosimilitud puede no alcanzar su máximo en $\Theta$
+(Lema~\ref{lem:emv-concavidad}). La ley límite del estimador de máxima
+verosimilitud y el algoritmo para calcularlo corresponden al issue~\#13.
 
 \subsection{Aristas prohibidas con dos y tres agentes}
 \label{sec:lema-aristas}
 
 El Lema~\ref{lem:verosimilitud}, el Teorema~\ref{thm:no-emv}(a)--(b) y
-el Teorema~\ref{thm:lectura-conjunta}(a)--(c) valen para todo $E$. Los incisos
+el Teorema~\ref{thm:lectura-conjunta}(a)--(c) y (e) valen para todo $E$. Los incisos
 que suponen todos los pares permitidos no se extienden sin condiciones, como
 muestra el segundo caso de la lista siguiente, donde $e_1=\operatorname{tr}\Sigma$,
 $e_2$ es la suma de los menores principales de $2\times2$ y $e_3=\det\Sigma$.
@@ -694,10 +702,14 @@ lazos con $n\ge3$ la única covarianza con $\nabla\varphi_E(\Sigma)=d_E\,I_n$ es
 $I_n/n$, de modo que el programa es inconsistente para toda otra $\Sigma_0$
 (Corolario~\ref{cor:sin-lazos-inconsistencia}). Responde la segunda en los
 términos del Teorema~\ref{thm:difiere-emv}, con el caso abierto que delimita la
-Observación~\ref{obs:caso-abierto}. Sobre la tercera, prueba que con
-probabilidad uno la verosimilitud alcanza su máximo en $\Theta$ para todo $T$
-suficientemente grande (Teorema~\ref{thm:emv-consistente}(b)); la existencia
-para un $T$ fijo sigue sin demostrar. Qué parte de
+Observación~\ref{obs:caso-abierto}. Sobre la tercera, prueba que la
+verosimilitud concentrada, extendida a la clausura $\overline\Theta$, tiene un
+único maximizador; que con probabilidad uno ese maximizador pertenece a
+$\Theta$ para todo $T$ suficientemente grande
+(Teorema~\ref{thm:emv-consistente}(b)); y que en la red completa sin lazos con
+$n\ge3$ y $T\ge n$ es singular con probabilidad positiva, en cuyo caso la
+verosimilitud no alcanza su máximo en $\Theta$
+(Lema~\ref{lem:emv-concavidad}(c) y (d)). Qué parte de
 $\Sigma$ identifican los datos en cada diseño corresponde al issue~\#14.
 
 \subsection{Verificación simbólica y fuentes}
