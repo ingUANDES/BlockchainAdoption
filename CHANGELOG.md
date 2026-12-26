@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-26 · Caballero: el Capítulo 2 corrige lo que se atribuye a Jalan sobre aristas prohibidas (Observación 3) y sobre la red de la OCDE, divide seis oraciones largas y corrige la puntuación de «es decir», y doce decimales en modo matemático dejan de mostrar un espacio tras la coma en los capítulos 2 a 4 y el Anexo. Ver `docs/MemoriasTesis/Caballero/chapters/` y `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-26 · Caballero: el Capítulo 1 divide seis oraciones largas, corrige la puntuación de dos incisos y de «es decir», y usa la sigla IFNB en la Sección 1.1. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-26 · Caballero: la primera oración del Capítulo 1 se divide en dos, la definición de la intermediación no bancaria y su escala. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
 - 2026-12-26 · Caballero: el resumen ajusta su registro formal sin pasar de una página, y la Sección 3.7.1 agrega que, ponderada por operaciones, la tasa de los intermediarios es 33,9% y que para la microempresa la tasa relevante está en el extremo superior del intervalo. Ver `docs/MemoriasTesis/Caballero/Caballero.tex` y `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
