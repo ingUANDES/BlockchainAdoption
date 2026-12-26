@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-26 · Caballero: nuevo Anexo A.4 con la tasa cobrada a la empresa ponderada por monto para 2019 a 2024 (Tabla A.4), párrafo en la Sección 3.7.1 sobre por qué las tasas del modelo son anuales, y el Capítulo 5 compara la tasa de mercado de 2022 con la del programa del mismo año. Ver `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`, `docs/MemoriasTesis/Caballero/chapters/chapter03.tex` y `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`.
 - 2026-12-26 · Caballero: los capítulos 2 a 5 y el Anexo dividen las oraciones de más de 47 palabras, corrigen la puntuación de «es decir» y «Por lo tanto», usan la sigla IFNB tras su definición y unifican «periodo» sin tilde, sin cambiar cifras ni afirmaciones. Ver `docs/MemoriasTesis/Caballero/chapters/` y `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-26 · Caballero: el Capítulo 2 corrige lo que se atribuye a Jalan sobre aristas prohibidas (Observación 3) y sobre la red de la OCDE, divide seis oraciones largas y corrige la puntuación de «es decir», y doce decimales en modo matemático dejan de mostrar un espacio tras la coma en los capítulos 2 a 4 y el Anexo. Ver `docs/MemoriasTesis/Caballero/chapters/` y `docs/MemoriasTesis/Caballero/attachments/anexo_a.tex`.
 - 2026-12-26 · Caballero: el Capítulo 1 divide seis oraciones largas, corrige la puntuación de dos incisos y de «es decir», y usa la sigla IFNB en la Sección 1.1. Ver `docs/MemoriasTesis/Caballero/chapters/chapter01.tex`.
