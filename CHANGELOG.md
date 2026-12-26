@@ -14,6 +14,7 @@ repositorio.
 ## [No publicado] — Memoria de Eduardo Caballero, segundo semestre 2026
 
 ### Cambiado
+- 2026-12-26 · Caballero: el resumen se acorta dos líneas para caber en una página con Times New Roman, y los índices de figuras y de tablas dejan de listar las figuras y tablas de los anexos. Ver `docs/MemoriasTesis/Caballero/Caballero.tex` y `docs/MemoriasTesis/Caballero/core/primeras_paginas.tex`.
 - 2026-12-24 · Caballero: el resumen se reescribe para que cada concepto se explique antes de usarse (mandato de segundo piso, resultado de Venegas y fricción de acceso), y la Sección 3.4 separa dos citas que aparecían pegadas. Ver `docs/MemoriasTesis/Caballero/Caballero.tex` y `docs/MemoriasTesis/Caballero/chapters/chapter03.tex`.
 - 2026-12-24 · Caballero: el Cierre del Capítulo 5 agrega que el signo de la recuperación es firme y su nivel condicional, y la página de Agradecimientos imprime su texto definitivo. Ver `docs/MemoriasTesis/Caballero/chapters/chapter05.tex`, `docs/MemoriasTesis/Caballero/Caballero.tex` y `docs/MemoriasTesis/Caballero/core/primeras_paginas.tex`.
 - 2026-12-24 · Caballero: la Sección 2.4.1 cita la Ecuación 3.18 de Venegas para el problema de cada agente, κ queda en puntos porcentuales en todo el Capítulo 3, se precisan dos frases del Capítulo 2 y "red Tradicional" y "red Alternativa" van con mayúscula en todo el documento. Ver `docs/MemoriasTesis/Caballero/chapters/`.

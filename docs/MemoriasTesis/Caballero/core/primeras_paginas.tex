@@ -150,12 +150,14 @@ una memoria conducente al título de Ingeniero.
 
   \cleardoublepage
   \tableofcontents
-  % el índice general deja tocdepth en -1 por los anexos, se restaura para las demás listas
+  % cada índice deja tocdepth en -1 por los anexos, se restaura antes de la lista siguiente
   \setcounter{tocdepth}{2}
   \cleardoublepage
   \listoffigures
+  \setcounter{tocdepth}{2}
   \cleardoublepage
   \listoftables
+  \setcounter{tocdepth}{2}
   \cleardoublepage
 
   \normalsize
